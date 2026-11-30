@@ -61,7 +61,7 @@ button{font:inherit;cursor:pointer}
 .kids button{border:2px solid #e2c98a;background:#fff;border-radius:14px;padding:10px 4px;font-weight:700;color:var(--ink);min-height:64px}
 .kids small{display:block;font-weight:400;color:#8a6a3a;font-size:12px}
 .kids button.on{background:var(--gold);border-color:var(--brown)}
-.piece{display:flex;gap:12px;align-items:center;background:#fff3c4;border:1px solid var(--gold);border-radius:14px;padding:10px 12px;margin-top:12px}
+.reveal .piece{padding-right:48px}.piece{display:flex;gap:12px;align-items:center;background:#fff3c4;border:1px solid var(--gold);border-radius:14px;padding:10px 12px;margin-top:12px}
 .coin{flex:none;width:56px;height:56px;border-radius:50%;background:radial-gradient(circle at 40% 35%,#fff3b0,var(--gold) 60%,#a66d0b);display:flex;align-items:center;justify-content:center;font:700 26px Georgia;color:#5a3d22}
 .slots{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
 .slots label{display:flex;flex-direction:column;align-items:center;gap:4px;font-size:14px}
@@ -77,7 +77,7 @@ button{font:inherit;cursor:pointer}
 .sq em{position:absolute;font-size:9px;font-style:normal;opacity:.6;left:2px;top:1px}
 .reveal{display:none}.reveal.show{display:block;animation:fade .8s}
 @keyframes fade{from{opacity:0;transform:translateY(8px)}}
-.reveal img{width:100%;border-radius:14px;margin:10px 0}
+.reveal img,.reveal video.wake{width:100%;border-radius:14px;margin:10px 0;display:block;aspect-ratio:1;object-fit:cover;background:#0b1230}
 .story p{margin:.6em 0;font-size:17px;line-height:1.6}
 .song{background:var(--night);color:var(--cream);border-radius:16px;padding:14px;margin-top:14px}
 .song h3{color:var(--gold2);font-size:18px;margin-bottom:6px}
@@ -187,8 +187,8 @@ const DAYS = {
     opts:[{de:'Chinesisch',nl:'Chinees',en:'Chinese'},{de:'Japanisch',nl:'Japans',en:'Japanese',ok:1},{de:'Koreanisch',nl:'Koreaans',en:'Korean'},{de:'Thailändisch',nl:'Thais',en:'Thai'}],
     hint:{de:'Tipp: Ihr lernt diese Sprache schon ein bisschen. Sie hat drei Schriften.',nl:'Tip: jullie leren deze taal al een beetje. Ze heeft drie schriften.',en:'Hint: you are already learning this language a little. It has three writing systems.'}},
   mission:{h:{de:'Kernis Mission für heute',nl:'Kerni’s missie voor vandaag',en:'Kerni\'s mission for today'},
-    t:{de:'Japanisch – richtig! Kerni hat Hunger auf etwas aus dem Land der aufgehenden Sonne. Heute um 17:30 wartet bei Woshi im Winkelcentrum Schuytgraaf (Fortunastraat 32) eine kleine Überraschung auf euch. Sagt an der Theke:',
-       nl:'Japans – goed zo! Kerni heeft trek in iets uit het land van de rijzende zon. Vandaag om 17:30 ligt er bij Woshi in Winkelcentrum Schuytgraaf (Fortunastraat 32) een kleine verrassing voor jullie klaar. Zeg bij de balie:',en:'Japanese – well done! Kerni is hungry for something from the land of the rising sun. Today at 17:30 a little surprise is waiting for you at Woshi in Winkelcentrum Schuytgraaf (Fortunastraat 32). Say at the counter:'},
+    t:{de:'Japanisch – richtig! Kerni hat Hunger auf etwas aus dem Land der aufgehenden Sonne. Heute um 17:30 wartet bei Woshi im Winkelcentrum Schuytgraaf (Fortunastraat 32) eine kleine Überraschung auf euch – genug zum Teilen für alle drei. Geht zusammen hin und sagt an der Theke:',
+       nl:'Japans – goed zo! Kerni heeft trek in iets uit het land van de rijzende zon. Vandaag om 17:30 ligt er bij Woshi in Winkelcentrum Schuytgraaf (Fortunastraat 32) een kleine verrassing voor jullie klaar – genoeg om met z’n drieën te delen. Ga samen en zeg bij de balie:',en:'Japanese – well done! Kerni is hungry for something from the land of the rising sun. Today at 17:30 a little surprise is waiting for you at Woshi in Winkelcentrum Schuytgraaf (Fortunastraat 32) – enough for all three of you to share. Go together and say at the counter:'},
     say:{de:'„Kerni schickt uns.“',nl:'„Kerni stuurt ons.”',en:'“Kerni sent us.” (in Dutch: „Kerni stuurt ons.”)'}},
   cliff:{de:'Kerni trippelte durchs Tor. Da hörte er im Dunkeln ein leises Klopfen. Tock. Tock. Tock. Wer – oder was – klopft da mitten in der Nacht?',
          nl:'Kerni trippelde door het hek. Toen hoorde hij in het donker een zacht geklop. Tok. Tok. Tok. Wie – of wat – klopt daar midden in de nacht?',en:'Kerni pattered through the gate. Then, in the dark, he heard a soft knocking. Knock. Knock. Knock. Who – or what – is knocking in the middle of the night?'}
@@ -312,7 +312,7 @@ function reveal(D,d,quiet){
   const rv=document.getElementById('rv');
   const wa=`https://wa.me/${PAPA_WA}?text=${encodeURIComponent((X('Kerni, Tür ','Kerni, deurtje '))+d+': ')}`;
   rv.innerHTML=`<div class="piece"><div class="coin">★</div><div><b>${X('Geschafft!','Gelukt!')}</b><br>${L(D.reward)}</div></div>
-    <h2 style="margin-top:16px">${L(D.title)}</h2><img src="${D.img}" alt="Kerni">
+    <h2 style="margin-top:16px">${L(D.title)}</h2>${D.vid?`<video class="wake" src="${D.vid}" poster="${D.img}" muted playsinline loop autoplay preload="auto"></video>`:`<img src="${D.img}" alt="Kerni">`}
     <div class="story">${L(D.story).map(p=>`<p>${p}</p>`).join('')}</div>
     <div class="song"><h3>♪ ${X('Das Lied hinter dem Tor','Het liedje achter het hek')}</h3><audio controls preload="none" src="${D.song.src}"></audio>
       <div>${L(D.song.q)}</div><div class="opts">${D.song.opts.map((o,i)=>`<button data-i="${i}">${L(o)}</button>`).join('')}</div><div class="msg" id="lm" style="color:#ffe28a"></div></div>
@@ -322,6 +322,7 @@ function reveal(D,d,quiet){
     <div class="turn"><h3>${X('Ihr seid dran!','Jullie beurt!')}</h3><p>${X('Wer klopft da? Was soll Kerni als Nächstes tun? Fragt ihn etwas – oder sagt etwas völlig Verrücktes. Es kommt vielleicht morgen in die Geschichte!','Wie klopt daar? Wat moet Kerni nu doen? Stel hem een vraag – of zeg iets heel geks. Misschien komt het morgen in het verhaal!')}</p>
     <textarea id="idea" rows="3" placeholder="${X('Eure Idee …','Jullie idee …')}"></textarea><a class="go" id="send" href="${wa}">${X('An Papa schicken','Naar papa sturen')}</a></div>`;
     const idea=document.getElementById('idea'),send=document.getElementById('send'); idea.oninput=()=>send.href=wa+encodeURIComponent(idea.value);};
+  const au=rv.querySelector('.song audio'),wv=rv.querySelector('video.wake'); if(au&&wv) au.addEventListener('play',()=>{wv.currentTime=0;wv.play().catch(()=>{})});
   rv.querySelectorAll('.opts button').forEach(b=>b.onclick=()=>{const o=D.song.opts[b.dataset.i];
     if(o.ok){b.classList.add('right');rv.querySelectorAll('.opts button:not(.right)').forEach(x=>x.classList.add('wrong'));langOk[d]=1;store('kerni-lang',langOk);document.getElementById('lm').textContent='';after();burst(.5);setTimeout(()=>document.getElementById('after').scrollIntoView({behavior:'smooth'}),300)}
     else{b.classList.add('wrong');document.getElementById('lm').textContent=L(D.song.hint)}});
