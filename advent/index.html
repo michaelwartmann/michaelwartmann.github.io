@@ -65,7 +65,7 @@ button{font:inherit;cursor:pointer}
 .coin{flex:none;width:56px;height:56px;border-radius:50%;background:radial-gradient(circle at 40% 35%,#fff3b0,var(--gold) 60%,#a66d0b);display:flex;align-items:center;justify-content:center;font:700 26px Georgia;color:#5a3d22}
 .slots{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
 .slots label{display:flex;flex-direction:column;align-items:center;gap:4px;font-size:14px}
-.slots input{width:100%;text-align:center;font:700 26px Georgia;border:2px solid #c9a24a;border-radius:12px;padding:8px 0;background:var(--night);color:var(--gold)}
+.slots .st{font-size:12px;color:#8a6a3a;min-height:1.2em}.slots input.done{background:#2f6b44;color:#ffe28a;border-color:#2f6b44}.slots input{width:100%;text-align:center;font:700 26px Georgia;border:2px solid #c9a24a;border-radius:12px;padding:8px 0;background:var(--night);color:var(--gold)}
 .sgrid{display:grid;max-width:330px;margin:10px auto 0;border:3px solid var(--brown);border-radius:8px;overflow:hidden}
 .scell{aspect-ratio:1;display:flex;align-items:center;justify-content:center;font:700 22px Georgia;border:1px solid #d9c49a;background:#fff;text-align:center;width:100%;color:#2a4fa0;border-radius:0}
 .scell.given{background:#f4ead5;color:var(--ink)}.scell.br{border-right:3px solid var(--brown)}.scell.bb{border-bottom:3px solid var(--brown)}
@@ -124,13 +124,21 @@ const KIDS = {
 const ORDER=['maia','mallika','mayur'];
 let lang = 'de';
 const L = o => (o && (o[lang] ?? o.de)) ?? '';
-const EN={'Tür ':'Door ','Tippe auf die leuchtende Tür':'Tap the glowing door','Kerni baut hier noch …':'Kerni is still building here …','Wer bist du?':'Who are you?','Jeder von euch bekommt sein eigenes Rätsel. Wähle einmal, wer du bist:':'Each of you gets your own puzzle. Choose once who you are:','Tür':'Door','Dein Rätsel':'Your puzzle','Tipp?':'Hint?','Das gemeinsame Schloss':'The shared lock','Tor öffnen':'Open the gate','Hmm, noch nicht. Versuch es nochmal!':'Hmm, not yet. Try again!','Dein Teil des Schlüssels':'Your part of the key','Sag ihn den anderen – sie haben die anderen Teile.':'Tell the others – they have the other parts.','Es fehlen noch Zahlen – fragt die anderen!':'Numbers are still missing – ask the others!','Das Tor bleibt zu. Stimmt alles?':'The gate stays shut. Is everything right?','Deine Antwort …':'Your answer …','Schloss prüfen':'Check the lock','Es fehlen noch Zahlen.':'Some numbers are still missing.','Stellung zurücksetzen':'Reset position','Kerni, Tür ':'Kerni, door ','Geschafft!':'You did it!','Das Lied hinter dem Tor':'The song behind the gate','Ihr seid dran!':'Your turn!','Wer klopft da? Was soll Kerni als Nächstes tun? Fragt ihn etwas – oder sagt etwas völlig Verrücktes. Es kommt vielleicht morgen in die Geschichte!':'Who is knocking? What should Kerni do next? Ask him something – or say something completely crazy. It might end up in tomorrow\'s story!','Eure Idee …':'Your idea …','An Papa schicken':'Send to Papa','Du bist':'You are','wechseln':'switch','Kernis Adventskalender':'Kerni\'s Advent Calendar','Irgendwo in Arnhem leuchtet etwas im Schnee …':'Somewhere in Arnhem, something glows in the snow …','Finde es':'Find it','Überspringen ›':'Skip ›'};
+const EN={'Tür ':'Door ','Tippe auf die leuchtende Tür':'Tap the glowing door','Kerni baut hier noch …':'Kerni is still building here …','Wer bist du?':'Who are you?','Jeder von euch bekommt sein eigenes Rätsel. Wähle einmal, wer du bist:':'Each of you gets your own puzzle. Choose once who you are:','Tür':'Door','Dein Rätsel':'Your puzzle','Tipp?':'Hint?','Das gemeinsame Schloss':'The shared lock','Tor öffnen':'Open the gate','Hmm, noch nicht. Versuch es nochmal!':'Hmm, not yet. Try again!','Dein Teil des Schlüssels':'Your part of the key','Sag ihn den anderen – sie haben die anderen Teile.':'Tell the others – they have the other parts.','Es fehlen noch Zahlen – fragt die anderen!':'Numbers are still missing – ask the others!','Das Tor bleibt zu. Stimmt alles?':'The gate stays shut. Is everything right?','Deine Antwort …':'Your answer …','Schloss prüfen':'Check the lock','Es fehlen noch Zahlen.':'Some numbers are still missing.','Stellung zurücksetzen':'Reset position','Kerni, Tür ':'Kerni, door ','Geschafft!':'You did it!','Das Lied hinter dem Tor':'The song behind the gate','Ihr seid dran!':'Your turn!','Wer klopft da? Was soll Kerni als Nächstes tun? Fragt ihn etwas – oder sagt etwas völlig Verrücktes. Es kommt vielleicht morgen in die Geschichte!':'Who is knocking? What should Kerni do next? Ask him something – or say something completely crazy. It might end up in tomorrow\'s story!','Eure Idee …':'Your idea …','An Papa schicken':'Send to Papa','gelöst':'solved','rätselt noch …':'still puzzling …','Du bist':'You are','wechseln':'switch','Kernis Adventskalender':'Kerni\'s Advent Calendar','Irgendwo in Arnhem leuchtet etwas im Schnee …':'Somewhere in Arnhem, something glows in the snow …','Finde es':'Find it','Überspringen ›':'Skip ›'};
 const X=(de,nl)=>lang==='de'?de:lang==='nl'?nl:(EN[de]??de);
 
 const store=(k,v)=>{try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}};
 const load=(k,d)=>{try{return JSON.parse(localStorage.getItem(k))??d}catch(e){return d}};
 let kid = load('kerni-kid','');
-const solved = load('kerni-solved',{}), pieces = load('kerni-pieces',{}), langOk = load('kerni-lang',{});
+const solved = load(TEST?'kerni-solved-t':'kerni-solved',{}), pieces = load(TEST?'kerni-pieces-t':'kerni-pieces',{}), langOk = load('kerni-lang',{});
+// Shared progress (so all three see each other's numbers): Supabase table advent_progress
+const SB='https://bbscvofuqucsxvamkwnx.supabase.co/rest/v1/advent_progress', SBK='sb_publishable_hswEF52GOWiS1DeO3XHXdA_WbJ9Rzne';
+const saveLocal=()=>{store(TEST?'kerni-pieces-t':'kerni-pieces',pieces);store(TEST?'kerni-solved-t':'kerni-solved',solved)};
+async function pull(){ try{
+  const r=await fetch(`${SB}?select=door,kid,piece&test=eq.${TEST}`,{headers:{apikey:SBK},cache:'no-store'}); if(!r.ok) return false;
+  let ch=false; for(const x of await r.json()){ if(x.kid==='gate'){ if(!solved[x.door]){solved[x.door]=1;ch=true} } else if(KIDS[x.kid]){ const p=(pieces[x.door]=pieces[x.door]||{}); if(p[x.kid]!==x.piece){p[x.kid]=x.piece;ch=true} } }
+  if(ch) saveLocal(); return ch; }catch(e){ return false } }
+function push(door,k,piece){ fetch(SB,{method:'POST',headers:{apikey:SBK,'Content-Type':'application/json',Prefer:'resolution=ignore-duplicates,return=minimal'},body:JSON.stringify({door,kid:k,piece:String(piece),test:TEST})}).catch(()=>{}); }
 
 // Today in Arnhem
 const parts = Object.fromEntries(new Intl.DateTimeFormat('en-GB',{timeZone:'Europe/Amsterdam',year:'numeric',month:'numeric',day:'numeric'}).formatToParts(T0).map(p=>[p.type,p.value]));
@@ -153,12 +161,12 @@ const DAYS = {
      sol:[[7,6,9,8,1,4,5,2,3],[2,8,3,9,7,5,4,1,6],[5,4,1,3,2,6,8,7,9],[8,1,5,2,6,3,9,4,7],[3,7,6,5,4,9,1,8,2],[4,9,2,1,8,7,3,6,5],[1,3,4,6,5,2,7,9,8],[9,2,8,7,3,1,6,5,4],[6,5,7,4,9,8,2,3,1]],
      q:{de:'Das zweite Schloss ist das große Eisschloss mitten im Tor. Ein echtes 9×9-Sudoku: Jede Zahl 1–9 genau einmal in jeder Reihe, jeder Spalte und jedem 3×3-Kästchen. Die Zahl im goldenen Feld ist dein Teil des Schlüssels.',
         nl:'Het tweede slot is het grote ijsslot midden in het hek. Een echte 9×9-sudoku: elk cijfer 1–9 precies één keer in elke rij, elke kolom en elk 3×3-vak. Het getal in het gouden vakje is jouw deel van de sleutel.',en:'The second lock is the big ice lock in the middle of the gate. A real 9×9 sudoku: each number 1–9 exactly once in every row, every column and every 3×3 box. The number in the golden square is your part of the key.'},
-     hint:{de:'Tipp: Schau, wo in einem 3×3-Kästchen eine Zahl nur noch an eine einzige Stelle passt.',nl:'Tip: kijk waar een cijfer in een 3×3-vak nog maar op één plek past.',en:'Hint: look for a 3×3 box where a number fits in only one place.'},
+     hint:{de:'Tipp: Schau, wo in einem 3×3-Kästchen eine Zahl nur noch an eine einzige Stelle passt. Genau diesen Trick erklärt dir Sudoku-Meischter Kimchi: michaelwartmann.github.io/Sudoku-Master-Kimchi',nl:'Tip: kijk waar een cijfer in een 3×3-vak nog maar op één plek past. Precies deze truc legt Sudoku-meester Kimchi uit: michaelwartmann.github.io/Sudoku-Master-Kimchi',en:'Hint: look for a 3×3 box where a number fits in only one place. Sudoku Master Kimchi teaches exactly this trick: michaelwartmann.github.io/Sudoku-Master-Kimchi'},
      pieceText:{de:'Das Eis schmilzt vom Schloss. Im goldenen Feld steht die 7.',nl:'Het ijs smelt van het slot. In het gouden vakje staat een 7.',en:'The ice melts off the lock. The golden square holds a 7.'}},
    mayur:{piece:'5',type:'chess',fen:'5r1k/pp2Nppp/8/3R4/8/3Q4/q4PPP/6K1',moves:['d3h7','h8h7','d5h5'],
      q:{de:'Das dritte Schloss sitzt oben auf der Gartenmauer – nur ein Matt öffnet es. Weiß zieht und setzt in zwei Zügen matt. Tippe die Figur an, dann das Zielfeld; Schwarz antwortet von selbst. Die Reihe (Zahl) des Mattfeldes ist dein Teil des Schlüssels.',
         nl:'Het derde slot zit boven op de tuinmuur – alleen een mat opent het. Wit speelt en geeft mat in twee zetten. Tik op het stuk en dan op het doelveld; zwart antwoordt vanzelf. De rij (het getal) van het matveld is jouw deel van de sleutel.',en:'The third lock sits on top of the garden wall – only a checkmate opens it. White to move and mate in two. Tap the piece, then the target square; Black answers by itself. The rank (number) of the mating square is your part of the key.'},
-     hint:{de:'Tipp: Manchmal muss man die stärkste Figur opfern, um den König aus seinem Versteck zu locken. Und schau, welche Felder der Springer bewacht.',nl:'Tip: soms moet je je sterkste stuk offeren om de koning uit zijn schuilplaats te lokken. En kijk welke velden het paard bewaakt.',en:'Hint: sometimes you have to sacrifice your strongest piece to lure the king out of hiding. And look at which squares the knight guards.'},
+     hint:{de:'Tipp: Wohin kann der schwarze König überhaupt noch fliehen?',nl:'Tip: waar kan de zwarte koning eigenlijk nog heen?',en:'Hint: where can the black king actually still go?'},
      pieceText:{de:'Damenopfer und Matt auf h5 – das Anastasia-Matt! Deine Zahl ist die 5.',nl:'Damesoffer en mat op h5 – het Anastasia-mat! Jouw getal is de 5.',en:'Queen sacrifice and mate on h5 – Anastasia\'s mate! Your number is 5.'}}
   },
   combo:'475',
@@ -239,7 +247,7 @@ function openDoor(d,btn){
     <div class="step"><i>1</i>${X('Dein Rätsel','Jouw raadsel')} · ${KIDS[kid].name}</div>
     <div id="pz"></div><button class="ghost" id="hint">${X('Tipp?','Tip?')}</button><div class="msg" id="msg"></div><div id="piece"></div>
     <div class="step"><i>2</i>${X('Das gemeinsame Schloss','Het gezamenlijke slot')}</div>
-    <div class="box">${L(D.comboIntro)}<div class="slots" style="margin-top:10px">${ORDER.map(k=>`<label>${KIDS[k].name}<input inputmode="numeric" maxlength="2" data-k="${k}"></label>`).join('')}</div>
+    <div class="box">${L(D.comboIntro)}<div class="slots" style="margin-top:10px">${ORDER.map(k=>`<label>${KIDS[k].name}<input inputmode="numeric" maxlength="2" data-k="${k}"><small class="st" data-k="${k}"></small></label>`).join('')}</div>
     <button class="go big" id="open3">${X('Tor öffnen','Hek openen')}</button><div class="msg" id="msg3"></div></div>
     <div class="reveal" id="rv"></div>`);
   const msg=t=>document.getElementById('msg').textContent=t;
@@ -247,17 +255,22 @@ function openDoor(d,btn){
   const wrong=()=>{tries++; msg(tries>=3?L(P.hint):(X('Hmm, noch nicht. Versuch es nochmal!','Hmm, nog niet. Probeer het nog eens!'))); pz.classList.remove('shake'); void pz.offsetWidth; pz.classList.add('shake');};
   const showPiece=()=>{document.getElementById('piece').innerHTML=`<div class="piece"><div class="coin">${P.piece}</div><div><b>${X('Dein Teil des Schlüssels','Jouw deel van de sleutel')}</b><br>${L(P.pieceText)}<br><small>${X('Sag ihn den anderen – sie haben die anderen Teile.','Vertel het de anderen – zij hebben de andere delen.')}</small></div></div>`;
     const own=card.querySelector(`.slots input[data-k="${kid}"]`); if(own&&!own.value) own.value=P.piece;};
-  const win=()=>{(pieces[d]=pieces[d]||{})[kid]=P.piece; store('kerni-pieces',pieces); msg(''); showPiece(); burst(.4);};
+  const win=()=>{(pieces[d]=pieces[d]||{})[kid]=P.piece; saveLocal(); push(d,kid,P.piece); msg(''); showPiece(); syncSlots(); burst(.4);};
   ({text:renderText,sudoku:renderSudoku,chess:renderChess})[P.type](pz,P,win,wrong);
   document.getElementById('hint').onclick=()=>msg(L(P.hint));
   if(pieces[d]?.[kid]) showPiece();
   document.getElementById('open3').onclick=()=>{
     const code=ORDER.map(k=>norm(card.querySelector(`.slots input[data-k="${k}"]`).value)||'_').join('');
     const m3=document.getElementById('msg3');
-    if(code===D.combo){ solved[d]=1; store('kerni-solved',solved); m3.textContent=''; drawDoors(); reveal(D,d); burst(1); }
+    if(code===D.combo){ solved[d]=1; saveLocal(); push(d,'gate','1'); m3.textContent=''; drawDoors(); reveal(D,d); burst(1); }
     else { m3.textContent=code.includes('_')?(X('Es fehlen noch Zahlen – fragt die anderen!','Er ontbreken nog getallen – vraag de anderen!')):(X('Das Tor bleibt zu. Stimmt alles?','Het hek blijft dicht. Klopt alles?')); }
   };
+  function syncSlots(){ ORDER.forEach(k=>{const v=pieces[d]?.[k],i=card.querySelector(`.slots input[data-k="${k}"]`),st=card.querySelector(`.st[data-k="${k}"]`); if(!i)return;
+      if(v){i.value=v;i.readOnly=true;i.classList.add('done');st.textContent='✓ '+X('gelöst','opgelost')} else {i.readOnly=false;st.textContent=X('rätselt noch …','puzzelt nog …')} }); }
+  syncSlots();
   if(solved[d]) reveal(D,d,true);
+  const tick=async()=>{ if(!sheet.classList.contains('show')||card.dataset.door!=String(d)) return; if(await pull()){ syncSlots(); if(pieces[d]?.[kid]) showPiece(); drawDoors(); if(solved[d]&&!document.getElementById('rv').classList.contains('show')) reveal(D,d); } setTimeout(tick,4000); };
+  card.dataset.door=d; tick();
 }
 
 function renderText(box,P,win,wrong){
@@ -322,6 +335,7 @@ function setLang(l){lang=l;document.documentElement.lang=l;document.getElementBy
   skip.textContent=X('Überspringen ›','Overslaan ›'); store('kerni-ui',l); drawDoors(); renderWho(); close();}
 document.getElementById('bde').onclick=()=>setLang('de'); document.getElementById('bnl').onclick=()=>setLang('nl'); document.getElementById('ben').onclick=()=>setLang('en');
 setLang(load('kerni-ui','de'));
+pull().then(ch=>{if(ch)drawDoors()});
 }
 </script>
 </body>
