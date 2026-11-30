@@ -31,7 +31,7 @@ button{font:inherit;cursor:pointer}
 .shake{animation:shake .35s}
 @keyframes shake{25%{translate:-4px 0}75%{translate:4px 0}}
 /* top bar */
-#bar{position:absolute;top:0;left:0;right:0;z-index:4;display:flex;justify-content:space-between;align-items:center;padding:max(10px,env(safe-area-inset-top)) 12px 8px;background:linear-gradient(#0b1230cc,transparent)}
+#bar{position:absolute;top:0;left:0;right:0;z-index:7;display:flex;justify-content:space-between;align-items:center;padding:max(10px,env(safe-area-inset-top)) 12px 8px;background:linear-gradient(#0b1230cc,transparent)}
 #title{font-size:clamp(17px,4.6vw,24px);color:var(--gold2);text-shadow:0 1px 8px #000}
 .pill{background:#0b1230aa;border:1px solid #f6c44577;color:var(--cream);border-radius:20px;padding:6px 11px;font-size:14px;min-height:34px}
 .pill.on{background:var(--gold);color:var(--ink)}
@@ -105,7 +105,7 @@ button{font:inherit;cursor:pointer}
   <div id="glow"></div>
   <video id="intro" src="vid/intro.mp4" playsinline muted preload="auto" poster="img/intro-poster.webp"></video>
   <div id="doors"></div>
-  <div id="bar"><div id="title">Kernis Adventskalender</div><div><button class="pill on" id="bde">DE</button> <button class="pill" id="bnl">NL</button></div></div>
+  <div id="bar"><div id="title">Kernis Adventskalender</div><div><button class="pill on" id="bde">DE</button> <button class="pill" id="bnl">NL</button> <button class="pill" id="ben">EN</button></div></div>
   <div id="who"></div>
   <button class="pill" id="skip" hidden>Überspringen ›</button>
   <div id="tap"><h1 id="taph">Irgendwo in Arnhem leuchtet etwas im Schnee …</h1><button id="tapb">Finde es</button></div>
@@ -117,13 +117,16 @@ const T0 = new Date();
 const TEST = location.hash === '#kerni-test';
 const PAPA_WA = '491748120775';
 const KIDS = {
-  maia:   {name:'Maia',   de:'10 Jahre', nl:'10 jaar'},
-  mallika:{name:'Mallika',de:'fast 14',  nl:'bijna 14'},
-  mayur:  {name:'Mayur',  de:'fast 16',  nl:'bijna 16'}
+  maia:   {name:'Maia',   de:'10 Jahre', nl:'10 jaar',en:'10 years'},
+  mallika:{name:'Mallika',de:'fast 14',  nl:'bijna 14',en:'almost 14'},
+  mayur:  {name:'Mayur',  de:'fast 16',  nl:'bijna 16',en:'almost 16'}
 };
 const ORDER=['maia','mallika','mayur'];
 let lang = 'de';
 const L = o => (o && (o[lang] ?? o.de)) ?? '';
+const EN={'Tür ':'Door ','Tippe auf die leuchtende Tür':'Tap the glowing door','Kerni baut hier noch …':'Kerni is still building here …','Wer bist du?':'Who are you?','Jeder von euch bekommt sein eigenes Rätsel. Wähle einmal, wer du bist:':'Each of you gets your own puzzle. Choose once who you are:','Tür':'Door','Dein Rätsel':'Your puzzle','Tipp?':'Hint?','Das gemeinsame Schloss':'The shared lock','Tor öffnen':'Open the gate','Hmm, noch nicht. Versuch es nochmal!':'Hmm, not yet. Try again!','Dein Teil des Schlüssels':'Your part of the key','Sag ihn den anderen – sie haben die anderen Teile.':'Tell the others – they have the other parts.','Es fehlen noch Zahlen – fragt die anderen!':'Numbers are still missing – ask the others!','Das Tor bleibt zu. Stimmt alles?':'The gate stays shut. Is everything right?','Deine Antwort …':'Your answer …','Schloss prüfen':'Check the lock','Es fehlen noch Zahlen.':'Some numbers are still missing.','Stellung zurücksetzen':'Reset position','Kerni, Tür ':'Kerni, door ','Geschafft!':'You did it!','Das Lied hinter dem Tor':'The song behind the gate','Ihr seid dran!':'Your turn!','Wer klopft da? Was soll Kerni als Nächstes tun? Fragt ihn etwas – oder sagt etwas völlig Verrücktes. Es kommt vielleicht morgen in die Geschichte!':'Who is knocking? What should Kerni do next? Ask him something – or say something completely crazy. It might end up in tomorrow\'s story!','Eure Idee …':'Your idea …','An Papa schicken':'Send to Papa','Du bist':'You are','wechseln':'switch','Kernis Adventskalender':'Kerni\'s Advent Calendar','Irgendwo in Arnhem leuchtet etwas im Schnee …':'Somewhere in Arnhem, something glows in the snow …','Finde es':'Find it','Überspringen ›':'Skip ›'};
+const X=(de,nl)=>lang==='de'?de:lang==='nl'?nl:(EN[de]??de);
+
 const store=(k,v)=>{try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}};
 const load=(k,d)=>{try{return JSON.parse(localStorage.getItem(k))??d}catch(e){return d}};
 let kid = load('kerni-kid','');
@@ -142,44 +145,44 @@ const DAYS = {
      grid:[[0,1,2,0,5,4],[6,0,0,3,0,2],[1,0,6,0,0,3],[0,0,3,0,2,0],[0,6,0,0,0,0],[4,0,1,0,0,5]],
      sol:[[3,1,2,6,5,4],[6,5,4,3,1,2],[1,2,6,5,4,3],[5,4,3,1,2,6],[2,6,5,4,3,1],[4,3,1,2,6,5]],
      q:{de:'Das erste Schloss am Gartentor ist ein kleines Schneeflocken-Schloss. Jede Zahl 1–6 darf in jeder Reihe, jeder Spalte und jedem dicken Kästchen nur einmal vorkommen. Die Zahl im goldenen Feld ist dein Teil des Schlüssels.',
-        nl:'Het eerste slot van het tuinhek is een klein sneeuwvlokslot. Elk cijfer 1–6 mag in elke rij, elke kolom en elk dik vak maar één keer voorkomen. Het getal in het gouden vakje is jouw deel van de sleutel.'},
-     hint:{de:'Tipp: Fang mit der Reihe oder Spalte an, in der am wenigsten fehlt.',nl:'Tip: begin met de rij of kolom waar het minst ontbreekt.'},
-     pieceText:{de:'Das Schneeflocken-Schloss klickt auf. Im goldenen Feld steht die 4.',nl:'Het sneeuwvlokslot klikt open. In het gouden vakje staat een 4.'}},
+        nl:'Het eerste slot van het tuinhek is een klein sneeuwvlokslot. Elk cijfer 1–6 mag in elke rij, elke kolom en elk dik vak maar één keer voorkomen. Het getal in het gouden vakje is jouw deel van de sleutel.',en:'The first lock on the garden gate is a little snowflake lock. Each number 1–6 may appear only once in every row, every column and every thick box. The number in the golden square is your part of the key.'},
+     hint:{de:'Tipp: Fang mit der Reihe oder Spalte an, in der am wenigsten fehlt.',nl:'Tip: begin met de rij of kolom waar het minst ontbreekt.',en:'Hint: start with the row or column that has the fewest gaps.'},
+     pieceText:{de:'Das Schneeflocken-Schloss klickt auf. Im goldenen Feld steht die 4.',nl:'Het sneeuwvlokslot klikt open. In het gouden vakje staat een 4.',en:'The snowflake lock clicks open. The golden square holds a 4.'}},
    mallika:{piece:'7',type:'sudoku',n:9,br:3,bc:3,gold:[4,1],
      grid:[[7,0,0,8,1,4,0,0,0],[0,0,0,0,7,0,4,0,0],[0,0,1,3,0,0,0,0,0],[8,0,5,2,6,0,0,0,0],[0,0,0,5,0,9,0,8,0],[4,0,2,1,8,0,3,6,5],[1,3,4,0,0,2,7,0,0],[0,2,8,0,0,1,0,5,4],[0,0,0,0,0,8,0,0,1]],
      sol:[[7,6,9,8,1,4,5,2,3],[2,8,3,9,7,5,4,1,6],[5,4,1,3,2,6,8,7,9],[8,1,5,2,6,3,9,4,7],[3,7,6,5,4,9,1,8,2],[4,9,2,1,8,7,3,6,5],[1,3,4,6,5,2,7,9,8],[9,2,8,7,3,1,6,5,4],[6,5,7,4,9,8,2,3,1]],
      q:{de:'Das zweite Schloss ist das große Eisschloss mitten im Tor. Ein echtes 9×9-Sudoku: Jede Zahl 1–9 genau einmal in jeder Reihe, jeder Spalte und jedem 3×3-Kästchen. Die Zahl im goldenen Feld ist dein Teil des Schlüssels.',
-        nl:'Het tweede slot is het grote ijsslot midden in het hek. Een echte 9×9-sudoku: elk cijfer 1–9 precies één keer in elke rij, elke kolom en elk 3×3-vak. Het getal in het gouden vakje is jouw deel van de sleutel.'},
-     hint:{de:'Tipp: Schau, wo in einem 3×3-Kästchen eine Zahl nur noch an eine einzige Stelle passt.',nl:'Tip: kijk waar een cijfer in een 3×3-vak nog maar op één plek past.'},
-     pieceText:{de:'Das Eis schmilzt vom Schloss. Im goldenen Feld steht die 7.',nl:'Het ijs smelt van het slot. In het gouden vakje staat een 7.'}},
+        nl:'Het tweede slot is het grote ijsslot midden in het hek. Een echte 9×9-sudoku: elk cijfer 1–9 precies één keer in elke rij, elke kolom en elk 3×3-vak. Het getal in het gouden vakje is jouw deel van de sleutel.',en:'The second lock is the big ice lock in the middle of the gate. A real 9×9 sudoku: each number 1–9 exactly once in every row, every column and every 3×3 box. The number in the golden square is your part of the key.'},
+     hint:{de:'Tipp: Schau, wo in einem 3×3-Kästchen eine Zahl nur noch an eine einzige Stelle passt.',nl:'Tip: kijk waar een cijfer in een 3×3-vak nog maar op één plek past.',en:'Hint: look for a 3×3 box where a number fits in only one place.'},
+     pieceText:{de:'Das Eis schmilzt vom Schloss. Im goldenen Feld steht die 7.',nl:'Het ijs smelt van het slot. In het gouden vakje staat een 7.',en:'The ice melts off the lock. The golden square holds a 7.'}},
    mayur:{piece:'5',type:'chess',fen:'5r1k/pp2Nppp/8/3R4/8/3Q4/q4PPP/6K1',moves:['d3h7','h8h7','d5h5'],
      q:{de:'Das dritte Schloss sitzt oben auf der Gartenmauer – nur ein Matt öffnet es. Weiß zieht und setzt in zwei Zügen matt. Tippe die Figur an, dann das Zielfeld; Schwarz antwortet von selbst. Die Reihe (Zahl) des Mattfeldes ist dein Teil des Schlüssels.',
-        nl:'Het derde slot zit boven op de tuinmuur – alleen een mat opent het. Wit speelt en geeft mat in twee zetten. Tik op het stuk en dan op het doelveld; zwart antwoordt vanzelf. De rij (het getal) van het matveld is jouw deel van de sleutel.'},
-     hint:{de:'Tipp: Manchmal muss man die stärkste Figur opfern, um den König aus seinem Versteck zu locken. Und schau, welche Felder der Springer bewacht.',nl:'Tip: soms moet je je sterkste stuk offeren om de koning uit zijn schuilplaats te lokken. En kijk welke velden het paard bewaakt.'},
-     pieceText:{de:'Damenopfer und Matt auf h5 – das Anastasia-Matt! Deine Zahl ist die 5.',nl:'Damesoffer en mat op h5 – het Anastasia-mat! Jouw getal is de 5.'}}
+        nl:'Het derde slot zit boven op de tuinmuur – alleen een mat opent het. Wit speelt en geeft mat in twee zetten. Tik op het stuk en dan op het doelveld; zwart antwoordt vanzelf. De rij (het getal) van het matveld is jouw deel van de sleutel.',en:'The third lock sits on top of the garden wall – only a checkmate opens it. White to move and mate in two. Tap the piece, then the target square; Black answers by itself. The rank (number) of the mating square is your part of the key.'},
+     hint:{de:'Tipp: Manchmal muss man die stärkste Figur opfern, um den König aus seinem Versteck zu locken. Und schau, welche Felder der Springer bewacht.',nl:'Tip: soms moet je je sterkste stuk offeren om de koning uit zijn schuilplaats te lokken. En kijk welke velden het paard bewaakt.',en:'Hint: sometimes you have to sacrifice your strongest piece to lure the king out of hiding. And look at which squares the knight guards.'},
+     pieceText:{de:'Damenopfer und Matt auf h5 – das Anastasia-Matt! Deine Zahl ist die 5.',nl:'Damesoffer en mat op h5 – het Anastasia-mat! Jouw getal is de 5.',en:'Queen sacrifice and mate on h5 – Anastasia\'s mate! Your number is 5.'}}
   },
   combo:'475',
   comboIntro:{de:'Das Gartentor hat drei Schlösser: das Schneeflocken-Schloss (Maia), das Eisschloss (Mallika) und das Mauerschloss (Mayur). Jeder von euch hat eine Zahl gefunden. Sagt sie euch gegenseitig und tragt alle drei ein!',
-              nl:'Het tuinhek heeft drie sloten: het sneeuwvlokslot (Maia), het ijsslot (Mallika) en het muurslot (Mayur). Ieder van jullie heeft een getal gevonden. Vertel ze aan elkaar en vul ze alle drie in!'},
-  reward:{de:'Zusammen geschafft! Drei goldene Kerne leuchten jetzt in eurer Sonnenblume.',nl:'Samen gelukt! Drie gouden pitjes gloeien nu in jullie zonnebloem.'},
-  title:{de:'Kerni wacht auf',nl:'Kerni wordt wakker'},
+              nl:'Het tuinhek heeft drie sloten: het sneeuwvlokslot (Maia), het ijsslot (Mallika) en het muurslot (Mayur). Ieder van jullie heeft een getal gevonden. Vertel ze aan elkaar en vul ze alle drie in!',en:'The garden gate has three locks: the snowflake lock (Maia), the ice lock (Mallika) and the wall lock (Mayur). Each of you has found a number. Tell each other and enter all three!'},
+  reward:{de:'Zusammen geschafft! Drei goldene Kerne leuchten jetzt in eurer Sonnenblume.',nl:'Samen gelukt! Drie gouden pitjes gloeien nu in jullie zonnebloem.',en:'Done together! Three golden seeds now glow in your sunflower.'},
+  title:{de:'Kerni wacht auf',nl:'Kerni wordt wakker',en:'Kerni wakes up'},
   img:'img/d1-kerni.webp',
   story:{de:['Tief in der dunklen Wintererde, unter einer dünnen Decke aus Schnee, schlief ein kleiner Sonnenblumenkern. Sein Name war Kerni.',
              'Den ganzen Herbst hatte Kerni geschlafen. Doch in dieser Nacht kitzelte ihn etwas an der Nase: ein winziger, goldener Lichtstrahl, warm wie ein Sommernachmittag.',
              '„Wo kommst du denn her?“, flüsterte Kerni und streckte seine zwei kleinen Blattärmchen aus der Erde. Der Strahl tanzte über den Schnee – und verschwand durch das Gartentor, das ihr gerade geöffnet habt. Und irgendwo dahinter sang jemand ein Lied in einer fremden Sprache …'],
          nl:['Diep in de donkere winteraarde, onder een dun dekentje van sneeuw, sliep een klein zonnebloempitje. Zijn naam was Kerni.',
              'De hele herfst had Kerni geslapen. Maar die nacht kriebelde er iets aan zijn neus: een piepklein, gouden lichtstraaltje, warm als een zomermiddag.',
-             '„Waar kom jij nou vandaan?”, fluisterde Kerni en hij stak zijn twee kleine blaadjesarmpjes uit de aarde. Het straaltje danste over de sneeuw – en verdween door het tuinhek dat jullie net hebben geopend. En ergens daarachter zong iemand een liedje in een vreemde taal …']},
+             '„Waar kom jij nou vandaan?”, fluisterde Kerni en hij stak zijn twee kleine blaadjesarmpjes uit de aarde. Het straaltje danste over de sneeuw – en verdween door het tuinhek dat jullie net hebben geopend. En ergens daarachter zong iemand een liedje in een vreemde taal …'],en:['Deep in the dark winter earth, under a thin blanket of snow, a little sunflower seed was sleeping. His name was Kerni.','Kerni had slept all autumn. But that night something tickled his nose: a tiny golden ray of light, warm as a summer afternoon.','“Where did you come from?” whispered Kerni, and he stretched his two little leaf-arms out of the earth. The ray danced across the snow – and vanished through the garden gate you have just opened. And somewhere behind it, someone was singing a song in a foreign language …']},
   song:{src:'audio/d1-song.mp3',
-    q:{de:'Hör genau hin: In welcher Sprache singt das Lied?',nl:'Luister goed: in welke taal is het liedje?'},
-    opts:[{de:'Chinesisch',nl:'Chinees'},{de:'Japanisch',nl:'Japans',ok:1},{de:'Koreanisch',nl:'Koreaans'},{de:'Thailändisch',nl:'Thais'}],
-    hint:{de:'Tipp: Ihr lernt diese Sprache schon ein bisschen. Sie hat drei Schriften.',nl:'Tip: jullie leren deze taal al een beetje. Ze heeft drie schriften.'}},
-  mission:{h:{de:'Kernis Mission für heute',nl:'Kerni’s missie voor vandaag'},
+    q:{de:'Hör genau hin: In welcher Sprache singt das Lied?',nl:'Luister goed: in welke taal is het liedje?',en:'Listen carefully: what language is the song in?'},
+    opts:[{de:'Chinesisch',nl:'Chinees',en:'Chinese'},{de:'Japanisch',nl:'Japans',en:'Japanese',ok:1},{de:'Koreanisch',nl:'Koreaans',en:'Korean'},{de:'Thailändisch',nl:'Thais',en:'Thai'}],
+    hint:{de:'Tipp: Ihr lernt diese Sprache schon ein bisschen. Sie hat drei Schriften.',nl:'Tip: jullie leren deze taal al een beetje. Ze heeft drie schriften.',en:'Hint: you are already learning this language a little. It has three writing systems.'}},
+  mission:{h:{de:'Kernis Mission für heute',nl:'Kerni’s missie voor vandaag',en:'Kerni\'s mission for today'},
     t:{de:'Japanisch – richtig! Kerni hat Hunger auf etwas aus dem Land der aufgehenden Sonne. Heute um 17:30 wartet bei Woshi im Winkelcentrum Schuytgraaf (Fortunastraat 32) eine kleine Überraschung auf euch. Sagt an der Theke:',
-       nl:'Japans – goed zo! Kerni heeft trek in iets uit het land van de rijzende zon. Vandaag om 17:30 ligt er bij Woshi in Winkelcentrum Schuytgraaf (Fortunastraat 32) een kleine verrassing voor jullie klaar. Zeg bij de balie:'},
-    say:{de:'„Kerni schickt uns.“',nl:'„Kerni stuurt ons.”'}},
+       nl:'Japans – goed zo! Kerni heeft trek in iets uit het land van de rijzende zon. Vandaag om 17:30 ligt er bij Woshi in Winkelcentrum Schuytgraaf (Fortunastraat 32) een kleine verrassing voor jullie klaar. Zeg bij de balie:',en:'Japanese – well done! Kerni is hungry for something from the land of the rising sun. Today at 17:30 a little surprise is waiting for you at Woshi in Winkelcentrum Schuytgraaf (Fortunastraat 32). Say at the counter:'},
+    say:{de:'„Kerni schickt uns.“',nl:'„Kerni stuurt ons.”',en:'“Kerni sent us.” (in Dutch: „Kerni stuurt ons.”)'}},
   cliff:{de:'Kerni trippelte durchs Tor. Da hörte er im Dunkeln ein leises Klopfen. Tock. Tock. Tock. Wer – oder was – klopft da mitten in der Nacht?',
-         nl:'Kerni trippelde door het hek. Toen hoorde hij in het donker een zacht geklop. Tok. Tok. Tok. Wie – of wat – klopt daar midden in de nacht?'}
+         nl:'Kerni trippelde door het hek. Toen hoorde hij in het donker een zacht geklop. Tok. Tok. Tok. Wie – of wat – klopt daar midden in de nacht?',en:'Kerni pattered through the gate. Then, in the dark, he heard a soft knocking. Knock. Knock. Knock. Who – or what – is knocking in the middle of the night?'}
  }
 };
 
@@ -194,7 +197,7 @@ function drawDoors(){
     const b=document.createElement('button');
     b.className='door '+(day>today?'locked':day===today?'today':'open')+(solved[day]?' solved':'');
     b.style.left=(CX+r*Math.cos(t))+'%'; b.style.top=(CY+r*Math.sin(t)*ASP)+'%';
-    b.textContent=day; b.setAttribute('aria-label',(lang==='de'?'Tür ':'Deurtje ')+day);
+    b.textContent=day; b.setAttribute('aria-label',(X('Tür ','Deurtje '))+day);
     b.onclick=()=>openDoor(day,b);
     doorsEl.appendChild(b);
   }
@@ -212,7 +215,7 @@ if(load('kerni-intro',0)){ tap.remove(); intro.classList.add('gone'); doorsEl.cl
 
 function renderWho(){
   const w=document.getElementById('who');
-  w.innerHTML = kid ? (lang==='de'?`Du bist <b>${KIDS[kid].name}</b> · <u id="chg">wechseln</u>`:`Jij bent <b>${KIDS[kid].name}</b> · <u id="chg">wisselen</u>`) : (lang==='de'?'Tippe auf die leuchtende Tür':'Tik op het lichtgevende deurtje');
+  w.innerHTML = kid ? (`${X('Du bist','Jij bent')} <b>${KIDS[kid].name}</b> · <u id="chg">${X('wechseln','wisselen')}</u>`) : (X('Tippe auf die leuchtende Tür','Tik op het lichtgevende deurtje'));
   const c=document.getElementById('chg'); if(c) c.onclick=()=>{kid='';store('kerni-kid','');renderWho()};
 }
 
@@ -225,24 +228,24 @@ const norm=s=>s.toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g,'').replace(/[
 
 function openDoor(d,btn){
   if(d>today){ btn.classList.remove('shake'); void btn.offsetWidth; btn.classList.add('shake');
-    show(`<h2>Psst …</h2><p>${lang==='de'?`Tür ${d} schläft noch. Sie wacht am ${d}. Dezember auf.`:`Deurtje ${d} slaapt nog. Het wordt wakker op ${d} december.`}</p>`); return; }
+    show(`<h2>Psst …</h2><p>${lang==='de'?`Tür ${d} schläft noch. Sie wacht am ${d}. Dezember auf.`:lang==='nl'?`Deurtje ${d} slaapt nog. Het wordt wakker op ${d} december.`:`Door ${d} is still asleep. It wakes up on ${d} December.`}</p>`); return; }
   const D=DAYS[d];
-  if(!D){ show(`<h2>${d}</h2><p>${lang==='de'?'Kerni baut hier noch …':'Kerni is hier nog aan het bouwen …'}</p>`); return; }
-  if(!kid){ show(`<h2>${lang==='de'?'Wer bist du?':'Wie ben jij?'}</h2><p>${lang==='de'?'Jeder von euch bekommt sein eigenes Rätsel. Wähle einmal, wer du bist:':'Ieder van jullie krijgt een eigen raadsel. Kies één keer wie je bent:'}</p>
+  if(!D){ show(`<h2>${d}</h2><p>${X('Kerni baut hier noch …','Kerni is hier nog aan het bouwen …')}</p>`); return; }
+  if(!kid){ show(`<h2>${X('Wer bist du?','Wie ben jij?')}</h2><p>${X('Jeder von euch bekommt sein eigenes Rätsel. Wähle einmal, wer du bist:','Ieder van jullie krijgt een eigen raadsel. Kies één keer wie je bent:')}</p>
       <div class="kids">${ORDER.map(k=>`<button data-k="${k}">${KIDS[k].name}<small>${L(KIDS[k])}</small></button>`).join('')}</div>`);
     card.querySelectorAll('.kids button').forEach(b=>b.onclick=()=>{kid=b.dataset.k;store('kerni-kid',kid);renderWho();openDoor(d,btn)}); return; }
   const P=D.puzzles[kid]; let tries=0;
-  show(`<h2>${lang==='de'?'Tür':'Deurtje'} ${d}</h2>
-    <div class="step"><i>1</i>${lang==='de'?'Dein Rätsel':'Jouw raadsel'} · ${KIDS[kid].name}</div>
-    <div id="pz"></div><button class="ghost" id="hint">${lang==='de'?'Tipp?':'Tip?'}</button><div class="msg" id="msg"></div><div id="piece"></div>
-    <div class="step"><i>2</i>${lang==='de'?'Das gemeinsame Schloss':'Het gezamenlijke slot'}</div>
+  show(`<h2>${X('Tür','Deurtje')} ${d}</h2>
+    <div class="step"><i>1</i>${X('Dein Rätsel','Jouw raadsel')} · ${KIDS[kid].name}</div>
+    <div id="pz"></div><button class="ghost" id="hint">${X('Tipp?','Tip?')}</button><div class="msg" id="msg"></div><div id="piece"></div>
+    <div class="step"><i>2</i>${X('Das gemeinsame Schloss','Het gezamenlijke slot')}</div>
     <div class="box">${L(D.comboIntro)}<div class="slots" style="margin-top:10px">${ORDER.map(k=>`<label>${KIDS[k].name}<input inputmode="numeric" maxlength="2" data-k="${k}"></label>`).join('')}</div>
-    <button class="go big" id="open3">${lang==='de'?'Tor öffnen':'Hek openen'}</button><div class="msg" id="msg3"></div></div>
+    <button class="go big" id="open3">${X('Tor öffnen','Hek openen')}</button><div class="msg" id="msg3"></div></div>
     <div class="reveal" id="rv"></div>`);
   const msg=t=>document.getElementById('msg').textContent=t;
   const pz=document.getElementById('pz');
-  const wrong=()=>{tries++; msg(tries>=3?L(P.hint):(lang==='de'?'Hmm, noch nicht. Versuch es nochmal!':'Hmm, nog niet. Probeer het nog eens!')); pz.classList.remove('shake'); void pz.offsetWidth; pz.classList.add('shake');};
-  const showPiece=()=>{document.getElementById('piece').innerHTML=`<div class="piece"><div class="coin">${P.piece}</div><div><b>${lang==='de'?'Dein Teil des Schlüssels':'Jouw deel van de sleutel'}</b><br>${L(P.pieceText)}<br><small>${lang==='de'?'Sag ihn den anderen – sie haben die anderen Teile.':'Vertel het de anderen – zij hebben de andere delen.'}</small></div></div>`;
+  const wrong=()=>{tries++; msg(tries>=3?L(P.hint):(X('Hmm, noch nicht. Versuch es nochmal!','Hmm, nog niet. Probeer het nog eens!'))); pz.classList.remove('shake'); void pz.offsetWidth; pz.classList.add('shake');};
+  const showPiece=()=>{document.getElementById('piece').innerHTML=`<div class="piece"><div class="coin">${P.piece}</div><div><b>${X('Dein Teil des Schlüssels','Jouw deel van de sleutel')}</b><br>${L(P.pieceText)}<br><small>${X('Sag ihn den anderen – sie haben die anderen Teile.','Vertel het de anderen – zij hebben de andere delen.')}</small></div></div>`;
     const own=card.querySelector(`.slots input[data-k="${kid}"]`); if(own&&!own.value) own.value=P.piece;};
   const win=()=>{(pieces[d]=pieces[d]||{})[kid]=P.piece; store('kerni-pieces',pieces); msg(''); showPiece(); burst(.4);};
   ({text:renderText,sudoku:renderSudoku,chess:renderChess})[P.type](pz,P,win,wrong);
@@ -252,13 +255,13 @@ function openDoor(d,btn){
     const code=ORDER.map(k=>norm(card.querySelector(`.slots input[data-k="${k}"]`).value)||'_').join('');
     const m3=document.getElementById('msg3');
     if(code===D.combo){ solved[d]=1; store('kerni-solved',solved); m3.textContent=''; drawDoors(); reveal(D,d); burst(1); }
-    else { m3.textContent=code.includes('_')?(lang==='de'?'Es fehlen noch Zahlen – fragt die anderen!':'Er ontbreken nog getallen – vraag de anderen!'):(lang==='de'?'Das Tor bleibt zu. Stimmt alles?':'Het hek blijft dicht. Klopt alles?'); }
+    else { m3.textContent=code.includes('_')?(X('Es fehlen noch Zahlen – fragt die anderen!','Er ontbreken nog getallen – vraag de anderen!')):(X('Das Tor bleibt zu. Stimmt alles?','Het hek blijft dicht. Klopt alles?')); }
   };
   if(solved[d]) reveal(D,d,true);
 }
 
 function renderText(box,P,win,wrong){
-  box.innerHTML=`<div class="box">${L(P.q)}</div><div class="row"><input id="ans" autocomplete="off" placeholder="${lang==='de'?'Deine Antwort …':'Jouw antwoord …'}"><button class="go" id="go">OK</button></div>`;
+  box.innerHTML=`<div class="box">${L(P.q)}</div><div class="row"><input id="ans" autocomplete="off" placeholder="${X('Deine Antwort …','Jouw antwoord …')}"><button class="go" id="go">OK</button></div>`;
   const check=()=>{const a=norm(document.getElementById('ans').value); if(!a) return; P.answers.some(x=>a.includes(norm(x)))?win():wrong()};
   box.querySelector('#go').onclick=check; box.querySelector('#ans').onkeydown=e=>{if(e.key==='Enter')check()};
 }
@@ -266,17 +269,17 @@ function renderSudoku(box,S,win,wrong){
   const n=S.n; let h=`<div class="box">${L(S.q)}</div><div class="sgrid${n===9?' s9':''}" style="grid-template-columns:repeat(${n},1fr)">`;
   S.grid.forEach((row,r)=>row.forEach((v,c)=>{const cl=['scell']; if(S.gold[0]===r&&S.gold[1]===c)cl.push('gold'); if((c+1)%S.bc===0&&c<n-1)cl.push('br'); if((r+1)%S.br===0&&r<n-1)cl.push('bb');
     h+= v?`<div class="${cl.join(' ')} given">${v}</div>`:`<input class="${cl.join(' ')}" inputmode="numeric" maxlength="1" data-r="${r}" data-c="${c}" aria-label="row ${r+1} column ${c+1}">`;}));
-  box.innerHTML=h+`</div><button class="go big" id="go">${lang==='de'?'Schloss prüfen':'Slot controleren'}</button>`;
+  box.innerHTML=h+`</div><button class="go big" id="go">${X('Schloss prüfen','Slot controleren')}</button>`;
   box.querySelectorAll('input.scell').forEach(i=>i.oninput=()=>{i.value=i.value.replace(n===9?/[^1-9]/g:/[^1-6]/g,'');i.classList.remove('bad')});
   box.querySelector('#go').onclick=()=>{let ok=true,full=true; box.querySelectorAll('input.scell').forEach(i=>{const v=+i.value; if(!v){full=false;return} if(v!==S.sol[i.dataset.r][i.dataset.c]){ok=false;i.classList.add('bad')}});
-    if(!full){document.getElementById('msg').textContent=lang==='de'?'Es fehlen noch Zahlen.':'Er ontbreken nog cijfers.';return} ok?win():wrong();};
+    if(!full){document.getElementById('msg').textContent=X('Es fehlen noch Zahlen.','Er ontbreken nog cijfers.');return} ok?win():wrong();};
 }
 const GLY={K:'♔',Q:'♕',R:'♖',B:'♗',N:'♘',P:'♙',k:'♚',q:'♛',r:'♜',b:'♝',n:'♞',p:'♟'};
 function renderChess(box,S,win,wrong){
   const B={}; S.fen.split('/').forEach((row,i)=>{let f=0;for(const ch of row){if(/\d/.test(ch))f+=+ch;else{B['abcdefgh'[f]+(8-i)]=ch;f++}}});
   let h=`<div class="box">${L(S.q)}</div><div class="board">`;
   for(let r=8;r>=1;r--)for(let f=0;f<8;f++){const sq='abcdefgh'[f]+r; h+=`<div class="sq ${(f+r)%2?'lt':'dk'}" data-sq="${sq}"><span></span>${f===0?`<em>${r}</em>`:''}</div>`}
-  box.innerHTML=h+'</div><button class="ghost" id="reset">↺ '+(lang==='de'?'Stellung zurücksetzen':'Stelling terugzetten')+'</button>';
+  box.innerHTML=h+'</div><button class="ghost" id="reset">↺ '+(X('Stellung zurücksetzen','Stelling terugzetten'))+'</button>';
   let pos={},step=0,from=null,busy=false;
   const draw=()=>box.querySelectorAll('.sq').forEach(el=>{const pc=pos[el.dataset.sq],sp=el.querySelector('span');sp.className=pc&&pc===pc.toUpperCase()?'w':'b';sp.textContent=pc?GLY[pc]:''});
   const mv=u=>{pos[u.slice(2,4)]=pos[u.slice(0,2)];delete pos[u.slice(0,2)];draw()};
@@ -292,17 +295,17 @@ function renderChess(box,S,win,wrong){
 }
 function reveal(D,d,quiet){
   const rv=document.getElementById('rv');
-  const wa=`https://wa.me/${PAPA_WA}?text=${encodeURIComponent((lang==='de'?'Kerni, Tür ':'Kerni, deurtje ')+d+': ')}`;
-  rv.innerHTML=`<div class="piece"><div class="coin">★</div><div><b>${lang==='de'?'Geschafft!':'Gelukt!'}</b><br>${L(D.reward)}</div></div>
+  const wa=`https://wa.me/${PAPA_WA}?text=${encodeURIComponent((X('Kerni, Tür ','Kerni, deurtje '))+d+': ')}`;
+  rv.innerHTML=`<div class="piece"><div class="coin">★</div><div><b>${X('Geschafft!','Gelukt!')}</b><br>${L(D.reward)}</div></div>
     <h2 style="margin-top:16px">${L(D.title)}</h2><img src="${D.img}" alt="Kerni">
     <div class="story">${L(D.story).map(p=>`<p>${p}</p>`).join('')}</div>
-    <div class="song"><h3>♪ ${lang==='de'?'Das Lied hinter dem Tor':'Het liedje achter het hek'}</h3><audio controls preload="none" src="${D.song.src}"></audio>
+    <div class="song"><h3>♪ ${X('Das Lied hinter dem Tor','Het liedje achter het hek')}</h3><audio controls preload="none" src="${D.song.src}"></audio>
       <div>${L(D.song.q)}</div><div class="opts">${D.song.opts.map((o,i)=>`<button data-i="${i}">${L(o)}</button>`).join('')}</div><div class="msg" id="lm" style="color:#ffe28a"></div></div>
     <div id="after"></div>`;
   const after=()=>{document.getElementById('after').innerHTML=`<div class="mission"><h3>${L(D.mission.h)}</h3>${L(D.mission.t)}<span class="say">${L(D.mission.say)}</span></div>
-    <div class="cliff">${L(D.cliff)}<small>${lang==='de'?`Fortsetzung: Tür ${d+1}, morgen`:`Wordt vervolgd: deurtje ${d+1}, morgen`}</small></div>
-    <div class="turn"><h3>${lang==='de'?'Ihr seid dran!':'Jullie beurt!'}</h3><p>${lang==='de'?'Wer klopft da? Was soll Kerni als Nächstes tun? Fragt ihn etwas – oder sagt etwas völlig Verrücktes. Es kommt vielleicht morgen in die Geschichte!':'Wie klopt daar? Wat moet Kerni nu doen? Stel hem een vraag – of zeg iets heel geks. Misschien komt het morgen in het verhaal!'}</p>
-    <textarea id="idea" rows="3" placeholder="${lang==='de'?'Eure Idee …':'Jullie idee …'}"></textarea><a class="go" id="send" href="${wa}">${lang==='de'?'An Papa schicken':'Naar papa sturen'}</a></div>`;
+    <div class="cliff">${L(D.cliff)}<small>${lang==='de'?`Fortsetzung: Tür ${d+1}, morgen`:lang==='nl'?`Wordt vervolgd: deurtje ${d+1}, morgen`:`To be continued: door ${d+1}, tomorrow`}</small></div>
+    <div class="turn"><h3>${X('Ihr seid dran!','Jullie beurt!')}</h3><p>${X('Wer klopft da? Was soll Kerni als Nächstes tun? Fragt ihn etwas – oder sagt etwas völlig Verrücktes. Es kommt vielleicht morgen in die Geschichte!','Wie klopt daar? Wat moet Kerni nu doen? Stel hem een vraag – of zeg iets heel geks. Misschien komt het morgen in het verhaal!')}</p>
+    <textarea id="idea" rows="3" placeholder="${X('Eure Idee …','Jullie idee …')}"></textarea><a class="go" id="send" href="${wa}">${X('An Papa schicken','Naar papa sturen')}</a></div>`;
     const idea=document.getElementById('idea'),send=document.getElementById('send'); idea.oninput=()=>send.href=wa+encodeURIComponent(idea.value);};
   rv.querySelectorAll('.opts button').forEach(b=>b.onclick=()=>{const o=D.song.opts[b.dataset.i];
     if(o.ok){b.classList.add('right');rv.querySelectorAll('.opts button:not(.right)').forEach(x=>x.classList.add('wrong'));langOk[d]=1;store('kerni-lang',langOk);document.getElementById('lm').textContent='';after();burst(.5);setTimeout(()=>document.getElementById('after').scrollIntoView({behavior:'smooth'}),300)}
@@ -313,11 +316,11 @@ function reveal(D,d,quiet){
 function burst(k=1){ if(matchMedia('(prefers-reduced-motion: reduce)').matches) return;
   for(let i=0;i<40*k;i++){const e=document.createElement('i');e.className='conf';e.style.cssText=`left:${50+(Math.random()-.5)*30}%;background:${['#f6c445','#c8202f','#fff','#3f9a5a'][i%4]};--dx:${(Math.random()-.5)*600}px;--dy:${-200-Math.random()*400}px;--r:${Math.random()*720}deg`;document.body.appendChild(e);setTimeout(()=>e.remove(),1700)} }
 
-function setLang(l){lang=l;document.documentElement.lang=l;document.getElementById('bde').classList.toggle('on',l==='de');document.getElementById('bnl').classList.toggle('on',l==='nl');
-  document.getElementById('title').textContent=l==='de'?'Kernis Adventskalender':'Kerni’s adventskalender';
-  const th=document.getElementById('taph'); if(th){th.textContent=l==='de'?'Irgendwo in Arnhem leuchtet etwas im Schnee …':'Ergens in Arnhem gloeit iets in de sneeuw …';document.getElementById('tapb').textContent=l==='de'?'Finde es':'Vind het'}
-  skip.textContent=l==='de'?'Überspringen ›':'Overslaan ›'; store('kerni-ui',l); drawDoors(); renderWho(); close();}
-document.getElementById('bde').onclick=()=>setLang('de'); document.getElementById('bnl').onclick=()=>setLang('nl');
+function setLang(l){lang=l;document.documentElement.lang=l;document.getElementById('bde').classList.toggle('on',l==='de');document.getElementById('bnl').classList.toggle('on',l==='nl');document.getElementById('ben').classList.toggle('on',l==='en');
+  document.getElementById('title').textContent=X('Kernis Adventskalender','Kerni’s adventskalender');
+  const th=document.getElementById('taph'); if(th){th.textContent=X('Irgendwo in Arnhem leuchtet etwas im Schnee …','Ergens in Arnhem gloeit iets in de sneeuw …');document.getElementById('tapb').textContent=X('Finde es','Vind het')}
+  skip.textContent=X('Überspringen ›','Overslaan ›'); store('kerni-ui',l); drawDoors(); renderWho(); close();}
+document.getElementById('bde').onclick=()=>setLang('de'); document.getElementById('bnl').onclick=()=>setLang('nl'); document.getElementById('ben').onclick=()=>setLang('en');
 setLang(load('kerni-ui','de'));
 }
 </script>
