@@ -1,0 +1,317 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="robots" content="noindex">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#0b1230">
+<title>Kernis Adventskalender</title>
+<link rel="preload" as="image" href="img/hero.webp">
+<style>
+:root{--night:#0b1230;--gold:#f6c445;--gold2:#ffe28a;--cream:#fbf3df;--ink:#2a2018;--brown:#8a5a12;--red:#c8202f;--green:#2f6b44}
+*{box-sizing:border-box;min-width:0;margin:0;padding:0}
+html,body{height:100%;background:var(--night);color:var(--cream);font:16px/1.5 Georgia,"Palatino Linotype",serif;overflow:hidden;-webkit-tap-highlight-color:transparent}
+button{font:inherit;cursor:pointer}
+/* stage: keeps the painting's aspect ratio so doors stay on the seeds */
+#stage{position:fixed;left:50%;top:50%;transform:translate(-50%,-50%);aspect-ratio:1080/1935;height:100dvh;max-width:100vw;overflow:hidden}
+@supports not (height:100dvh){#stage{height:100vh}}
+#hero,#intro{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+#intro{z-index:3;transition:opacity .9s}
+#intro.gone{opacity:0;pointer-events:none}
+#glow{position:absolute;left:50%;top:48.6%;width:46%;aspect-ratio:1;transform:translate(-50%,-50%);border-radius:50%;background:radial-gradient(circle,#ffe7a055 0%,#ffcf5a22 45%,transparent 70%);animation:breathe 4s ease-in-out infinite;pointer-events:none}
+@keyframes breathe{50%{opacity:.45;transform:translate(-50%,-50%) scale(1.06)}}
+#doors{position:absolute;inset:0;z-index:2;opacity:0;transition:opacity 1.2s .2s}
+#doors.on{opacity:1}
+.door{position:absolute;width:7.6%;aspect-ratio:1;transform:translate(-50%,-50%);border-radius:50%;border:2px solid #e8b75a99;background:radial-gradient(circle at 40% 35%,#5b4330,#2a1a0f);color:#f3dfb2;font:700 clamp(11px,2.6vw,17px)/1 Georgia,serif;display:flex;align-items:center;justify-content:center;box-shadow:0 2px 6px #0008}
+.door.locked{opacity:.78}
+.door.today{background:radial-gradient(circle at 40% 35%,#fff1b0,#f6c445 60%,#b07a12);color:#3a2408;border-color:#fff3c0;box-shadow:0 0 18px #ffd86acc,0 0 4px #fff;animation:pulse 1.8s ease-in-out infinite}
+.door.open{background:radial-gradient(circle at 40% 35%,#f3d27a,#b8862a);color:#3a2408}
+.door.solved::after{content:"";position:absolute;inset:-5px;border-radius:50%;border:2px solid #ffe28a}
+@keyframes pulse{50%{box-shadow:0 0 28px #ffd86a,0 0 6px #fff;transform:translate(-50%,-50%) scale(1.08)}}
+.shake{animation:shake .35s}
+@keyframes shake{25%{translate:-4px 0}75%{translate:4px 0}}
+/* top bar */
+#bar{position:absolute;top:0;left:0;right:0;z-index:4;display:flex;justify-content:space-between;align-items:center;padding:max(10px,env(safe-area-inset-top)) 12px 8px;background:linear-gradient(#0b1230cc,transparent)}
+#title{font-size:clamp(17px,4.6vw,24px);color:var(--gold2);text-shadow:0 1px 8px #000}
+.pill{background:#0b1230aa;border:1px solid #f6c44577;color:var(--cream);border-radius:20px;padding:6px 11px;font-size:14px;min-height:34px}
+.pill.on{background:var(--gold);color:var(--ink)}
+#who{position:absolute;bottom:max(14px,env(safe-area-inset-bottom));left:0;right:0;z-index:4;text-align:center;font-size:14px;color:#f3e3bf;text-shadow:0 1px 6px #000}
+#skip{position:absolute;right:12px;bottom:max(16px,env(safe-area-inset-bottom));z-index:5}
+#tap{position:absolute;inset:0;z-index:6;display:flex;flex-direction:column;align-items:center;justify-content:flex-end;padding-bottom:18vh;background:linear-gradient(transparent 50%,#0b1230ee);text-align:center;gap:14px}
+#tap h1{font-size:clamp(26px,7vw,40px);color:var(--gold2);line-height:1.1;text-shadow:0 2px 12px #000}
+#tap button{background:var(--gold);color:var(--ink);border:0;border-radius:30px;padding:14px 26px;font-weight:700;font-size:18px;box-shadow:0 0 30px #ffd86a88}
+/* sheet */
+#sheet{position:fixed;inset:0;z-index:10;display:none;background:#05081acc;backdrop-filter:blur(3px)}
+#sheet.show{display:block}
+#card{position:absolute;left:50%;bottom:0;transform:translateX(-50%);width:min(100%,560px);max-height:94dvh;overflow:auto;background:var(--cream);color:var(--ink);border-radius:22px 22px 0 0;padding:18px 18px max(28px,env(safe-area-inset-bottom));box-shadow:0 -10px 40px #000a;animation:up .35s ease-out}
+@keyframes up{from{transform:translate(-50%,40px);opacity:0}}
+#card h2{font-size:24px;color:var(--brown);margin-bottom:4px}
+.x{position:sticky;top:0;float:right;background:#fff;border:1px solid #e2c98a;border-radius:50%;width:38px;height:38px;font-size:22px;color:var(--brown)}
+.step{display:flex;align-items:center;gap:8px;margin:18px 0 8px;font-size:17px;color:var(--brown);font-weight:700}
+.step i{font-style:normal;width:28px;height:28px;border-radius:50%;background:var(--brown);color:#fff;display:inline-flex;align-items:center;justify-content:center;font-size:15px}
+.box{background:#fff8e6;border-left:4px solid var(--gold);border-radius:10px;padding:11px 13px;line-height:1.55}
+.learn{background:#e8f1ff;border-left-color:#2a4fa0}
+.row{display:flex;gap:8px;margin-top:10px;align-items:center}
+.row input{flex:1;font:inherit;font-size:16px;padding:10px 12px;border-radius:12px;border:1px solid #c9a24a;background:#fff}
+.go{background:var(--brown);color:#fff;border:0;border-radius:12px;padding:10px 16px;font-weight:700;min-height:44px}
+.go.big{width:100%;margin-top:10px;font-size:17px}
+.ghost{background:none;border:0;color:var(--brown);text-decoration:underline dotted;font-size:15px;margin-top:8px}
+.msg{min-height:1.4em;margin-top:6px;font-style:italic;color:#7a4a10}
+.kids{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin-top:10px}
+.kids button{border:2px solid #e2c98a;background:#fff;border-radius:14px;padding:10px 4px;font-weight:700;color:var(--ink);min-height:64px}
+.kids small{display:block;font-weight:400;color:#8a6a3a;font-size:12px}
+.kids button.on{background:var(--gold);border-color:var(--brown)}
+.piece{display:flex;gap:12px;align-items:center;background:#fff3c4;border:1px solid var(--gold);border-radius:14px;padding:10px 12px;margin-top:12px}
+.coin{flex:none;width:56px;height:56px;border-radius:50%;background:radial-gradient(circle at 40% 35%,#fff3b0,var(--gold) 60%,#a66d0b);display:flex;align-items:center;justify-content:center;font:700 26px Georgia;color:#5a3d22}
+.slots{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
+.slots label{display:flex;flex-direction:column;align-items:center;gap:4px;font-size:14px}
+.slots input{width:100%;text-align:center;font:700 26px Georgia;border:2px solid #c9a24a;border-radius:12px;padding:8px 0;background:var(--night);color:var(--gold)}
+.sgrid{display:grid;max-width:330px;margin:10px auto 0;border:3px solid var(--brown);border-radius:8px;overflow:hidden}
+.scell{aspect-ratio:1;display:flex;align-items:center;justify-content:center;font:700 22px Georgia;border:1px solid #d9c49a;background:#fff;text-align:center;width:100%;color:#2a4fa0;border-radius:0}
+.scell.given{background:#f4ead5;color:var(--ink)}.scell.br{border-right:3px solid var(--brown)}.scell.bb{border-bottom:3px solid var(--brown)}
+.scell.gold{box-shadow:inset 0 0 0 3px var(--gold);background:#fff6d6}.scell.bad{background:#ffd9d9}
+.board{display:grid;grid-template-columns:repeat(8,1fr);max-width:340px;margin:10px auto 0;border:4px solid #5a3d22;border-radius:6px;overflow:hidden}
+.sq{aspect-ratio:1;display:flex;align-items:center;justify-content:center;font-size:clamp(22px,7vw,32px);position:relative;user-select:none}
+.sq.lt{background:#f1e4c6}.sq.dk{background:#b58863}.sq .w{color:#fff;text-shadow:0 0 2px #000,0 0 1px #000}.sq .b{color:#1b1b1b}
+.sq.sel{outline:3px solid var(--gold);outline-offset:-3px}.sq.mate{background:var(--gold)}
+.sq em{position:absolute;font-size:9px;font-style:normal;opacity:.6;left:2px;top:1px}
+.reveal{display:none}.reveal.show{display:block;animation:fade .8s}
+@keyframes fade{from{opacity:0;transform:translateY(8px)}}
+.reveal img{width:100%;border-radius:14px;margin:10px 0}
+.story p{margin:.6em 0;font-size:17px;line-height:1.6}
+.song{background:var(--night);color:var(--cream);border-radius:16px;padding:14px;margin-top:14px}
+.song h3{color:var(--gold2);font-size:18px;margin-bottom:6px}
+.song audio{width:100%;margin:6px 0}
+.opts{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:8px}
+.opts button{border:1px solid #f6c44577;background:#ffffff12;color:var(--cream);border-radius:12px;padding:10px;min-height:44px}
+.opts button.right{background:var(--gold);color:var(--ink)}.opts button.wrong{opacity:.4}
+.mission{background:var(--green);color:#f4ead5;border-radius:16px;padding:14px;margin-top:14px}
+.mission h3{color:var(--gold2);font-size:18px;margin-bottom:4px}
+.mission .say{display:block;margin-top:8px;font-size:20px;color:#fff;font-style:italic}
+.cliff{background:var(--night);color:var(--cream);border-radius:16px;padding:14px;margin-top:14px;font-style:italic;font-size:17px}
+.cliff small{display:block;font-style:normal;color:var(--gold);margin-top:6px;font-size:14px}
+.turn{border:2px dashed #c9a24a;border-radius:16px;padding:14px;margin-top:14px}
+.turn h3{color:var(--brown);font-size:18px}
+.turn textarea{width:100%;font:inherit;font-size:16px;border-radius:12px;border:1px solid #c9a24a;padding:10px;margin-top:8px}
+.turn a{display:block;text-align:center;text-decoration:none;margin-top:8px}
+.conf{position:fixed;top:55%;width:9px;height:14px;border-radius:2px;z-index:30;pointer-events:none;animation:conf 1.6s ease-out forwards}
+@keyframes conf{to{transform:translate(var(--dx),var(--dy)) rotate(var(--r));opacity:0}}
+@media (prefers-reduced-motion:reduce){.door.today,#glow{animation:none}#intro{display:none}}
+</style>
+</head>
+<body>
+<div id="stage">
+  <img id="hero" src="img/hero.webp" alt="Eine leuchtende Sonnenblume im Schnee, umgeben von einem Adventskranz">
+  <div id="glow"></div>
+  <video id="intro" src="vid/intro.mp4" playsinline muted preload="auto" poster="img/intro-poster.webp"></video>
+  <div id="doors"></div>
+  <div id="bar"><div id="title">Kernis Adventskalender</div><div><button class="pill on" id="bde">DE</button> <button class="pill" id="bnl">NL</button></div></div>
+  <div id="who"></div>
+  <button class="pill" id="skip" hidden>Überspringen ›</button>
+  <div id="tap"><h1 id="taph">Irgendwo in Arnhem leuchtet etwas im Schnee …</h1><button id="tapb">Finde es</button></div>
+</div>
+<div id="sheet"><div id="card"></div></div>
+<script>
+{
+const T0 = new Date();
+const TEST = location.hash === '#kerni-test';
+const PAPA_WA = '491748120775';
+const KIDS = {
+  maia:   {name:'Maia',   de:'10 Jahre', nl:'10 jaar'},
+  mallika:{name:'Mallika',de:'fast 14',  nl:'bijna 14'},
+  mayur:  {name:'Mayur',  de:'fast 16',  nl:'bijna 16'}
+};
+const ORDER=['maia','mallika','mayur'];
+let lang = 'de';
+const L = o => (o && (o[lang] ?? o.de)) ?? '';
+const store=(k,v)=>{try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}};
+const load=(k,d)=>{try{return JSON.parse(localStorage.getItem(k))??d}catch(e){return d}};
+let kid = load('kerni-kid','');
+const solved = load('kerni-solved',{}), pieces = load('kerni-pieces',{}), langOk = load('kerni-lang',{});
+
+// Today in Arnhem
+const parts = Object.fromEntries(new Intl.DateTimeFormat('en-GB',{timeZone:'Europe/Amsterdam',year:'numeric',month:'numeric',day:'numeric'}).formatToParts(T0).map(p=>[p.type,p.value]));
+let today = (+parts.year===2026 && +parts.month===12) ? +parts.day : (+parts.year>2026 || (+parts.year===2026 && +parts.month>12) ? 25 : 0);
+if (TEST) today = Math.max(today,1);
+
+// ---- Door content (only doors that have arrived are ever published) ----
+const DAYS = {
+ 1:{
+  puzzles:{
+   maia:{piece:'4',type:'text',
+     q:{de:'Im Sommer bin ich groß und gelb und drehe meinen Kopf zur Sonne. Im Winter bin ich klein und gestreift und schlafe in der Erde. Was bin ich?',
+        nl:'In de zomer ben ik groot en geel en draai ik mijn hoofd naar de zon. In de winter ben ik klein en gestreept en slaap ik in de aarde. Wat ben ik?'},
+     answers:['sonnenblumenkern','kern','sonnenblumenkerne','samen','sonnenblumensamen','zonnebloempit','pit','pitje','zaadje','zonnebloemzaad','zaad','kerni','sunflowerseed','seed'],
+     hint:{de:'Tipp: Schau dir die Mitte des Kalenders ganz genau an …',nl:'Tip: kijk eens heel goed naar het midden van de kalender …'},
+     pieceText:{de:'Kerni flüstert dir eine Zahl zu: 4. Merk sie dir!',nl:'Kerni fluistert je een getal toe: 4. Onthoud het!'}},
+   mallika:{piece:'5',type:'sudoku',n:6,br:2,bc:3,gold:[3,0],
+     grid:[[0,1,2,0,5,4],[6,0,0,3,0,2],[1,0,6,0,0,3],[0,0,3,0,2,0],[0,6,0,0,0,0],[4,0,1,0,0,5]],
+     sol:[[3,1,2,6,5,4],[6,5,4,3,1,2],[1,2,6,5,4,3],[5,4,3,1,2,6],[2,6,5,4,3,1],[4,3,1,2,6,5]],
+     q:{de:'Das Gartentor hat ein Zahlenschloss aus Eis. Jede Zahl 1–6 darf in jeder Reihe, jeder Spalte und jedem dicken Kästchen nur einmal vorkommen. Die Zahl im goldenen Feld ist dein Teil des Schlüssels.',
+        nl:'Het tuinhek heeft een cijferslot van ijs. Elk cijfer 1–6 mag in elke rij, elke kolom en elk dik vak maar één keer voorkomen. Het getal in het gouden vakje is jouw deel van de sleutel.'},
+     hint:{de:'Tipp: Fang mit der Reihe oder Spalte an, in der am wenigsten fehlt.',nl:'Tip: begin met de rij of kolom waar het minst ontbreekt.'},
+     pieceText:{de:'Im goldenen Feld steht die 5. Das ist dein Teil des Schlüssels.',nl:'In het gouden vakje staat een 5. Dat is jouw deel van de sleutel.'}},
+   mayur:{piece:'7',type:'chess',fen:'6rk/6pp/8/6N1/8/8/8/6K1',move:'g5f7',
+     q:{de:'Weiß zieht und setzt in einem Zug matt. Tippe die Figur an, dann das Zielfeld. Die Reihe (Zahl) des Mattfeldes ist dein Teil des Schlüssels.',
+        nl:'Wit speelt en geeft in één zet mat. Tik op het stuk en dan op het doelveld. De rij (het getal) van het matveld is jouw deel van de sleutel.'},
+     hint:{de:'Tipp: Der König ist von seinen eigenen Figuren eingesperrt. Wer kann über alles springen?',nl:'Tip: de koning zit opgesloten door zijn eigen stukken. Wie kan overal overheen springen?'},
+     pieceText:{de:'Erstickungsmatt auf f7! Deine Zahl ist die 7.',nl:'Stikmat op f7! Jouw getal is de 7.'}}
+  },
+  combo:'457',
+  comboIntro:{de:'Das Gartentor hat drei Schlösser: eins für Maia, eins für Mallika, eins für Mayur. Jeder von euch hat eine Zahl gefunden. Sagt sie euch gegenseitig und tragt alle drei ein!',
+              nl:'Het tuinhek heeft drie sloten: één voor Maia, één voor Mallika, één voor Mayur. Ieder van jullie heeft een getal gevonden. Vertel ze aan elkaar en vul ze alle drie in!'},
+  reward:{de:'Zusammen geschafft! Drei goldene Kerne leuchten jetzt in eurer Sonnenblume.',nl:'Samen gelukt! Drie gouden pitjes gloeien nu in jullie zonnebloem.'},
+  title:{de:'Kerni wacht auf',nl:'Kerni wordt wakker'},
+  img:'img/d1-kerni.webp',
+  story:{de:['Tief in der dunklen Wintererde, unter einer dünnen Decke aus Schnee, schlief ein kleiner Sonnenblumenkern. Sein Name war Kerni.',
+             'Den ganzen Herbst hatte Kerni geschlafen. Doch in dieser Nacht kitzelte ihn etwas an der Nase: ein winziger, goldener Lichtstrahl, warm wie ein Sommernachmittag.',
+             '„Wo kommst du denn her?“, flüsterte Kerni und streckte seine zwei kleinen Blattärmchen aus der Erde. Der Strahl tanzte über den Schnee – und verschwand durch das Gartentor, das ihr gerade geöffnet habt. Und irgendwo dahinter sang jemand ein Lied in einer fremden Sprache …'],
+         nl:['Diep in de donkere winteraarde, onder een dun dekentje van sneeuw, sliep een klein zonnebloempitje. Zijn naam was Kerni.',
+             'De hele herfst had Kerni geslapen. Maar die nacht kriebelde er iets aan zijn neus: een piepklein, gouden lichtstraaltje, warm als een zomermiddag.',
+             '„Waar kom jij nou vandaan?”, fluisterde Kerni en hij stak zijn twee kleine blaadjesarmpjes uit de aarde. Het straaltje danste over de sneeuw – en verdween door het tuinhek dat jullie net hebben geopend. En ergens daarachter zong iemand een liedje in een vreemde taal …']},
+  song:{src:'audio/d1-song.mp3',
+    q:{de:'Hör genau hin: In welcher Sprache singt das Lied?',nl:'Luister goed: in welke taal is het liedje?'},
+    opts:[{de:'Chinesisch',nl:'Chinees'},{de:'Japanisch',nl:'Japans',ok:1},{de:'Koreanisch',nl:'Koreaans'},{de:'Thailändisch',nl:'Thais'}],
+    hint:{de:'Tipp: Ihr lernt diese Sprache schon ein bisschen. Sie hat drei Schriften.',nl:'Tip: jullie leren deze taal al een beetje. Ze heeft drie schriften.'}},
+  mission:{h:{de:'Kernis Mission für heute',nl:'Kerni’s missie voor vandaag'},
+    t:{de:'Japanisch – richtig! Kerni hat Hunger auf etwas aus dem Land der aufgehenden Sonne. Heute um 17:30 wartet bei Woshi im Winkelcentrum Schuytgraaf (Fortunastraat 32) eine kleine Überraschung auf euch. Sagt an der Theke:',
+       nl:'Japans – goed zo! Kerni heeft trek in iets uit het land van de rijzende zon. Vandaag om 17:30 ligt er bij Woshi in Winkelcentrum Schuytgraaf (Fortunastraat 32) een kleine verrassing voor jullie klaar. Zeg bij de balie:'},
+    say:{de:'„Kerni schickt uns.“',nl:'„Kerni stuurt ons.”'}},
+  cliff:{de:'Kerni trippelte durchs Tor. Da hörte er im Dunkeln ein leises Klopfen. Tock. Tock. Tock. Wer – oder was – klopft da mitten in der Nacht?',
+         nl:'Kerni trippelde door het hek. Toen hoorde hij in het donker een zacht geklop. Tok. Tok. Tok. Wie – of wat – klopt daar midden in de nacht?'}
+ }
+};
+
+// ---- Doors on the seed spiral (Fermat spiral, golden angle — like a real sunflower) ----
+const stageEl=document.getElementById('stage'), doorsEl=document.getElementById('doors');
+const CX=50.06, CY=48.6, RW=21.8, ASP=1080/1935; // centre in %, radius in % of width
+const GA=Math.PI*(3-Math.sqrt(5));
+function drawDoors(){
+  doorsEl.innerHTML='';
+  for(let k=0;k<24;k++){
+    const i=k+3, r=RW*0.93*Math.sqrt(i)/Math.sqrt(26), t=i*GA, day=(k*7)%24+1;
+    const b=document.createElement('button');
+    b.className='door '+(day>today?'locked':day===today?'today':'open')+(solved[day]?' solved':'');
+    b.style.left=(CX+r*Math.cos(t))+'%'; b.style.top=(CY+r*Math.sin(t)*ASP)+'%';
+    b.textContent=day; b.setAttribute('aria-label',(lang==='de'?'Tür ':'Deurtje ')+day);
+    b.onclick=()=>openDoor(day,b);
+    doorsEl.appendChild(b);
+  }
+}
+
+// ---- Intro: drone flight that ends exactly on the calendar ----
+const intro=document.getElementById('intro'), tap=document.getElementById('tap'), skip=document.getElementById('skip');
+function showCalendar(){ intro.classList.add('gone'); skip.hidden=true; doorsEl.classList.add('on'); store('kerni-intro',1); setTimeout(()=>{intro.pause()},1000); renderWho(); }
+function playIntro(){ tap.remove(); skip.hidden=false; intro.currentTime=0; intro.classList.remove('gone');
+  const p=intro.play(); if(p&&p.catch) p.catch(showCalendar); }
+intro.addEventListener('ended',showCalendar); intro.addEventListener('error',showCalendar);
+skip.onclick=showCalendar;
+document.getElementById('tapb').onclick=playIntro;
+if(load('kerni-intro',0)){ tap.remove(); intro.classList.add('gone'); doorsEl.classList.add('on'); }
+
+function renderWho(){
+  const w=document.getElementById('who');
+  w.innerHTML = kid ? (lang==='de'?`Du bist <b>${KIDS[kid].name}</b> · <u id="chg">wechseln</u>`:`Jij bent <b>${KIDS[kid].name}</b> · <u id="chg">wisselen</u>`) : (lang==='de'?'Tippe auf die leuchtende Tür':'Tik op het lichtgevende deurtje');
+  const c=document.getElementById('chg'); if(c) c.onclick=()=>{kid='';store('kerni-kid','');renderWho()};
+}
+
+// ---- Door sheet ----
+const sheet=document.getElementById('sheet'), card=document.getElementById('card');
+sheet.addEventListener('click',e=>{if(e.target===sheet)close()});
+function close(){sheet.classList.remove('show')}
+function show(h){card.innerHTML=`<button class="x" aria-label="close">×</button>`+h;card.querySelector('.x').onclick=close;sheet.classList.add('show');card.scrollTop=0}
+const norm=s=>s.toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g,'').replace(/[^a-z0-9]/g,'');
+
+function openDoor(d,btn){
+  if(d>today){ btn.classList.remove('shake'); void btn.offsetWidth; btn.classList.add('shake');
+    show(`<h2>Psst …</h2><p>${lang==='de'?`Tür ${d} schläft noch. Sie wacht am ${d}. Dezember auf.`:`Deurtje ${d} slaapt nog. Het wordt wakker op ${d} december.`}</p>`); return; }
+  const D=DAYS[d];
+  if(!D){ show(`<h2>${d}</h2><p>${lang==='de'?'Kerni baut hier noch …':'Kerni is hier nog aan het bouwen …'}</p>`); return; }
+  if(!kid){ show(`<h2>${lang==='de'?'Wer bist du?':'Wie ben jij?'}</h2><p>${lang==='de'?'Jeder von euch bekommt sein eigenes Rätsel. Wähle einmal, wer du bist:':'Ieder van jullie krijgt een eigen raadsel. Kies één keer wie je bent:'}</p>
+      <div class="kids">${ORDER.map(k=>`<button data-k="${k}">${KIDS[k].name}<small>${L(KIDS[k])}</small></button>`).join('')}</div>`);
+    card.querySelectorAll('.kids button').forEach(b=>b.onclick=()=>{kid=b.dataset.k;store('kerni-kid',kid);renderWho();openDoor(d,btn)}); return; }
+  const P=D.puzzles[kid]; let tries=0;
+  show(`<h2>${lang==='de'?'Tür':'Deurtje'} ${d}</h2>
+    <div class="step"><i>1</i>${lang==='de'?'Dein Rätsel':'Jouw raadsel'} · ${KIDS[kid].name}</div>
+    <div id="pz"></div><button class="ghost" id="hint">${lang==='de'?'Tipp?':'Tip?'}</button><div class="msg" id="msg"></div><div id="piece"></div>
+    <div class="step"><i>2</i>${lang==='de'?'Das gemeinsame Schloss':'Het gezamenlijke slot'}</div>
+    <div class="box">${L(D.comboIntro)}<div class="slots" style="margin-top:10px">${ORDER.map(k=>`<label>${KIDS[k].name}<input inputmode="numeric" maxlength="2" data-k="${k}"></label>`).join('')}</div>
+    <button class="go big" id="open3">${lang==='de'?'Tor öffnen':'Hek openen'}</button><div class="msg" id="msg3"></div></div>
+    <div class="reveal" id="rv"></div>`);
+  const msg=t=>document.getElementById('msg').textContent=t;
+  const pz=document.getElementById('pz');
+  const wrong=()=>{tries++; msg(tries>=3?L(P.hint):(lang==='de'?'Hmm, noch nicht. Versuch es nochmal!':'Hmm, nog niet. Probeer het nog eens!')); pz.classList.remove('shake'); void pz.offsetWidth; pz.classList.add('shake');};
+  const showPiece=()=>{document.getElementById('piece').innerHTML=`<div class="piece"><div class="coin">${P.piece}</div><div><b>${lang==='de'?'Dein Teil des Schlüssels':'Jouw deel van de sleutel'}</b><br>${L(P.pieceText)}<br><small>${lang==='de'?'Sag ihn den anderen – sie haben die anderen Teile.':'Vertel het de anderen – zij hebben de andere delen.'}</small></div></div>`;
+    const own=card.querySelector(`.slots input[data-k="${kid}"]`); if(own&&!own.value) own.value=P.piece;};
+  const win=()=>{(pieces[d]=pieces[d]||{})[kid]=P.piece; store('kerni-pieces',pieces); msg(''); showPiece(); burst(.4);};
+  ({text:renderText,sudoku:renderSudoku,chess:renderChess})[P.type](pz,P,win,wrong);
+  document.getElementById('hint').onclick=()=>msg(L(P.hint));
+  if(pieces[d]?.[kid]) showPiece();
+  document.getElementById('open3').onclick=()=>{
+    const code=ORDER.map(k=>norm(card.querySelector(`.slots input[data-k="${k}"]`).value)||'_').join('');
+    const m3=document.getElementById('msg3');
+    if(code===D.combo){ solved[d]=1; store('kerni-solved',solved); m3.textContent=''; drawDoors(); reveal(D,d); burst(1); }
+    else { m3.textContent=code.includes('_')?(lang==='de'?'Es fehlen noch Zahlen – fragt die anderen!':'Er ontbreken nog getallen – vraag de anderen!'):(lang==='de'?'Das Tor bleibt zu. Stimmt alles?':'Het hek blijft dicht. Klopt alles?'); }
+  };
+  if(solved[d]) reveal(D,d,true);
+}
+
+function renderText(box,P,win,wrong){
+  box.innerHTML=`<div class="box">${L(P.q)}</div><div class="row"><input id="ans" autocomplete="off" placeholder="${lang==='de'?'Deine Antwort …':'Jouw antwoord …'}"><button class="go" id="go">OK</button></div>`;
+  const check=()=>{const a=norm(document.getElementById('ans').value); if(!a) return; P.answers.some(x=>a.includes(norm(x)))?win():wrong()};
+  box.querySelector('#go').onclick=check; box.querySelector('#ans').onkeydown=e=>{if(e.key==='Enter')check()};
+}
+function renderSudoku(box,S,win,wrong){
+  const n=S.n; let h=`<div class="box">${L(S.q)}</div><div class="sgrid" style="grid-template-columns:repeat(${n},1fr)">`;
+  S.grid.forEach((row,r)=>row.forEach((v,c)=>{const cl=['scell']; if(S.gold[0]===r&&S.gold[1]===c)cl.push('gold'); if((c+1)%S.bc===0&&c<n-1)cl.push('br'); if((r+1)%S.br===0&&r<n-1)cl.push('bb');
+    h+= v?`<div class="${cl.join(' ')} given">${v}</div>`:`<input class="${cl.join(' ')}" inputmode="numeric" maxlength="1" data-r="${r}" data-c="${c}" aria-label="row ${r+1} column ${c+1}">`;}));
+  box.innerHTML=h+`</div><button class="go big" id="go">${lang==='de'?'Schloss prüfen':'Slot controleren'}</button>`;
+  box.querySelectorAll('input.scell').forEach(i=>i.oninput=()=>{i.value=i.value.replace(/[^1-6]/g,'');i.classList.remove('bad')});
+  box.querySelector('#go').onclick=()=>{let ok=true,full=true; box.querySelectorAll('input.scell').forEach(i=>{const v=+i.value; if(!v){full=false;return} if(v!==S.sol[i.dataset.r][i.dataset.c]){ok=false;i.classList.add('bad')}});
+    if(!full){document.getElementById('msg').textContent=lang==='de'?'Es fehlen noch Zahlen.':'Er ontbreken nog cijfers.';return} ok?win():wrong();};
+}
+const GLY={K:'♔',Q:'♕',R:'♖',B:'♗',N:'♘',P:'♙',k:'♚',q:'♛',r:'♜',b:'♝',n:'♞',p:'♟'};
+function renderChess(box,S,win,wrong){
+  const B={}; S.fen.split('/').forEach((row,i)=>{let f=0;for(const ch of row){if(/\d/.test(ch))f+=+ch;else{B['abcdefgh'[f]+(8-i)]=ch;f++}}});
+  let h=`<div class="box">${L(S.q)}</div><div class="board">`;
+  for(let r=8;r>=1;r--)for(let f=0;f<8;f++){const sq='abcdefgh'[f]+r,pc=B[sq]; h+=`<div class="sq ${(f+r)%2?'lt':'dk'}" data-sq="${sq}"><span class="${pc&&pc===pc.toUpperCase()?'w':'b'}">${pc?GLY[pc]:''}</span>${f===0?`<em>${r}</em>`:''}</div>`}
+  box.innerHTML=h+'</div>'; let from=null;
+  box.querySelectorAll('.sq').forEach(el=>el.onclick=()=>{const sq=el.dataset.sq,pc=B[sq];
+    if(pc&&pc===pc.toUpperCase()){box.querySelector('.sel')?.classList.remove('sel');from=sq;el.classList.add('sel');return}
+    if(!from)return; box.querySelector('.sel')?.classList.remove('sel');
+    if(from+sq===S.move){const fe=box.querySelector(`[data-sq="${from}"] span`),te=el.querySelector('span');te.className='w';te.textContent=fe.textContent;fe.textContent='';el.classList.add('mate');setTimeout(win,500)} else wrong(); from=null;});
+}
+
+function reveal(D,d,quiet){
+  const rv=document.getElementById('rv');
+  const wa=`https://wa.me/${PAPA_WA}?text=${encodeURIComponent((lang==='de'?'Kerni, Tür ':'Kerni, deurtje ')+d+': ')}`;
+  rv.innerHTML=`<div class="piece"><div class="coin">★</div><div><b>${lang==='de'?'Geschafft!':'Gelukt!'}</b><br>${L(D.reward)}</div></div>
+    <h2 style="margin-top:16px">${L(D.title)}</h2><img src="${D.img}" alt="Kerni">
+    <div class="story">${L(D.story).map(p=>`<p>${p}</p>`).join('')}</div>
+    <div class="song"><h3>♪ ${lang==='de'?'Das Lied hinter dem Tor':'Het liedje achter het hek'}</h3><audio controls preload="none" src="${D.song.src}"></audio>
+      <div>${L(D.song.q)}</div><div class="opts">${D.song.opts.map((o,i)=>`<button data-i="${i}">${L(o)}</button>`).join('')}</div><div class="msg" id="lm" style="color:#ffe28a"></div></div>
+    <div id="after"></div>`;
+  const after=()=>{document.getElementById('after').innerHTML=`<div class="mission"><h3>${L(D.mission.h)}</h3>${L(D.mission.t)}<span class="say">${L(D.mission.say)}</span></div>
+    <div class="cliff">${L(D.cliff)}<small>${lang==='de'?`Fortsetzung: Tür ${d+1}, morgen`:`Wordt vervolgd: deurtje ${d+1}, morgen`}</small></div>
+    <div class="turn"><h3>${lang==='de'?'Ihr seid dran!':'Jullie beurt!'}</h3><p>${lang==='de'?'Wer klopft da? Was soll Kerni als Nächstes tun? Fragt ihn etwas – oder sagt etwas völlig Verrücktes. Es kommt vielleicht morgen in die Geschichte!':'Wie klopt daar? Wat moet Kerni nu doen? Stel hem een vraag – of zeg iets heel geks. Misschien komt het morgen in het verhaal!'}</p>
+    <textarea id="idea" rows="3" placeholder="${lang==='de'?'Eure Idee …':'Jullie idee …'}"></textarea><a class="go" id="send" href="${wa}">${lang==='de'?'An Papa schicken':'Naar papa sturen'}</a></div>`;
+    const idea=document.getElementById('idea'),send=document.getElementById('send'); idea.oninput=()=>send.href=wa+encodeURIComponent(idea.value);};
+  rv.querySelectorAll('.opts button').forEach(b=>b.onclick=()=>{const o=D.song.opts[b.dataset.i];
+    if(o.ok){b.classList.add('right');rv.querySelectorAll('.opts button:not(.right)').forEach(x=>x.classList.add('wrong'));langOk[d]=1;store('kerni-lang',langOk);document.getElementById('lm').textContent='';after();burst(.5);setTimeout(()=>document.getElementById('after').scrollIntoView({behavior:'smooth'}),300)}
+    else{b.classList.add('wrong');document.getElementById('lm').textContent=L(D.song.hint)}});
+  if(langOk[d]){rv.querySelector('.opts button:nth-child(2)')?.classList.add('right');after()}
+  rv.classList.add('show'); if(!quiet) setTimeout(()=>rv.scrollIntoView({behavior:'smooth'}),400);
+}
+function burst(k=1){ if(matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+  for(let i=0;i<40*k;i++){const e=document.createElement('i');e.className='conf';e.style.cssText=`left:${50+(Math.random()-.5)*30}%;background:${['#f6c445','#c8202f','#fff','#3f9a5a'][i%4]};--dx:${(Math.random()-.5)*600}px;--dy:${-200-Math.random()*400}px;--r:${Math.random()*720}deg`;document.body.appendChild(e);setTimeout(()=>e.remove(),1700)} }
+
+function setLang(l){lang=l;document.documentElement.lang=l;document.getElementById('bde').classList.toggle('on',l==='de');document.getElementById('bnl').classList.toggle('on',l==='nl');
+  document.getElementById('title').textContent=l==='de'?'Kernis Adventskalender':'Kerni’s adventskalender';
+  const th=document.getElementById('taph'); if(th){th.textContent=l==='de'?'Irgendwo in Arnhem leuchtet etwas im Schnee …':'Ergens in Arnhem gloeit iets in de sneeuw …';document.getElementById('tapb').textContent=l==='de'?'Finde es':'Vind het'}
+  skip.textContent=l==='de'?'Überspringen ›':'Overslaan ›'; store('kerni-ui',l); drawDoors(); renderWho(); close();}
+document.getElementById('bde').onclick=()=>setLang('de'); document.getElementById('bnl').onclick=()=>setLang('nl');
+setLang(load('kerni-ui','de'));
+}
+</script>
+</body>
+</html>
