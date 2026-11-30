@@ -69,7 +69,7 @@ button{font:inherit;cursor:pointer}
 .sgrid{display:grid;max-width:330px;margin:10px auto 0;border:3px solid var(--brown);border-radius:8px;overflow:hidden}
 .scell{aspect-ratio:1;display:flex;align-items:center;justify-content:center;font:700 22px Georgia;border:1px solid #d9c49a;background:#fff;text-align:center;width:100%;color:#2a4fa0;border-radius:0}
 .scell.given{background:#f4ead5;color:var(--ink)}.scell.br{border-right:3px solid var(--brown)}.scell.bb{border-bottom:3px solid var(--brown)}
-.scell.gold{box-shadow:inset 0 0 0 3px var(--gold);background:#fff6d6}.scell.bad{background:#ffd9d9}
+.s9{max-width:360px}.s9 .scell{font-size:17px}.scell.gold{box-shadow:inset 0 0 0 3px var(--gold);background:#fff6d6}.scell.bad{background:#ffd9d9}
 .board{display:grid;grid-template-columns:repeat(8,1fr);max-width:340px;margin:10px auto 0;border:4px solid #5a3d22;border-radius:6px;overflow:hidden}
 .sq{aspect-ratio:1;display:flex;align-items:center;justify-content:center;font-size:clamp(22px,7vw,32px);position:relative;user-select:none}
 .sq.lt{background:#f1e4c6}.sq.dk{background:#b58863}.sq .w{color:#fff;text-shadow:0 0 2px #000,0 0 1px #000}.sq .b{color:#1b1b1b}
@@ -138,28 +138,29 @@ if (TEST) today = Math.max(today,1);
 const DAYS = {
  1:{
   puzzles:{
-   maia:{piece:'4',type:'text',
-     q:{de:'Im Sommer bin ich groß und gelb und drehe meinen Kopf zur Sonne. Im Winter bin ich klein und gestreift und schlafe in der Erde. Was bin ich?',
-        nl:'In de zomer ben ik groot en geel en draai ik mijn hoofd naar de zon. In de winter ben ik klein en gestreept en slaap ik in de aarde. Wat ben ik?'},
-     answers:['sonnenblumenkern','kern','sonnenblumenkerne','samen','sonnenblumensamen','zonnebloempit','pit','pitje','zaadje','zonnebloemzaad','zaad','kerni','sunflowerseed','seed'],
-     hint:{de:'Tipp: Schau dir die Mitte des Kalenders ganz genau an …',nl:'Tip: kijk eens heel goed naar het midden van de kalender …'},
-     pieceText:{de:'Kerni flüstert dir eine Zahl zu: 4. Merk sie dir!',nl:'Kerni fluistert je een getal toe: 4. Onthoud het!'}},
-   mallika:{piece:'5',type:'sudoku',n:6,br:2,bc:3,gold:[3,0],
+   maia:{piece:'4',type:'sudoku',n:6,br:2,bc:3,gold:[2,4],
      grid:[[0,1,2,0,5,4],[6,0,0,3,0,2],[1,0,6,0,0,3],[0,0,3,0,2,0],[0,6,0,0,0,0],[4,0,1,0,0,5]],
      sol:[[3,1,2,6,5,4],[6,5,4,3,1,2],[1,2,6,5,4,3],[5,4,3,1,2,6],[2,6,5,4,3,1],[4,3,1,2,6,5]],
-     q:{de:'Das Gartentor hat ein Zahlenschloss aus Eis. Jede Zahl 1–6 darf in jeder Reihe, jeder Spalte und jedem dicken Kästchen nur einmal vorkommen. Die Zahl im goldenen Feld ist dein Teil des Schlüssels.',
-        nl:'Het tuinhek heeft een cijferslot van ijs. Elk cijfer 1–6 mag in elke rij, elke kolom en elk dik vak maar één keer voorkomen. Het getal in het gouden vakje is jouw deel van de sleutel.'},
+     q:{de:'Das erste Schloss am Gartentor ist ein kleines Schneeflocken-Schloss. Jede Zahl 1–6 darf in jeder Reihe, jeder Spalte und jedem dicken Kästchen nur einmal vorkommen. Die Zahl im goldenen Feld ist dein Teil des Schlüssels.',
+        nl:'Het eerste slot van het tuinhek is een klein sneeuwvlokslot. Elk cijfer 1–6 mag in elke rij, elke kolom en elk dik vak maar één keer voorkomen. Het getal in het gouden vakje is jouw deel van de sleutel.'},
      hint:{de:'Tipp: Fang mit der Reihe oder Spalte an, in der am wenigsten fehlt.',nl:'Tip: begin met de rij of kolom waar het minst ontbreekt.'},
-     pieceText:{de:'Im goldenen Feld steht die 5. Das ist dein Teil des Schlüssels.',nl:'In het gouden vakje staat een 5. Dat is jouw deel van de sleutel.'}},
-   mayur:{piece:'7',type:'chess',fen:'6rk/6pp/8/6N1/8/8/8/6K1',move:'g5f7',
-     q:{de:'Weiß zieht und setzt in einem Zug matt. Tippe die Figur an, dann das Zielfeld. Die Reihe (Zahl) des Mattfeldes ist dein Teil des Schlüssels.',
-        nl:'Wit speelt en geeft in één zet mat. Tik op het stuk en dan op het doelveld. De rij (het getal) van het matveld is jouw deel van de sleutel.'},
-     hint:{de:'Tipp: Der König ist von seinen eigenen Figuren eingesperrt. Wer kann über alles springen?',nl:'Tip: de koning zit opgesloten door zijn eigen stukken. Wie kan overal overheen springen?'},
-     pieceText:{de:'Erstickungsmatt auf f7! Deine Zahl ist die 7.',nl:'Stikmat op f7! Jouw getal is de 7.'}}
+     pieceText:{de:'Das Schneeflocken-Schloss klickt auf. Im goldenen Feld steht die 4.',nl:'Het sneeuwvlokslot klikt open. In het gouden vakje staat een 4.'}},
+   mallika:{piece:'7',type:'sudoku',n:9,br:3,bc:3,gold:[4,1],
+     grid:[[7,0,0,8,1,4,0,0,0],[0,0,0,0,7,0,4,0,0],[0,0,1,3,0,0,0,0,0],[8,0,5,2,6,0,0,0,0],[0,0,0,5,0,9,0,8,0],[4,0,2,1,8,0,3,6,5],[1,3,4,0,0,2,7,0,0],[0,2,8,0,0,1,0,5,4],[0,0,0,0,0,8,0,0,1]],
+     sol:[[7,6,9,8,1,4,5,2,3],[2,8,3,9,7,5,4,1,6],[5,4,1,3,2,6,8,7,9],[8,1,5,2,6,3,9,4,7],[3,7,6,5,4,9,1,8,2],[4,9,2,1,8,7,3,6,5],[1,3,4,6,5,2,7,9,8],[9,2,8,7,3,1,6,5,4],[6,5,7,4,9,8,2,3,1]],
+     q:{de:'Das zweite Schloss ist das große Eisschloss mitten im Tor. Ein echtes 9×9-Sudoku: Jede Zahl 1–9 genau einmal in jeder Reihe, jeder Spalte und jedem 3×3-Kästchen. Die Zahl im goldenen Feld ist dein Teil des Schlüssels.',
+        nl:'Het tweede slot is het grote ijsslot midden in het hek. Een echte 9×9-sudoku: elk cijfer 1–9 precies één keer in elke rij, elke kolom en elk 3×3-vak. Het getal in het gouden vakje is jouw deel van de sleutel.'},
+     hint:{de:'Tipp: Schau, wo in einem 3×3-Kästchen eine Zahl nur noch an eine einzige Stelle passt.',nl:'Tip: kijk waar een cijfer in een 3×3-vak nog maar op één plek past.'},
+     pieceText:{de:'Das Eis schmilzt vom Schloss. Im goldenen Feld steht die 7.',nl:'Het ijs smelt van het slot. In het gouden vakje staat een 7.'}},
+   mayur:{piece:'5',type:'chess',fen:'5r1k/pp2Nppp/8/3R4/8/3Q4/q4PPP/6K1',moves:['d3h7','h8h7','d5h5'],
+     q:{de:'Das dritte Schloss sitzt oben auf der Gartenmauer – nur ein Matt öffnet es. Weiß zieht und setzt in zwei Zügen matt. Tippe die Figur an, dann das Zielfeld; Schwarz antwortet von selbst. Die Reihe (Zahl) des Mattfeldes ist dein Teil des Schlüssels.',
+        nl:'Het derde slot zit boven op de tuinmuur – alleen een mat opent het. Wit speelt en geeft mat in twee zetten. Tik op het stuk en dan op het doelveld; zwart antwoordt vanzelf. De rij (het getal) van het matveld is jouw deel van de sleutel.'},
+     hint:{de:'Tipp: Manchmal muss man die stärkste Figur opfern, um den König aus seinem Versteck zu locken. Und schau, welche Felder der Springer bewacht.',nl:'Tip: soms moet je je sterkste stuk offeren om de koning uit zijn schuilplaats te lokken. En kijk welke velden het paard bewaakt.'},
+     pieceText:{de:'Damenopfer und Matt auf h5 – das Anastasia-Matt! Deine Zahl ist die 5.',nl:'Damesoffer en mat op h5 – het Anastasia-mat! Jouw getal is de 5.'}}
   },
-  combo:'457',
-  comboIntro:{de:'Das Gartentor hat drei Schlösser: eins für Maia, eins für Mallika, eins für Mayur. Jeder von euch hat eine Zahl gefunden. Sagt sie euch gegenseitig und tragt alle drei ein!',
-              nl:'Het tuinhek heeft drie sloten: één voor Maia, één voor Mallika, één voor Mayur. Ieder van jullie heeft een getal gevonden. Vertel ze aan elkaar en vul ze alle drie in!'},
+  combo:'475',
+  comboIntro:{de:'Das Gartentor hat drei Schlösser: das Schneeflocken-Schloss (Maia), das Eisschloss (Mallika) und das Mauerschloss (Mayur). Jeder von euch hat eine Zahl gefunden. Sagt sie euch gegenseitig und tragt alle drei ein!',
+              nl:'Het tuinhek heeft drie sloten: het sneeuwvlokslot (Maia), het ijsslot (Mallika) en het muurslot (Mayur). Ieder van jullie heeft een getal gevonden. Vertel ze aan elkaar en vul ze alle drie in!'},
   reward:{de:'Zusammen geschafft! Drei goldene Kerne leuchten jetzt in eurer Sonnenblume.',nl:'Samen gelukt! Drie gouden pitjes gloeien nu in jullie zonnebloem.'},
   title:{de:'Kerni wacht auf',nl:'Kerni wordt wakker'},
   img:'img/d1-kerni.webp',
@@ -262,11 +263,11 @@ function renderText(box,P,win,wrong){
   box.querySelector('#go').onclick=check; box.querySelector('#ans').onkeydown=e=>{if(e.key==='Enter')check()};
 }
 function renderSudoku(box,S,win,wrong){
-  const n=S.n; let h=`<div class="box">${L(S.q)}</div><div class="sgrid" style="grid-template-columns:repeat(${n},1fr)">`;
+  const n=S.n; let h=`<div class="box">${L(S.q)}</div><div class="sgrid${n===9?' s9':''}" style="grid-template-columns:repeat(${n},1fr)">`;
   S.grid.forEach((row,r)=>row.forEach((v,c)=>{const cl=['scell']; if(S.gold[0]===r&&S.gold[1]===c)cl.push('gold'); if((c+1)%S.bc===0&&c<n-1)cl.push('br'); if((r+1)%S.br===0&&r<n-1)cl.push('bb');
     h+= v?`<div class="${cl.join(' ')} given">${v}</div>`:`<input class="${cl.join(' ')}" inputmode="numeric" maxlength="1" data-r="${r}" data-c="${c}" aria-label="row ${r+1} column ${c+1}">`;}));
   box.innerHTML=h+`</div><button class="go big" id="go">${lang==='de'?'Schloss prüfen':'Slot controleren'}</button>`;
-  box.querySelectorAll('input.scell').forEach(i=>i.oninput=()=>{i.value=i.value.replace(/[^1-6]/g,'');i.classList.remove('bad')});
+  box.querySelectorAll('input.scell').forEach(i=>i.oninput=()=>{i.value=i.value.replace(n===9?/[^1-9]/g:/[^1-6]/g,'');i.classList.remove('bad')});
   box.querySelector('#go').onclick=()=>{let ok=true,full=true; box.querySelectorAll('input.scell').forEach(i=>{const v=+i.value; if(!v){full=false;return} if(v!==S.sol[i.dataset.r][i.dataset.c]){ok=false;i.classList.add('bad')}});
     if(!full){document.getElementById('msg').textContent=lang==='de'?'Es fehlen noch Zahlen.':'Er ontbreken nog cijfers.';return} ok?win():wrong();};
 }
@@ -274,14 +275,21 @@ const GLY={K:'♔',Q:'♕',R:'♖',B:'♗',N:'♘',P:'♙',k:'♚',q:'♛',r:'�
 function renderChess(box,S,win,wrong){
   const B={}; S.fen.split('/').forEach((row,i)=>{let f=0;for(const ch of row){if(/\d/.test(ch))f+=+ch;else{B['abcdefgh'[f]+(8-i)]=ch;f++}}});
   let h=`<div class="box">${L(S.q)}</div><div class="board">`;
-  for(let r=8;r>=1;r--)for(let f=0;f<8;f++){const sq='abcdefgh'[f]+r,pc=B[sq]; h+=`<div class="sq ${(f+r)%2?'lt':'dk'}" data-sq="${sq}"><span class="${pc&&pc===pc.toUpperCase()?'w':'b'}">${pc?GLY[pc]:''}</span>${f===0?`<em>${r}</em>`:''}</div>`}
-  box.innerHTML=h+'</div>'; let from=null;
-  box.querySelectorAll('.sq').forEach(el=>el.onclick=()=>{const sq=el.dataset.sq,pc=B[sq];
+  for(let r=8;r>=1;r--)for(let f=0;f<8;f++){const sq='abcdefgh'[f]+r; h+=`<div class="sq ${(f+r)%2?'lt':'dk'}" data-sq="${sq}"><span></span>${f===0?`<em>${r}</em>`:''}</div>`}
+  box.innerHTML=h+'</div><button class="ghost" id="reset">↺ '+(lang==='de'?'Stellung zurücksetzen':'Stelling terugzetten')+'</button>';
+  let pos={},step=0,from=null,busy=false;
+  const draw=()=>box.querySelectorAll('.sq').forEach(el=>{const pc=pos[el.dataset.sq],sp=el.querySelector('span');sp.className=pc&&pc===pc.toUpperCase()?'w':'b';sp.textContent=pc?GLY[pc]:''});
+  const mv=u=>{pos[u.slice(2,4)]=pos[u.slice(0,2)];delete pos[u.slice(0,2)];draw()};
+  const reset=()=>{pos={...B};step=0;from=null;busy=false;box.querySelectorAll('.mate,.sel').forEach(e=>e.classList.remove('mate','sel'));draw()};
+  box.querySelector('#reset').onclick=reset; reset();
+  box.querySelectorAll('.sq').forEach(el=>el.onclick=()=>{if(busy)return;const sq=el.dataset.sq,pc=pos[sq];
     if(pc&&pc===pc.toUpperCase()){box.querySelector('.sel')?.classList.remove('sel');from=sq;el.classList.add('sel');return}
     if(!from)return; box.querySelector('.sel')?.classList.remove('sel');
-    if(from+sq===S.move){const fe=box.querySelector(`[data-sq="${from}"] span`),te=el.querySelector('span');te.className='w';te.textContent=fe.textContent;fe.textContent='';el.classList.add('mate');setTimeout(win,500)} else wrong(); from=null;});
+    if(from+sq===S.moves[step]){mv(from+sq);step++;from=null;
+      if(step>=S.moves.length){el.classList.add('mate');busy=true;setTimeout(win,600);return}
+      busy=true;setTimeout(()=>{mv(S.moves[step]);step++;busy=false},700);
+    } else {from=null;wrong();if(step>0)setTimeout(reset,900)}});
 }
-
 function reveal(D,d,quiet){
   const rv=document.getElementById('rv');
   const wa=`https://wa.me/${PAPA_WA}?text=${encodeURIComponent((lang==='de'?'Kerni, Tür ':'Kerni, deurtje ')+d+': ')}`;
