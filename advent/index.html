@@ -120,7 +120,7 @@ window.kerniStep='0';</script>
 window.kerniStep='1';
 try{ (function(){ 'use strict';
 const T0 = new Date();
-const TEST = location.hash === '#kerni-test';
+const TEST = location.hash.indexOf('#kerni-test')===0, TESTDAY = parseInt(location.hash.slice(12))||0;
 const PAPA_WA = '491748120775';
 const KIDS = {
   maia:   {name:'Maia',   de:'10 Jahre', nl:'10 jaar',en:'10 years'},
@@ -130,7 +130,7 @@ const KIDS = {
 const ORDER=['maia','mallika','mayur'];
 let lang = 'de';
 const L = o => (o && (o[lang] ?? o.de)) ?? '';
-const EN={'Tür ':'Door ','Tippe auf die leuchtende Tür':'Tap the glowing door','Kerni baut hier noch …':'Kerni is still building here …','Wer bist du?':'Who are you?','Jeder von euch bekommt sein eigenes Rätsel. Wähle einmal, wer du bist:':'Each of you gets your own puzzle. Choose once who you are:','Tür':'Door','Dein Rätsel':'Your puzzle','Tipp?':'Hint?','Das gemeinsame Schloss':'The shared lock','Tor öffnen':'Open the gate','Hmm, noch nicht. Versuch es nochmal!':'Hmm, not yet. Try again!','Dein Teil des Schlüssels':'Your part of the key','Sag ihn den anderen – sie haben die anderen Teile.':'Tell the others – they have the other parts.','Es fehlen noch Zahlen – fragt die anderen!':'Numbers are still missing – ask the others!','Das Tor bleibt zu. Stimmt alles?':'The gate stays shut. Is everything right?','Deine Antwort …':'Your answer …','Schloss prüfen':'Check the lock','Es fehlen noch Zahlen.':'Some numbers are still missing.','Stellung zurücksetzen':'Reset position','Kerni, Tür ':'Kerni, door ','Geschafft!':'You did it!','Das Lied hinter dem Tor':'The song behind the gate','Ihr seid dran!':'Your turn!','Wer klopft da? Was soll Kerni als Nächstes tun? Fragt ihn etwas – oder sagt etwas völlig Verrücktes. Ihr könnt es auch einfach einsprechen. Es kommt vielleicht morgen in die Geschichte!':'Who is knocking? What should Kerni do next? Ask him something – or say something completely crazy. You can also just speak it. It might end up in tomorrow\'s story!','Eure Idee …':'Your idea …','An Papa schicken':'Send to Papa','gelöst':'solved','Sprechen':'Speak','Fertig':'Done','Eine Nachricht von Papa':'A message from Papa','rätselt noch …':'still puzzling …','Du bist':'You are','wechseln':'switch','Kernis Adventskalender':'Kerni\'s Advent Calendar','Irgendwo in Arnhem leuchtet etwas im Schnee …':'Somewhere in Arnhem, something glows in the snow …','Finde es':'Find it','Überspringen ›':'Skip ›'};
+const EN={'Tür ':'Door ','Tippe auf die leuchtende Tür':'Tap the glowing door','Kerni baut hier noch …':'Kerni is still building here …','Wer bist du?':'Who are you?','Jeder von euch bekommt sein eigenes Rätsel. Wähle einmal, wer du bist:':'Each of you gets your own puzzle. Choose once who you are:','Tür':'Door','Dein Rätsel':'Your puzzle','Tipp?':'Hint?','Das gemeinsame Schloss':'The shared lock','Tor öffnen':'Open the gate','Hmm, noch nicht. Versuch es nochmal!':'Hmm, not yet. Try again!','Dein Teil des Schlüssels':'Your part of the key','Sag ihn den anderen – sie haben die anderen Teile.':'Tell the others – they have the other parts.','Es fehlen noch Zahlen – fragt die anderen!':'Numbers are still missing – ask the others!','Das Tor bleibt zu. Stimmt alles?':'The gate stays shut. Is everything right?','Deine Antwort …':'Your answer …','Schloss prüfen':'Check the lock','Es fehlen noch Zahlen.':'Some numbers are still missing.','Stellung zurücksetzen':'Reset position','Kerni, Tür ':'Kerni, door ','Geschafft!':'You did it!','Das Lied hinter dem Tor':'The song behind the gate','Ihr seid dran!':'Your turn!','Wer klopft da? Was soll Kerni als Nächstes tun? Fragt ihn etwas – oder sagt etwas völlig Verrücktes. Ihr könnt es auch einfach einsprechen. Es kommt vielleicht morgen in die Geschichte!':'Who is knocking? What should Kerni do next? Ask him something – or say something completely crazy. You can also just speak it. It might end up in tomorrow\'s story!','Eure Idee …':'Your idea …','An Papa schicken':'Send to Papa','gelöst':'solved','Deine Zahl …':'Your number …','Sprechen':'Speak','Fertig':'Done','Eine Nachricht von Papa':'A message from Papa','rätselt noch …':'still puzzling …','Du bist':'You are','wechseln':'switch','Kernis Adventskalender':'Kerni\'s Advent Calendar','Irgendwo in Arnhem leuchtet etwas im Schnee …':'Somewhere in Arnhem, something glows in the snow …','Finde es':'Find it','Überspringen ›':'Skip ›'};
 const X=(de,nl)=>lang==='de'?de:lang==='nl'?nl:(EN[de]??de);
 
 const store=(k,v)=>{try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}};
@@ -149,7 +149,7 @@ function push(door,k,piece){ fetch(SB,{method:'POST',headers:{apikey:SBK,'Conten
 // Today in Arnhem
 const parts = Object.fromEntries(new Intl.DateTimeFormat('en-GB',{timeZone:'Europe/Amsterdam',year:'numeric',month:'numeric',day:'numeric'}).formatToParts(T0).map(p=>[p.type,p.value]));
 let today = (+parts.year===2026 && +parts.month===12) ? +parts.day : (+parts.year>2026 || (+parts.year===2026 && +parts.month>12) ? 25 : 0);
-if (TEST) today = Math.max(today,1);
+if (TEST) today = Math.max(today,TESTDAY||1);
 
 // ---- Door content (only doors that have arrived are ever published) ----
 const DAYS = {
@@ -199,6 +199,56 @@ const DAYS = {
     say:{de:'„Kerni schickt uns.“',nl:'„Kerni stuurt ons.”',en:'“Kerni sent us.” (in Dutch: „Kerni stuurt ons.”)'}},
   cliff:{de:'Kerni trippelte durchs Tor. Da hörte er im Dunkeln ein leises Klopfen. Tock. Tock. Tock. Wer – oder was – klopft da mitten in der Nacht?',
          nl:'Kerni trippelde door het hek. Toen hoorde hij in het donker een zacht geklop. Tok. Tok. Tok. Wie – of wat – klopt daar midden in de nacht?',en:'Kerni pattered through the gate. Then, in the dark, he heard a soft knocking. Knock. Knock. Knock. Who – or what – is knocking in the middle of the night?'}
+ }
+ ,2:{
+  puzzles:{
+   maia:{piece:'8',type:'number',target:8,tol:0.5,
+     q:{de:'Mr Potato zittert: „Ohne Sonnenlicht wachsen meine Bäume nicht mehr!“ Kerni erklärt: Licht ist das Schnellste, was es gibt – 300.000 km in jeder Sekunde. Die Sonne ist 150 Millionen km weit weg. Wie viele MINUTEN braucht ein Sonnenstrahl bis zu den Blättern im Wald? (Erst Sekunden ausrechnen, dann durch 60 teilen – und auf ganze Minuten runden.) Das Ergebnis ist dein Teil des Schlüssels.',
+        nl:'Mr Potato rilt: „Zonder zonlicht groeien mijn bomen niet meer!” Kerni legt uit: licht is het snelste wat er bestaat – 300.000 km per seconde. De zon is 150 miljoen km ver weg. Hoeveel MINUTEN doet een zonnestraal erover om bij de blaadjes in het bos te komen? (Eerst de seconden uitrekenen, dan delen door 60 – en afronden op hele minuten.) De uitkomst is jouw deel van de sleutel.',
+        en:'Mr Potato shivers: “Without sunlight my trees can’t grow!” Kerni explains: light is the fastest thing there is – 300,000 km every second. The Sun is 150 million km away. How many MINUTES does a sunbeam need to reach the leaves in the forest? (First work out the seconds, then divide by 60 – and round to whole minutes.) The answer is your part of the key.'},
+     hint:{de:'Tipp: 150.000.000 ÷ 300.000 = ? Sekunden. Und dann ÷ 60.',nl:'Tip: 150.000.000 ÷ 300.000 = ? seconden. En dan ÷ 60.',en:'Hint: 150,000,000 ÷ 300,000 = ? seconds. Then ÷ 60.'},
+     pieceText:{de:'500 Sekunden – gut 8 Minuten! Das Licht, das du gerade siehst, hat die Sonne vor 8 Minuten verlassen. Deine Zahl: 8.',nl:'500 seconden – ruim 8 minuten! Het licht dat je nu ziet, heeft de zon 8 minuten geleden verlaten. Jouw getal: 8.',en:'500 seconds – just over 8 minutes! The light you see right now left the Sun 8 minutes ago. Your number: 8.'}},
+   mallika:{piece:'13',type:'number',target:13,tol:0,
+     q:{de:'Die Nyuki (Bienen) haben eine Probe vom Waldkäfer mitgebracht – sein DNA-Strang lautet: G C A T G. DNA ist eine Leiter: Gegenüber von A steht immer T, gegenüber von G immer C. A und T halten sich mit 2 Wasserstoffbrücken fest, G und C mit 3. Wie viele Wasserstoffbrücken halten diese fünf Sprossen der Leiter zusammen? Das ist dein Teil des Schlüssels.',
+        nl:'De nyuki (bijen) hebben een monster van de bosloopkever meegebracht – zijn DNA-streng is: G C A T G. DNA is een ladder: tegenover A staat altijd T, tegenover G altijd C. A en T houden elkaar vast met 2 waterstofbruggen, G en C met 3. Hoeveel waterstofbruggen houden deze vijf sporten van de ladder bij elkaar? Dat is jouw deel van de sleutel.',
+        en:'The nyuki (bees) brought a sample from the forest beetle – its DNA strand reads: G C A T G. DNA is a ladder: opposite A there is always T, opposite G always C. A and T hold on with 2 hydrogen bonds, G and C with 3. How many hydrogen bonds hold these five rungs of the ladder together? That is your part of the key.'},
+     hint:{de:'Tipp: Schreib unter jeden Buchstaben seinen Partner und zähle für jedes Paar 2 oder 3.',nl:'Tip: schrijf onder elke letter zijn partner en tel per paar 2 of 3.',en:'Hint: write each letter’s partner underneath and count 2 or 3 for every pair.'},
+     pieceText:{de:'G-C 3 + C-G 3 + A-T 2 + T-A 2 + G-C 3 = 13. Deine Zahl: 13.',nl:'G-C 3 + C-G 3 + A-T 2 + T-A 2 + G-C 3 = 13. Jouw getal: 13.',en:'G-C 3 + C-G 3 + A-T 2 + T-A 2 + G-C 3 = 13. Your number: 13.'}},
+   mayur:{piece:'3',type:'number',target:2.95,tol:0.6,round:true,
+     q:{de:'Der Holzfäller prahlt: „Ich zerquetsche diesen Wald, bis er so klein ist wie ein Schwarzes Loch!“ Mayur rechnet nach. Ein Körper wird zum Schwarzen Loch, wenn man ihn kleiner drückt als seinen Schwarzschild-Radius r = 2·G·M / c². Für unsere Sonne: G = 6,67·10⁻¹¹, M = 2·10³⁰ kg, c = 3·10⁸ m/s. Auf wie viele KILOMETER müsste man die ganze Sonne zusammenpressen? (Auf ganze km runden.) Das ist dein Teil des Schlüssels.',
+        nl:'De houthakker schept op: „Ik plet dit bos tot het zo klein is als een zwart gat!” Mayur rekent het na. Een hemellichaam wordt een zwart gat als je het kleiner drukt dan zijn Schwarzschild-straal r = 2·G·M / c². Voor onze zon: G = 6,67·10⁻¹¹, M = 2·10³⁰ kg, c = 3·10⁸ m/s. Tot hoeveel KILOMETER zou je de hele zon moeten samenpersen? (Afronden op hele km.) Dat is jouw deel van de sleutel.',
+        en:'The tree cutter boasts: “I’ll crush this forest until it’s as small as a black hole!” Mayur does the maths. An object becomes a black hole when squeezed smaller than its Schwarzschild radius r = 2·G·M / c². For our Sun: G = 6.67·10⁻¹¹, M = 2·10³⁰ kg, c = 3·10⁸ m/s. To how many KILOMETRES would you have to squeeze the whole Sun? (Round to whole km.) That is your part of the key.'},
+     hint:{de:'Tipp: Das Ergebnis kommt in Metern heraus – denk an ÷ 1000.',nl:'Tip: de uitkomst is in meters – denk aan ÷ 1000.',en:'Hint: the result comes out in metres – remember ÷ 1000.'},
+     pieceText:{de:'≈ 2.960 m, also rund 3 km – die ganze Sonne in einer Kleinstadt! Deine Zahl: 3.',nl:'≈ 2.960 m, dus ongeveer 3 km – de hele zon in een klein stadje! Jouw getal: 3.',en:'≈ 2,960 m, so about 3 km – the whole Sun squeezed into a small town! Your number: 3.'}}
+  },
+  combo:'8133',
+  comboIntro:{de:'Hinter dem Tor wartet der Wald. Drei Zahlen öffnen den Weg: Licht (Maia), Leben (Mallika) und Schwerkraft (Mayur). Psst – 3, 8, 13 … kennt ihr diese Zahlenfolge? Sie steckt auch in jeder Sonnenblume.',
+              nl:'Achter het hek wacht het bos. Drie getallen openen de weg: licht (Maia), leven (Mallika) en zwaartekracht (Mayur). Psst – 3, 8, 13 … kennen jullie deze reeks? Hij zit ook in elke zonnebloem.',
+              en:'Behind the gate the forest is waiting. Three numbers open the way: light (Maia), life (Mallika) and gravity (Mayur). Psst – 3, 8, 13 … do you know this sequence? It hides in every sunflower too.'},
+  reward:{de:'Der Weg in den Wald ist frei!',nl:'De weg naar het bos is vrij!',en:'The way into the forest is open!'},
+  title:{de:'Mr Potato klopft',nl:'Mr Potato klopt',en:'Mr Potato knocks'},
+  img:'img/d2-potato.webp',
+  turn:{de:'Wem gehören die leuchtenden Augen? Und wie könnte Mr Potatos Mega-Plan aussehen? Schreibt oder sprecht eure Ideen ein – sie kommen vielleicht morgen in die Geschichte!',nl:'Van wie zijn die gloeiende ogen? En hoe zou het megaplan van Mr Potato eruitzien? Schrijf of spreek jullie ideeën in – misschien komen ze morgen in het verhaal!',en:'Whose glowing eyes are those? And what could Mr Potato’s mega plan be? Write or speak your ideas – they might end up in tomorrow’s story!'},
+  story:{de:['Tock. Tock. Tock. Kerni spähte durch das Gartentor – und da stand er: rund, braun, mit einem riesigen Lächeln, dünnen Ärmchen und noch dünneren Beinchen. Mr Potato! Um ihn herum summten drei aufgeregte Bienen.',
+             '„Du musst mir helfen!“, rief Mr Potato. „Ein Mann fällt die Bäume im Wald hier nebenan! Ich habe alles versucht – ich habe ihn sogar mit meinen Bienen gejagt! Aber er kommt immer wieder.“',
+             'Kerni schaute in den dunklen Wald. Von weit her hörte man eine Säge. Und dann, ganz leise, etwas anderes: Die Tiere des Waldes sangen. Ein Lied in einer Sprache, die von sehr weit her kam …'],
+         nl:['Tok. Tok. Tok. Kerni gluurde door het tuinhek – en daar stond hij: rond, bruin, met een enorme glimlach, dunne armpjes en nog dunnere beentjes. Mr Potato! Om hem heen zoemden drie opgewonden bijen.',
+             '„Je moet me helpen!”, riep Mr Potato. „Een man hakt de bomen om in het bos hiernaast! Ik heb alles geprobeerd – ik heb hem zelfs met mijn bijen weggejaagd! Maar hij komt steeds terug.”',
+             'Kerni keek het donkere bos in. Van ver weg hoorde je een zaag. En toen, heel zacht, iets anders: de dieren van het bos zongen. Een lied in een taal die van heel ver kwam …'],
+         en:['Knock. Knock. Knock. Kerni peeked through the garden gate – and there he stood: round, brown, with an enormous smile, thin little arms and even thinner legs. Mr Potato! Three excited bees were buzzing around him.',
+             '“You have to help me!” cried Mr Potato. “A man is cutting down the trees in the forest next door! I’ve tried everything – I even chased him with my bees! But he just keeps coming back.”',
+             'Kerni looked into the dark forest. Far away, a saw was buzzing. And then, very softly, something else: the animals of the forest were singing. A song in a language from very far away …']},
+  song:{src:'audio/d2-song.mp3',
+    q:{de:'Die Tiere singen um Hilfe. In welcher Sprache?',nl:'De dieren zingen om hulp. In welke taal?',en:'The animals are singing for help. In which language?'},
+    opts:[{de:'Zulu',nl:'Zoeloe',en:'Zulu'},{de:'Swahili',nl:'Swahili',en:'Swahili',ok:1},{de:'Portugiesisch',nl:'Portugees',en:'Portuguese'},{de:'Arabisch',nl:'Arabisch',en:'Arabic'}],
+    hint:{de:'Tipp: Hört ganz bis zum Ende. Den letzten Satz kennt ihr aus einem sehr berühmten Film mit einem Löwen.',nl:'Tip: luister tot het einde. De laatste zin kennen jullie uit een heel beroemde film met een leeuw.',en:'Hint: listen right to the end. You know the last line from a very famous film with a lion.'}},
+  mission:{h:{de:'Kernis Mission: die Wald-Detektive',nl:'Kerni’s missie: de bosdetectives',en:'Kerni’s mission: the forest detectives'},
+    t:{de:'Swahili – richtig! „Saidia“ heißt „Hilf uns“, und „Hakuna matata … pamoja“ heißt „Keine Sorge … zusammen“. Mr Potato braucht Verbündete. Jeder von euch geht heute auf Spurensuche – im Garten, im Park oder auf dem Schulweg – und fotografiert EIN kleines Waldwesen oder seine Spur: eine Spinne im Netz, einen Käfer, eine Ameisenstraße, ein angeknabbertes Blatt, ein Schneckenhaus … Schickt Papa euer Foto. Morgen werden eure Fundstücke zu Mr Potatos Geheimwaffen!',
+       nl:'Swahili – goed zo! „Saidia” betekent „help ons”, en „Hakuna matata … pamoja” betekent „geen zorgen … samen”. Mr Potato heeft bondgenoten nodig. Ieder van jullie gaat vandaag op speurtocht – in de tuin, in het park of op weg naar school – en fotografeert ÉÉN klein boswezen of zijn spoor: een spin in haar web, een kever, een mierenstraat, een aangevreten blaadje, een slakkenhuis … Stuur papa je foto. Morgen worden jullie vondsten de geheime wapens van Mr Potato!',
+       en:'Swahili – well done! “Saidia” means “help us”, and “Hakuna matata … pamoja” means “no worries … together”. Mr Potato needs allies. Each of you goes on a hunt today – in the garden, the park or on the way to school – and photographs ONE small forest creature or its trace: a spider in its web, a beetle, an ant trail, a nibbled leaf, a snail shell … Send Papa your photo. Tomorrow your finds become Mr Potato’s secret weapons!'}},
+  cliff:{de:'Spät in der Nacht verstummte die Säge plötzlich. Im Mondlicht, oben auf dem Lastwagen des Holzfällers, leuchteten zwei Paar Augen. Grün. Und gelb. Und sie bewegten sich nicht …',
+         nl:'Laat in de nacht viel de zaag plotseling stil. In het maanlicht, boven op de vrachtwagen van de houthakker, gloeiden twee paar ogen. Groen. En geel. En ze bewogen niet …',
+         en:'Late in the night the saw suddenly fell silent. In the moonlight, on top of the tree cutter’s truck, two pairs of eyes were glowing. Green. And yellow. And they did not move …'}
  }
 };
 
@@ -269,7 +319,7 @@ function openDoor(d,btn){
   const showPiece=()=>{document.getElementById('piece').innerHTML=`<div class="piece"><div class="coin">${P.piece}</div><div><b>${X('Dein Teil des Schlüssels','Jouw deel van de sleutel')}</b><br>${L(P.pieceText)}<br><small>${X('Sag ihn den anderen – sie haben die anderen Teile.','Vertel het de anderen – zij hebben de andere delen.')}</small></div></div>`;
     const own=card.querySelector(`.slots input[data-k="${kid}"]`); if(own&&!own.value) own.value=P.piece;};
   const win=()=>{(pieces[d]=pieces[d]||{})[kid]=P.piece; saveLocal(); push(d,kid,P.piece); msg(''); showPiece(); syncSlots(); burst(.4);};
-  ({text:renderText,sudoku:renderSudoku,chess:renderChess})[P.type](pz,P,win,wrong);
+  ({text:renderText,sudoku:renderSudoku,chess:renderChess,number:renderNumber})[P.type](pz,P,win,wrong);
   document.getElementById('hint').onclick=()=>msg(L(P.hint));
   if(pieces[d]?.[kid]) showPiece();
   document.getElementById('open3').onclick=()=>{
@@ -286,6 +336,12 @@ function openDoor(d,btn){
   card.dataset.door=d; tick();
 }
 
+function renderNumber(box,P,win,wrong){
+  box.innerHTML=`<div class="box">${L(P.q)}</div><div class="row"><input id="ans" inputmode="decimal" autocomplete="off" placeholder="${X('Deine Zahl …','Jouw getal …')}"><button class="go" id="go">OK</button></div>`;
+  const check=()=>{const raw=document.getElementById('ans').value.replace(/\s/g,'').replace(',','.'); if(!raw) return; const v=parseFloat(raw); if(isNaN(v)) return wrong();
+    (Math.abs(v-P.target)<=P.tol||(P.round&&Math.round(v)===Math.round(P.target)))?win():wrong()};
+  box.querySelector('#go').onclick=check; box.querySelector('#ans').onkeydown=e=>{if(e.key==='Enter')check()};
+}
 function renderText(box,P,win,wrong){
   box.innerHTML=`<div class="box">${L(P.q)}</div><div class="row"><input id="ans" autocomplete="off" placeholder="${X('Deine Antwort …','Jouw antwoord …')}"><button class="go" id="go">OK</button></div>`;
   const check=()=>{const a=norm(document.getElementById('ans').value); if(!a) return; P.answers.some(x=>a.includes(norm(x)))?win():wrong()};
@@ -330,7 +386,7 @@ function reveal(D,d,quiet){
     <div id="after"></div>`;
   const after=()=>{document.getElementById('after').innerHTML=`<div class="mission"><h3>${L(D.mission.h)}</h3>${L(D.mission.t)}<span class="say">${L(D.mission.say)}</span></div>
     <div class="cliff">${L(D.cliff)}<small>${lang==='de'?`Fortsetzung: Tür ${d+1}, morgen`:lang==='nl'?`Wordt vervolgd: deurtje ${d+1}, morgen`:`To be continued: door ${d+1}, tomorrow`}</small></div>
-    <div class="turn"><h3>${X('Ihr seid dran!','Jullie beurt!')}</h3><p>${X('Wer klopft da? Was soll Kerni als Nächstes tun? Fragt ihn etwas – oder sagt etwas völlig Verrücktes. Ihr könnt es auch einfach einsprechen. Es kommt vielleicht morgen in die Geschichte!','Wie klopt daar? Wat moet Kerni nu doen? Stel hem een vraag – of zeg iets heel geks. Je kunt het ook gewoon inspreken. Misschien komt het morgen in het verhaal!')}</p>
+    <div class="turn"><h3>${X('Ihr seid dran!','Jullie beurt!')}</h3><p>${D.turn?L(D.turn):X('Wer klopft da? Was soll Kerni als Nächstes tun? Fragt ihn etwas – oder sagt etwas völlig Verrücktes. Ihr könnt es auch einfach einsprechen. Es kommt vielleicht morgen in die Geschichte!','Wie klopt daar? Wat moet Kerni nu doen? Stel hem een vraag – of zeg iets heel geks. Je kunt het ook gewoon inspreken. Misschien komt het morgen in het verhaal!')}</p>
     <textarea id="idea" rows="3" placeholder="${X('Eure Idee …','Jullie idee …')}"></textarea><a class="go" id="send" href="${wa}">${X('An Papa schicken','Naar papa sturen')}</a></div>`;
     const idea=document.getElementById('idea'),send=document.getElementById('send'); idea.oninput=()=>send.href=wa+encodeURIComponent(idea.value);
     const SR=window.SpeechRecognition||window.webkitSpeechRecognition;
