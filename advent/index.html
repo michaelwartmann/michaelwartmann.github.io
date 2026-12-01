@@ -118,7 +118,7 @@ window.addEventListener('unhandledrejection',function(e){kerniLog('rejection '+(
 window.kerniStep='0';</script>
 <script>
 window.kerniStep='1';
-try{
+try{ (function(){ 'use strict';
 const T0 = new Date();
 const TEST = location.hash === '#kerni-test';
 const PAPA_WA = '491748120775';
@@ -362,7 +362,7 @@ document.getElementById('bde').onclick=()=>setLang('de'); document.getElementByI
 window.kerniStep='3';setLang(load('kerni-ui','de'));window.kerniStep='4';
 window.kerniOK=1;
 pull().then(ch=>{if(ch)drawDoors()});
-}catch(e){kerniLog('catch step '+window.kerniStep+': '+e+' '+(e&&e.stack));window.onerror(String(e),'',0,0,e)}
+})(); }catch(e){kerniLog('catch step '+window.kerniStep+': '+e+' '+(e&&e.stack));window.onerror(String(e),'',0,0,e)}
 </script>
 <script>
 setTimeout(function(){ if(!window.kerniOK){ kerniLog('watchdog step '+window.kerniStep+' errs '+window.kerniErr.join('|')); var d=document.createElement('div'); d.style.cssText='position:fixed;left:10px;right:10px;bottom:20px;z-index:99;background:#fbf3df;color:#2a2018;padding:14px;border-radius:14px;font:16px Georgia,serif';
