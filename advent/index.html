@@ -111,9 +111,14 @@ button{font:inherit;cursor:pointer}
   <div id="tap"><h1 id="taph">Irgendwo in Arnhem leuchtet etwas im Schnee …</h1><button id="tapb">Finde es</button></div>
 </div>
 <div id="sheet"><div id="card"></div></div>
-<script>window.kerniErr=[];window.onerror=function(m,u,l,c){window.kerniErr.push(m+' @'+l+':'+c);var b=document.getElementById('kerr');if(!b){b=document.createElement('div');b.id='kerr';b.style.cssText='position:fixed;left:8px;right:8px;top:70px;z-index:99;background:#fff;color:#900;padding:10px;border-radius:10px;font:13px monospace';document.body.appendChild(b)}b.textContent='Fehler (bitte Screenshot an Papa): '+window.kerniErr.join(' | ')+' | '+navigator.userAgent;};</script>
+<script>window.kerniErr=[];
+function kerniLog(m){try{var x=new XMLHttpRequest();x.open('POST','https://bbscvofuqucsxvamkwnx.supabase.co/rest/v1/advent_log');x.setRequestHeader('apikey','sb_publishable_hswEF52GOWiS1DeO3XHXdA_WbJ9Rzne');x.setRequestHeader('Content-Type','application/json');x.send(JSON.stringify({ua:navigator.userAgent.slice(0,490),msg:String(m).slice(0,1990)}))}catch(e){}}
+window.onerror=function(m,u,l,c,e){kerniLog('onerror '+m+' @'+l+':'+c+' '+(e&&e.stack||''));window.kerniErr.push(m+' @'+l+':'+c);var b=document.getElementById('kerr');if(!b){b=document.createElement('div');b.id='kerr';b.style.cssText='position:fixed;left:8px;right:8px;top:120px;z-index:99;background:#fff;color:#900;padding:10px;border-radius:10px;font:13px monospace';document.body.appendChild(b)}b.textContent='Fehler (bitte Screenshot an Papa): '+window.kerniErr.join(' | ');};
+window.addEventListener('unhandledrejection',function(e){kerniLog('rejection '+(e.reason&&(e.reason.stack||e.reason)))});
+window.kerniStep='0';</script>
 <script>
-{
+window.kerniStep='1';
+try{
 const T0 = new Date();
 const TEST = location.hash === '#kerni-test';
 const PAPA_WA = '491748120775';
@@ -198,7 +203,7 @@ const DAYS = {
 };
 
 // ---- Doors on the seed spiral (Fermat spiral, golden angle — like a real sunflower) ----
-const stageEl=document.getElementById('stage'), doorsEl=document.getElementById('doors');
+window.kerniStep='2';const stageEl=document.getElementById('stage'), doorsEl=document.getElementById('doors');
 const CX=50.06, CY=48.6, RW=21.8, ASP=1080/1935; // centre in %, radius in % of width
 const GA=Math.PI*(3-Math.sqrt(5));
 function fitStage(){const W=window.innerWidth,H=window.innerHeight,R=1080/1935;let w=H*R,h=H;if(w>W){w=W;h=W/R}
@@ -354,13 +359,13 @@ function setLang(l){lang=l;document.documentElement.lang=l;document.getElementBy
   const th=document.getElementById('taph'); if(th){th.textContent=X('Irgendwo in Arnhem leuchtet etwas im Schnee …','Ergens in Arnhem gloeit iets in de sneeuw …');document.getElementById('tapb').textContent=X('Finde es','Vind het')}
   skip.textContent=X('Überspringen ›','Overslaan ›'); store('kerni-ui',l); drawDoors(); renderWho(); close();}
 document.getElementById('bde').onclick=()=>setLang('de'); document.getElementById('bnl').onclick=()=>setLang('nl'); document.getElementById('ben').onclick=()=>setLang('en');
-setLang(load('kerni-ui','de'));
+window.kerniStep='3';setLang(load('kerni-ui','de'));window.kerniStep='4';
 window.kerniOK=1;
 pull().then(ch=>{if(ch)drawDoors()});
-}
+}catch(e){kerniLog('catch step '+window.kerniStep+': '+e+' '+(e&&e.stack));window.onerror(String(e),'',0,0,e)}
 </script>
 <script>
-setTimeout(function(){ if(!window.kerniOK){ var d=document.createElement('div'); d.style.cssText='position:fixed;left:10px;right:10px;bottom:20px;z-index:99;background:#fbf3df;color:#2a2018;padding:14px;border-radius:14px;font:16px Georgia,serif';
+setTimeout(function(){ if(!window.kerniOK){ kerniLog('watchdog step '+window.kerniStep+' errs '+window.kerniErr.join('|')); var d=document.createElement('div'); d.style.cssText='position:fixed;left:10px;right:10px;bottom:20px;z-index:99;background:#fbf3df;color:#2a2018;padding:14px;border-radius:14px;font:16px Georgia,serif';
  d.innerHTML='Kerni kann auf diesem Handy nicht starten. Bitte iOS/Browser aktualisieren oder ein anderes Handy nehmen – und Papa Bescheid sagen. 🌻'; document.body.appendChild(d);} },4000);
 </script>
 </body>
