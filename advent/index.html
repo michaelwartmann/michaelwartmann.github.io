@@ -251,6 +251,53 @@ const DAYS = {
          nl:'Laat in de nacht viel de zaag plotseling stil. In het maanlicht, boven op de vrachtwagen van de houthakker, gloeiden twee paar ogen. Groen. En geel. En ze bewogen niet …',
          en:'Late in the night the saw suddenly fell silent. In the moonlight, on top of the tree cutter’s truck, two pairs of eyes were glowing. Green. And yellow. And they did not move …'}
  }
+ ,3:{
+  puzzles:{
+   maia:{piece:'4',type:'number',target:4,tol:0,
+     q:{de:'Auf dem Lastwagen sitzen in Wahrheit noch mehr Tiere – Füchse und Uhus, versteckt im Dunkeln. Kerni zählt 10 Köpfe und 28 Beine. Ein Fuchs hat 4 Beine, ein Uhu 2. Wie viele FÜCHSE sind es? Das ist dein Teil des Schlüssels.',
+        nl:'Op de vrachtwagen zitten eigenlijk nog meer dieren – vossen en oehoes, verstopt in het donker. Kerni telt 10 koppen en 28 poten. Een vos heeft 4 poten, een oehoe 2. Hoeveel VOSSEN zijn het? Dat is jouw deel van de sleutel.',
+        en:'There are actually more animals hiding on the truck in the dark – foxes and eagle owls. Kerni counts 10 heads and 28 legs. A fox has 4 legs, an owl 2. How many FOXES are there? That is your part of the key.'},
+     hint:{de:'Tipp: Stell dir vor, alle 10 wären Uhus. Wie viele Beine wären das? Und wie viele fehlen dann noch?',nl:'Tip: stel je voor dat alle 10 oehoes zijn. Hoeveel poten zijn dat? En hoeveel ontbreken er dan nog?',en:'Hint: imagine all 10 were owls. How many legs would that be? And how many are still missing?'},
+     pieceText:{de:'4 Füchse (16 Beine) und 6 Uhus (12 Beine) = 28. Deine Zahl: 4.',nl:'4 vossen (16 poten) en 6 oehoes (12 poten) = 28. Jouw getal: 4.',en:'4 foxes (16 legs) and 6 owls (12 legs) = 28. Your number: 4.'}},
+   mallika:{piece:'7',type:'text',answers:['7','seven','sieben','zeven'],
+     q:{de:'Der Uhu hat eine Geheimbotschaft in den Schnee gekratzt: VHYHQ. Er sagt: „Jeder Buchstabe ist um so viele Stellen im Alphabet nach vorne gerutscht, wie mein englischer Name Buchstaben hat.“ (Ein Uhu heißt auf Englisch „owl“.) Entschlüssle das Wort – es ist eine Zahl. Die Zahl ist dein Teil des Schlüssels.',
+        nl:'De oehoe heeft een geheime boodschap in de sneeuw gekrast: VHYHQ. Hij zegt: „Elke letter is zoveel plaatsen in het alfabet opgeschoven als mijn Engelse naam letters heeft.” (Een oehoe heet in het Engels „owl”.) Ontcijfer het woord – het is een getal. Dat getal is jouw deel van de sleutel.',
+        en:'The eagle owl scratched a secret message into the snow: VHYHQ. It says: “Every letter has moved forward in the alphabet by as many places as my English name has letters.” (OWL.) Decode the word – it is a number. That number is your part of the key.'},
+     hint:{de:'Tipp: Schiebe jeden Buchstaben 3 Stellen ZURÜCK: V → S, H → E …',nl:'Tip: schuif elke letter 3 plaatsen TERUG: V → S, H → E …',en:'Hint: move every letter 3 places BACK: V → S, H → E …'},
+     pieceText:{de:'VHYHQ → SEVEN = 7. So hat schon Julius Cäsar geheime Briefe geschrieben! Deine Zahl: 7.',nl:'VHYHQ → SEVEN = 7. Zo schreef Julius Caesar al geheime brieven! Jouw getal: 7.',en:'VHYHQ → SEVEN = 7. That is how Julius Caesar wrote secret letters! Your number: 7.'}},
+   mayur:{piece:'10',type:'number',target:10,tol:0,
+     q:{de:'Der Fuchs hat das Notizbuch des Holzfällers gefunden. Sein Plan: Am 1. Tag fällt er 1 Baum, am 2. Tag 2, am 3. Tag 4 – jeden Tag doppelt so viele wie am Tag davor. Der Wald hat 1000 Bäume. An welchem TAG ist der ganze Wald weg, wenn niemand ihn aufhält? (Tipp zum Verstehen: Nach n Tagen sind insgesamt 2ⁿ − 1 Bäume gefallen.) Die Tageszahl ist dein Teil des Schlüssels.',
+        nl:'De vos heeft het notitieboekje van de houthakker gevonden. Zijn plan: op dag 1 hakt hij 1 boom om, op dag 2 er 2, op dag 3 er 4 – elke dag twee keer zoveel als de dag ervoor. Het bos heeft 1000 bomen. Op welke DAG is het hele bos weg als niemand hem tegenhoudt? (Om het te begrijpen: na n dagen zijn er in totaal 2ⁿ − 1 bomen omgehakt.) Het dagnummer is jouw deel van de sleutel.',
+        en:'The fox found the tree cutter’s notebook. His plan: on day 1 he cuts 1 tree, on day 2 two, on day 3 four – every day twice as many as the day before. The forest has 1000 trees. On which DAY is the whole forest gone if nobody stops him? (To understand it: after n days, 2ⁿ − 1 trees have fallen in total.) The day number is your part of the key.'},
+     hint:{de:'Tipp: 2¹⁰ = 1024.',nl:'Tip: 2¹⁰ = 1024.',en:'Hint: 2¹⁰ = 1024.'},
+     pieceText:{de:'Nach 9 Tagen: 511 Bäume. Nach 10 Tagen: 1023 – der Wald wäre weg. Exponentielles Wachstum ist gefährlich schnell! Deine Zahl: 10.',nl:'Na 9 dagen: 511 bomen. Na 10 dagen: 1023 – het bos zou weg zijn. Exponentiële groei is gevaarlijk snel! Jouw getal: 10.',en:'After 9 days: 511 trees. After 10 days: 1023 – the forest would be gone. Exponential growth is dangerously fast! Your number: 10.'}}
+  },
+  combo:'4710',
+  comboIntro:{de:'Drei Zahlen verraten den Plan des Holzfällers: Maias Füchse, Mallikas Geheimschrift und Mayurs Tageszählung.',
+              nl:'Drie getallen verraden het plan van de houthakker: Maia’s vossen, Mallika’s geheimschrift en Mayurs dagentelling.',
+              en:'Three numbers reveal the tree cutter’s plan: Maia’s foxes, Mallika’s secret code and Mayur’s day count.'},
+  reward:{de:'Der Plan des Holzfällers ist entschlüsselt!',nl:'Het plan van de houthakker is ontcijferd!',en:'The tree cutter’s plan is cracked!'},
+  title:{de:'Augen in der Nacht',nl:'Ogen in de nacht',en:'Eyes in the night'},
+  img:'img/d3-truck.webp',
+  turn:{de:'Welche Tiere aus Arnhem sollen Kerni helfen? Und was soll mit dem Holzfäller passieren? Schreibt oder sprecht eure Ideen ein!',nl:'Welke dieren uit Arnhem moeten Kerni helpen? En wat moet er met de houthakker gebeuren? Schrijf of spreek jullie ideeën in!',en:'Which animals from Arnhem should help Kerni? And what should happen to the tree cutter? Write or speak your ideas!'},
+  story:{de:['Die grünen Augen gehörten einem Fuchs. Die gelben einem großen Uhu. Und der Uhu hielt etwas in seinen Krallen: die Kette der Motorsäge!',
+             '„Ich bin Reinaert“, sagte der Fuchs und grinste. „Und das ist Oehoe. Wir wohnen hier, seit es diesen Wald gibt. Heute Nacht haben wir die Säge zum Schweigen gebracht. Aber morgen kommt der Holzfäller mit einer neuen Kette zurück.“',
+             'Mr Potato ließ die Schultern hängen. „Was sollen wir denn tun?“ Der Uhu plusterte sich auf. „Allein schaffen wir es nicht. Wir brauchen ALLE Tiere von Arnhem – aus dem Park, vom Fluss, aus dem Zoo und aus der Heide. Steigt auf!“'],
+         nl:['De groene ogen waren van een vos. De gele van een grote oehoe. En de oehoe hield iets in zijn klauwen: de ketting van de kettingzaag!',
+             '„Ik ben Reinaert”, zei de vos met een grijns. „En dit is Oehoe. Wij wonen hier al zo lang als dit bos bestaat. Vannacht hebben we de zaag stilgelegd. Maar morgen komt de houthakker terug met een nieuwe ketting.”',
+             'Mr Potato liet zijn schouders hangen. „Wat moeten we dan doen?” De oehoe zette zijn veren op. „Alleen lukt het ons niet. We hebben ALLE dieren van Arnhem nodig – uit het park, van de rivier, uit de dierentuin en van de heide. Spring maar op!”'],
+         en:['The green eyes belonged to a fox. The yellow ones to a big eagle owl. And the owl was holding something in its talons: the chain of the chainsaw!',
+             '“I’m Reinaert,” said the fox with a grin. “And this is Oehoe. We have lived here for as long as this forest has existed. Tonight we silenced the saw. But tomorrow the tree cutter will come back with a new chain.”',
+             'Mr Potato’s shoulders drooped. “So what do we do?” The owl fluffed up its feathers. “We can’t do it alone. We need ALL the animals of Arnhem – from the park, the river, the zoo and the heath. Climb on!”']},
+  song:null,
+  mission:{h:{de:'Kernis Mission: Tierversammlung',nl:'Kerni’s missie: dierenvergadering',en:'Kerni’s mission: animal meeting'},
+    t:{de:'Jeder von euch wählt EIN Tier, das wirklich in oder um Arnhem lebt (im Park Sonsbeek, am Rhein, im Zoo oder auf der Veluwe), und schickt Papa seinen Namen plus eine Superkraft, mit der es Mr Potato helfen kann. Eure Tiere kommen morgen zur großen Versammlung!',
+       nl:'Ieder van jullie kiest ÉÉN dier dat echt in of rond Arnhem leeft (in park Sonsbeek, bij de Rijn, in de dierentuin of op de Veluwe) en stuurt papa de naam plus een superkracht waarmee het Mr Potato kan helpen. Jullie dieren komen morgen naar de grote vergadering!',
+       en:'Each of you picks ONE animal that really lives in or around Arnhem (in Sonsbeek park, by the Rhine, in the zoo or on the Veluwe) and sends Papa its name plus a superpower it could use to help Mr Potato. Your animals come to the big meeting tomorrow!'}},
+  cliff:{de:'Reinaert rannte los, über den Schnee, hinunter zum Fluss. Vor ihnen leuchtete die große Brücke von Arnhem. Und auf der Brücke … stand ein Lastwagen. Mit einer brandneuen Kette.',
+         nl:'Reinaert rende weg, over de sneeuw, naar de rivier. Voor hen gloeide de grote brug van Arnhem. En op de brug … stond een vrachtwagen. Met een gloednieuwe ketting.',
+         en:'Reinaert ran off across the snow, down to the river. Ahead of them the big bridge of Arnhem was glowing. And on the bridge … stood a truck. With a brand-new chain.'}
+ }
 };
 
 // ---- Doors on the seed spiral (Fermat spiral, golden angle — like a real sunflower) ----
@@ -382,8 +429,8 @@ function reveal(D,d,quiet){
   rv.innerHTML=`<div class="piece"><div class="coin">★</div><div><b>${X('Geschafft!','Gelukt!')}</b><br>${L(D.reward)}</div></div>
     <h2 style="margin-top:16px">${L(D.title)}</h2>${D.vid?`<video class="wake" src="${D.vid}" poster="${D.img}" muted playsinline loop autoplay preload="auto"></video>`:`<img src="${D.img}" alt="Kerni">`}
     <div class="story">${L(D.story).map(p=>`<p>${p}</p>`).join('')}</div>
-    <div class="song"><h3>♪ ${X('Das Lied hinter dem Tor','Het liedje achter het hek')}</h3><audio controls preload="none" src="${D.song.src}"></audio>
-      <div>${L(D.song.q)}</div><div class="opts">${D.song.opts.map((o,i)=>`<button data-i="${i}">${L(o)}</button>`).join('')}</div><div class="msg" id="lm" style="color:#ffe28a"></div></div>
+    ${D.song?`<div class="song"><h3>♪ ${X('Das Lied hinter dem Tor','Het liedje achter het hek')}</h3><audio controls preload="none" src="${D.song.src}"></audio>
+      <div>${L(D.song.q)}</div><div class="opts">${D.song.opts.map((o,i)=>`<button data-i="${i}">${L(o)}</button>`).join('')}</div><div class="msg" id="lm" style="color:#ffe28a"></div></div>`:''}
     <div id="after"></div>`;
   const after=()=>{document.getElementById('after').innerHTML=`<div class="mission"><h3>${L(D.mission.h)}</h3>${L(D.mission.t)}<span class="say">${L(D.mission.say)}</span></div>
     <div class="cliff">${L(D.cliff)}<small>${lang==='de'?`Fortsetzung: Tür ${d+1}, morgen`:lang==='nl'?`Wordt vervolgd: deurtje ${d+1}, morgen`:`To be continued: door ${d+1}, tomorrow`}</small></div>
@@ -405,6 +452,7 @@ function reveal(D,d,quiet){
   rv.querySelectorAll('.opts button').forEach(b=>b.onclick=()=>{const o=D.song.opts[b.dataset.i];
     if(o.ok){b.classList.add('right');rv.querySelectorAll('.opts button:not(.right)').forEach(x=>x.classList.add('wrong'));langOk[d]=1;store('kerni-lang',langOk);document.getElementById('lm').textContent='';after();burst(.5);setTimeout(()=>document.getElementById('after').scrollIntoView({behavior:'smooth'}),300)}
     else{b.classList.add('wrong');document.getElementById('lm').textContent=L(D.song.hint)}});
+  if(!D.song){after()}
   if(langOk[d]){rv.querySelector('.opts button:nth-child(2)')?.classList.add('right');after()}
   rv.classList.add('show'); if(!quiet) setTimeout(()=>rv.scrollIntoView({behavior:'smooth'}),400);
 }
