@@ -1,0 +1,121 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<title>Gibbs’s geometry of learning</title>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css">
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js"></script>
+<style>
+ :root{--maroon:#421526;--pink:#f096aa;--yellow:#ffd646;--ink:#1f1a17;--muted:#6b625c;--paper:#fbf8f3}
+ body{margin:0;background:var(--paper);color:var(--ink);font:18px/1.6 Georgia,"Times New Roman",serif}
+ .gate{min-height:100vh;display:flex;align-items:center;justify-content:center;background:var(--maroon)}
+ .frame{border:2px solid var(--pink);outline:1px solid var(--pink);outline-offset:-10px;padding:48px 40px;max-width:640px;width:88%;text-align:center;color:#fcf0e4;font-family:Futura,"Century Gothic",sans-serif}
+ .frame h1{color:var(--yellow);letter-spacing:.2em;font-size:clamp(22px,4vw,36px);margin:0 0 8px}
+ .frame p{color:var(--pink);letter-spacing:.25em;font-size:12px;margin:0 0 26px}
+ input[type=password]{font:inherit;padding:10px 14px;border:1px solid var(--pink);background:transparent;color:#fcf0e4;width:220px}
+ .gate button{font:inherit;padding:10px 18px;margin-left:8px;border:0;background:var(--yellow);color:var(--maroon);letter-spacing:.2em;cursor:pointer}
+ #gmsg{min-height:22px;margin-top:14px;font-size:13px;letter-spacing:.12em;color:var(--pink)}
+ main{max-width:760px;margin:0 auto;padding:32px 20px 120px;display:none}
+ h1{font-size:34px;line-height:1.2;margin:0 0 6px}
+ .by{color:var(--muted);font-size:15px;margin:0 0 18px}
+ .how{background:#fff3c4;border-left:4px solid var(--yellow);padding:12px 16px;font-size:16px}
+ section{margin:40px 0 0;padding-top:8px;border-top:1px solid #e5ddd3}
+ h2{font-size:24px;margin:16px 0 8px}
+ table{border-collapse:collapse;width:100%;font-size:15px;margin:14px 0}
+ th,td{border-bottom:1px solid #e5ddd3;padding:6px 8px;text-align:left;vertical-align:top}
+ th{font-family:Futura,"Century Gothic",sans-serif;font-size:13px;letter-spacing:.05em;color:var(--muted)}
+ figure{margin:18px 0}figure img{width:100%;border:1px solid #e5ddd3}figcaption{font-size:14px;color:var(--muted)}
+ .katex-display{overflow-x:auto;overflow-y:hidden;padding:4px 0}
+ .fb{margin:20px 0 0;padding:14px;background:#fff;border:1px solid #e5ddd3;border-radius:10px;font-family:-apple-system,"Segoe UI",Roboto,sans-serif;font-size:16px}
+ .fb .row{display:flex;gap:10px;flex-wrap:wrap;align-items:center}
+ .fb button{font:inherit;font-weight:600;padding:12px 20px;border-radius:999px;border:0;cursor:pointer}
+ .speak{background:var(--maroon);color:#fff}
+ .speak.rec{background:#c0392b;animation:pulse 1.2s infinite}
+ @keyframes pulse{50%{opacity:.75}}
+ .typebtn{background:#efe8df;color:var(--ink)}
+ .fb textarea{width:100%;box-sizing:border-box;min-height:80px;margin-top:10px;font:inherit;padding:8px;display:none}
+ .fb .send{background:var(--yellow);color:var(--maroon);display:none;margin-top:8px}
+ .live{color:var(--muted);font-style:italic;margin-top:8px;min-height:1em}
+ .status{font-size:14px;color:var(--muted)}
+ .status.ok{color:#1e7e34;font-weight:600}.status.err{color:#c0392b;font-weight:600}
+</style></head><body>
+<div class="gate" id="gate"><div class="frame">
+ <h1>GIBBS’S GEOMETRY OF LEARNING</h1>
+ <p>A WORKING NOTE FOR ERIK</p>
+ <form id="f"><input id="pw" type="password" placeholder="password" autocomplete="off"><button>OPEN</button></form>
+ <div id="gmsg"></div>
+</div></div>
+<main id="main"></main>
+<script>
+const SALT="uq0dmFFObS7AeuNAgprntw==", IV="IlTtd/EQYMPYrjzI", ITER=600000, BIN="note.bin?v=IlTtd_EQ";
+const d64=s=>Uint8Array.from(atob(s),c=>c.charCodeAt(0));
+let CFG=null;
+document.getElementById('f').onsubmit=async e=>{
+ e.preventDefault(); const m=document.getElementById('gmsg');
+ try{
+  m.textContent='OPENING …';
+  const enc=await (await fetch(BIN)).arrayBuffer();
+  const base=await crypto.subtle.importKey('raw',new TextEncoder().encode(document.getElementById('pw').value),'PBKDF2',false,['deriveKey']);
+  const key=await crypto.subtle.deriveKey({name:'PBKDF2',salt:d64(SALT),iterations:ITER,hash:'SHA-256'},base,{name:'AES-GCM',length:256},false,['decrypt']);
+  CFG=JSON.parse(new TextDecoder().decode(await crypto.subtle.decrypt({name:'AES-GCM',iv:d64(IV)},key,enc)));
+  try{sessionStorage.setItem('gl_pw',document.getElementById('pw').value)}catch(_){}
+  show();
+ }catch(err){m.textContent='WRONG PASSWORD — TRY AGAIN';}
+};
+try{const p=sessionStorage.getItem('gl_pw'); if(p){document.getElementById('pw').value=p; document.getElementById('f').requestSubmit();}}catch(_){}
+
+function show(){
+ document.getElementById('gate').style.display='none';
+ const main=document.getElementById('main'); main.innerHTML=CFG.html; main.style.display='block';
+ const go=()=>window.renderMathInElement?renderMathInElement(main,{delimiters:[{left:'$$',right:'$$',display:true}],throwOnError:false}):setTimeout(go,200); go();
+ main.querySelectorAll('section').forEach(addFeedback);
+}
+
+const SR=window.SpeechRecognition||window.webkitSpeechRecognition;
+function addFeedback(sec){
+ const id=sec.dataset.id, box=document.createElement('div'); box.className='fb';
+ box.innerHTML='<div class="row"><button class="speak">🎙 Speak</button><button class="typebtn">✎ Type</button><span class="status"></span></div><div class="live"></div><textarea placeholder="Type your comment…"></textarea><button class="send">Save comment</button>';
+ sec.appendChild(box);
+ const [speak,typeb]=box.querySelectorAll('.row button'), st=box.querySelector('.status'), live=box.querySelector('.live'), ta=box.querySelector('textarea'), send=box.querySelector('.send');
+ let rec=null, chunks=[], t0=0, timer=null, recog=null, finalText='';
+ typeb.onclick=()=>{ta.style.display='block';send.style.display='inline-block';ta.focus();};
+ send.onclick=async()=>{ if(!ta.value.trim())return; st.className='status';st.textContent='Saving…';
+   try{await insertRow({section:id,typed:ta.value.trim()}); ta.value=''; st.className='status ok'; st.textContent='Saved ✓ — thank you';}catch(e){st.className='status err';st.textContent='Could not save: '+e.message;} };
+ speak.onclick=async()=>{
+  if(rec){ rec.stop(); return; }
+  try{
+   const stream=await navigator.mediaDevices.getUserMedia({audio:true});
+   const mt=['audio/webm;codecs=opus','audio/mp4','audio/webm','audio/ogg'].find(t=>window.MediaRecorder&&MediaRecorder.isTypeSupported(t))||'';
+   rec=new MediaRecorder(stream,mt?{mimeType:mt}:{}); chunks=[]; finalText=''; live.textContent='';
+   rec.ondataavailable=ev=>{if(ev.data.size)chunks.push(ev.data)};
+   rec.onstop=async()=>{
+    stream.getTracks().forEach(t=>t.stop()); clearInterval(timer); if(recog)try{recog.stop()}catch(_){}
+    speak.classList.remove('rec'); speak.textContent='🎙 Speak again';
+    const dur=(Date.now()-t0)/1000, blob=new Blob(chunks,{type:rec.mimeType||mt||'audio/webm'}); rec=null;
+    st.className='status'; st.textContent='Saving…';
+    try{
+     const ext=blob.type.includes('mp4')?'m4a':blob.type.includes('ogg')?'ogg':'webm';
+     const path=id+'/'+new Date().toISOString().replace(/[:.]/g,'-')+'-'+Math.random().toString(36).slice(2,7)+'.'+ext;
+     const up=await fetch(CFG.sbUrl+'/storage/v1/object/erik-feedback/'+path,{method:'POST',headers:{apikey:CFG.sbKey,Authorization:'Bearer '+CFG.sbKey,'Content-Type':blob.type.split(';')[0],'x-upsert':'false'},body:blob});
+     if(!up.ok) throw new Error('audio upload '+up.status);
+     await insertRow({section:id,audio_path:path,duration_s:Math.round(dur*10)/10,transcript:(finalText+' '+(live.dataset.interim||'')).trim()||null});
+     st.className='status ok'; st.textContent='Saved ✓ ('+Math.round(dur)+' s) — thank you';
+    }catch(e){st.className='status err';st.textContent='Could not save: '+e.message;}
+   };
+   rec.start(1000); t0=Date.now(); speak.classList.add('rec'); speak.textContent='■ Stop & save';
+   timer=setInterval(()=>{st.className='status';st.textContent='Recording… '+Math.round((Date.now()-t0)/1000)+' s'},500);
+   if(SR){ recog=new SR(); recog.lang='en-US'; recog.continuous=true; recog.interimResults=true;
+     recog.onresult=ev=>{let interim='';for(let i=ev.resultIndex;i<ev.results.length;i++){const r=ev.results[i];if(r.isFinal)finalText+=r[0].transcript+' ';else interim+=r[0].transcript;} live.dataset.interim=interim; live.textContent=(finalText+interim).trim();};
+     recog.onend=()=>{ if(rec) try{recog.start()}catch(_){}};
+     try{recog.start()}catch(_){}
+   }
+  }catch(e){ st.className='status err'; st.textContent='Microphone not available: '+e.message+' — please use Type'; }
+ };
+}
+async function insertRow(row){
+ row.user_agent=navigator.userAgent.slice(0,200);
+ const r=await fetch(CFG.sbUrl+'/rest/v1/erik_feedback',{method:'POST',headers:{apikey:CFG.sbKey,Authorization:'Bearer '+CFG.sbKey,'Content-Type':'application/json',Prefer:'return=minimal'},body:JSON.stringify(row)});
+ if(!r.ok) throw new Error('save '+r.status);
+}
+</script></body></html>
