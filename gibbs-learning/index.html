@@ -8,6 +8,9 @@
 <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js"></script>
 <style>
  :root{--maroon:#421526;--pink:#f096aa;--yellow:#ffd646;--ink:#1f1a17;--muted:#6b625c;--paper:#fbf8f3}
+ .conj{border-left:3px solid var(--pink);padding:.3em .8em;background:#fff4f6}
+ h3{font-size:1.05em;margin-top:1.4em}
+ .refs{font-size:.85em}
  body{margin:0;background:var(--paper);color:var(--ink);font:18px/1.6 Georgia,"Times New Roman",serif}
  .gate{min-height:100vh;display:flex;align-items:center;justify-content:center;background:var(--maroon)}
  .frame{border:2px solid var(--pink);outline:1px solid var(--pink);outline-offset:-10px;padding:48px 40px;max-width:640px;width:88%;text-align:center;color:#fcf0e4;font-family:Futura,"Century Gothic",sans-serif}
@@ -48,7 +51,7 @@
 </div></div>
 <main id="main"></main>
 <script>
-const SALT="7vvZDrmTgztYf6XjgvBm6g==", IV="PmFS1wIjeUhtezMR", ITER=600000, BIN="note.bin?v=PmFS1wIj";
+const SALT="SHUqjTLjH/peJM9ZPL8QOw==", IV="BEYjDqkX5wdxFqsv", ITER=600000, BIN="note.bin?v=BEYjDqkX";
 const d64=s=>Uint8Array.from(atob(s),c=>c.charCodeAt(0));
 let CFG=null;
 document.getElementById('f').onsubmit=async e=>{
