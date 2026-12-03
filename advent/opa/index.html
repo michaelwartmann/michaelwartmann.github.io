@@ -1,0 +1,541 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<base href="/advent/">
+<meta charset="utf-8">
+<meta name="robots" content="noindex">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#0b1230">
+<title>Kernis Adventskalender</title>
+<link rel="preload" as="image" href="img/hero.webp">
+<style>
+:root{--night:#0b1230;--gold:#f6c445;--gold2:#ffe28a;--cream:#fbf3df;--ink:#2a2018;--brown:#8a5a12;--red:#c8202f;--green:#2f6b44}
+*{box-sizing:border-box;min-width:0;margin:0;padding:0}
+html,body{height:100%;background:var(--night);color:var(--cream);font:16px/1.5 Georgia,"Palatino Linotype",serif;overflow:hidden;-webkit-tap-highlight-color:transparent}
+button{font:inherit;cursor:pointer}
+/* stage: keeps the painting's aspect ratio so doors stay on the seeds */
+#stage{position:fixed;left:50%;top:50%;transform:translate(-50%,-50%);width:100vw;height:100vh;overflow:hidden}
+#hero,#intro{position:absolute;top:0;left:0;width:100%;height:100%;object-fit:cover}
+#intro{z-index:3;transition:opacity .9s}
+#intro.gone{opacity:0;pointer-events:none}
+#glow{position:absolute;left:50%;top:48.6%;width:46%;height:calc(var(--sw,390px)*.46);transform:translate(-50%,-50%);border-radius:50%;background:radial-gradient(circle,#ffe7a055 0%,#ffcf5a22 45%,transparent 70%);animation:breathe 4s ease-in-out infinite;pointer-events:none}
+@keyframes breathe{50%{opacity:.45;transform:translate(-50%,-50%) scale(1.06)}}
+#doors{position:absolute;top:0;left:0;right:0;bottom:0;z-index:2;opacity:0;transition:opacity 1.2s .2s}
+#doors.on{opacity:1}
+.door{position:absolute;width:calc(var(--sw,390px)*.076);height:calc(var(--sw,390px)*.076);transform:translate(-50%,-50%);border-radius:50%;border:2px solid #e8b75a99;background:radial-gradient(circle at 40% 35%,#5b4330,#2a1a0f);color:#f3dfb2;font:700 clamp(11px,2.6vw,17px)/1 Georgia,serif;display:flex;align-items:center;justify-content:center;box-shadow:0 2px 6px #0008}
+.door.locked{opacity:.78}.door.gone{opacity:.35;pointer-events:none}
+.door.today{background:radial-gradient(circle at 40% 35%,#fff1b0,#f6c445 60%,#b07a12);color:#3a2408;border-color:#fff3c0;box-shadow:0 0 18px #ffd86acc,0 0 4px #fff;animation:pulse 1.8s ease-in-out infinite}
+.door.open{background:radial-gradient(circle at 40% 35%,#f3d27a,#b8862a);color:#3a2408}
+.door.solved::after{content:"";position:absolute;top:-5px;left:-5px;right:-5px;bottom:-5px;border-radius:50%;border:2px solid #ffe28a}
+@keyframes pulse{50%{box-shadow:0 0 28px #ffd86a,0 0 6px #fff;transform:translate(-50%,-50%) scale(1.08)}}
+.shake{animation:shake .35s}
+@keyframes shake{25%{margin-left:-4px}75%{margin-left:4px}}
+/* top bar */
+#bar{position:absolute;top:0;left:0;right:0;z-index:7;display:flex;justify-content:space-between;align-items:center;padding:max(10px,env(safe-area-inset-top)) 12px 8px;background:linear-gradient(#0b1230cc,transparent)}
+#title{font-size:clamp(17px,4.6vw,24px);color:var(--gold2);text-shadow:0 1px 8px #000}
+.pill{background:#0b1230aa;border:1px solid #f6c44577;color:var(--cream);border-radius:20px;padding:6px 11px;font-size:14px;min-height:34px}
+.pill.on{background:var(--gold);color:var(--ink)}
+#who{position:absolute;bottom:max(14px,env(safe-area-inset-bottom));left:0;right:0;z-index:4;text-align:center;font-size:14px;color:#f3e3bf;text-shadow:0 1px 6px #000}
+#skip{position:absolute;right:12px;bottom:max(16px,env(safe-area-inset-bottom));z-index:5}
+#tap{position:absolute;top:0;left:0;right:0;bottom:0;z-index:6;display:flex;flex-direction:column;align-items:center;justify-content:flex-end;padding-bottom:18vh;background:linear-gradient(transparent 50%,#0b1230ee);text-align:center;gap:14px}
+#tap h1{font-size:clamp(26px,7vw,40px);color:var(--gold2);line-height:1.1;text-shadow:0 2px 12px #000}
+#tap button{background:var(--gold);color:var(--ink);border:0;border-radius:30px;padding:14px 26px;font-weight:700;font-size:18px;box-shadow:0 0 30px #ffd86a88}
+/* sheet */
+#sheet{position:fixed;top:0;left:0;right:0;bottom:0;z-index:10;display:none;background:#05081acc;backdrop-filter:blur(3px)}
+#sheet.show{display:block}
+#card{position:absolute;left:50%;bottom:0;transform:translateX(-50%);width:min(100%,560px);max-height:94vh;max-height:94dvh;overflow:auto;background:var(--cream);color:var(--ink);border-radius:22px 22px 0 0;padding:18px 18px max(28px,env(safe-area-inset-bottom));box-shadow:0 -10px 40px #000a;animation:up .35s ease-out}
+@keyframes up{from{transform:translate(-50%,40px);opacity:0}}
+#card h2{font-size:24px;color:var(--brown);margin-bottom:4px}
+.x{position:sticky;top:0;float:right;background:#fff;border:1px solid #e2c98a;border-radius:50%;width:38px;height:38px;font-size:22px;color:var(--brown)}
+.step{display:flex;align-items:center;gap:8px;margin:18px 0 8px;font-size:17px;color:var(--brown);font-weight:700}
+.step i{font-style:normal;width:28px;height:28px;border-radius:50%;background:var(--brown);color:#fff;display:inline-flex;align-items:center;justify-content:center;font-size:15px}
+.box{background:#fff8e6;border-left:4px solid var(--gold);border-radius:10px;padding:11px 13px;line-height:1.55}
+.learn{background:#e8f1ff;border-left-color:#2a4fa0}
+.row{display:flex;gap:8px;margin-top:10px;align-items:center}
+.row input{flex:1;font:inherit;font-size:16px;padding:10px 12px;border-radius:12px;border:1px solid #c9a24a;background:#fff}
+.go{background:var(--brown);color:#fff;border:0;border-radius:12px;padding:10px 16px;font-weight:700;min-height:44px}
+.go.big{width:100%;margin-top:10px;font-size:17px}
+.ghost{background:none;border:0;color:var(--brown);text-decoration:underline dotted;font-size:15px;margin-top:8px}
+.msg{min-height:1.4em;margin-top:6px;font-style:italic;color:#7a4a10}
+.kids{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin-top:10px}
+.kids button{border:2px solid #e2c98a;background:#fff;border-radius:14px;padding:10px 4px;font-weight:700;color:var(--ink);min-height:64px}
+.kids small{display:block;font-weight:400;color:#8a6a3a;font-size:12px}
+.kids button.on{background:var(--gold);border-color:var(--brown)}
+.reveal .piece{padding-right:48px}.piece{display:flex;gap:12px;align-items:center;background:#fff3c4;border:1px solid var(--gold);border-radius:14px;padding:10px 12px;margin-top:12px}
+.coin{flex:none;width:56px;height:56px;border-radius:50%;background:radial-gradient(circle at 40% 35%,#fff3b0,var(--gold) 60%,#a66d0b);display:flex;align-items:center;justify-content:center;font:700 26px Georgia;color:#5a3d22}
+.slots{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
+.slots label{display:flex;flex-direction:column;align-items:center;gap:4px;font-size:14px}
+.slots .st{font-size:12px;color:#8a6a3a;min-height:1.2em}.slots input.done{background:#2f6b44;color:#ffe28a;border-color:#2f6b44}.slots input{width:100%;text-align:center;font:700 26px Georgia;border:2px solid #c9a24a;border-radius:12px;padding:8px 0;background:var(--night);color:var(--gold)}
+.sgrid{display:grid;max-width:330px;margin:10px auto 0;border:3px solid var(--brown);border-radius:8px;overflow:hidden}
+.scell{aspect-ratio:1;display:flex;align-items:center;justify-content:center;font:700 22px Georgia;border:1px solid #d9c49a;background:#fff;text-align:center;width:100%;color:#2a4fa0;border-radius:0}
+.scell.given{background:#f4ead5;color:var(--ink)}.scell.br{border-right:3px solid var(--brown)}.scell.bb{border-bottom:3px solid var(--brown)}
+.s9{max-width:360px}.s9 .scell{font-size:17px}.scell.gold{box-shadow:inset 0 0 0 3px var(--gold);background:#fff6d6}.scell.bad{background:#ffd9d9}
+.board{display:grid;grid-template-columns:repeat(8,1fr);max-width:340px;margin:10px auto 0;border:4px solid #5a3d22;border-radius:6px;overflow:hidden}
+.sq{aspect-ratio:1;display:flex;align-items:center;justify-content:center;font-size:clamp(22px,7vw,32px);position:relative;user-select:none}
+.sq.lt{background:#f1e4c6}.sq.dk{background:#b58863}.sq .w{color:#fff;text-shadow:0 0 2px #000,0 0 1px #000}.sq .b{color:#1b1b1b}
+.sq.sel{outline:3px solid var(--gold);outline-offset:-3px}.sq.mate{background:var(--gold)}
+.sq em{position:absolute;font-size:9px;font-style:normal;opacity:.6;left:2px;top:1px}
+.reveal{display:none}.reveal.show{display:block;animation:fade .8s}
+@keyframes fade{from{opacity:0;transform:translateY(8px)}}
+.reveal img,.reveal video.wake{width:100%;border-radius:14px;margin:10px 0;display:block;aspect-ratio:1;object-fit:cover;background:#0b1230}
+.story p{margin:.6em 0;font-size:17px;line-height:1.6}
+.song{background:var(--night);color:var(--cream);border-radius:16px;padding:14px;margin-top:14px}
+.song h3{color:var(--gold2);font-size:18px;margin-bottom:6px}
+.song audio{width:100%;margin:6px 0}
+.opts{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:8px}
+.opts button{border:1px solid #f6c44577;background:#ffffff12;color:var(--cream);border-radius:12px;padding:10px;min-height:44px}
+.opts button.right{background:var(--gold);color:var(--ink)}.opts button.wrong{opacity:.4}
+.mission{background:var(--green);color:#f4ead5;border-radius:16px;padding:14px;margin-top:14px}
+.mission h3{color:var(--gold2);font-size:18px;margin-bottom:4px}
+.mission .say{display:block;margin-top:8px;font-size:20px;color:#fff;font-style:italic}
+.cliff{background:var(--night);color:var(--cream);border-radius:16px;padding:14px;margin-top:14px;font-style:italic;font-size:17px}
+.cliff small{display:block;font-style:normal;color:var(--gold);margin-top:6px;font-size:14px}
+.turn{border:2px dashed #c9a24a;border-radius:16px;padding:14px;margin-top:14px}
+.turn h3{color:var(--brown);font-size:18px}
+.turn textarea{width:100%;font:inherit;font-size:16px;border-radius:12px;border:1px solid #c9a24a;padding:10px;margin-top:8px}
+.turn .mic{width:100%;margin-top:8px;background:#fff;color:var(--brown);border:2px solid var(--brown)}.turn .mic.on{background:var(--red);color:#fff;border-color:var(--red);animation:pulse2 1.2s infinite}@keyframes pulse2{50%{opacity:.7}}.turn a{display:block;text-align:center;text-decoration:none;margin-top:8px}
+.conf{position:fixed;top:55%;width:9px;height:14px;border-radius:2px;z-index:30;pointer-events:none;animation:conf 1.6s ease-out forwards}
+@keyframes conf{to{transform:translate(var(--dx),var(--dy)) rotate(var(--r));opacity:0}}
+@media (prefers-reduced-motion:reduce){.door.today,#glow{animation:none}#intro{display:none}}
+@supports not (aspect-ratio:1){.sgrid .scell{height:52px}.s9 .scell{height:38px}.sq{height:40px}.reveal img,.reveal video.wake{height:auto}}
+</style>
+</head>
+<body>
+<div id="stage">
+  <img id="hero" src="img/hero.webp" alt="Eine leuchtende Sonnenblume im Schnee, umgeben von einem Adventskranz">
+  <div id="glow"></div>
+  <video id="intro" src="vid/intro.mp4" playsinline muted preload="auto" poster="img/intro-poster.webp"></video>
+  <div id="doors"></div>
+  <div id="bar"><div id="title">Kernis Adventskalender</div><div><button class="pill on" id="bde">DE</button> <button class="pill" id="bnl">NL</button> <button class="pill" id="ben">EN</button></div></div>
+  <div id="who"></div>
+  <button class="pill" id="skip" hidden>Überspringen ›</button>
+  <div id="tap"><h1 id="taph">Irgendwo in Arnhem leuchtet etwas im Schnee …</h1><button id="tapb">Finde es</button></div>
+</div>
+<div id="sheet"><div id="card"></div></div>
+<script>window.kerniErr=[];
+function kerniLog(m){try{var x=new XMLHttpRequest();x.open('POST','https://bbscvofuqucsxvamkwnx.supabase.co/rest/v1/advent_log');x.setRequestHeader('apikey','sb_publishable_hswEF52GOWiS1DeO3XHXdA_WbJ9Rzne');x.setRequestHeader('Content-Type','application/json');x.send(JSON.stringify({ua:navigator.userAgent.slice(0,490),msg:String(m).slice(0,1990)}))}catch(e){}}
+window.onerror=function(m,u,l,c,e){kerniLog('onerror '+m+' @'+l+':'+c+' '+(e&&e.stack||''));window.kerniErr.push(m+' @'+l+':'+c);var b=document.getElementById('kerr');if(!b){b=document.createElement('div');b.id='kerr';b.style.cssText='position:fixed;left:8px;right:8px;top:120px;z-index:99;background:#fff;color:#900;padding:10px;border-radius:10px;font:13px monospace';document.body.appendChild(b)}b.textContent='Fehler (bitte Screenshot an Papa): '+window.kerniErr.join(' | ');};
+window.addEventListener('unhandledrejection',function(e){kerniLog('rejection '+(e.reason&&(e.reason.stack||e.reason)))});
+window.kerniStep='0';</script>
+<script>
+window.kerniStep='1';
+try{ (function(){ 'use strict';
+const T0 = new Date();
+const OPA = /\/opa\/?$/.test(location.pathname)||location.hash.indexOf('opa')>=0;
+const TEST = location.hash.indexOf('#kerni-test')===0, TESTDAY = parseInt(location.hash.slice(12))||0;
+const PAPA_WA = '491748120775';
+const KIDS = {
+  maia:   {name:'Maia',   de:'10 Jahre', nl:'10 jaar',en:'10 years'},
+  mallika:{name:'Mallika',de:'fast 14',  nl:'bijna 14',en:'almost 14'},
+  mayur:  {name:'Mayur',  de:'fast 16',  nl:'bijna 16',en:'almost 16'}
+};
+const ORDER=['maia','mallika','mayur'];
+let lang = 'de';
+const L = o => (o && (o[lang] ?? o.de)) ?? '';
+const EN={'Tür ':'Door ','Tippe auf die leuchtende Tür':'Tap the glowing door','Kerni baut hier noch …':'Kerni is still building here …','Wer bist du?':'Who are you?','Jeder von euch bekommt sein eigenes Rätsel. Wähle einmal, wer du bist:':'Each of you gets your own puzzle. Choose once who you are:','Tür':'Door','Dein Rätsel':'Your puzzle','Tipp?':'Hint?','Das gemeinsame Schloss':'The shared lock','Tor öffnen':'Open the gate','Hmm, noch nicht. Versuch es nochmal!':'Hmm, not yet. Try again!','Dein Teil des Schlüssels':'Your part of the key','Sag ihn den anderen – sie haben die anderen Teile.':'Tell the others – they have the other parts.','Es fehlen noch Zahlen – fragt die anderen!':'Numbers are still missing – ask the others!','Das Tor bleibt zu. Stimmt alles?':'The gate stays shut. Is everything right?','Deine Antwort …':'Your answer …','Schloss prüfen':'Check the lock','Es fehlen noch Zahlen.':'Some numbers are still missing.','Stellung zurücksetzen':'Reset position','Kerni, Tür ':'Kerni, door ','Geschafft!':'You did it!','Das Lied hinter dem Tor':'The song behind the gate','Ihr seid dran!':'Your turn!','Wer klopft da? Was soll Kerni als Nächstes tun? Fragt ihn etwas – oder sagt etwas völlig Verrücktes. Ihr könnt es auch einfach einsprechen. Es kommt vielleicht morgen in die Geschichte!':'Who is knocking? What should Kerni do next? Ask him something – or say something completely crazy. You can also just speak it. It might end up in tomorrow\'s story!','Eure Idee …':'Your idea …','An Papa schicken':'Send to Papa','gelöst':'solved','Deine Zahl …':'Your number …','Sprechen':'Speak','Fertig':'Done','Eine Nachricht von Papa':'A message from Papa','rätselt noch …':'still puzzling …','Du bist':'You are','wechseln':'switch','Kernis Adventskalender':'Kerni\'s Advent Calendar','Irgendwo in Arnhem leuchtet etwas im Schnee …':'Somewhere in Arnhem, something glows in the snow …','Finde es':'Find it','Überspringen ›':'Skip ›'};
+const X=(de,nl)=>lang==='de'?de:lang==='nl'?nl:(EN[de]??de);
+
+const store=(k,v)=>{try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}};
+const load=(k,d)=>{try{return JSON.parse(localStorage.getItem(k))??d}catch(e){return d}};
+let kid = load('kerni-kid','');
+const NS=(OPA?'-opa':'')+(TEST?'-t':''); const solved = load('kerni-solved'+NS,{}), pieces = load('kerni-pieces'+NS,{}), langOk = load('kerni-lang',{});
+// Shared progress (so all three see each other's numbers): Supabase table advent_progress
+let KIDROWS=[];
+const SB='https://bbscvofuqucsxvamkwnx.supabase.co/rest/v1/advent_progress', SBK='sb_publishable_hswEF52GOWiS1DeO3XHXdA_WbJ9Rzne';
+const saveLocal=()=>{store('kerni-pieces'+NS,pieces);store('kerni-solved'+NS,solved)};
+async function pull(){ try{
+  const r=await fetch(`${SB}?select=door,kid,piece,solved_at&test=eq.${TEST}`,{headers:{apikey:SBK},cache:'no-store'}); if(!r.ok) return false;
+  let ch=false; const rows=await r.json(); if(OPA){ KIDROWS=rows; for(const x of rows){ if(x.kid==='opa'&&!solved[x.door]){solved[x.door]=1;ch=true} } if(ch) saveLocal(); return ch; } for(const x of rows){ if(x.kid==='gate'){ if(!solved[x.door]){solved[x.door]=1;ch=true} } else if(KIDS[x.kid]){ const p=(pieces[x.door]=pieces[x.door]||{}); if(p[x.kid]!==x.piece){p[x.kid]=x.piece;ch=true} } }
+  if(ch) saveLocal(); return ch; }catch(e){ return false } }
+function push(door,k,piece){ fetch(SB,{method:'POST',headers:{apikey:SBK,'Content-Type':'application/json',Prefer:'resolution=ignore-duplicates,return=minimal'},body:JSON.stringify({door,kid:k,piece:String(piece),test:TEST})}).catch(()=>{}); }
+
+// Today in Arnhem
+const parts = Object.fromEntries(new Intl.DateTimeFormat('en-GB',{timeZone:'Europe/Amsterdam',year:'numeric',month:'numeric',day:'numeric'}).formatToParts(T0).map(p=>[p.type,p.value]));
+let today = (+parts.year===2026 && +parts.month===12) ? +parts.day : (+parts.year>2026 || (+parts.year===2026 && +parts.month>12) ? 25 : 0);
+if (TEST) today = Math.max(today,TESTDAY||1);
+
+// ---- Door content (only doors that have arrived are ever published) ----
+const DAYS = {
+ 1:{
+  puzzles:{
+   maia:{piece:'4',type:'sudoku',n:6,br:2,bc:3,gold:[2,4],
+     grid:[[0,1,2,0,5,4],[6,0,0,3,0,2],[1,0,6,0,0,3],[0,0,3,0,2,0],[0,6,0,0,0,0],[4,0,1,0,0,5]],
+     sol:[[3,1,2,6,5,4],[6,5,4,3,1,2],[1,2,6,5,4,3],[5,4,3,1,2,6],[2,6,5,4,3,1],[4,3,1,2,6,5]],
+     q:{de:'Das erste Schloss am Gartentor ist ein kleines Schneeflocken-Schloss. Jede Zahl 1–6 darf in jeder Reihe, jeder Spalte und jedem dicken Kästchen nur einmal vorkommen. Die Zahl im goldenen Feld ist dein Teil des Schlüssels.',
+        nl:'Het eerste slot van het tuinhek is een klein sneeuwvlokslot. Elk cijfer 1–6 mag in elke rij, elke kolom en elk dik vak maar één keer voorkomen. Het getal in het gouden vakje is jouw deel van de sleutel.',en:'The first lock on the garden gate is a little snowflake lock. Each number 1–6 may appear only once in every row, every column and every thick box. The number in the golden square is your part of the key.'},
+     hint:{de:'Tipp: Fang mit der Reihe oder Spalte an, in der am wenigsten fehlt.',nl:'Tip: begin met de rij of kolom waar het minst ontbreekt.',en:'Hint: start with the row or column that has the fewest gaps.'},
+     pieceText:{de:'Das Schneeflocken-Schloss klickt auf. Im goldenen Feld steht die 4.',nl:'Het sneeuwvlokslot klikt open. In het gouden vakje staat een 4.',en:'The snowflake lock clicks open. The golden square holds a 4.'}},
+   mallika:{piece:'7',type:'sudoku',n:9,br:3,bc:3,gold:[4,1],
+     grid:[[7,0,0,8,1,4,0,0,0],[0,0,0,0,7,0,4,0,0],[0,0,1,3,0,0,0,0,0],[8,0,5,2,6,0,0,0,0],[0,0,0,5,0,9,0,8,0],[4,0,2,1,8,0,3,6,5],[1,3,4,0,0,2,7,0,0],[0,2,8,0,0,1,0,5,4],[0,0,0,0,0,8,0,0,1]],
+     sol:[[7,6,9,8,1,4,5,2,3],[2,8,3,9,7,5,4,1,6],[5,4,1,3,2,6,8,7,9],[8,1,5,2,6,3,9,4,7],[3,7,6,5,4,9,1,8,2],[4,9,2,1,8,7,3,6,5],[1,3,4,6,5,2,7,9,8],[9,2,8,7,3,1,6,5,4],[6,5,7,4,9,8,2,3,1]],
+     q:{de:'Das zweite Schloss ist das große Eisschloss mitten im Tor. Ein echtes 9×9-Sudoku: Jede Zahl 1–9 genau einmal in jeder Reihe, jeder Spalte und jedem 3×3-Kästchen. Die Zahl im goldenen Feld ist dein Teil des Schlüssels.',
+        nl:'Het tweede slot is het grote ijsslot midden in het hek. Een echte 9×9-sudoku: elk cijfer 1–9 precies één keer in elke rij, elke kolom en elk 3×3-vak. Het getal in het gouden vakje is jouw deel van de sleutel.',en:'The second lock is the big ice lock in the middle of the gate. A real 9×9 sudoku: each number 1–9 exactly once in every row, every column and every 3×3 box. The number in the golden square is your part of the key.'},
+     hint:{de:'Tipp: Schau, wo in einem 3×3-Kästchen eine Zahl nur noch an eine einzige Stelle passt. Genau diesen Trick erklärt dir Sudoku-Meischter Kimchi: michaelwartmann.github.io/Sudoku-Master-Kimchi',nl:'Tip: kijk waar een cijfer in een 3×3-vak nog maar op één plek past. Precies deze truc legt Sudoku-meester Kimchi uit: michaelwartmann.github.io/Sudoku-Master-Kimchi',en:'Hint: look for a 3×3 box where a number fits in only one place. Sudoku Master Kimchi teaches exactly this trick: michaelwartmann.github.io/Sudoku-Master-Kimchi'},
+     pieceText:{de:'Das Eis schmilzt vom Schloss. Im goldenen Feld steht die 7.',nl:'Het ijs smelt van het slot. In het gouden vakje staat een 7.',en:'The ice melts off the lock. The golden square holds a 7.'}},
+   mayur:{piece:'5',type:'chess',fen:'5r1k/pp2Nppp/8/3R4/8/3Q4/q4PPP/6K1',moves:['d3h7','h8h7','d5h5'],
+     q:{de:'Das dritte Schloss sitzt oben auf der Gartenmauer – nur ein Matt öffnet es. Weiß zieht und setzt in zwei Zügen matt. Tippe die Figur an, dann das Zielfeld; Schwarz antwortet von selbst. Die Reihe (Zahl) des Mattfeldes ist dein Teil des Schlüssels.',
+        nl:'Het derde slot zit boven op de tuinmuur – alleen een mat opent het. Wit speelt en geeft mat in twee zetten. Tik op het stuk en dan op het doelveld; zwart antwoordt vanzelf. De rij (het getal) van het matveld is jouw deel van de sleutel.',en:'The third lock sits on top of the garden wall – only a checkmate opens it. White to move and mate in two. Tap the piece, then the target square; Black answers by itself. The rank (number) of the mating square is your part of the key.'},
+     hint:{de:'Tipp: Wohin kann der schwarze König überhaupt noch fliehen?',nl:'Tip: waar kan de zwarte koning eigenlijk nog heen?',en:'Hint: where can the black king actually still go?'},
+     pieceText:{de:'Damenopfer und Matt auf h5 – das Anastasia-Matt! Deine Zahl ist die 5.',nl:'Damesoffer en mat op h5 – het Anastasia-mat! Jouw getal is de 5.',en:'Queen sacrifice and mate on h5 – Anastasia\'s mate! Your number is 5.'}}
+  },
+  combo:'475',
+  comboIntro:{de:'Das Gartentor hat drei Schlösser: das Schneeflocken-Schloss (Maia), das Eisschloss (Mallika) und das Mauerschloss (Mayur). Jeder von euch hat eine Zahl gefunden. Sagt sie euch gegenseitig und tragt alle drei ein!',
+              nl:'Het tuinhek heeft drie sloten: het sneeuwvlokslot (Maia), het ijsslot (Mallika) en het muurslot (Mayur). Ieder van jullie heeft een getal gevonden. Vertel ze aan elkaar en vul ze alle drie in!',en:'The garden gate has three locks: the snowflake lock (Maia), the ice lock (Mallika) and the wall lock (Mayur). Each of you has found a number. Tell each other and enter all three!'},
+  reward:{de:'Zusammen geschafft! Drei goldene Kerne leuchten jetzt in eurer Sonnenblume.',nl:'Samen gelukt! Drie gouden pitjes gloeien nu in jullie zonnebloem.',en:'Done together! Three golden seeds now glow in your sunflower.'},
+  title:{de:'Kerni wacht auf',nl:'Kerni wordt wakker',en:'Kerni wakes up'},
+  img:'img/d1-kerni.webp',
+  voice:'audio/d1-papa.mp3',
+  vid:'vid/d1-wake.mp4',
+  story:{de:['Tief in der dunklen Wintererde, unter einer dünnen Decke aus Schnee, schlief ein kleiner Sonnenblumenkern. Sein Name war Kerni.',
+             'Den ganzen Herbst hatte Kerni geschlafen. Doch in dieser Nacht kitzelte ihn etwas an der Nase: ein winziger, goldener Lichtstrahl, warm wie ein Sommernachmittag.',
+             '„Wo kommst du denn her?“, flüsterte Kerni und streckte seine zwei kleinen Blattärmchen aus der Erde. Der Strahl tanzte über den Schnee – und verschwand durch das Gartentor, das ihr gerade geöffnet habt. Und irgendwo dahinter sang jemand ein Lied in einer fremden Sprache …'],
+         nl:['Diep in de donkere winteraarde, onder een dun dekentje van sneeuw, sliep een klein zonnebloempitje. Zijn naam was Kerni.',
+             'De hele herfst had Kerni geslapen. Maar die nacht kriebelde er iets aan zijn neus: een piepklein, gouden lichtstraaltje, warm als een zomermiddag.',
+             '„Waar kom jij nou vandaan?”, fluisterde Kerni en hij stak zijn twee kleine blaadjesarmpjes uit de aarde. Het straaltje danste over de sneeuw – en verdween door het tuinhek dat jullie net hebben geopend. En ergens daarachter zong iemand een liedje in een vreemde taal …'],en:['Deep in the dark winter earth, under a thin blanket of snow, a little sunflower seed was sleeping. His name was Kerni.','Kerni had slept all autumn. But that night something tickled his nose: a tiny golden ray of light, warm as a summer afternoon.','“Where did you come from?” whispered Kerni, and he stretched his two little leaf-arms out of the earth. The ray danced across the snow – and vanished through the garden gate you have just opened. And somewhere behind it, someone was singing a song in a foreign language …']},
+  song:{src:'audio/d1-song.mp3?v=2',
+    q:{de:'Hör genau hin: In welcher Sprache singt das Lied?',nl:'Luister goed: in welke taal is het liedje?',en:'Listen carefully: what language is the song in?'},
+    opts:[{de:'Chinesisch',nl:'Chinees',en:'Chinese'},{de:'Japanisch',nl:'Japans',en:'Japanese',ok:1},{de:'Koreanisch',nl:'Koreaans',en:'Korean'},{de:'Thailändisch',nl:'Thais',en:'Thai'}],
+    hint:{de:'Tipp: Ihr lernt diese Sprache schon ein bisschen. Sie hat drei Schriften.',nl:'Tip: jullie leren deze taal al een beetje. Ze heeft drie schriften.',en:'Hint: you are already learning this language a little. It has three writing systems.'}},
+  mission:{h:{de:'Kernis Mission für heute',nl:'Kerni’s missie voor vandaag',en:'Kerni\'s mission for today'},
+    t:{de:'Japanisch – richtig! Kerni hat Hunger auf etwas aus dem Land der aufgehenden Sonne. Heute um 17:40 wartet bei Woshi im Winkelcentrum Schuytgraaf (Fortunastraat 32) eine kleine Überraschung auf euch – genug zum Teilen für alle drei. Geht zusammen hin und sagt an der Theke:',
+       nl:'Japans – goed zo! Kerni heeft trek in iets uit het land van de rijzende zon. Vandaag om 17:40 ligt er bij Woshi in Winkelcentrum Schuytgraaf (Fortunastraat 32) een kleine verrassing voor jullie klaar – genoeg om met z’n drieën te delen. Ga samen en zeg bij de balie:',en:'Japanese – well done! Kerni is hungry for something from the land of the rising sun. Today at 17:40 a little surprise is waiting for you at Woshi in Winkelcentrum Schuytgraaf (Fortunastraat 32) – enough for all three of you to share. Go together and say at the counter:'},
+    say:{de:'„Kerni schickt uns.“',nl:'„Kerni stuurt ons.”',en:'“Kerni sent us.” (in Dutch: „Kerni stuurt ons.”)'}},
+  cliff:{de:'Kerni trippelte durchs Tor. Da hörte er im Dunkeln ein leises Klopfen. Tock. Tock. Tock. Wer – oder was – klopft da mitten in der Nacht?',
+         nl:'Kerni trippelde door het hek. Toen hoorde hij in het donker een zacht geklop. Tok. Tok. Tok. Wie – of wat – klopt daar midden in de nacht?',en:'Kerni pattered through the gate. Then, in the dark, he heard a soft knocking. Knock. Knock. Knock. Who – or what – is knocking in the middle of the night?'}
+ }
+ ,2:{
+  puzzles:{
+   maia:{piece:'8',type:'number',target:8,tol:0.5,
+     q:{de:'Mr Potato zittert: „Ohne Sonnenlicht wachsen meine Bäume nicht mehr!“ Kerni erklärt: Licht ist das Schnellste, was es gibt – 300.000 km in jeder Sekunde. Die Sonne ist 150 Millionen km weit weg. Wie viele MINUTEN braucht ein Sonnenstrahl bis zu den Blättern im Wald? (Erst Sekunden ausrechnen, dann durch 60 teilen – und auf ganze Minuten runden.) Das Ergebnis ist dein Teil des Schlüssels.',
+        nl:'Mr Potato rilt: „Zonder zonlicht groeien mijn bomen niet meer!” Kerni legt uit: licht is het snelste wat er bestaat – 300.000 km per seconde. De zon is 150 miljoen km ver weg. Hoeveel MINUTEN doet een zonnestraal erover om bij de blaadjes in het bos te komen? (Eerst de seconden uitrekenen, dan delen door 60 – en afronden op hele minuten.) De uitkomst is jouw deel van de sleutel.',
+        en:'Mr Potato shivers: “Without sunlight my trees can’t grow!” Kerni explains: light is the fastest thing there is – 300,000 km every second. The Sun is 150 million km away. How many MINUTES does a sunbeam need to reach the leaves in the forest? (First work out the seconds, then divide by 60 – and round to whole minutes.) The answer is your part of the key.'},
+     hint:{de:'Tipp: 150.000.000 ÷ 300.000 = ? Sekunden. Und dann ÷ 60.',nl:'Tip: 150.000.000 ÷ 300.000 = ? seconden. En dan ÷ 60.',en:'Hint: 150,000,000 ÷ 300,000 = ? seconds. Then ÷ 60.'},
+     pieceText:{de:'500 Sekunden – gut 8 Minuten! Das Licht, das du gerade siehst, hat die Sonne vor 8 Minuten verlassen. Deine Zahl: 8.',nl:'500 seconden – ruim 8 minuten! Het licht dat je nu ziet, heeft de zon 8 minuten geleden verlaten. Jouw getal: 8.',en:'500 seconds – just over 8 minutes! The light you see right now left the Sun 8 minutes ago. Your number: 8.'}},
+   mallika:{piece:'13',type:'number',target:13,tol:0,
+     q:{de:'Die Nyuki (Bienen) haben eine Probe vom Waldkäfer mitgebracht – sein DNA-Strang lautet: G C A T G. DNA ist eine Leiter: Gegenüber von A steht immer T, gegenüber von G immer C. A und T halten sich mit 2 Wasserstoffbrücken fest, G und C mit 3. Wie viele Wasserstoffbrücken halten diese fünf Sprossen der Leiter zusammen? Das ist dein Teil des Schlüssels.',
+        nl:'De nyuki (bijen) hebben een monster van de bosloopkever meegebracht – zijn DNA-streng is: G C A T G. DNA is een ladder: tegenover A staat altijd T, tegenover G altijd C. A en T houden elkaar vast met 2 waterstofbruggen, G en C met 3. Hoeveel waterstofbruggen houden deze vijf sporten van de ladder bij elkaar? Dat is jouw deel van de sleutel.',
+        en:'The nyuki (bees) brought a sample from the forest beetle – its DNA strand reads: G C A T G. DNA is a ladder: opposite A there is always T, opposite G always C. A and T hold on with 2 hydrogen bonds, G and C with 3. How many hydrogen bonds hold these five rungs of the ladder together? That is your part of the key.'},
+     hint:{de:'Tipp: Schreib unter jeden Buchstaben seinen Partner und zähle für jedes Paar 2 oder 3.',nl:'Tip: schrijf onder elke letter zijn partner en tel per paar 2 of 3.',en:'Hint: write each letter’s partner underneath and count 2 or 3 for every pair.'},
+     pieceText:{de:'G-C 3 + C-G 3 + A-T 2 + T-A 2 + G-C 3 = 13. Deine Zahl: 13.',nl:'G-C 3 + C-G 3 + A-T 2 + T-A 2 + G-C 3 = 13. Jouw getal: 13.',en:'G-C 3 + C-G 3 + A-T 2 + T-A 2 + G-C 3 = 13. Your number: 13.'}},
+   mayur:{piece:'3',type:'number',target:2.95,tol:0.6,round:true,
+     q:{de:'Der Holzfäller prahlt: „Ich zerquetsche diesen Wald, bis er so klein ist wie ein Schwarzes Loch!“ Mayur rechnet nach. Ein Körper wird zum Schwarzen Loch, wenn man ihn kleiner drückt als seinen Schwarzschild-Radius r = 2·G·M / c². Für unsere Sonne: G = 6,67·10⁻¹¹, M = 2·10³⁰ kg, c = 3·10⁸ m/s. Auf wie viele KILOMETER müsste man die ganze Sonne zusammenpressen? (Auf ganze km runden.) Das ist dein Teil des Schlüssels.',
+        nl:'De houthakker schept op: „Ik plet dit bos tot het zo klein is als een zwart gat!” Mayur rekent het na. Een hemellichaam wordt een zwart gat als je het kleiner drukt dan zijn Schwarzschild-straal r = 2·G·M / c². Voor onze zon: G = 6,67·10⁻¹¹, M = 2·10³⁰ kg, c = 3·10⁸ m/s. Tot hoeveel KILOMETER zou je de hele zon moeten samenpersen? (Afronden op hele km.) Dat is jouw deel van de sleutel.',
+        en:'The tree cutter boasts: “I’ll crush this forest until it’s as small as a black hole!” Mayur does the maths. An object becomes a black hole when squeezed smaller than its Schwarzschild radius r = 2·G·M / c². For our Sun: G = 6.67·10⁻¹¹, M = 2·10³⁰ kg, c = 3·10⁸ m/s. To how many KILOMETRES would you have to squeeze the whole Sun? (Round to whole km.) That is your part of the key.'},
+     hint:{de:'Tipp: Das Ergebnis kommt in Metern heraus – denk an ÷ 1000.',nl:'Tip: de uitkomst is in meters – denk aan ÷ 1000.',en:'Hint: the result comes out in metres – remember ÷ 1000.'},
+     pieceText:{de:'≈ 2.960 m, also rund 3 km – die ganze Sonne in einer Kleinstadt! Deine Zahl: 3.',nl:'≈ 2.960 m, dus ongeveer 3 km – de hele zon in een klein stadje! Jouw getal: 3.',en:'≈ 2,960 m, so about 3 km – the whole Sun squeezed into a small town! Your number: 3.'}}
+  },
+  combo:'8133',
+  comboIntro:{de:'Hinter dem Tor wartet der Wald. Drei Zahlen öffnen den Weg: Licht (Maia), Leben (Mallika) und Schwerkraft (Mayur). Psst – 3, 8, 13 … kennt ihr diese Zahlenfolge? Sie steckt auch in jeder Sonnenblume.',
+              nl:'Achter het hek wacht het bos. Drie getallen openen de weg: licht (Maia), leven (Mallika) en zwaartekracht (Mayur). Psst – 3, 8, 13 … kennen jullie deze reeks? Hij zit ook in elke zonnebloem.',
+              en:'Behind the gate the forest is waiting. Three numbers open the way: light (Maia), life (Mallika) and gravity (Mayur). Psst – 3, 8, 13 … do you know this sequence? It hides in every sunflower too.'},
+  reward:{de:'Der Weg in den Wald ist frei!',nl:'De weg naar het bos is vrij!',en:'The way into the forest is open!'},
+  title:{de:'Mr Potato klopft',nl:'Mr Potato klopt',en:'Mr Potato knocks'},
+  img:'img/d2-potato.webp',
+  vid:'vid/d2-potato.mp4',
+  turn:{de:'Wem gehören die leuchtenden Augen? Und wie könnte Mr Potatos Mega-Plan aussehen? Schreibt oder sprecht eure Ideen ein – sie kommen vielleicht morgen in die Geschichte!',nl:'Van wie zijn die gloeiende ogen? En hoe zou het megaplan van Mr Potato eruitzien? Schrijf of spreek jullie ideeën in – misschien komen ze morgen in het verhaal!',en:'Whose glowing eyes are those? And what could Mr Potato’s mega plan be? Write or speak your ideas – they might end up in tomorrow’s story!'},
+  story:{de:['Tock. Tock. Tock. Kerni spähte durch das Gartentor – und da stand er: rund, braun, mit einem riesigen Lächeln, dünnen Ärmchen und noch dünneren Beinchen. Mr Potato! Um ihn herum summten drei aufgeregte Bienen.',
+             '„Du musst mir helfen!“, rief Mr Potato. „Ein Mann fällt die Bäume im Wald hier nebenan! Ich habe alles versucht – ich habe ihn sogar mit meinen Bienen gejagt! Aber er kommt immer wieder.“',
+             'Kerni schaute in den dunklen Wald. Von weit her hörte man eine Säge. Und dann, ganz leise, etwas anderes: Die Tiere des Waldes sangen. Ein Lied in einer Sprache, die von sehr weit her kam …'],
+         nl:['Tok. Tok. Tok. Kerni gluurde door het tuinhek – en daar stond hij: rond, bruin, met een enorme glimlach, dunne armpjes en nog dunnere beentjes. Mr Potato! Om hem heen zoemden drie opgewonden bijen.',
+             '„Je moet me helpen!”, riep Mr Potato. „Een man hakt de bomen om in het bos hiernaast! Ik heb alles geprobeerd – ik heb hem zelfs met mijn bijen weggejaagd! Maar hij komt steeds terug.”',
+             'Kerni keek het donkere bos in. Van ver weg hoorde je een zaag. En toen, heel zacht, iets anders: de dieren van het bos zongen. Een lied in een taal die van heel ver kwam …'],
+         en:['Knock. Knock. Knock. Kerni peeked through the garden gate – and there he stood: round, brown, with an enormous smile, thin little arms and even thinner legs. Mr Potato! Three excited bees were buzzing around him.',
+             '“You have to help me!” cried Mr Potato. “A man is cutting down the trees in the forest next door! I’ve tried everything – I even chased him with my bees! But he just keeps coming back.”',
+             'Kerni looked into the dark forest. Far away, a saw was buzzing. And then, very softly, something else: the animals of the forest were singing. A song in a language from very far away …']},
+  song:{src:'audio/d2-song.mp3',
+    q:{de:'Die Tiere singen um Hilfe. In welcher Sprache?',nl:'De dieren zingen om hulp. In welke taal?',en:'The animals are singing for help. In which language?'},
+    opts:[{de:'Zulu',nl:'Zoeloe',en:'Zulu'},{de:'Swahili',nl:'Swahili',en:'Swahili',ok:1},{de:'Portugiesisch',nl:'Portugees',en:'Portuguese'},{de:'Arabisch',nl:'Arabisch',en:'Arabic'}],
+    hint:{de:'Tipp: Hört ganz bis zum Ende. Den letzten Satz kennt ihr aus einem sehr berühmten Film mit einem Löwen.',nl:'Tip: luister tot het einde. De laatste zin kennen jullie uit een heel beroemde film met een leeuw.',en:'Hint: listen right to the end. You know the last line from a very famous film with a lion.'}},
+  mission:{h:{de:'Kernis Mission: die Wald-Detektive',nl:'Kerni’s missie: de bosdetectives',en:'Kerni’s mission: the forest detectives'},
+    t:{de:'Swahili – richtig! „Saidia“ heißt „Hilf uns“, und „Hakuna matata … pamoja“ heißt „Keine Sorge … zusammen“. Mr Potato braucht Verbündete. Jeder von euch geht heute auf Spurensuche – im Garten, im Park oder auf dem Schulweg – und fotografiert EIN kleines Waldwesen oder seine Spur: eine Spinne im Netz, einen Käfer, eine Ameisenstraße, ein angeknabbertes Blatt, ein Schneckenhaus … Schickt Papa euer Foto. Morgen werden eure Fundstücke zu Mr Potatos Geheimwaffen!',
+       nl:'Swahili – goed zo! „Saidia” betekent „help ons”, en „Hakuna matata … pamoja” betekent „geen zorgen … samen”. Mr Potato heeft bondgenoten nodig. Ieder van jullie gaat vandaag op speurtocht – in de tuin, in het park of op weg naar school – en fotografeert ÉÉN klein boswezen of zijn spoor: een spin in haar web, een kever, een mierenstraat, een aangevreten blaadje, een slakkenhuis … Stuur papa je foto. Morgen worden jullie vondsten de geheime wapens van Mr Potato!',
+       en:'Swahili – well done! “Saidia” means “help us”, and “Hakuna matata … pamoja” means “no worries … together”. Mr Potato needs allies. Each of you goes on a hunt today – in the garden, the park or on the way to school – and photographs ONE small forest creature or its trace: a spider in its web, a beetle, an ant trail, a nibbled leaf, a snail shell … Send Papa your photo. Tomorrow your finds become Mr Potato’s secret weapons!'}},
+  cliff:{de:'Spät in der Nacht verstummte die Säge plötzlich. Im Mondlicht, oben auf dem Lastwagen des Holzfällers, leuchteten zwei Paar Augen. Grün. Und gelb. Und sie bewegten sich nicht …',
+         nl:'Laat in de nacht viel de zaag plotseling stil. In het maanlicht, boven op de vrachtwagen van de houthakker, gloeiden twee paar ogen. Groen. En geel. En ze bewogen niet …',
+         en:'Late in the night the saw suddenly fell silent. In the moonlight, on top of the tree cutter’s truck, two pairs of eyes were glowing. Green. And yellow. And they did not move …'}
+ }
+ ,3:{
+  puzzles:{
+   maia:{piece:'4',type:'number',target:4,tol:0,
+     q:{de:'Auf dem Lastwagen sitzen in Wahrheit noch mehr Tiere – Füchse und Uhus, versteckt im Dunkeln. Kerni zählt 10 Köpfe und 28 Beine. Ein Fuchs hat 4 Beine, ein Uhu 2. Wie viele FÜCHSE sind es? Das ist dein Teil des Schlüssels.',
+        nl:'Op de vrachtwagen zitten eigenlijk nog meer dieren – vossen en oehoes, verstopt in het donker. Kerni telt 10 koppen en 28 poten. Een vos heeft 4 poten, een oehoe 2. Hoeveel VOSSEN zijn het? Dat is jouw deel van de sleutel.',
+        en:'There are actually more animals hiding on the truck in the dark – foxes and eagle owls. Kerni counts 10 heads and 28 legs. A fox has 4 legs, an owl 2. How many FOXES are there? That is your part of the key.'},
+     hint:{de:'Tipp: Stell dir vor, alle 10 wären Uhus. Wie viele Beine wären das? Und wie viele fehlen dann noch?',nl:'Tip: stel je voor dat alle 10 oehoes zijn. Hoeveel poten zijn dat? En hoeveel ontbreken er dan nog?',en:'Hint: imagine all 10 were owls. How many legs would that be? And how many are still missing?'},
+     pieceText:{de:'4 Füchse (16 Beine) und 6 Uhus (12 Beine) = 28. Deine Zahl: 4.',nl:'4 vossen (16 poten) en 6 oehoes (12 poten) = 28. Jouw getal: 4.',en:'4 foxes (16 legs) and 6 owls (12 legs) = 28. Your number: 4.'}},
+   mallika:{piece:'7',type:'text',answers:['7','seven','sieben','zeven'],
+     q:{de:'Der Uhu hat eine Geheimbotschaft in den Schnee gekratzt: VHYHQ. Er sagt: „Jeder Buchstabe ist um so viele Stellen im Alphabet nach vorne gerutscht, wie mein englischer Name Buchstaben hat.“ (Ein Uhu heißt auf Englisch „owl“.) Entschlüssle das Wort – es ist eine Zahl. Die Zahl ist dein Teil des Schlüssels.',
+        nl:'De oehoe heeft een geheime boodschap in de sneeuw gekrast: VHYHQ. Hij zegt: „Elke letter is zoveel plaatsen in het alfabet opgeschoven als mijn Engelse naam letters heeft.” (Een oehoe heet in het Engels „owl”.) Ontcijfer het woord – het is een getal. Dat getal is jouw deel van de sleutel.',
+        en:'The eagle owl scratched a secret message into the snow: VHYHQ. It says: “Every letter has moved forward in the alphabet by as many places as my English name has letters.” (OWL.) Decode the word – it is a number. That number is your part of the key.'},
+     hint:{de:'Tipp: Schiebe jeden Buchstaben 3 Stellen ZURÜCK: V → S, H → E …',nl:'Tip: schuif elke letter 3 plaatsen TERUG: V → S, H → E …',en:'Hint: move every letter 3 places BACK: V → S, H → E …'},
+     pieceText:{de:'VHYHQ → SEVEN = 7. So hat schon Julius Cäsar geheime Briefe geschrieben! Deine Zahl: 7.',nl:'VHYHQ → SEVEN = 7. Zo schreef Julius Caesar al geheime brieven! Jouw getal: 7.',en:'VHYHQ → SEVEN = 7. That is how Julius Caesar wrote secret letters! Your number: 7.'}},
+   mayur:{piece:'10',type:'number',target:10,tol:0,
+     q:{de:'Der Fuchs hat das Notizbuch des Holzfällers gefunden. Sein Plan: Am 1. Tag fällt er 1 Baum, am 2. Tag 2, am 3. Tag 4 – jeden Tag doppelt so viele wie am Tag davor. Der Wald hat 1000 Bäume. An welchem TAG ist der ganze Wald weg, wenn niemand ihn aufhält? (Tipp zum Verstehen: Nach n Tagen sind insgesamt 2ⁿ − 1 Bäume gefallen.) Die Tageszahl ist dein Teil des Schlüssels.',
+        nl:'De vos heeft het notitieboekje van de houthakker gevonden. Zijn plan: op dag 1 hakt hij 1 boom om, op dag 2 er 2, op dag 3 er 4 – elke dag twee keer zoveel als de dag ervoor. Het bos heeft 1000 bomen. Op welke DAG is het hele bos weg als niemand hem tegenhoudt? (Om het te begrijpen: na n dagen zijn er in totaal 2ⁿ − 1 bomen omgehakt.) Het dagnummer is jouw deel van de sleutel.',
+        en:'The fox found the tree cutter’s notebook. His plan: on day 1 he cuts 1 tree, on day 2 two, on day 3 four – every day twice as many as the day before. The forest has 1000 trees. On which DAY is the whole forest gone if nobody stops him? (To understand it: after n days, 2ⁿ − 1 trees have fallen in total.) The day number is your part of the key.'},
+     hint:{de:'Tipp: 2¹⁰ = 1024.',nl:'Tip: 2¹⁰ = 1024.',en:'Hint: 2¹⁰ = 1024.'},
+     pieceText:{de:'Nach 9 Tagen: 511 Bäume. Nach 10 Tagen: 1023 – der Wald wäre weg. Exponentielles Wachstum ist gefährlich schnell! Deine Zahl: 10.',nl:'Na 9 dagen: 511 bomen. Na 10 dagen: 1023 – het bos zou weg zijn. Exponentiële groei is gevaarlijk snel! Jouw getal: 10.',en:'After 9 days: 511 trees. After 10 days: 1023 – the forest would be gone. Exponential growth is dangerously fast! Your number: 10.'}}
+  },
+  combo:'4710',
+  comboIntro:{de:'Drei Zahlen verraten den Plan des Holzfällers: Maias Füchse, Mallikas Geheimschrift und Mayurs Tageszählung.',
+              nl:'Drie getallen verraden het plan van de houthakker: Maia’s vossen, Mallika’s geheimschrift en Mayurs dagentelling.',
+              en:'Three numbers reveal the tree cutter’s plan: Maia’s foxes, Mallika’s secret code and Mayur’s day count.'},
+  reward:{de:'Der Plan des Holzfällers ist entschlüsselt!',nl:'Het plan van de houthakker is ontcijferd!',en:'The tree cutter’s plan is cracked!'},
+  title:{de:'Augen in der Nacht',nl:'Ogen in de nacht',en:'Eyes in the night'},
+  img:'img/d3-truck.webp',
+  vid:'vid/d3-truck.mp4',
+  turn:{de:'Welche Tiere aus Arnhem sollen Kerni helfen? Und was soll mit dem Holzfäller passieren? Schreibt oder sprecht eure Ideen ein!',nl:'Welke dieren uit Arnhem moeten Kerni helpen? En wat moet er met de houthakker gebeuren? Schrijf of spreek jullie ideeën in!',en:'Which animals from Arnhem should help Kerni? And what should happen to the tree cutter? Write or speak your ideas!'},
+  story:{de:['Die grünen Augen gehörten einem Fuchs. Die gelben einem großen Uhu. Und der Uhu hielt etwas in seinen Krallen: die Kette der Motorsäge!',
+             '„Ich bin Reinaert“, sagte der Fuchs und grinste. „Und das ist Oehoe. Wir wohnen hier, seit es diesen Wald gibt. Heute Nacht haben wir die Säge zum Schweigen gebracht. Aber morgen kommt der Holzfäller mit einer neuen Kette zurück.“',
+             'Mr Potato ließ die Schultern hängen. „Was sollen wir denn tun?“ Der Uhu plusterte sich auf. „Allein schaffen wir es nicht. Wir brauchen ALLE Tiere von Arnhem – aus dem Park, vom Fluss, aus dem Zoo und aus der Heide. Steigt auf!“'],
+         nl:['De groene ogen waren van een vos. De gele van een grote oehoe. En de oehoe hield iets in zijn klauwen: de ketting van de kettingzaag!',
+             '„Ik ben Reinaert”, zei de vos met een grijns. „En dit is Oehoe. Wij wonen hier al zo lang als dit bos bestaat. Vannacht hebben we de zaag stilgelegd. Maar morgen komt de houthakker terug met een nieuwe ketting.”',
+             'Mr Potato liet zijn schouders hangen. „Wat moeten we dan doen?” De oehoe zette zijn veren op. „Alleen lukt het ons niet. We hebben ALLE dieren van Arnhem nodig – uit het park, van de rivier, uit de dierentuin en van de heide. Spring maar op!”'],
+         en:['The green eyes belonged to a fox. The yellow ones to a big eagle owl. And the owl was holding something in its talons: the chain of the chainsaw!',
+             '“I’m Reinaert,” said the fox with a grin. “And this is Oehoe. We have lived here for as long as this forest has existed. Tonight we silenced the saw. But tomorrow the tree cutter will come back with a new chain.”',
+             'Mr Potato’s shoulders drooped. “So what do we do?” The owl fluffed up its feathers. “We can’t do it alone. We need ALL the animals of Arnhem – from the park, the river, the zoo and the heath. Climb on!”']},
+  song:{src:'audio/d3-song.mp3',
+    q:{de:'Oehoe singt beim Fliegen ein altes Lied aus dem hohen Norden. In welcher Sprache?',nl:'Oehoe zingt tijdens het vliegen een oud lied uit het hoge noorden. In welke taal?',en:'Oehoe sings an old song from the far north while flying. In which language?'},
+    opts:[{de:'Norwegisch',nl:'Noors',en:'Norwegian'},{de:'Finnisch',nl:'Fins',en:'Finnish'},{de:'Isländisch',nl:'IJslands',en:'Icelandic',ok:1},{de:'Schwedisch',nl:'Zweeds',en:'Swedish'}],
+    hint:{de:'Tipp: Diese Sprache spricht man auf einer Insel mit Vulkanen, Geysiren und Polarlichtern. Das Wort „sól“ heißt dort Sonne.',nl:'Tip: deze taal spreekt men op een eiland met vulkanen, geisers en noorderlicht. Het woord „sól” betekent daar zon.',en:'Hint: this language is spoken on an island with volcanoes, geysers and northern lights. The word “sól” means sun there.'}},
+  mission:{h:{de:'Kernis Mission: Tierversammlung',nl:'Kerni’s missie: dierenvergadering',en:'Kerni’s mission: animal meeting'},
+    t:{de:'Isländisch – richtig! „Hlauptu, vinur minn“ heißt „Lauf, mein Freund“. Jeder von euch wählt EIN Tier, das wirklich in oder um Arnhem lebt (im Park Sonsbeek, am Rhein, im Zoo oder auf der Veluwe), und schickt Papa seinen Namen plus eine Superkraft, mit der es Mr Potato helfen kann. Eure Tiere kommen morgen zur großen Versammlung!',
+       nl:'IJslands – goed zo! „Hlauptu, vinur minn” betekent „ren, mijn vriend”. Ieder van jullie kiest ÉÉN dier dat echt in of rond Arnhem leeft (in park Sonsbeek, bij de Rijn, in de dierentuin of op de Veluwe) en stuurt papa de naam plus een superkracht waarmee het Mr Potato kan helpen. Jullie dieren komen morgen naar de grote vergadering!',
+       en:'Icelandic – well done! “Hlauptu, vinur minn” means “run, my friend”. Each of you picks ONE animal that really lives in or around Arnhem (in Sonsbeek park, by the Rhine, in the zoo or on the Veluwe) and sends Papa its name plus a superpower it could use to help Mr Potato. Your animals come to the big meeting tomorrow!'}},
+  cliff:{de:'Reinaert rannte los, über den Schnee, hinunter zum Fluss. Vor ihnen leuchtete die große Brücke von Arnhem. Und auf der Brücke … stand ein Lastwagen. Mit einer brandneuen Kette.',
+         nl:'Reinaert rende weg, over de sneeuw, naar de rivier. Voor hen gloeide de grote brug van Arnhem. En op de brug … stond een vrachtwagen. Met een gloednieuwe ketting.',
+         en:'Reinaert ran off across the snow, down to the river. Ahead of them the big bridge of Arnhem was glowing. And on the bridge … stood a truck. With a brand-new chain.'}
+ }
+};
+
+// ---- Doors on the seed spiral (Fermat spiral, golden angle — like a real sunflower) ----
+window.kerniStep='2';const stageEl=document.getElementById('stage'), doorsEl=document.getElementById('doors');
+const CX=50.06, CY=48.6, RW=21.8, ASP=1080/1935; // centre in %, radius in % of width
+const GA=Math.PI*(3-Math.sqrt(5));
+function fitStage(){const W=window.innerWidth,H=window.innerHeight,R=1080/1935;let w=H*R,h=H;if(w>W){w=W;h=W/R}
+  stageEl.style.width=w+'px';stageEl.style.height=h+'px';stageEl.style.setProperty('--sw',w+'px')}
+fitStage();window.addEventListener('resize',fitStage);window.addEventListener('orientationchange',()=>setTimeout(fitStage,300));
+
+function drawDoors(){
+  doorsEl.innerHTML='';
+  for(let k=0;k<24;k++){
+    const i=k+3, r=RW*0.93*Math.sqrt(i)/Math.sqrt(26), t=i*GA, day=(k*7)%24+1;
+    const b=document.createElement('button');
+    const ch=OPA?day-2:day;
+    b.className='door '+(OPA&&day<3?'gone':day>today?'locked':day===today?'today':'open')+(ch>0&&solved[ch]?' solved':'');
+    b.style.left=(CX+r*Math.cos(t))+'%'; b.style.top=(CY+r*Math.sin(t)*ASP)+'%';
+    b.textContent=OPA&&day<3?'✕':day; b.setAttribute('aria-label',(X('Tür ','Deurtje '))+day);
+    b.onclick=()=>openDoor(day,b);
+    doorsEl.appendChild(b);
+  }
+}
+
+// ---- Intro: drone flight that ends exactly on the calendar ----
+const intro=document.getElementById('intro'), tap=document.getElementById('tap'), skip=document.getElementById('skip');
+function showCalendar(){ intro.classList.add('gone'); skip.hidden=true; doorsEl.classList.add('on'); store('kerni-intro',1); setTimeout(()=>{intro.pause()},1000); renderWho(); }
+function playIntro(){ tap.remove(); skip.hidden=false; intro.currentTime=0; intro.classList.remove('gone'); setTimeout(showCalendar,15000);
+  const p=intro.play(); if(p&&p.catch) p.catch(showCalendar); }
+intro.addEventListener('ended',showCalendar); intro.addEventListener('timeupdate',()=>{if(intro.duration&&intro.currentTime>intro.duration-0.4)showCalendar()}); intro.addEventListener('click',showCalendar); intro.addEventListener('error',showCalendar);
+skip.onclick=showCalendar;
+document.getElementById('tapb').onclick=playIntro;
+if(load('kerni-intro',0)){ tap.remove(); intro.classList.add('gone'); doorsEl.classList.add('on'); }
+
+function renderWho(){
+  const w=document.getElementById('who');
+  if(OPA){ w.innerHTML='Opas Kalender · Tippe auf die leuchtende Tür'; return; }
+  w.innerHTML = kid ? (`${X('Du bist','Jij bent')} <b>${KIDS[kid].name}</b> · <u id="chg">${X('wechseln','wisselen')}</u>`) : (X('Tippe auf die leuchtende Tür','Tik op het lichtgevende deurtje'));
+  const c=document.getElementById('chg'); if(c) c.onclick=()=>{kid='';store('kerni-kid','');renderWho()};
+}
+
+// ---- Door sheet ----
+const sheet=document.getElementById('sheet'), card=document.getElementById('card');
+sheet.addEventListener('click',e=>{if(e.target===sheet)close()});
+function close(){sheet.classList.remove('show')}
+function show(h){card.innerHTML=`<button class="x" aria-label="close">×</button>`+h;card.querySelector('.x').onclick=close;sheet.classList.add('show');card.scrollTop=0}
+const norm=s=>s.toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g,'').replace(/[^a-z0-9]/g,'');
+
+function openDoor(d,btn){
+  if(d>today){ btn.classList.remove('shake'); void btn.offsetWidth; btn.classList.add('shake');
+    show(`<h2>Psst …</h2><p>${lang==='de'?`Tür ${d} schläft noch. Sie wacht am ${d}. Dezember auf.`:lang==='nl'?`Deurtje ${d} slaapt nog. Het wordt wakker op ${d} december.`:`Door ${d} is still asleep. It wakes up on ${d} December.`}</p>`); return; }
+  if(OPA) return openDoorOpa(d);
+  const D=DAYS[d];
+  if(!D){ show(`<h2>${d}</h2><p>${X('Kerni baut hier noch …','Kerni is hier nog aan het bouwen …')}</p>`); return; }
+  if(!kid){ show(`<h2>${X('Wer bist du?','Wie ben jij?')}</h2><p>${X('Jeder von euch bekommt sein eigenes Rätsel. Wähle einmal, wer du bist:','Ieder van jullie krijgt een eigen raadsel. Kies één keer wie je bent:')}</p>
+      <div class="kids">${ORDER.map(k=>`<button data-k="${k}">${KIDS[k].name}<small>${L(KIDS[k])}</small></button>`).join('')}</div>`);
+    card.querySelectorAll('.kids button').forEach(b=>b.onclick=()=>{kid=b.dataset.k;store('kerni-kid',kid);renderWho();openDoor(d,btn)}); return; }
+  const P=D.puzzles[kid]; let tries=0;
+  show(`<h2>${X('Tür','Deurtje')} ${d}</h2>
+    ${D.voice?`<div class="song" style="margin-top:8px"><h3>🎙 ${X('Eine Nachricht von Papa','Een bericht van papa')}</h3><audio controls preload="none" src="${D.voice}"></audio></div>`:''}
+    <div class="step"><i>1</i>${X('Dein Rätsel','Jouw raadsel')} · ${KIDS[kid].name}</div>
+    <div id="pz"></div><button class="ghost" id="hint">${X('Tipp?','Tip?')}</button><div class="msg" id="msg"></div><div id="piece"></div>
+    <div class="step"><i>2</i>${X('Das gemeinsame Schloss','Het gezamenlijke slot')}</div>
+    <div class="box">${L(D.comboIntro)}<div class="slots" style="margin-top:10px">${ORDER.map(k=>`<label>${KIDS[k].name}<input inputmode="numeric" maxlength="2" data-k="${k}"><small class="st" data-k="${k}"></small></label>`).join('')}</div>
+    <button class="go big" id="open3">${X('Tor öffnen','Hek openen')}</button><div class="msg" id="msg3"></div></div>
+    <div class="reveal" id="rv"></div>`);
+  const msg=t=>document.getElementById('msg').textContent=t;
+  const pz=document.getElementById('pz');
+  const wrong=()=>{tries++; msg(tries>=3?L(P.hint):(X('Hmm, noch nicht. Versuch es nochmal!','Hmm, nog niet. Probeer het nog eens!'))); pz.classList.remove('shake'); void pz.offsetWidth; pz.classList.add('shake');};
+  const showPiece=()=>{document.getElementById('piece').innerHTML=`<div class="piece"><div class="coin">${P.piece}</div><div><b>${X('Dein Teil des Schlüssels','Jouw deel van de sleutel')}</b><br>${L(P.pieceText)}<br><small>${X('Sag ihn den anderen – sie haben die anderen Teile.','Vertel het de anderen – zij hebben de andere delen.')}</small></div></div>`;
+    const own=card.querySelector(`.slots input[data-k="${kid}"]`); if(own&&!own.value) own.value=P.piece;};
+  const win=()=>{(pieces[d]=pieces[d]||{})[kid]=P.piece; saveLocal(); push(d,kid,P.piece); msg(''); showPiece(); syncSlots(); burst(.4);};
+  ({text:renderText,sudoku:renderSudoku,chess:renderChess,number:renderNumber})[P.type](pz,P,win,wrong);
+  document.getElementById('hint').onclick=()=>msg(L(P.hint));
+  if(pieces[d]?.[kid]) showPiece();
+  document.getElementById('open3').onclick=()=>{
+    const code=ORDER.map(k=>norm(card.querySelector(`.slots input[data-k="${k}"]`).value)||'_').join('');
+    const m3=document.getElementById('msg3');
+    if(code===D.combo){ solved[d]=1; saveLocal(); push(d,'gate','1'); m3.textContent=''; drawDoors(); reveal(D,d); burst(1); }
+    else { m3.textContent=code.includes('_')?(X('Es fehlen noch Zahlen – fragt die anderen!','Er ontbreken nog getallen – vraag de anderen!')):(X('Das Tor bleibt zu. Stimmt alles?','Het hek blijft dicht. Klopt alles?')); }
+  };
+  function syncSlots(){ ORDER.forEach(k=>{const v=pieces[d]?.[k],i=card.querySelector(`.slots input[data-k="${k}"]`),st=card.querySelector(`.st[data-k="${k}"]`); if(!i)return;
+      if(v){i.value=v;i.readOnly=true;i.classList.add('done');st.textContent='✓ '+X('gelöst','opgelost')} else {i.readOnly=false;st.textContent=X('rätselt noch …','puzzelt nog …')} }); }
+  syncSlots();
+  if(solved[d]) reveal(D,d,true);
+  const tick=async()=>{ if(!sheet.classList.contains('show')||card.dataset.door!=String(d)) return; if(await pull()){ syncSlots(); if(pieces[d]?.[kid]) showPiece(); drawDoors(); if(solved[d]&&!document.getElementById('rv').classList.contains('show')) reveal(D,d); } setTimeout(tick,4000); };
+  card.dataset.door=d; tick();
+}
+
+
+// ===== Opa mode: one main puzzle per chapter, hints earned by solving bonus puzzles =====
+const OPA_MAIN={1:'maia',2:'mayur',3:'mallika'};
+const OPA_HINT2={
+ 1:'Tipp 2: In der dritten Zeile fehlen nur noch 2, 4 und 5. Schau dir die Spalten an, in denen die Lücken liegen – dann bleibt für das goldene Feld nur eine Zahl übrig.',
+ 2:'Tipp 2: Zähler: 2 · 6,67·10⁻¹¹ · 2·10³⁰ ≈ 2,67·10²⁰. Nenner: (3·10⁸)² = 9·10¹⁶. Teilen – und das Ergebnis sind Meter.',
+ 3:'Tipp 2: Der englische Name ist „owl“ – also 3 Buchstaben. Schiebe jeden Buchstaben 3 Stellen zurück: V→S, H→E, Y→V …'};
+const OPA_MISSION={
+ 1:{h:'Opas Mission',t:'Deine Enkel haben genau dieses Lied schon am 1. Dezember gehört. Ruf heute einen von ihnen an (oder schick eine Sprachnachricht) und frag: „Welche Sprache war das – und was habt ihr danach gegessen?“'},
+ 2:{h:'Opas Mission',t:'Schick Maia eine Sprachnachricht: Vor welchem Tier hattest du als Kind Angst – und warum? Sie sammelt gerade „Geheimwaffen“ aus dem Wald.'},
+ 3:{h:'Opas Mission',t:'Welches Tier aus deiner Gegend würdest du zur großen Tierversammlung schicken – und mit welcher Superkraft? Schick es Michael, es kommt vielleicht in die Geschichte!'}};
+const NAMES={maia:'Maia',mallika:'Mallika',mayur:'Mayur'};
+const fmtT=t=>{try{const x=new Date(t.replace(' ','T')+(t.endsWith('Z')||/[+-]\d\d:?\d\d$/.test(t)?'':'Z'));return x.toLocaleString('de-DE',{timeZone:'Europe/Amsterdam',day:'numeric',month:'numeric',hour:'2-digit',minute:'2-digit'})+' Uhr'}catch(e){return ''}};
+function openDoorOpa(d){
+  if(d>today){ show(`<h2>Psst …</h2><p>Tür ${d} schläft noch. Sie wacht am ${d}. Dezember auf.</p>`); return; }
+  const c=d-2, D=DAYS[c], mk=OPA_MAIN[c];
+  if(!D||!mk){ show(`<h2>${d}</h2><p>Kerni baut hier noch … morgen gibt es mehr!</p>`); return; }
+  const P=D.puzzles[mk], bonus=ORDER.filter(k=>k!==mk), hints=load('opa-hints-'+NS,{}), got=hints[c]||0;
+  const kr=KIDROWS.find(x=>x.door===c&&x.kid===mk);
+  show(`<h2>Tür ${d}</h2>
+    <div class="step"><i>1</i>Dein Rätsel</div>
+    <div id="pz"></div><div class="msg" id="msg"></div><div id="piece"></div>
+    ${kr?`<p style="font-size:14px;color:#8a6a3a;margin-top:6px">🌻 Dieses Rätsel hat ${NAMES[mk]} am ${fmtT(kr.solved_at)} gelöst.</p>`:''}
+    <div class="step"><i>?</i>Tipps – verdienen statt geschenkt</div>
+    <div class="box" id="hints"></div>
+    <div class="reveal" id="rv"></div>`);
+  const msg=t=>document.getElementById('msg').textContent=t;
+  const pz=document.getElementById('pz');
+  const wrong=()=>{msg('Hmm, noch nicht. Versuch es nochmal – oder verdien dir unten einen Tipp.'); pz.classList.remove('shake'); void pz.offsetWidth; pz.classList.add('shake');};
+  const win=()=>{solved[c]=1; saveLocal(); push(c,'opa',P.piece); msg(''); document.getElementById('piece').innerHTML=`<div class="piece"><div class="coin">${P.piece}</div><div><b>Geschafft!</b><br>${L(P.pieceText)}</div></div>`; drawDoors(); reveal(D,d); burst(1);};
+  ({text:renderText,sudoku:renderSudoku,chess:renderChess,number:renderNumber})[P.type](pz,P,win,wrong);
+  const hb=document.getElementById('hints');
+  const hintTexts=[L(P.hint), OPA_HINT2[c]||''];
+  let h='';
+  for(let i=0;i<2;i++){
+    if(i<got) h+=`<p><b>Tipp ${i+1}:</b> ${hintTexts[i].replace(/^Tipp( 2)?:\s*/,'')}</p>`;
+    else if(i===got) h+=`<p>Tipp ${i+1} gibt es, wenn du zuerst ein Bonus-Rätsel löst (das von ${NAMES[bonus[i]]}). Das Internet darf helfen!</p><button class="go" id="earn">Bonus-Rätsel ${i+1} lösen</button>`;
+  }
+  if(got>=2) h+='<p style="font-size:14px">Mehr Tipps gibt es nicht – aber Michael hilft per WhatsApp. 😉</p>';
+  hb.innerHTML=h;
+  const e=document.getElementById('earn'); if(e) e.onclick=()=>openBonus(d,c,bonus[got],got);
+  if(solved[c]){ document.getElementById('piece').innerHTML=`<div class="piece"><div class="coin">${P.piece}</div><div><b>Geschafft!</b><br>${L(P.pieceText)}</div></div>`; reveal(D,d,true); }
+}
+function openBonus(d,c,k,i){
+  const B=DAYS[c].puzzles[k];
+  show(`<h2>Bonus-Rätsel ${i+1}</h2><p style="font-size:14px;color:#8a6a3a">Löse es, dann bekommst du Tipp ${i+1} für dein Haupträtsel.</p><div id="pz"></div><div class="msg" id="msg"></div><button class="ghost" id="back">‹ zurück zur Tür</button>`);
+  document.getElementById('back').onclick=()=>openDoorOpa(d);
+  const pz=document.getElementById('pz');
+  const wrong=()=>{document.getElementById('msg').textContent='Noch nicht – ' + L(B.hint); pz.classList.remove('shake'); void pz.offsetWidth; pz.classList.add('shake');};
+  const win=()=>{const hs=load('opa-hints-'+NS,{}); hs[c]=Math.max(hs[c]||0,i+1); store('opa-hints-'+NS,hs); burst(.4); setTimeout(()=>openDoorOpa(d),700);};
+  ({text:renderText,sudoku:renderSudoku,chess:renderChess,number:renderNumber})[B.type](pz,B,win,wrong);
+}
+
+function renderNumber(box,P,win,wrong){
+  box.innerHTML=`<div class="box">${L(P.q)}</div><div class="row"><input id="ans" inputmode="decimal" autocomplete="off" placeholder="${X('Deine Zahl …','Jouw getal …')}"><button class="go" id="go">OK</button></div>`;
+  const check=()=>{const raw=document.getElementById('ans').value.replace(/\s/g,'').replace(',','.'); if(!raw) return; const v=parseFloat(raw); if(isNaN(v)) return wrong();
+    (Math.abs(v-P.target)<=P.tol||(P.round&&Math.round(v)===Math.round(P.target)))?win():wrong()};
+  box.querySelector('#go').onclick=check; box.querySelector('#ans').onkeydown=e=>{if(e.key==='Enter')check()};
+}
+function renderText(box,P,win,wrong){
+  box.innerHTML=`<div class="box">${L(P.q)}</div><div class="row"><input id="ans" autocomplete="off" placeholder="${X('Deine Antwort …','Jouw antwoord …')}"><button class="go" id="go">OK</button></div>`;
+  const check=()=>{const a=norm(document.getElementById('ans').value); if(!a) return; P.answers.some(x=>a.includes(norm(x)))?win():wrong()};
+  box.querySelector('#go').onclick=check; box.querySelector('#ans').onkeydown=e=>{if(e.key==='Enter')check()};
+}
+function renderSudoku(box,S,win,wrong){
+  const n=S.n; let h=`<div class="box">${L(S.q)}</div><div class="sgrid${n===9?' s9':''}" style="grid-template-columns:repeat(${n},1fr)">`;
+  S.grid.forEach((row,r)=>row.forEach((v,c)=>{const cl=['scell']; if(S.gold[0]===r&&S.gold[1]===c)cl.push('gold'); if((c+1)%S.bc===0&&c<n-1)cl.push('br'); if((r+1)%S.br===0&&r<n-1)cl.push('bb');
+    h+= v?`<div class="${cl.join(' ')} given">${v}</div>`:`<input class="${cl.join(' ')}" inputmode="numeric" maxlength="1" data-r="${r}" data-c="${c}" aria-label="row ${r+1} column ${c+1}">`;}));
+  box.innerHTML=h+`</div><button class="go big" id="go">${X('Schloss prüfen','Slot controleren')}</button>`;
+  box.querySelectorAll('input.scell').forEach(i=>i.oninput=()=>{i.value=i.value.replace(n===9?/[^1-9]/g:/[^1-6]/g,'');i.classList.remove('bad')});
+  box.querySelector('#go').onclick=()=>{let ok=true,full=true; box.querySelectorAll('input.scell').forEach(i=>{const v=+i.value; if(!v){full=false;return} if(v!==S.sol[i.dataset.r][i.dataset.c]){ok=false;i.classList.add('bad')}});
+    if(!full){document.getElementById('msg').textContent=X('Es fehlen noch Zahlen.','Er ontbreken nog cijfers.');return} ok?win():wrong();};
+}
+const GLY={K:'♔',Q:'♕',R:'♖',B:'♗',N:'♘',P:'♙',k:'♚',q:'♛',r:'♜',b:'♝',n:'♞',p:'♟'};
+function renderChess(box,S,win,wrong){
+  const B={}; S.fen.split('/').forEach((row,i)=>{let f=0;for(const ch of row){if(/\d/.test(ch))f+=+ch;else{B['abcdefgh'[f]+(8-i)]=ch;f++}}});
+  let h=`<div class="box">${L(S.q)}</div><div class="board">`;
+  for(let r=8;r>=1;r--)for(let f=0;f<8;f++){const sq='abcdefgh'[f]+r; h+=`<div class="sq ${(f+r)%2?'lt':'dk'}" data-sq="${sq}"><span></span>${f===0?`<em>${r}</em>`:''}</div>`}
+  box.innerHTML=h+'</div><button class="ghost" id="reset">↺ '+(X('Stellung zurücksetzen','Stelling terugzetten'))+'</button>';
+  let pos={},step=0,from=null,busy=false;
+  const draw=()=>box.querySelectorAll('.sq').forEach(el=>{const pc=pos[el.dataset.sq],sp=el.querySelector('span');sp.className=pc&&pc===pc.toUpperCase()?'w':'b';sp.textContent=pc?GLY[pc]:''});
+  const mv=u=>{pos[u.slice(2,4)]=pos[u.slice(0,2)];delete pos[u.slice(0,2)];draw()};
+  const reset=()=>{pos={...B};step=0;from=null;busy=false;box.querySelectorAll('.mate,.sel').forEach(e=>e.classList.remove('mate','sel'));draw()};
+  box.querySelector('#reset').onclick=reset; reset();
+  box.querySelectorAll('.sq').forEach(el=>el.onclick=()=>{if(busy)return;const sq=el.dataset.sq,pc=pos[sq];
+    if(pc&&pc===pc.toUpperCase()){box.querySelector('.sel')?.classList.remove('sel');from=sq;el.classList.add('sel');return}
+    if(!from)return; box.querySelector('.sel')?.classList.remove('sel');
+    if(from+sq===S.moves[step]){mv(from+sq);step++;from=null;
+      if(step>=S.moves.length){el.classList.add('mate');busy=true;setTimeout(win,600);return}
+      busy=true;setTimeout(()=>{mv(S.moves[step]);step++;busy=false},700);
+    } else {from=null;wrong();if(step>0)setTimeout(reset,900)}});
+}
+function reveal(D,d,quiet){
+  const rv=document.getElementById('rv');
+  const wa=`https://wa.me/${PAPA_WA}?text=${encodeURIComponent((X('Kerni, Tür ','Kerni, deurtje '))+d+': ')}`;
+  rv.innerHTML=`<div class="piece"><div class="coin">★</div><div><b>${X('Geschafft!','Gelukt!')}</b><br>${L(D.reward)}</div></div>
+    <h2 style="margin-top:16px">${L(D.title)}</h2>${D.vid?`<video class="wake" src="${D.vid}" poster="${D.img}" muted playsinline loop autoplay preload="auto"></video>`:`<img src="${D.img}" alt="Kerni">`}
+    <div class="story">${L(D.story).map(p=>`<p>${p}</p>`).join('')}</div>
+    ${D.song?`<div class="song"><h3>♪ ${X('Das Lied hinter dem Tor','Het liedje achter het hek')}</h3><audio controls preload="none" src="${D.song.src}"></audio>
+      <div>${L(D.song.q)}</div><div class="opts">${D.song.opts.map((o,i)=>`<button data-i="${i}">${L(o)}</button>`).join('')}</div><div class="msg" id="lm" style="color:#ffe28a"></div></div>`:''}
+    <div id="after"></div>`;
+  const M=OPA?(OPA_MISSION[d-2]||{h:'Opas Mission',t:'Erzähl deinen Enkeln heute, was Kerni erlebt hat.'}):null;
+  const after=()=>{document.getElementById('after').innerHTML=`<div class="mission"><h3>${M?M.h:L(D.mission.h)}</h3>${M?M.t:L(D.mission.t)}<span class="say">${M?'':L(D.mission.say)}</span></div>
+    <div class="cliff">${L(D.cliff)}<small>${lang==='de'?`Fortsetzung: Tür ${d+1}, morgen`:lang==='nl'?`Wordt vervolgd: deurtje ${d+1}, morgen`:`To be continued: door ${d+1}, tomorrow`}</small></div>
+    <div class="turn"><h3>${X('Ihr seid dran!','Jullie beurt!')}</h3><p>${D.turn?L(D.turn):X('Wer klopft da? Was soll Kerni als Nächstes tun? Fragt ihn etwas – oder sagt etwas völlig Verrücktes. Ihr könnt es auch einfach einsprechen. Es kommt vielleicht morgen in die Geschichte!','Wie klopt daar? Wat moet Kerni nu doen? Stel hem een vraag – of zeg iets heel geks. Je kunt het ook gewoon inspreken. Misschien komt het morgen in het verhaal!')}</p>
+    <textarea id="idea" rows="3" placeholder="${X('Eure Idee …','Jullie idee …')}"></textarea><a class="go" id="send" href="${wa}">${X('An Papa schicken','Naar papa sturen')}</a></div>`;
+    const idea=document.getElementById('idea'),send=document.getElementById('send'); idea.oninput=()=>send.href=wa+encodeURIComponent(idea.value);
+    const SR=window.SpeechRecognition||window.webkitSpeechRecognition;
+    if(SR){ const mic=document.createElement('button'); mic.type='button'; mic.className='go mic'; mic.textContent='🎤 '+X('Sprechen','Inspreken');
+      idea.insertAdjacentElement('afterend',mic); let rec=null;
+      mic.onclick=()=>{ if(rec){rec.stop();return}
+        rec=new SR(); rec.lang={de:'de-DE',nl:'nl-NL',en:'en-GB'}[lang]; rec.interimResults=true; rec.continuous=true;
+        const base=idea.value?idea.value.trim()+' ':''; let fin='';
+        rec.onresult=e=>{let tmp='';for(let i=e.resultIndex;i<e.results.length;i++){const t=e.results[i][0].transcript; if(e.results[i].isFinal) fin+=t+' '; else tmp+=t} idea.value=base+fin+tmp; idea.oninput();};
+        rec.onend=()=>{rec=null;mic.classList.remove('on');mic.textContent='🎤 '+X('Sprechen','Inspreken')};
+        rec.onerror=()=>{};
+        try{rec.start();mic.classList.add('on');mic.textContent='⏹ '+X('Fertig','Klaar')}catch(e){rec=null} };
+    }};
+  const au=rv.querySelector('.song audio'),wv=rv.querySelector('video.wake'); if(au&&wv) au.addEventListener('play',()=>{wv.currentTime=0;wv.play().catch(()=>{})});
+  rv.querySelectorAll('.opts button').forEach(b=>b.onclick=()=>{const o=D.song.opts[b.dataset.i];
+    if(o.ok){b.classList.add('right');rv.querySelectorAll('.opts button:not(.right)').forEach(x=>x.classList.add('wrong'));langOk[d]=1;store('kerni-lang',langOk);document.getElementById('lm').textContent='';after();burst(.5);setTimeout(()=>document.getElementById('after').scrollIntoView({behavior:'smooth'}),300)}
+    else{b.classList.add('wrong');document.getElementById('lm').textContent=L(D.song.hint)}});
+  if(!D.song){after()}
+  if(langOk[d]){rv.querySelector('.opts button:nth-child(2)')?.classList.add('right');after()}
+  rv.classList.add('show'); if(!quiet) setTimeout(()=>rv.scrollIntoView({behavior:'smooth'}),400);
+}
+function burst(k=1){ if(matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+  for(let i=0;i<40*k;i++){const e=document.createElement('i');e.className='conf';e.style.cssText=`left:${50+(Math.random()-.5)*30}%;background:${['#f6c445','#c8202f','#fff','#3f9a5a'][i%4]};--dx:${(Math.random()-.5)*600}px;--dy:${-200-Math.random()*400}px;--r:${Math.random()*720}deg`;document.body.appendChild(e);setTimeout(()=>e.remove(),1700)} }
+
+function setLang(l){lang=l;document.documentElement.lang=l;document.getElementById('bde').classList.toggle('on',l==='de');document.getElementById('bnl').classList.toggle('on',l==='nl');document.getElementById('ben').classList.toggle('on',l==='en');
+  document.getElementById('title').textContent=X('Kernis Adventskalender','Kerni’s adventskalender');
+  const th=document.getElementById('taph'); if(th){th.textContent=X('Irgendwo in Arnhem leuchtet etwas im Schnee …','Ergens in Arnhem gloeit iets in de sneeuw …');document.getElementById('tapb').textContent=X('Finde es','Vind het')}
+  skip.textContent=X('Überspringen ›','Overslaan ›'); store('kerni-ui',l); drawDoors(); renderWho(); close();}
+document.getElementById('bde').onclick=()=>setLang('de'); document.getElementById('bnl').onclick=()=>setLang('nl'); document.getElementById('ben').onclick=()=>setLang('en');
+window.kerniStep='3';setLang(OPA?'de':load('kerni-ui','de')); if(OPA){document.getElementById('bnl').style.display='none';document.getElementById('ben').style.display='none';document.getElementById('bde').style.display='none';document.getElementById('title').textContent='Kernis Adventskalender · für Opa';}window.kerniStep='4';
+window.kerniOK=1;
+pull().then(ch=>{if(ch)drawDoors()});
+})(); }catch(e){kerniLog('catch step '+window.kerniStep+': '+e+' '+(e&&e.stack));window.onerror(String(e),'',0,0,e)}
+</script>
+<script>
+setTimeout(function(){ if(!window.kerniOK){ kerniLog('watchdog step '+window.kerniStep+' errs '+window.kerniErr.join('|')); var d=document.createElement('div'); d.style.cssText='position:fixed;left:10px;right:10px;bottom:20px;z-index:99;background:#fbf3df;color:#2a2018;padding:14px;border-radius:14px;font:16px Georgia,serif';
+ d.innerHTML='Kerni kann auf diesem Handy nicht starten. Bitte iOS/Browser aktualisieren oder ein anderes Handy nehmen – und Papa Bescheid sagen. 🌻'; document.body.appendChild(d);} },4000);
+</script>
+</body>
+</html>

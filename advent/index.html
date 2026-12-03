@@ -22,7 +22,7 @@ button{font:inherit;cursor:pointer}
 #doors{position:absolute;top:0;left:0;right:0;bottom:0;z-index:2;opacity:0;transition:opacity 1.2s .2s}
 #doors.on{opacity:1}
 .door{position:absolute;width:calc(var(--sw,390px)*.076);height:calc(var(--sw,390px)*.076);transform:translate(-50%,-50%);border-radius:50%;border:2px solid #e8b75a99;background:radial-gradient(circle at 40% 35%,#5b4330,#2a1a0f);color:#f3dfb2;font:700 clamp(11px,2.6vw,17px)/1 Georgia,serif;display:flex;align-items:center;justify-content:center;box-shadow:0 2px 6px #0008}
-.door.locked{opacity:.78}
+.door.locked{opacity:.78}.door.gone{opacity:.35;pointer-events:none}
 .door.today{background:radial-gradient(circle at 40% 35%,#fff1b0,#f6c445 60%,#b07a12);color:#3a2408;border-color:#fff3c0;box-shadow:0 0 18px #ffd86acc,0 0 4px #fff;animation:pulse 1.8s ease-in-out infinite}
 .door.open{background:radial-gradient(circle at 40% 35%,#f3d27a,#b8862a);color:#3a2408}
 .door.solved::after{content:"";position:absolute;top:-5px;left:-5px;right:-5px;bottom:-5px;border-radius:50%;border:2px solid #ffe28a}
@@ -120,6 +120,7 @@ window.kerniStep='0';</script>
 window.kerniStep='1';
 try{ (function(){ 'use strict';
 const T0 = new Date();
+const OPA = /\/opa\/?$/.test(location.pathname)||location.hash.indexOf('opa')>=0;
 const TEST = location.hash.indexOf('#kerni-test')===0, TESTDAY = parseInt(location.hash.slice(12))||0;
 const PAPA_WA = '491748120775';
 const KIDS = {
@@ -136,13 +137,14 @@ const X=(de,nl)=>lang==='de'?de:lang==='nl'?nl:(EN[de]??de);
 const store=(k,v)=>{try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}};
 const load=(k,d)=>{try{return JSON.parse(localStorage.getItem(k))??d}catch(e){return d}};
 let kid = load('kerni-kid','');
-const solved = load(TEST?'kerni-solved-t':'kerni-solved',{}), pieces = load(TEST?'kerni-pieces-t':'kerni-pieces',{}), langOk = load('kerni-lang',{});
+const NS=(OPA?'-opa':'')+(TEST?'-t':''); const solved = load('kerni-solved'+NS,{}), pieces = load('kerni-pieces'+NS,{}), langOk = load('kerni-lang',{});
 // Shared progress (so all three see each other's numbers): Supabase table advent_progress
+let KIDROWS=[];
 const SB='https://bbscvofuqucsxvamkwnx.supabase.co/rest/v1/advent_progress', SBK='sb_publishable_hswEF52GOWiS1DeO3XHXdA_WbJ9Rzne';
-const saveLocal=()=>{store(TEST?'kerni-pieces-t':'kerni-pieces',pieces);store(TEST?'kerni-solved-t':'kerni-solved',solved)};
+const saveLocal=()=>{store('kerni-pieces'+NS,pieces);store('kerni-solved'+NS,solved)};
 async function pull(){ try{
-  const r=await fetch(`${SB}?select=door,kid,piece&test=eq.${TEST}`,{headers:{apikey:SBK},cache:'no-store'}); if(!r.ok) return false;
-  let ch=false; for(const x of await r.json()){ if(x.kid==='gate'){ if(!solved[x.door]){solved[x.door]=1;ch=true} } else if(KIDS[x.kid]){ const p=(pieces[x.door]=pieces[x.door]||{}); if(p[x.kid]!==x.piece){p[x.kid]=x.piece;ch=true} } }
+  const r=await fetch(`${SB}?select=door,kid,piece,solved_at&test=eq.${TEST}`,{headers:{apikey:SBK},cache:'no-store'}); if(!r.ok) return false;
+  let ch=false; const rows=await r.json(); if(OPA){ KIDROWS=rows; for(const x of rows){ if(x.kid==='opa'&&!solved[x.door]){solved[x.door]=1;ch=true} } if(ch) saveLocal(); return ch; } for(const x of rows){ if(x.kid==='gate'){ if(!solved[x.door]){solved[x.door]=1;ch=true} } else if(KIDS[x.kid]){ const p=(pieces[x.door]=pieces[x.door]||{}); if(p[x.kid]!==x.piece){p[x.kid]=x.piece;ch=true} } }
   if(ch) saveLocal(); return ch; }catch(e){ return false } }
 function push(door,k,piece){ fetch(SB,{method:'POST',headers:{apikey:SBK,'Content-Type':'application/json',Prefer:'resolution=ignore-duplicates,return=minimal'},body:JSON.stringify({door,kid:k,piece:String(piece),test:TEST})}).catch(()=>{}); }
 
@@ -317,9 +319,10 @@ function drawDoors(){
   for(let k=0;k<24;k++){
     const i=k+3, r=RW*0.93*Math.sqrt(i)/Math.sqrt(26), t=i*GA, day=(k*7)%24+1;
     const b=document.createElement('button');
-    b.className='door '+(day>today?'locked':day===today?'today':'open')+(solved[day]?' solved':'');
+    const ch=OPA?day-2:day;
+    b.className='door '+(OPA&&day<3?'gone':day>today?'locked':day===today?'today':'open')+(ch>0&&solved[ch]?' solved':'');
     b.style.left=(CX+r*Math.cos(t))+'%'; b.style.top=(CY+r*Math.sin(t)*ASP)+'%';
-    b.textContent=day; b.setAttribute('aria-label',(X('Tür ','Deurtje '))+day);
+    b.textContent=OPA&&day<3?'✕':day; b.setAttribute('aria-label',(X('Tür ','Deurtje '))+day);
     b.onclick=()=>openDoor(day,b);
     doorsEl.appendChild(b);
   }
@@ -337,6 +340,7 @@ if(load('kerni-intro',0)){ tap.remove(); intro.classList.add('gone'); doorsEl.cl
 
 function renderWho(){
   const w=document.getElementById('who');
+  if(OPA){ w.innerHTML='Opas Kalender · Tippe auf die leuchtende Tür'; return; }
   w.innerHTML = kid ? (`${X('Du bist','Jij bent')} <b>${KIDS[kid].name}</b> · <u id="chg">${X('wechseln','wisselen')}</u>`) : (X('Tippe auf die leuchtende Tür','Tik op het lichtgevende deurtje'));
   const c=document.getElementById('chg'); if(c) c.onclick=()=>{kid='';store('kerni-kid','');renderWho()};
 }
@@ -351,6 +355,7 @@ const norm=s=>s.toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g,'').replace(/[
 function openDoor(d,btn){
   if(d>today){ btn.classList.remove('shake'); void btn.offsetWidth; btn.classList.add('shake');
     show(`<h2>Psst …</h2><p>${lang==='de'?`Tür ${d} schläft noch. Sie wacht am ${d}. Dezember auf.`:lang==='nl'?`Deurtje ${d} slaapt nog. Het wordt wakker op ${d} december.`:`Door ${d} is still asleep. It wakes up on ${d} December.`}</p>`); return; }
+  if(OPA) return openDoorOpa(d);
   const D=DAYS[d];
   if(!D){ show(`<h2>${d}</h2><p>${X('Kerni baut hier noch …','Kerni is hier nog aan het bouwen …')}</p>`); return; }
   if(!kid){ show(`<h2>${X('Wer bist du?','Wie ben jij?')}</h2><p>${X('Jeder von euch bekommt sein eigenes Rätsel. Wähle einmal, wer du bist:','Ieder van jullie krijgt een eigen raadsel. Kies één keer wie je bent:')}</p>
@@ -386,6 +391,59 @@ function openDoor(d,btn){
   if(solved[d]) reveal(D,d,true);
   const tick=async()=>{ if(!sheet.classList.contains('show')||card.dataset.door!=String(d)) return; if(await pull()){ syncSlots(); if(pieces[d]?.[kid]) showPiece(); drawDoors(); if(solved[d]&&!document.getElementById('rv').classList.contains('show')) reveal(D,d); } setTimeout(tick,4000); };
   card.dataset.door=d; tick();
+}
+
+
+// ===== Opa mode: one main puzzle per chapter, hints earned by solving bonus puzzles =====
+const OPA_MAIN={1:'maia',2:'mayur',3:'mallika'};
+const OPA_HINT2={
+ 1:'Tipp 2: In der dritten Zeile fehlen nur noch 2, 4 und 5. Schau dir die Spalten an, in denen die Lücken liegen – dann bleibt für das goldene Feld nur eine Zahl übrig.',
+ 2:'Tipp 2: Zähler: 2 · 6,67·10⁻¹¹ · 2·10³⁰ ≈ 2,67·10²⁰. Nenner: (3·10⁸)² = 9·10¹⁶. Teilen – und das Ergebnis sind Meter.',
+ 3:'Tipp 2: Der englische Name ist „owl“ – also 3 Buchstaben. Schiebe jeden Buchstaben 3 Stellen zurück: V→S, H→E, Y→V …'};
+const OPA_MISSION={
+ 1:{h:'Opas Mission',t:'Deine Enkel haben genau dieses Lied schon am 1. Dezember gehört. Ruf heute einen von ihnen an (oder schick eine Sprachnachricht) und frag: „Welche Sprache war das – und was habt ihr danach gegessen?“'},
+ 2:{h:'Opas Mission',t:'Schick Maia eine Sprachnachricht: Vor welchem Tier hattest du als Kind Angst – und warum? Sie sammelt gerade „Geheimwaffen“ aus dem Wald.'},
+ 3:{h:'Opas Mission',t:'Welches Tier aus deiner Gegend würdest du zur großen Tierversammlung schicken – und mit welcher Superkraft? Schick es Michael, es kommt vielleicht in die Geschichte!'}};
+const NAMES={maia:'Maia',mallika:'Mallika',mayur:'Mayur'};
+const fmtT=t=>{try{const x=new Date(t.replace(' ','T')+(t.endsWith('Z')||/[+-]\d\d:?\d\d$/.test(t)?'':'Z'));return x.toLocaleString('de-DE',{timeZone:'Europe/Amsterdam',day:'numeric',month:'numeric',hour:'2-digit',minute:'2-digit'})+' Uhr'}catch(e){return ''}};
+function openDoorOpa(d){
+  if(d>today){ show(`<h2>Psst …</h2><p>Tür ${d} schläft noch. Sie wacht am ${d}. Dezember auf.</p>`); return; }
+  const c=d-2, D=DAYS[c], mk=OPA_MAIN[c];
+  if(!D||!mk){ show(`<h2>${d}</h2><p>Kerni baut hier noch … morgen gibt es mehr!</p>`); return; }
+  const P=D.puzzles[mk], bonus=ORDER.filter(k=>k!==mk), hints=load('opa-hints-'+NS,{}), got=hints[c]||0;
+  const kr=KIDROWS.find(x=>x.door===c&&x.kid===mk);
+  show(`<h2>Tür ${d}</h2>
+    <div class="step"><i>1</i>Dein Rätsel</div>
+    <div id="pz"></div><div class="msg" id="msg"></div><div id="piece"></div>
+    ${kr?`<p style="font-size:14px;color:#8a6a3a;margin-top:6px">🌻 Dieses Rätsel hat ${NAMES[mk]} am ${fmtT(kr.solved_at)} gelöst.</p>`:''}
+    <div class="step"><i>?</i>Tipps – verdienen statt geschenkt</div>
+    <div class="box" id="hints"></div>
+    <div class="reveal" id="rv"></div>`);
+  const msg=t=>document.getElementById('msg').textContent=t;
+  const pz=document.getElementById('pz');
+  const wrong=()=>{msg('Hmm, noch nicht. Versuch es nochmal – oder verdien dir unten einen Tipp.'); pz.classList.remove('shake'); void pz.offsetWidth; pz.classList.add('shake');};
+  const win=()=>{solved[c]=1; saveLocal(); push(c,'opa',P.piece); msg(''); document.getElementById('piece').innerHTML=`<div class="piece"><div class="coin">${P.piece}</div><div><b>Geschafft!</b><br>${L(P.pieceText)}</div></div>`; drawDoors(); reveal(D,d); burst(1);};
+  ({text:renderText,sudoku:renderSudoku,chess:renderChess,number:renderNumber})[P.type](pz,P,win,wrong);
+  const hb=document.getElementById('hints');
+  const hintTexts=[L(P.hint), OPA_HINT2[c]||''];
+  let h='';
+  for(let i=0;i<2;i++){
+    if(i<got) h+=`<p><b>Tipp ${i+1}:</b> ${hintTexts[i].replace(/^Tipp( 2)?:\s*/,'')}</p>`;
+    else if(i===got) h+=`<p>Tipp ${i+1} gibt es, wenn du zuerst ein Bonus-Rätsel löst (das von ${NAMES[bonus[i]]}). Das Internet darf helfen!</p><button class="go" id="earn">Bonus-Rätsel ${i+1} lösen</button>`;
+  }
+  if(got>=2) h+='<p style="font-size:14px">Mehr Tipps gibt es nicht – aber Michael hilft per WhatsApp. 😉</p>';
+  hb.innerHTML=h;
+  const e=document.getElementById('earn'); if(e) e.onclick=()=>openBonus(d,c,bonus[got],got);
+  if(solved[c]){ document.getElementById('piece').innerHTML=`<div class="piece"><div class="coin">${P.piece}</div><div><b>Geschafft!</b><br>${L(P.pieceText)}</div></div>`; reveal(D,d,true); }
+}
+function openBonus(d,c,k,i){
+  const B=DAYS[c].puzzles[k];
+  show(`<h2>Bonus-Rätsel ${i+1}</h2><p style="font-size:14px;color:#8a6a3a">Löse es, dann bekommst du Tipp ${i+1} für dein Haupträtsel.</p><div id="pz"></div><div class="msg" id="msg"></div><button class="ghost" id="back">‹ zurück zur Tür</button>`);
+  document.getElementById('back').onclick=()=>openDoorOpa(d);
+  const pz=document.getElementById('pz');
+  const wrong=()=>{document.getElementById('msg').textContent='Noch nicht – ' + L(B.hint); pz.classList.remove('shake'); void pz.offsetWidth; pz.classList.add('shake');};
+  const win=()=>{const hs=load('opa-hints-'+NS,{}); hs[c]=Math.max(hs[c]||0,i+1); store('opa-hints-'+NS,hs); burst(.4); setTimeout(()=>openDoorOpa(d),700);};
+  ({text:renderText,sudoku:renderSudoku,chess:renderChess,number:renderNumber})[B.type](pz,B,win,wrong);
 }
 
 function renderNumber(box,P,win,wrong){
@@ -436,7 +494,8 @@ function reveal(D,d,quiet){
     ${D.song?`<div class="song"><h3>♪ ${X('Das Lied hinter dem Tor','Het liedje achter het hek')}</h3><audio controls preload="none" src="${D.song.src}"></audio>
       <div>${L(D.song.q)}</div><div class="opts">${D.song.opts.map((o,i)=>`<button data-i="${i}">${L(o)}</button>`).join('')}</div><div class="msg" id="lm" style="color:#ffe28a"></div></div>`:''}
     <div id="after"></div>`;
-  const after=()=>{document.getElementById('after').innerHTML=`<div class="mission"><h3>${L(D.mission.h)}</h3>${L(D.mission.t)}<span class="say">${L(D.mission.say)}</span></div>
+  const M=OPA?(OPA_MISSION[d-2]||{h:'Opas Mission',t:'Erzähl deinen Enkeln heute, was Kerni erlebt hat.'}):null;
+  const after=()=>{document.getElementById('after').innerHTML=`<div class="mission"><h3>${M?M.h:L(D.mission.h)}</h3>${M?M.t:L(D.mission.t)}<span class="say">${M?'':L(D.mission.say)}</span></div>
     <div class="cliff">${L(D.cliff)}<small>${lang==='de'?`Fortsetzung: Tür ${d+1}, morgen`:lang==='nl'?`Wordt vervolgd: deurtje ${d+1}, morgen`:`To be continued: door ${d+1}, tomorrow`}</small></div>
     <div class="turn"><h3>${X('Ihr seid dran!','Jullie beurt!')}</h3><p>${D.turn?L(D.turn):X('Wer klopft da? Was soll Kerni als Nächstes tun? Fragt ihn etwas – oder sagt etwas völlig Verrücktes. Ihr könnt es auch einfach einsprechen. Es kommt vielleicht morgen in die Geschichte!','Wie klopt daar? Wat moet Kerni nu doen? Stel hem een vraag – of zeg iets heel geks. Je kunt het ook gewoon inspreken. Misschien komt het morgen in het verhaal!')}</p>
     <textarea id="idea" rows="3" placeholder="${X('Eure Idee …','Jullie idee …')}"></textarea><a class="go" id="send" href="${wa}">${X('An Papa schicken','Naar papa sturen')}</a></div>`;
@@ -468,7 +527,7 @@ function setLang(l){lang=l;document.documentElement.lang=l;document.getElementBy
   const th=document.getElementById('taph'); if(th){th.textContent=X('Irgendwo in Arnhem leuchtet etwas im Schnee …','Ergens in Arnhem gloeit iets in de sneeuw …');document.getElementById('tapb').textContent=X('Finde es','Vind het')}
   skip.textContent=X('Überspringen ›','Overslaan ›'); store('kerni-ui',l); drawDoors(); renderWho(); close();}
 document.getElementById('bde').onclick=()=>setLang('de'); document.getElementById('bnl').onclick=()=>setLang('nl'); document.getElementById('ben').onclick=()=>setLang('en');
-window.kerniStep='3';setLang(load('kerni-ui','de'));window.kerniStep='4';
+window.kerniStep='3';setLang(OPA?'de':load('kerni-ui','de')); if(OPA){document.getElementById('bnl').style.display='none';document.getElementById('ben').style.display='none';document.getElementById('bde').style.display='none';document.getElementById('title').textContent='Kernis Adventskalender · für Opa';}window.kerniStep='4';
 window.kerniOK=1;
 pull().then(ch=>{if(ch)drawDoors()});
 })(); }catch(e){kerniLog('catch step '+window.kerniStep+': '+e+' '+(e&&e.stack));window.onerror(String(e),'',0,0,e)}
