@@ -414,6 +414,7 @@ function openDoorOpa(d){
   const P=D.puzzles[mk], bonus=ORDER.filter(k=>k!==mk), hints=load('opa-hints-'+NS,{}), got=hints[c]||0;
   const kr=KIDROWS.find(x=>x.door===c&&x.kid===mk);
   show(`<h2>Tür ${d}</h2>
+    ${c===1?`<div class="song" style="margin-top:8px"><h3>🎙 Eine Nachricht von Michael</h3><audio controls preload="none" src="audio/opa-intro.mp3"></audio></div>`:''}
     <div class="step"><i>1</i>Dein Rätsel</div>
     <div id="pz"></div><div class="msg" id="msg"></div><div id="piece"></div>
     ${kr?`<p style="font-size:14px;color:#8a6a3a;margin-top:6px">🌻 Dieses Rätsel hat ${NAMES[mk]} am ${fmtT(kr.solved_at)} gelöst.</p>`:''}
