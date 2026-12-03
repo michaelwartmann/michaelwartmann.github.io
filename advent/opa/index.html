@@ -402,9 +402,10 @@ const OPA_HINT2={
  2:'Tipp 2: Zähler: 2 · 6,67·10⁻¹¹ · 2·10³⁰ ≈ 2,67·10²⁰. Nenner: (3·10⁸)² = 9·10¹⁶. Teilen – und das Ergebnis sind Meter.',
  3:'Tipp 2: Der englische Name ist „owl“ – also 3 Buchstaben. Schiebe jeden Buchstaben 3 Stellen zurück: V→S, H→E, Y→V …'};
 const OPA_MISSION={
- 1:{h:'Opas Mission',t:'Deine Enkel haben genau dieses Lied schon am 1. Dezember gehört. Ruf heute einen von ihnen an (oder schick eine Sprachnachricht) und frag: „Welche Sprache war das – und was habt ihr danach gegessen?“'},
- 2:{h:'Opas Mission',t:'Schick Maia eine Sprachnachricht: Vor welchem Tier hattest du als Kind Angst – und warum? Sie sammelt gerade „Geheimwaffen“ aus dem Wald.'},
- 3:{h:'Opas Mission',t:'Welches Tier aus deiner Gegend würdest du zur großen Tierversammlung schicken – und mit welcher Superkraft? Schick es Michael, es kommt vielleicht in die Geschichte!'}};
+ 1:{h:'Opas Mission',t:'Erzähl heute jemandem aus der Familie von Kerni – Monika, Alina, Aurora oder einem deiner Enkel. Wie, wann und auf welchem Weg, entscheidest du. Kleiner Tipp: Die Enkel kennen die Sprache dieses Lieds schon seit dem 1. Dezember – frag sie doch mal.'},
+ 2:{h:'Opas Mission',t:'Tiere sind diese Woche überall: Erzähl jemandem aus der Familie von einem Tier aus deiner Kindheit – Monika, Alina, den Enkeln – oder zeig Aurora ein Tierbild und mach das Geräusch dazu. Wen und wie, entscheidest du.'},
+ 3:{h:'Opas Mission',t:'Welches Tier würdest du zur großen Tierversammlung schicken – und mit welcher Superkraft? Überleg es dir zusammen mit Monika oder Alina, frag die Enkel nach ihren Tieren – und schick deine Idee an Michael. Sie kommt vielleicht in die Geschichte!'}};
+const OPA_NOTE='Du darfst mit allen über die Rätsel reden – mit Monika, Alina, den Enkeln … und das Internet hilft auch.';
 const NAMES={maia:'Maia',mallika:'Mallika',mayur:'Mayur'};
 const fmtT=t=>{try{const x=new Date(t.replace(' ','T')+(t.endsWith('Z')||/[+-]\d\d:?\d\d$/.test(t)?'':'Z'));return x.toLocaleString('de-DE',{timeZone:'Europe/Amsterdam',day:'numeric',month:'numeric',hour:'2-digit',minute:'2-digit'})+' Uhr'}catch(e){return ''}};
 function openDoorOpa(d){
@@ -417,7 +418,7 @@ function openDoorOpa(d){
     <div class="step"><i>1</i>Dein Rätsel</div>
     <div id="pz"></div><div class="msg" id="msg"></div><div id="piece"></div>
     ${kr?`<p style="font-size:14px;color:#8a6a3a;margin-top:6px">🌻 Dieses Rätsel hat ${NAMES[mk]} am ${fmtT(kr.solved_at)} gelöst.</p>`:''}
-    <div class="step"><i>?</i>Tipps – verdienen statt geschenkt</div>
+    <div class="step"><i>?</i>Tipps – verdienen statt geschenkt</div><p style="font-size:14px;color:#8a6a3a">${OPA_NOTE}</p>
     <div class="box" id="hints"></div>
     <div class="reveal" id="rv"></div>`);
   const msg=t=>document.getElementById('msg').textContent=t;
