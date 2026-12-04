@@ -573,11 +573,17 @@ function openProbe(d){
     <textarea id="fbTxt" rows="5" placeholder="Dein Wunsch …"></textarea><button type="button" class="go mic" id="fbMic">🎤 Einsprechen</button>
     <button type="button" class="go" id="fbSave" style="display:block;width:100%;margin-top:8px">Abschicken</button><p id="fbOk" style="display:none;margin-top:8px;color:#2e7d32;font-size:17px"><b>Danke! Ist angekommen.</b> Morgen sieht deine Tür so aus, wie du es dir wünschst.</p></div>`);
   P.intro5=()=>`<div class="box" style="font-size:18px;line-height:1.55"><p><b>Weiter geht’s, Opa!</b></p><p style="margin-top:8px">Hier sind die restlichen Kostproben – wieder eine nach der anderen. Bei den Fragen kannst du erst deine eigene Antwort sagen oder schreiben, dann kommt die Auflösung.</p></div>`;
+  P.starwars=()=>`<div class="step"><i>✨</i>Kleine Star-Wars-Kunde für Opa</div>
+    <img src="img/opa-jedi-hund.jpg" alt="" style="width:100%;max-height:360px;object-fit:cover;border-radius:14px;margin:4px 0">
+    <div class="box" style="line-height:1.6"><p><b>Star Wars</b> („Krieg der Sterne“) ist eine Kinofilm-Reihe von George Lucas, die 1977 begann – Märchen im Weltraum: Gut gegen Böse, mit Raumschiffen und Robotern.</p>
+    <p style="margin-top:8px"><b>Die Jedi-Ritter</b> sind die Guten: Hüter des Friedens, in braunen Kapuzenkutten, mit einem Lichtschwert. Ihre Kraft heißt „die Macht“. Der berühmte Gruß: <i>„Möge die Macht mit dir sein.“</i></p>
+    <p style="margin-top:8px"><b>Luke Skywalker</b> ist der Held: ein Bauernjunge, der zum Jedi-Ritter wird.</p>
+    <p style="margin-top:8px"><b>Und jetzt der Familienwitz:</b> Alina heißt jetzt <b>Walker</b>. Aurora hat den zweiten Vornamen <b>Sky</b>. Also: Aurora <b>Sky Walker</b> – eine echte Skywalkerin! Und der Hund unter der Decke sieht aus wie ein Jedi in seiner Kutte.</p></div>`;
   P.ende4=()=>`<div class="box" style="font-size:18px;line-height:1.55"><p><b>Das war’s für heute – danke!</b></p><p style="margin-top:8px">Morgen in Tür 5 geht’s mit den restlichen Kostproben weiter.</p></div>
     <div class="turn" style="margin-top:14px"><h3>🎙 Noch etwas loswerden?</h3><p style="font-size:16px">Wenn du magst: tippen oder auf 🎤 drücken und sprechen.</p>
     <textarea id="fbTxt" rows="4" placeholder="…"></textarea><button type="button" class="go mic" id="fbMic">🎤 Einsprechen</button>
     <button type="button" class="go" id="fbSave" style="display:block;width:100%;margin-top:8px">Abschicken</button><p id="fbOk" style="display:none;margin-top:8px;color:#2e7d32;font-size:17px"><b>Danke! Ist angekommen.</b></p></div>`;
-  const plan=d===4?['intro','lebensbuch','technik','instrument','ende4']:['intro5','gitarre','rechnen','goethe','enkel','kerni','werkstatt','ende'];
+  const plan=d===4?['intro','lebensbuch','technik','instrument','ende4']:['intro5','starwars','gitarre','rechnen','goethe','enkel','kerni','werkstatt','ende'];
   const st=plan.map(k=>P[k]());
   const N=st.length-1;
   show(`<h2>Tür ${d} – Probier-Tür${d===5?' (Teil 2)':''}</h2>
