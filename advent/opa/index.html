@@ -431,7 +431,7 @@ const OPA_TECH={
  3:{k:'Technik von heute',t:'Ein Siedewasserreaktor ohne Umwälzpumpen – BWRX-300',
     x:'In Darlington bei Toronto wird gerade der erste BWRX-300 gebaut (Baugenehmigung April 2025), ein kleiner Siedewasserreaktor mit 300 MW elektrisch von GE Vernova Hitachi. Das Besondere: Er hat keine Umwälzpumpen. Das Wasser zirkuliert im Kern ganz von allein. Und wenn der Strom ausfällt, führen sogenannte Isolationskondensatoren die Nachwärme passiv ab – ohne Pumpen und ohne dass jemand etwas tun muss. Ontario plant vier solche Blöcke nebeneinander.',
     q:'Was treibt das Wasser ohne Pumpe durch den Kern – und wozu braucht der Reaktor dafür einen hohen „Kamin“ über dem Kern?',
-    a:'Naturumlauf: Im Kern siedet das Wasser, das Dampf-Wasser-Gemisch ist viel leichter als das kalte Wasser im Ringraum außen herum. Der Dichteunterschied mal Höhe ergibt den Antrieb – je höher die Säule (der Kamin über dem Kern), desto stärker der Auftrieb. Du kennst das Prinzip aus deinem eigenen Siedewasserreaktor von 1978 – nur dass man es jetzt konsequent ohne Pumpen baut.'},
+    a:'Genau – die Dampfblasen treiben hoch! Im Kern siedet das Wasser; das Dampf-Wasser-Gemisch ist viel leichter als das kältere Wasser außen im Ringraum. Es steigt auf und zieht unten frisches Wasser nach. Der hohe Kamin über dem Kern verlängert diese leichte Säule: Je höher sie ist, desto stärker der Auftrieb – und desto mehr Wasser fließt ganz ohne Pumpe.'},
  4:{k:'Ein Instrument, das du nicht kennst',wp:'Hardingfele',t:'Hardangerfiedel – die Geige mit den unsichtbaren Saiten',
     x:'Norwegens Nationalinstrument sieht aus wie eine verzierte Geige. Aber unter dem Griffbrett laufen noch vier oder fünf zusätzliche Saiten, die niemand berührt – weder Bogen noch Finger. Der Steg ist flacher als bei der Geige, darum spielt man oft zwei Saiten gleichzeitig. Die ältesten erhaltenen Exemplare sind über 350 Jahre alt.',
     q:'Die Saiten unter dem Griffbrett werden nie gestrichen – trotzdem klingen sie mit. Warum, und wann besonders stark?',
@@ -530,10 +530,11 @@ async function fillStory(c){
     ${micBox()}`;
   wireMic(`Opa zu „${isPhoto?'einem Foto (Tür '+(c+2)+')':st.title}“: `);
 }
+window.kerniAns=function(btn,item){ const t=btn.previousElementSibling; const v=t&&t.value.trim(); if(v) fbSave(today,item,null,v); btn.nextElementSibling.style.display='block'; btn.remove(); };
 function techBox(c){
   const T=OPA_TECH[c]; if(!T) return '';
   return `<div class="step"><i>${T.wp?'🎻':'⚙'}</i>${T.k}</div><div class="box"><div id="wpi"></div><b>${T.t}</b><p style="margin-top:6px">${T.x}</p><p style="margin-top:8px"><b>Frage:</b> ${T.q}</p>
-    <button class="ghost" onclick="this.nextElementSibling.style.display='block';this.remove()">Meine Antwort steht – Auflösung zeigen</button><p style="display:none;margin-top:6px;background:#e8f1ff;padding:8px;border-radius:8px">${T.a}</p>${T.l?`<p style="margin-top:8px"><a href="${T.l[1]}" target="_blank" rel="noopener">🔊 ${T.l[0]}</a></p>`:''}</div>`;
+    <textarea rows="2" placeholder="Deine Antwort (wenn du magst)" style="margin-top:8px"></textarea><button class="ghost" onclick="kerniAns(this,'${T.wp?'antwort-instrument':'antwort-technik'}')">Auflösung zeigen</button><p style="display:none;margin-top:6px;background:#e8f1ff;padding:8px;border-radius:8px">${T.a}</p>${T.l?`<p style="margin-top:8px"><a href="${T.l[1]}" target="_blank" rel="noopener">🔊 ${T.l[0]}</a></p>`:''}</div>`;
 }
 // --- Probier-Tür: Opa bewertet alle Bausteine, Feedback landet in advent_feedback
 const FB='https://bbscvofuqucsxvamkwnx.supabase.co/rest/v1/advent_feedback';
