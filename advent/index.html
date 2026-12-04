@@ -479,7 +479,7 @@ function wpImg(c){
 let LB=null;
 async function lbList(){
   if(LB) return LB;
-  const code=load('lb-code','');
+  const code=String(load('lb-code','')).trim().toLowerCase();
   if(!code) return null;
   try{ const r=await fetch(LB_API,{method:'POST',headers:{'Content-Type':'application/json','x-code':code},body:JSON.stringify({action:'list'})});
     if(r.status===401){ store('lb-code',''); return 'bad'; }
