@@ -496,7 +496,7 @@ function lbPick(c,list){
 function micBox(prefix){
   return `<div class="turn" style="margin-top:12px"><h3>🎙 Erzähl du!</h3><p style="font-size:15px">Stimmt das so? Fehlt etwas? Erzähl es einfach – tippen oder einsprechen. Es geht an Michael.</p>
     <textarea id="opaTxt" rows="4" placeholder="Deine Geschichte …"></textarea><button type="button" class="go mic" id="opaMic">🎤 Einsprechen</button>
-    <a class="go" id="opaSend" href="#" target="_blank" rel="noopener" style="display:block;text-align:center;text-decoration:none;margin-top:8px">An Michael schicken</a></div>`;
+    <button type="button" class="go" id="opaSave" style="display:block;width:100%;margin-top:8px">Abschicken</button><p id="opaOk" style="display:none;margin-top:8px;color:#2e7d32;font-size:17px"><b>Danke! Ist angekommen.</b></p></div>`;
 }
 function wireMic(prefix,ti,mi,si){
   const t=document.getElementById(ti||'opaTxt'), send=document.getElementById(si||'opaSend'), mic=document.getElementById(mi||'opaMic');
@@ -528,7 +528,9 @@ async function fillStory(c){
     ${img?`<img src="${img}" alt="" style="width:100%;border-radius:14px;margin:8px 0">`:''}
     <div class="story">${isPhoto?'<p>Zu diesem Foto hat noch niemand die Geschichte erzählt. Weißt du, wann und wo das war – und was damals los war?</p>':txt}</div>
     ${micBox()}`;
-  wireMic(`Opa zu „${isPhoto?'einem Foto (Tür '+(c+2)+')':st.title}“: `);
+  const pre=`Opa zu „${isPhoto?'einem Foto (Tür '+(c+2)+')':st.title}“: `;
+  wireMic(pre,'opaTxt','opaMic',null);
+  document.getElementById('opaSave').onclick=()=>{ const v=document.getElementById('opaTxt').value.trim(); if(!v) return; fbSave(today,'erzaehlt',null,pre+v); document.getElementById('opaOk').style.display='block'; };
 }
 window.kerniAns=function(btn,item){ const t=btn.previousElementSibling; const v=t&&t.value.trim(); if(v) fbSave(today,item,null,v); btn.nextElementSibling.style.display='block'; btn.remove(); };
 function techBox(c){
