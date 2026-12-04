@@ -410,36 +410,22 @@ const werkBox=c=>{const w=OPA_WERK[c]; if(!w) return ''; return `<div class="mis
 const OPA_NOTE='Du darfst mit allen über die Rätsel reden – mit Monika, Alina, den Enkeln … und das Internet hilft auch.';
 const NAMES={maia:'Maia',mallika:'Mallika',mayur:'Mayur'};
 const fmtT=t=>{try{const x=new Date(t.replace(' ','T')+(t.endsWith('Z')||/[+-]\d\d:?\d\d$/.test(t)?'':'Z'));return x.toLocaleString('de-DE',{timeZone:'Europe/Amsterdam',day:'numeric',month:'numeric',hour:'2-digit',minute:'2-digit'})+' Uhr'}catch(e){return ''}};
+const OPA_QUOTE={
+ 1:['Willst du immer weiter schweifen? Sieh, das Gute liegt so nah.','Goethe, „Erinnerung“'],
+ 2:['Es ist nicht genug zu wissen, man muss auch anwenden; es ist nicht genug zu wollen, man muss auch tun.','Goethe, „Wilhelm Meisters Wanderjahre“'],
+ 3:['Über allen Gipfeln ist Ruh, in allen Wipfeln spürest du kaum einen Hauch.','Goethe, „Wandrers Nachtlied“']};
+const OPA_LANG={1:'Japanisch',2:'Swahili',3:'Isländisch'};
 function openDoorOpa(d){
   if(d>today){ show(`<h2>Psst …</h2><p>Tür ${d} schläft noch. Sie wacht am ${d}. Dezember auf.</p>`); return; }
-  const c=d-2, D=DAYS[c], mk=OPA_MAIN[c];
-  if(!D||!mk){ show(`<h2>${d}</h2><p>Kerni baut hier noch … morgen gibt es mehr!</p>`); return; }
-  const P=D.puzzles[mk], bonus=ORDER.filter(k=>k!==mk), hints=load('opa-hints-'+NS,{}), got=hints[c]||0;
-  const kr=KIDROWS.find(x=>x.door===c&&x.kid===mk);
+  const c=d-2, D=DAYS[c];
+  if(!D){ show(`<h2>${d}</h2><p>Kerni baut hier noch … morgen gibt es mehr!</p>`); return; }
+  const q=OPA_QUOTE[c];
   show(`<h2>Tür ${d}</h2>
     ${c===1?`<div class="song" style="margin-top:8px"><h3>🎙 Eine Nachricht von Michael</h3><audio controls preload="none" src="audio/opa-intro.mp3"></audio></div>`:''}
-    <div class="step"><i>1</i>Dein Rätsel</div>
-    <div id="pz"></div><div class="msg" id="msg"></div><div id="piece"></div>
-    ${kr?`<p style="font-size:14px;color:#8a6a3a;margin-top:6px">🌻 Dieses Rätsel hat ${NAMES[mk]} am ${fmtT(kr.solved_at)} gelöst.</p>`:''}
-    <div class="step"><i>?</i>Tipps – verdienen statt geschenkt</div><p style="font-size:14px;color:#8a6a3a">${OPA_NOTE}</p>
-    <div class="box" id="hints"></div>
+    ${q?`<div class="box" style="margin-top:12px;font-size:18px;font-style:italic">„${q[0]}“<div style="font-size:14px;font-style:normal;color:#8a6a3a;margin-top:6px">— ${q[1]}</div></div>`:''}
     <div class="reveal" id="rv"></div>`);
-  const msg=t=>document.getElementById('msg').textContent=t;
-  const pz=document.getElementById('pz');
-  const wrong=()=>{msg('Hmm, noch nicht. Versuch es nochmal – oder verdien dir unten einen Tipp.'); pz.classList.remove('shake'); void pz.offsetWidth; pz.classList.add('shake');};
-  const win=()=>{solved[c]=1; saveLocal(); push(c,'opa',P.piece); msg(''); document.getElementById('piece').innerHTML=`<div class="piece"><div class="coin">${P.piece}</div><div><b>Geschafft!</b><br>${L(P.pieceText)}</div></div>`; drawDoors(); reveal(D,d); burst(1);};
-  ({text:renderText,sudoku:renderSudoku,chess:renderChess,number:renderNumber})[P.type](pz,P,win,wrong);
-  const hb=document.getElementById('hints');
-  const hintTexts=[L(P.hint), OPA_HINT2[c]||''];
-  let h='';
-  for(let i=0;i<2;i++){
-    if(i<got) h+=`<p><b>Tipp ${i+1}:</b> ${hintTexts[i].replace(/^Tipp( 2)?:\s*/,'')}</p>`;
-    else if(i===got) h+=`<p>Tipp ${i+1} gibt es, wenn du zuerst ein Bonus-Rätsel löst (das von ${NAMES[bonus[i]]}). Das Internet darf helfen!</p><button class="go" id="earn">Bonus-Rätsel ${i+1} lösen</button>`;
-  }
-  if(got>=2) h+='<p style="font-size:14px">Mehr Tipps gibt es nicht – aber Michael hilft per WhatsApp. 😉</p>';
-  hb.innerHTML=h;
-  const e=document.getElementById('earn'); if(e) e.onclick=()=>openBonus(d,c,bonus[got],got);
-  if(solved[c]){ document.getElementById('piece').innerHTML=`<div class="piece"><div class="coin">${P.piece}</div><div><b>Geschafft!</b><br>${L(P.pieceText)}</div></div>`; reveal(D,d,true); }
+  if(!solved[c]){ solved[c]=1; saveLocal(); push(c,'opa','1'); drawDoors(); }
+  reveal(D,d,true);
 }
 function openBonus(d,c,k,i){
   const B=DAYS[c].puzzles[k];
@@ -493,7 +479,7 @@ function renderChess(box,S,win,wrong){
 function reveal(D,d,quiet){
   const rv=document.getElementById('rv');
   const wa=`https://wa.me/${PAPA_WA}?text=${encodeURIComponent((X('Kerni, Tür ','Kerni, deurtje '))+d+': ')}`;
-  rv.innerHTML=`<div class="piece"><div class="coin">★</div><div><b>${X('Geschafft!','Gelukt!')}</b><br>${L(D.reward)}</div></div>
+  rv.innerHTML=`${OPA?'':`<div class="piece"><div class="coin">★</div><div><b>${X('Geschafft!','Gelukt!')}</b><br>${L(D.reward)}</div></div>`}
     <h2 style="margin-top:16px">${L(D.title)}</h2>${D.vid?`<video class="wake" src="${D.vid}" poster="${D.img}" muted playsinline loop autoplay preload="auto"></video>`:`<img src="${D.img}" alt="Kerni">`}
     <div class="story">${L(D.story).map(p=>`<p>${p}</p>`).join('')}</div>
     ${D.song?`<div class="song"><h3>♪ ${X('Das Lied hinter dem Tor','Het liedje achter het hek')}</h3><audio controls preload="none" src="${D.song.src}"></audio>
@@ -517,6 +503,7 @@ function reveal(D,d,quiet){
         try{rec.start();mic.classList.add('on');mic.textContent='⏹ '+X('Fertig','Klaar')}catch(e){rec=null} };
     }};
   const au=rv.querySelector('.song audio'),wv=rv.querySelector('video.wake'); if(au&&wv) au.addEventListener('play',()=>{wv.currentTime=0;wv.play().catch(()=>{})});
+  if(OPA&&D.song){ const qq=rv.querySelector('.song'); if(qq){ qq.querySelectorAll('.opts,#lm').forEach(e=>e.remove()); const h=qq.querySelector('h3'); const t=h.nextElementSibling&&h.nextElementSibling.tagName==='AUDIO'?h.nextElementSibling.nextElementSibling:null; if(t) t.textContent='Das Lied dieses Tages ist auf '+(OPA_LANG[d-2]||'…')+'.'; } after(); }
   rv.querySelectorAll('.opts button').forEach(b=>b.onclick=()=>{const o=D.song.opts[b.dataset.i];
     if(o.ok){b.classList.add('right');rv.querySelectorAll('.opts button:not(.right)').forEach(x=>x.classList.add('wrong'));langOk[d]=1;store('kerni-lang',langOk);document.getElementById('lm').textContent='';after();burst(.5);setTimeout(()=>document.getElementById('after').scrollIntoView({behavior:'smooth'}),300)}
     else{b.classList.add('wrong');document.getElementById('lm').textContent=L(D.song.hint)}});
