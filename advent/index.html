@@ -549,67 +549,46 @@ function wireRate(d){
     document.querySelectorAll(`.fbb[data-i="${i}"]`).forEach(y=>{const on=y.dataset.v===v; y.style.background=on?'#f4c430':''; y.style.color=on?'#3a2a10':''; y.style.fontWeight=on?'700':'';});
   });
 }
+let PROBE=false;
 function openProbe(d){
-  const c=d-2, D=DAYS[c];
-  const T=OPA_TECH[3];
-  show(`<h2>Tür ${d} – die Probier-Tür</h2>
-  <div class="box" style="margin-top:8px"><p><b>Lieber Opa,</b> Rätsel sind raus – versprochen. Heute ist eine besondere Tür: Hier liegt von allem ein kleines Stück drin, was dein Kalender sein <i>könnte</i>. Du probierst – und sagst bei jedem Teil mit einem Tipp, ob du davon mehr willst. Ab morgen bekommst du nur noch, was dir gefällt.</p>
-  <p style="margin-top:6px">Du musst nicht alles lesen. Überspringen zählt auch als Antwort.</p></div>
-  <div class="song" style="margin-top:8px"><h3>🎙 Eine Nachricht von Michael</h3><audio controls preload="none" src="audio/opa-intro.mp3"></audio></div>
-
-  <div class="step"><i>📖</i>1 · Aus Monikas Lebensbuch</div>
-  <p style="font-size:15px">Jeden Tag eine Geschichte aus „Erzähl mal“, mit Bild – und du darfst ergänzen oder korrigieren, einfach einsprechen. Manchmal auch nur ein altes Foto, zu dem noch niemand die Geschichte kennt.</p>
-  <div id="lbx"><p style="font-style:italic;color:#8a6a3a">wird geladen …</p></div>
-  ${rateRow('lebensbuch','Geschichten aus Monikas Lebensbuch:')}
-  ${rateRow('foto','Alte Fotos, zu denen du die Geschichte erzählst:')}
-
-  ${techBox(3).replace('<i>⚙</i>','<i>⚙</i>2 · ')}
-  ${rateRow('technik','Neue Technik, einfach erklärt, mit einer Frage:')}
-
-  ${techBox(2).replace('<i>🎻</i>','<i>🎻</i>3 · ')}
-  ${rateRow('instrument','Instrumente aus aller Welt:')}
-
-  ${songBox(2).replace('<i>🎸</i>','<i>🎸</i>4 · ')}
-  ${rateRow('gitarre','Lieder mit Akkorden zum Spielen:')}
-  <div class="box" style="margin-top:4px;font-size:15px">Welche Lieder würdest du gern spielen? Ideen: <i>Am Brunnen vor dem Tore · Der Mond ist aufgegangen · Kein schöner Land · Das Wandern ist des Müllers Lust · Die Gedanken sind frei · O Tannenbaum · Es ist ein Ros entsprungen · The Water Is Wide · Auld Lang Syne · Amazing Grace</i> – sag es unten einfach.</div>
-
-  <div class="step"><i>🧮</i>5 · Kopfrechnen mit dem Kosmos</div>
-  <div class="box"><p>Die Apollo-Astronauten haben auf dem Mond Spiegel aufgestellt. Bis heute schießen Sternwarten Laserpulse hinauf und messen, wann das Licht zurückkommt. Der Mond ist im Mittel 384.400 km entfernt.</p>
-  <p style="margin-top:8px"><b>Frage:</b> Wie lange ist so ein Lichtpuls unterwegs – hin und zurück? (Lichtgeschwindigkeit ≈ 300.000 km/s)</p>
-  <button class="ghost" onclick="this.nextElementSibling.style.display='block';this.remove()">Auflösung zeigen</button><p style="display:none;margin-top:6px;background:#e8f1ff;padding:8px;border-radius:8px">384.400 ÷ 300.000 ≈ 1,28 s pro Weg – also gut 2,5 Sekunden hin und zurück. Aus dieser Zeit weiß man: Der Mond entfernt sich jedes Jahr um knapp 4 cm von der Erde.</p></div>
-  ${rateRow('rechnen','Kleine Rechen- und Schätzfragen aus Natur und Technik:')}
-
-  <div class="step"><i>📜</i>6 · Ein Satz von Goethe</div>
-  <div class="box"><p style="font-style:italic">„${OPA_QUOTE[2][0]}“</p><p style="text-align:right;font-size:14px">– ${OPA_QUOTE[2][1]}</p></div>
-  ${rateRow('goethe','Ein Goethe-Satz zum Tag:')}
-
-  <div class="step"><i>❓</i>7 · Die Enkel fragen den Opa</div>
-  <div class="box"><p>Mayur, Mallika und Maia schicken dir eine Frage, und du antwortest – per Sprachnachricht oder hier mit dem Mikrofon. Zum Beispiel:</p><p style="margin-top:6px"><i>„Opa, was war das Erste, das du als Kind selbst auseinandergebaut hast?“</i></p></div>
-  ${rateRow('enkelfragen','Fragen von den Enkeln:')}
-
-  <div class="step"><i>🌻</i>8 · Kernis Geschichte (wie bei den Kindern)</div>
-  <p style="font-size:15px">Unten kommt das Kapitel, das die Kinder vorgestern erlebt haben – mit Video, einem Lied in einer fremden Sprache, einer Familien-Mission und einer Bastelvorlage für Auroras Puppenhaus.</p>
-  <div class="reveal" id="rv"></div>
-  <div id="probeEnd"></div>`);
+  const c=d-2, D=DAYS[c]; PROBE=true;
+  const st=[];
+  st.push(`<div class="box" style="font-size:18px;line-height:1.55"><p><b>Lieber Opa,</b></p><p style="margin-top:8px">die Rätsel sind raus. Heute zeigt dir diese Tür nacheinander kleine Kostproben – immer nur eine auf einmal.</p><p style="margin-top:8px">Bei jeder tippst du, ob du davon mehr möchtest. Ab morgen bekommst du nur, was dir gefällt.</p></div>
+    <div class="song" style="margin-top:10px"><h3>🎙 Eine Nachricht von Michael</h3><audio controls preload="none" src="audio/opa-intro.mp3"></audio></div>`);
+  st.push(`<div class="step"><i>📖</i>Aus Monikas Lebensbuch</div><div id="lbx"><p style="font-style:italic;color:#8a6a3a">wird geladen …</p></div>${rateRow('lebensbuch','Geschichten aus Monikas Lebensbuch (und alte Fotos, zu denen du erzählst):')}`);
+  st.push(`${techBox(3)}${rateRow('technik','Neue Technik, einfach erklärt:')}`);
+  st.push(`${techBox(2)}${rateRow('instrument','Instrumente aus aller Welt:')}`);
+  st.push(`${songBox(2)}${rateRow('gitarre','Lieder mit Akkorden zum Spielen:')}`);
+  st.push(`<div class="step"><i>🧮</i>Eine kleine Rechenfrage</div><div class="box"><p>Auf dem Mond stehen Spiegel der Apollo-Astronauten. Sternwarten schießen Laserlicht hinauf und messen, wann es zurückkommt. Der Mond ist rund 384.400 km entfernt.</p><p style="margin-top:8px"><b>Frage:</b> Wie lange ist das Licht hin und zurück unterwegs? (Licht: ≈ 300.000 km/s)</p>
+    <button class="ghost" onclick="this.nextElementSibling.style.display='block';this.remove()">Auflösung zeigen</button><p style="display:none;margin-top:6px;background:#e8f1ff;padding:8px;border-radius:8px">Gut 1,28 s pro Weg, also rund 2,5 Sekunden hin und zurück. So weiß man: Der Mond entfernt sich jedes Jahr knapp 4 cm von uns.</p></div>${rateRow('rechnen','Kleine Rechen- und Schätzfragen:')}`);
+  st.push(`<div class="step"><i>📜</i>Ein Satz von Goethe</div><div class="box" style="font-size:19px"><p style="font-style:italic">„${OPA_QUOTE[2][0]}“</p><p style="text-align:right;font-size:15px">– ${OPA_QUOTE[2][1]}</p></div>${rateRow('goethe','Ein Goethe-Satz zum Tag:')}`);
+  st.push(`<div class="step"><i>❓</i>Die Enkel fragen den Opa</div><div class="box"><p>Mayur, Mallika oder Maia schicken dir eine Frage – du antwortest, wann und wie du magst. Zum Beispiel:</p><p style="margin-top:8px;font-size:19px"><i>„Opa, was hast du als Kind als Erstes auseinandergebaut?“</i></p></div>${rateRow('enkelfragen','Fragen von den Enkeln:')}`);
+  st.push(`<div class="step"><i>🌻</i>Kernis Geschichte</div><p style="font-size:15px">Das Kapitel, das die Kinder erlebt haben – mit Video, Lied und kleiner Mission.</p><div class="reveal" id="rv"></div>${rateRow('kerni','Kernis Geschichte wie bei den Kindern:')}`);
+  st.push(`${werkBox(c)}${rateRow('werkstatt','Bastelvorlagen für Auroras Puppenhaus:')}`);
+  st.push(`<div class="step"><i>📏</i>Wie viel pro Tag?</div><div style="display:flex;flex-direction:column;gap:8px">${[['nein','Eine Sache pro Tag reicht'],['manchmal','Zwei bis drei Sachen'],['mehr','Gern mehr']].map(([v,t])=>`<button type="button" class="ghost fbb" data-i="laenge" data-v="${v}" style="padding:12px;font-size:17px">${t}</button>`).join('')}</div>
+    <div class="turn" style="margin-top:14px"><h3>🎙 Was wünschst du dir?</h3><p style="font-size:16px">Was hat dir gefallen, was fehlt? Ein Lied, ein Thema, eine Geschichte? Tippen oder auf 🎤 drücken und sprechen.</p>
+    <textarea id="fbTxt" rows="5" placeholder="Dein Wunsch …"></textarea><button type="button" class="go mic" id="fbMic">🎤 Einsprechen</button>
+    <button type="button" class="go" id="fbSave" style="display:block;width:100%;margin-top:8px">Abschicken</button><p id="fbOk" style="display:none;margin-top:8px;color:#2e7d32;font-size:17px"><b>Danke! Ist angekommen.</b> Morgen sieht deine Tür so aus, wie du es dir wünschst.</p></div>`);
+  const N=st.length-1;
+  show(`<h2>Tür ${d} – Probier-Tür</h2>
+    <div id="pgn" style="font-size:15px;color:#8a6a3a;margin:2px 0 8px"></div>
+    ${st.map((h,i)=>`<section class="pg" data-n="${i}" style="display:${i?'none':'block'};font-size:17px">${h}</section>`).join('')}
+    <div style="display:flex;gap:10px;margin-top:16px"><button type="button" class="ghost" id="pgB" style="flex:1;padding:14px;font-size:17px">← zurück</button><button type="button" class="go" id="pgF" style="flex:2;padding:14px;font-size:18px">Los geht’s →</button></div>`);
+  let k=0; const card=document.getElementById('card');
+  const go=n=>{ k=Math.max(0,Math.min(st.length-1,n)); document.querySelectorAll('.pg').forEach(x=>x.style.display=(+x.dataset.n===k)?'block':'none');
+    document.getElementById('pgn').textContent=k===0?'':(k<N?`Kostprobe ${k} von ${N-1}`:'Zum Schluss');
+    document.getElementById('pgB').style.visibility=k?'visible':'hidden';
+    const f=document.getElementById('pgF'); f.style.display=k===N?'none':'block'; f.textContent=k===0?'Los geht’s →':'Weiter →';
+    document.querySelectorAll('audio,video').forEach(m=>{try{m.pause()}catch(e){}}); card.scrollTop=0; };
+  document.getElementById('pgB').onclick=()=>go(k-1); document.getElementById('pgF').onclick=()=>go(k+1); go(0);
   wireRate(d); fillStory(c); wpImg(2);
   if(!solved[c]){ solved[c]=1; saveLocal(); push(c,'opa','1'); drawDoors(); }
   if(D){ reveal(D,d,true); document.querySelectorAll('#rv .turn').forEach(e=>e.remove()); }
-  document.getElementById('probeEnd').innerHTML=`
-  <div class="step"><i>⭐</i>Und wie fandest du den Kerni-Teil?</div>
-  ${rateRow('kerni','Kernis Geschichte mit Video:')}
-  ${rateRow('fremdlied','Das Lied in einer fremden Sprache:')}
-  ${rateRow('mission','Eine kleine Familien-Mission:')}
-  ${rateRow('werkstatt','Bastelvorlagen für Auroras Puppenhaus:')}
-  <div class="step"><i>📏</i>Wie viel pro Tag?</div>
-  <div style="display:flex;gap:6px;flex-wrap:wrap">${['kurz – 1 bis 2 Teile','mittel – 3 bis 4 Teile','gern viel'].map(t=>`<button type="button" class="ghost fbb" data-i="laenge" data-v="${t.startsWith('kurz')?'nein':t.startsWith('mittel')?'manchmal':'mehr'}" style="flex:1;padding:8px 4px;font-size:14px">${t}</button>`).join('')}</div>
-  <div class="turn" style="margin-top:12px"><h3>🎙 Was wünschst du dir?</h3><p style="font-size:15px">Was hat dir gefallen, was nicht? Was fehlt? Ein Thema, eine Technik, ein Lied, eine Geschichte, die du erzählen willst? Tippen oder einfach einsprechen.</p>
-    <textarea id="fbTxt" rows="5" placeholder="Dein Wunsch …"></textarea><button type="button" class="go mic" id="fbMic">🎤 Einsprechen</button>
-    <button type="button" class="go" id="fbSave" style="display:block;width:100%;margin-top:8px">Abschicken</button><p id="fbOk" style="display:none;margin-top:8px;color:#2e7d32"><b>Danke! Ist angekommen.</b> Morgen sieht deine Tür so aus, wie du es dir wünschst.</p></div>`;
   wireMic('', 'fbTxt','fbMic',null);
   document.getElementById('fbSave').onclick=()=>{ const v=document.getElementById('fbTxt').value.trim(); if(!v) return; fbSave(d,'frei',null,v); document.getElementById('fbOk').style.display='block'; };
 }
-
 function openDoorOpa(d){
+  PROBE=false;
   if(d>today){ show(`<h2>Psst …</h2><p>Tür ${d} schläft noch. Sie wacht am ${d}. Dezember auf.</p>`); return; }
   if(d===4) return openProbe(d);
   const c=d-2, D=DAYS[c];
@@ -684,7 +663,7 @@ function reveal(D,d,quiet){
       <div>${L(D.song.q)}</div><div class="opts">${D.song.opts.map((o,i)=>`<button data-i="${i}">${L(o)}</button>`).join('')}</div><div class="msg" id="lm" style="color:#ffe28a"></div></div>`:''}
     <div id="after"></div>`;
   const M=OPA?(OPA_MISSION[d-2]||{h:'Opas Mission',t:'Erzähl deinen Enkeln heute, was Kerni erlebt hat.'}):null;
-  const after=()=>{document.getElementById('after').innerHTML=`<div class="mission"><h3>${M?M.h:L(D.mission.h)}</h3>${M?M.t:L(D.mission.t)}<span class="say">${M?'':L(D.mission.say)}</span></div>${OPA?werkBox(d-2):''}
+  const after=()=>{document.getElementById('after').innerHTML=`<div class="mission"><h3>${M?M.h:L(D.mission.h)}</h3>${M?M.t:L(D.mission.t)}<span class="say">${M?'':L(D.mission.say)}</span></div>${OPA&&!PROBE?werkBox(d-2):''}
     <div class="cliff">${L(D.cliff)}<small>${lang==='de'?`Fortsetzung: Tür ${d+1}, morgen`:lang==='nl'?`Wordt vervolgd: deurtje ${d+1}, morgen`:`To be continued: door ${d+1}, tomorrow`}</small></div>
     <div class="turn"><h3>${X('Ihr seid dran!','Jullie beurt!')}</h3><p>${D.turn?L(D.turn):X('Wer klopft da? Was soll Kerni als Nächstes tun? Fragt ihn etwas – oder sagt etwas völlig Verrücktes. Ihr könnt es auch einfach einsprechen. Es kommt vielleicht morgen in die Geschichte!','Wie klopt daar? Wat moet Kerni nu doen? Stel hem een vraag – of zeg iets heel geks. Je kunt het ook gewoon inspreken. Misschien komt het morgen in het verhaal!')}</p>
     <textarea id="idea" rows="3" placeholder="${X('Eure Idee …','Jullie idee …')}"></textarea><a class="go" id="send" href="${wa}">${X('An Papa schicken','Naar papa sturen')}</a></div>`;
