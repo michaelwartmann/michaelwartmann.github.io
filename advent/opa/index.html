@@ -415,17 +415,93 @@ const OPA_QUOTE={
  2:['Es ist nicht genug zu wissen, man muss auch anwenden; es ist nicht genug zu wollen, man muss auch tun.','Goethe, „Wilhelm Meisters Wanderjahre“'],
  3:['Über allen Gipfeln ist Ruh, in allen Wipfeln spürest du kaum einen Hauch.','Goethe, „Wandrers Nachtlied“']};
 const OPA_LANG={1:'Japanisch',2:'Swahili',3:'Isländisch'};
+// --- Opa: Monikas Lebensbuch (Erzähl mal) + Technik-Ecke + Werkstatt + Kerni
+const LB_API='https://bbscvofuqucsxvamkwnx.supabase.co/functions/v1/lebensbuch';
+const OPA_STORY=['a9273ab2-31f3-490f-91ac-d50939bfa812','48243380-0391-411a-9e6f-9ed2f413caa6','PHOTO','5b9818de-a80d-440b-a274-d8bbc2350e83','c37feec8-22cf-4019-91fa-fe59f8510570','PHOTO','514e5008-1e4c-43a4-98da-06acd39975b0','1740edaa-85cf-4696-b95d-196bfc299fa1','PHOTO','823360ec-148c-420e-9577-94bf9299856f','ce8822d0-d8fe-4c11-9843-c60f661e0864','PHOTO','bb46c7f1-3be1-489d-940e-722486344d65','530cae5d-21fb-4098-8378-845c3fe58291','PHOTO','3d78fe69-155e-4d0d-bedd-eb283f37fd88','38498b90-668b-40fd-8f34-8854ca008725','PHOTO','0e6d05f6-83de-4c92-9f4f-5ef5a30afbe0','75be7be1-54ff-4c10-a035-85a241dc0339','PHOTO','510be2a7-4f64-4c32-bd7e-1a1dcf960229'];
+const OPA_TECH={
+ 1:{t:'Ein Kraftwerk aus Spiegeln – Dunhuang, China',
+    x:'Mitten in der Wüste Gobi stehen 11.935 Spiegel, zusammen rund 1,4 Millionen m² – gut 190 Fußballfelder. Jeder Spiegel folgt der Sonne und wirft ihr Licht auf die Spitze eines 260 m hohen Turms. Dort fließt kein Wasser, sondern geschmolzenes Salz (ein Gemisch aus Natrium- und Kaliumnitrat). Es wird auf über 500 °C erhitzt und in einem riesigen Tank gespeichert. Erst dann macht es über einen Wärmetauscher Dampf für eine ganz normale Turbine mit 100 MW. Seit Dezember 2018 am Netz, mit 11 Stunden Speicher – es liefert also auch nachts Strom.',
+    q:'Warum nimmt man im Turm geschmolzenes Salz statt Wasser oder Dampf?',
+    a:'Salz bleibt zwischen etwa 240 °C und 600 °C flüssig – und zwar fast ohne Druck. Man braucht im Turm also keinen dickwandigen Druckbehälter wie bei Dampf. Und das heiße Salz ist gleichzeitig der Speicher: ein Tank heiß, ein Tank „kalt“ (ca. 290 °C). So trennt man Sonnenernte und Stromerzeugung zeitlich – genau das, was Photovoltaik nicht kann.'},
+ 2:{t:'Ein Siedewasserreaktor ohne Umwälzpumpen – BWRX-300',
+    x:'In Darlington bei Toronto wird gerade der erste BWRX-300 gebaut (Baugenehmigung April 2025), ein kleiner Siedewasserreaktor mit 300 MW elektrisch von GE Vernova Hitachi. Das Besondere: Er hat keine Umwälzpumpen. Das Wasser zirkuliert im Kern ganz von allein. Und wenn der Strom ausfällt, führen sogenannte Isolationskondensatoren die Nachwärme passiv ab – ohne Pumpen und ohne dass jemand etwas tun muss. Ontario plant vier solche Blöcke nebeneinander.',
+    q:'Was treibt das Wasser ohne Pumpe durch den Kern – und wozu braucht der Reaktor dafür einen hohen „Kamin“ über dem Kern?',
+    a:'Naturumlauf: Im Kern siedet das Wasser, das Dampf-Wasser-Gemisch ist viel leichter als das kalte Wasser im Ringraum außen herum. Der Dichteunterschied mal Höhe ergibt den Antrieb – je höher die Säule (der Kamin über dem Kern), desto stärker der Auftrieb. Du kennst das Prinzip aus deinem eigenen Siedewasserreaktor von 1978 – nur dass man es jetzt konsequent ohne Pumpen baut.'},
+ 3:{t:'Akkus aus Kochsalz-Verwandten – Natrium-Ionen-Batterien',
+    x:'Der chinesische Hersteller CATL baut seit 2026 Natrium-Ionen-Akkus für Autos in Serie („Naxtra“). Statt Lithium wandern Natrium-Ionen zwischen den Elektroden hin und her – Natrium gibt es in jedem Salzstreuer. Die Zellen schaffen rund 175 Wh pro kg, halten über 10.000 Ladezyklen und haben bei −40 °C noch etwa 90 % ihrer Kapazität. Ein Lithium-Akku ist da längst schlapp.',
+    q:'Natrium ist billiger und häufiger als Lithium. Warum steckt in einem Kilo Natrium-Akku trotzdem weniger Energie als in einem guten Lithium-Akku?',
+    a:'Natrium ist schwerer (23 statt 7 g/mol) und das Ion größer – es passt schlechter in die Elektroden. Außerdem ist die Zellspannung etwas niedriger. Beides senkt die Energie pro Kilo. Dafür ein schöner Nebeneffekt: Weil Natrium sich nicht mit Aluminium legiert, kann man auf beiden Seiten Aluminium-Folie nehmen statt teurem Kupfer.'}};
+let LB=null;
+async function lbList(){
+  if(LB) return LB;
+  const code=load('lb-code','');
+  if(!code) return null;
+  try{ const r=await fetch(LB_API,{method:'POST',headers:{'Content-Type':'application/json','x-code':code},body:JSON.stringify({action:'list'})});
+    if(r.status===401){ store('lb-code',''); return 'bad'; }
+    const j=await r.json(); LB=j.stories||[]; return LB; }catch(e){ return null; }
+}
+function lbPick(c,list){
+  const id=OPA_STORY[c-1]; if(!id) return null;
+  if(id!=='PHOTO') return list.find(s=>s.id===id)||null;
+  const photos=list.filter(s=>s.photo_url&&!(s.parts||[]).length).sort((x,y)=>String(x.created_at).localeCompare(String(y.created_at)));
+  const n=OPA_STORY.slice(0,c).filter(x=>x==='PHOTO').length-1;
+  return photos[n]||null;
+}
+function micBox(prefix){
+  return `<div class="turn" style="margin-top:12px"><h3>🎙 Erzähl du!</h3><p style="font-size:15px">Stimmt das so? Fehlt etwas? Erzähl es einfach – tippen oder einsprechen. Es geht an Michael.</p>
+    <textarea id="opaTxt" rows="4" placeholder="Deine Geschichte …"></textarea><button type="button" class="go mic" id="opaMic">🎤 Einsprechen</button>
+    <a class="go" id="opaSend" href="#" target="_blank" rel="noopener" style="display:block;text-align:center;text-decoration:none;margin-top:8px">An Michael schicken</a></div>`;
+}
+function wireMic(prefix){
+  const t=document.getElementById('opaTxt'), send=document.getElementById('opaSend'), mic=document.getElementById('opaMic');
+  const upd=()=>send.href=`https://wa.me/${PAPA_WA}?text=${encodeURIComponent(prefix+t.value)}`; t.oninput=upd; upd();
+  const SR=window.SpeechRecognition||window.webkitSpeechRecognition;
+  if(!SR){ mic.style.display='none'; return; }
+  let rec=null;
+  mic.onclick=()=>{ if(rec){rec.stop();return}
+    rec=new SR(); rec.lang='de-DE'; rec.interimResults=true; rec.continuous=true;
+    const base=t.value?t.value.trim()+' ':''; let fin='';
+    rec.onresult=e=>{let tmp='';for(let i=e.resultIndex;i<e.results.length;i++){const x=e.results[i][0].transcript; if(e.results[i].isFinal) fin+=x+' '; else tmp+=x} t.value=base+fin+tmp; upd();};
+    rec.onend=()=>{rec=null;mic.classList.remove('on');mic.textContent='🎤 Einsprechen'}; rec.onerror=()=>{};
+    try{rec.start();mic.classList.add('on');mic.textContent='⏹ Fertig'}catch(e){rec=null} };
+}
+async function fillStory(c){
+  const box=document.getElementById('lbx'); if(!box) return;
+  const list=await lbList();
+  if(!list||list==='bad'){
+    box.innerHTML=`<div class="box">${list==='bad'?'Das Codewort hat nicht gepasst. ':''}Für Monikas Geschichten brauchst du einmal das <b>Familien-Codewort</b> von „Erzähl mal“.<div class="row"><input id="lbc" autocomplete="off" placeholder="Familien-Codewort"><button class="go" id="lbgo">OK</button></div></div>`;
+    document.getElementById('lbgo').onclick=()=>{store('lb-code',document.getElementById('lbc').value.trim()); LB=null; fillStory(c);};
+    return; }
+  const st=lbPick(c,list);
+  if(!st){ box.innerHTML=''; return; }
+  const isPhoto=!(st.parts||[]).length;
+  const txt=(st.parts||[]).map(p=>`<p>${String(p.text||'').replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/\n+/g,'</p><p>')}</p>`).join('');
+  const img=st.image_url||st.photo_url;
+  box.innerHTML=`<div class="step"><i>📖</i>${isPhoto?'Ein Foto aus Monikas Kiste':'Aus Monikas Lebensbuch'}</div>
+    ${isPhoto?'':`<h2 style="font-size:20px">${st.title}</h2>`}
+    ${img?`<img src="${img}" alt="" style="width:100%;border-radius:14px;margin:8px 0">`:''}
+    <div class="story">${isPhoto?'<p>Zu diesem Foto hat noch niemand die Geschichte erzählt. Weißt du, wann und wo das war – und was damals los war?</p>':txt}</div>
+    ${micBox()}`;
+  wireMic(`Opa zu „${isPhoto?'einem Foto (Tür '+(c+2)+')':st.title}“: `);
+}
+function techBox(c){
+  const T=OPA_TECH[c]; if(!T) return '';
+  return `<div class="step"><i>⚙</i>Technik von heute</div><div class="box"><b>${T.t}</b><p style="margin-top:6px">${T.x}</p><p style="margin-top:8px"><b>Frage:</b> ${T.q}</p>
+    <button class="ghost" onclick="this.nextElementSibling.style.display='block';this.remove()">Meine Antwort steht – Auflösung zeigen</button><p style="display:none;margin-top:6px;background:#e8f1ff;padding:8px;border-radius:8px">${T.a}</p></div>`;
+}
 function openDoorOpa(d){
   if(d>today){ show(`<h2>Psst …</h2><p>Tür ${d} schläft noch. Sie wacht am ${d}. Dezember auf.</p>`); return; }
   const c=d-2, D=DAYS[c];
-  if(!D){ show(`<h2>${d}</h2><p>Kerni baut hier noch … morgen gibt es mehr!</p>`); return; }
-  const q=OPA_QUOTE[c];
   show(`<h2>Tür ${d}</h2>
     ${c===1?`<div class="song" style="margin-top:8px"><h3>🎙 Eine Nachricht von Michael</h3><audio controls preload="none" src="audio/opa-intro.mp3"></audio></div>`:''}
-    ${q?`<div class="box" style="margin-top:12px;font-size:18px;font-style:italic">„${q[0]}“<div style="font-size:14px;font-style:normal;color:#8a6a3a;margin-top:6px">— ${q[1]}</div></div>`:''}
+    <div id="lbx"><p style="font-style:italic;color:#8a6a3a">Monikas Geschichte wird geladen …</p></div>
+    ${techBox(c)}
+    ${D?`<div class="step"><i>🌻</i>Was Kerni heute erlebt</div>`:''}
     <div class="reveal" id="rv"></div>`);
+  fillStory(c);
   if(!solved[c]){ solved[c]=1; saveLocal(); push(c,'opa','1'); drawDoors(); }
-  reveal(D,d,true);
+  if(D){ reveal(D,d,true); document.querySelectorAll('#rv .turn').forEach(e=>e.remove()); }
+  else { document.getElementById('rv').innerHTML=`<div id="after"></div>`; document.getElementById('rv').classList.add('show'); const M=OPA_MISSION[c]; document.getElementById('after').innerHTML=(M?`<div class="mission"><h3>${M.h}</h3>${M.t}</div>`:'')+werkBox(c); }
 }
 function openBonus(d,c,k,i){
   const B=DAYS[c].puzzles[k];
