@@ -499,7 +499,7 @@ function openDoor(d,btn){
   const D=DAYS[d];
   if(!D){ show(`<h2>${d}</h2><p>${X('Kerni baut hier noch …','Kerni is hier nog aan het bouwen …')}</p>`); return; }
   if(!kid){ show(`<h2>${X('Wer bist du?','Wie ben jij?')}</h2><p>${X('Jeder von euch bekommt sein eigenes Rätsel. Wähle einmal, wer du bist:','Ieder van jullie krijgt een eigen raadsel. Kies één keer wie je bent:')}</p>
-      <div class="kids">${ORDER.map(k=>`<button data-k="${k}">${KIDS[k].name}<small>${L(KIDS[k])}</small></button>`).join('')}</div>`);
+      <div class="kids">${ORDER.map(k=>`<button data-k="${k}">${KIDS[k].name}</button>`).join('')}</div>`);
     card.querySelectorAll('.kids button').forEach(b=>b.onclick=()=>{kid=b.dataset.k;store('kerni-kid',kid);renderWho();openDoor(d,btn)}); return; }
   const P=D.puzzles[kid]; let tries=0;
   show(`<h2>${X('Tür','Deurtje')} ${d}</h2>
@@ -601,7 +601,7 @@ function drawChapters(){
 }
 
 function pickKid(after){ show(`<h2>${T('Wer bist du?','Wie ben jij?','Who are you?')}</h2><p>${T('Jeder von euch hat sein eigenes Rätsel. Wähle einmal, wer du bist:','Ieder van jullie heeft een eigen raadsel. Kies één keer wie je bent:','Each of you has your own puzzle. Choose once who you are:')}</p>
-  <div class="kids">${ORDER.map(k=>`<button data-k="${k}">${KIDS[k].name}<small>${L(KIDS[k])}</small></button>`).join('')}</div>`);
+  <div class="kids">${ORDER.map(k=>`<button data-k="${k}">${KIDS[k].name}</button>`).join('')}</div>`);
   card.querySelectorAll('.kids button').forEach(b=>b.onclick=()=>{kid=b.dataset.k;store('kerni-kid',kid);renderWho();after()}); }
 
 function openChapter(c,btn){
