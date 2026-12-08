@@ -415,30 +415,27 @@ const DAYS = {
          en:'But under the decoded line, a second, tiny line suddenly lit up – in a completely different code that nobody knew. Kerni could only read the last characters: “… HELP ME. – K.” Kerni gulped. “I … I didn’t write that.” Who is K?'}
  },6:{
   puzzles:{
-   maia:{piece:'6',type:'text',answers:['sechs','zes','six','6'],
-     q:{de:'Kerni hat eine zweite Geheimschrift gefunden: Jeder Buchstabe ist eine Zahl. A = 1, B = 2, C = 3 … Z = 26.<br><br><b style="font-size:22px;letter-spacing:2px">19 · 5 · 3 · 8 · 19</b><br><br>Welches Wort ist das?',
-        nl:'Kerni heeft een tweede geheimschrift gevonden: elke letter is een getal. A = 1, B = 2, C = 3 … Z = 26.<br><br><b style="font-size:22px;letter-spacing:2px">26 · 5 · 19</b><br><br>Welk woord is dat?',
-        en:'Kerni found a second secret code: every letter is a number. A = 1, B = 2, C = 3 … Z = 26.<br><br><b style="font-size:22px;letter-spacing:2px">19 · 9 · 24</b><br><br>Which word is it?'},
-     hint:{de:'Tipp: Schreib das Alphabet auf und nummeriere es. S ist der 19. Buchstabe.',nl:'Tip: schrijf het alfabet op en nummer het. Z is de 26e letter.',en:'Hint: write out the alphabet and number it. S is the 19th letter.'},
-     trail:{de:'Das Wort ist eine Zahl – und es beginnt mit S und endet mit S.',nl:'Het woord is een getal – het begint met Z.',en:'The word is a number – it starts with S and ends with X.'},
-     pieceText:{de:'19·5·3·8·19 = SECHS! Deine Zahl: 6.',nl:'26·5·19 = ZES! Jouw getal: 6.',en:'19·9·24 = SIX! Your number: 6.'}},
-   mallika:{piece:'9',type:'text',answers:['neun','negen','nine','9'],
-     q:{de:'Die zweite Zeile ist in <b>Atbasch</b> geschrieben, einer Geheimschrift, die rund 2500 Jahre alt ist: Das Alphabet wird einfach umgedreht. A ↔ Z, B ↔ Y, C ↔ X …<br><br><b style="font-size:22px;letter-spacing:3px">MVFM</b><br><br>Welches Zahlwort steckt dahinter?',
-        nl:'De tweede regel is in <b>Atbasj</b> geschreven, een geheimschrift van zo’n 2500 jaar oud: het alfabet wordt gewoon omgedraaid. A ↔ Z, B ↔ Y, C ↔ X …<br><br><b style="font-size:22px;letter-spacing:3px">MVTVM</b><br><br>Welk getal zit erachter?',
-        en:'The second line is written in <b>Atbash</b>, a secret code about 2,500 years old: the alphabet is simply flipped. A ↔ Z, B ↔ Y, C ↔ X …<br><br><b style="font-size:22px;letter-spacing:3px">MRMV</b><br><br>Which number word is hidden here?'},
-     hint:{de:'Tipp: Schreib das Alphabet zweimal untereinander – oben vorwärts, unten rückwärts.',nl:'Tip: schrijf het alfabet twee keer onder elkaar – boven vooruit, onder achteruit.',en:'Hint: write the alphabet twice, one under the other – forwards on top, backwards below.'},
-     trail:{de:'M wird zu N, V wird zu E.',nl:'M wordt N, V wordt E.',en:'M becomes N, R becomes I.'},
-     pieceText:{de:'MVFM → NEUN! Deine Zahl: 9.',nl:'MVTVM → NEGEN! Jouw getal: 9.',en:'MRMV → NINE! Your number: 9.'}},
-   mayur:{piece:'31',type:'number',target:31,tol:0,
-     q:{de:'Jetzt wird es echt: So verschlüsselt RSA – nur mit winzigen Zahlen. Kernis öffentlicher Schlüssel ist <b>n = 33</b> (= 3 × 11) und <b>e = 3</b>. Eine Nachricht m wird verschlüsselt mit<br><br><b style="font-size:20px">c = m<sup>e</sup> mod n</b><br><br>„mod 33“ heißt: Rechne wie auf einer Uhr mit 33 Stunden – nach 32 kommt wieder 0. Also nur der <b>Rest</b> beim Teilen durch 33 zählt.<br><br>Verschlüssle die Nachricht <b>m = 4</b>. Was ist c?',
-        nl:'Nu wordt het echt: zo versleutelt RSA – alleen met piepkleine getallen. Kerni’s openbare sleutel is <b>n = 33</b> (= 3 × 11) en <b>e = 3</b>. Een bericht m wordt versleuteld met<br><br><b style="font-size:20px">c = m<sup>e</sup> mod n</b><br><br>„mod 33” betekent: reken zoals op een klok met 33 uren – na 32 komt weer 0. Alleen de <b>rest</b> bij delen door 33 telt.<br><br>Versleutel het bericht <b>m = 4</b>. Wat is c?',
-        en:'Now it gets real: this is how RSA encrypts – just with tiny numbers. Kerni’s public key is <b>n = 33</b> (= 3 × 11) and <b>e = 3</b>. A message m is encrypted with<br><br><b style="font-size:20px">c = m<sup>e</sup> mod n</b><br><br>“mod 33” means: count like on a clock with 33 hours – after 32 comes 0 again. Only the <b>remainder</b> when dividing by 33 counts.<br><br>Encrypt the message <b>m = 4</b>. What is c?'},
-     hint:{de:'Tipp: 4³ = 4 × 4 × 4. Und dann: Was bleibt übrig, wenn du das durch 33 teilst?',nl:'Tip: 4³ = 4 × 4 × 4. En dan: wat blijft er over als je dat door 33 deelt?',en:'Hint: 4³ = 4 × 4 × 4. Then: what is left over when you divide that by 33?'},
-     trail:{de:'4³ = 64. Zieh 33 einmal ab – was bleibt?',nl:'4³ = 64. Trek er één keer 33 af – wat blijft er over?',en:'4³ = 64. Subtract 33 once – what is left?'},
-     pieceText:{de:'4³ = 64, und 64 − 33 = 31. Also c = 31. Das Entschlüsseln geht nur mit dem geheimen Schlüssel – und den findet nur, wer 33 in 3 × 11 zerlegen kann. Bei echten Schlüsseln hat n über 600 Stellen. Deine Zahl: 31.',nl:'4³ = 64, en 64 − 33 = 31. Dus c = 31. Ontsleutelen kan alleen met de geheime sleutel – en die vindt alleen wie 33 kan ontbinden in 3 × 11. Bij echte sleutels heeft n meer dan 600 cijfers. Jouw getal: 31.',en:'4³ = 64, and 64 − 33 = 31. So c = 31. Decrypting only works with the secret key – and only someone who can split 33 into 3 × 11 can find it. Real keys have an n with more than 600 digits. Your number: 31.'}}
+   maia:{piece:'4',type:'challenge',icon:'🍋',
+     t:{de:'Kernis Zauber-Limo',nl:'Kerni’s toverlimonade',en:'Kerni’s magic lemonade'},
+     q:{de:'Mische in einem Glas: den Saft einer halben Zitrone, ein Glas Wasser und einen Teelöffel Zucker. Dann kommt ein halber Teelöffel Natron (Backsoda) dazu – und schnell probieren! Kribbelt es auf der Zunge?<br><small>Frag vorher einen Erwachsenen, ob du Natron nehmen darfst.</small>',
+        nl:'Meng in een glas: het sap van een halve citroen, een glas water en een theelepel suiker. Dan gaat er een halve theelepel zuiveringszout (baking soda) bij – en snel proeven! Kriebelt het op je tong?<br><small>Vraag eerst aan een volwassene of je zuiveringszout mag gebruiken.</small>',
+        en:'Mix in a glass: the juice of half a lemon, a glass of water and a teaspoon of sugar. Then add half a teaspoon of baking soda – and taste it quickly! Does it fizz on your tongue?<br><small>Ask a grown-up first if you may use baking soda.</small>'},
+     pieceText:{de:'Zitronensäure + Natron = Kohlendioxid. Das sind die Bläschen – dieselben wie im Sprudelwasser. Vier Zutaten, also deine Zahl: 4.',nl:'Citroenzuur + zuiveringszout = koolzuurgas. Dat zijn de belletjes – dezelfde als in bruiswater. Vier ingrediënten, dus jouw getal: 4.',en:'Citric acid + baking soda = carbon dioxide. Those are the bubbles – the same as in sparkling water. Four ingredients, so your number: 4.'}},
+   mallika:{piece:'30',type:'challenge',icon:'🌳',
+     t:{de:'Der Baum im Dunkeln',nl:'De boom in het donker',en:'The tree in the dark'},
+     q:{de:'Yoga-Baum: Stell dich auf ein Bein und setz den anderen Fuß innen an die Wade oder den Oberschenkel (nicht ans Knie!). Hände zusammen vor der Brust. Jetzt Augen zu – und <b>30 Sekunden</b> stehen bleiben. Ein Geschwister zählt mit.',
+        nl:'Yoga-boom: ga op één been staan en zet je andere voet tegen de binnenkant van je kuit of dijbeen (niet tegen je knie!). Handen samen voor je borst. Nu ogen dicht – en <b>30 seconden</b> blijven staan. Een broer of zus telt mee.',
+        en:'Yoga tree: stand on one leg and place the other foot on the inside of your calf or thigh (not on the knee!). Hands together in front of your chest. Now close your eyes – and hold for <b>30 seconds</b>. A sibling counts along.'},
+     pieceText:{de:'Mit geschlossenen Augen muss dein Gleichgewichtssinn im Innenohr ganz allein arbeiten – darum ist es so viel schwerer. 30 Sekunden, also deine Zahl: 30.',nl:'Met je ogen dicht moet je evenwichtsorgaan in je binnenoor het helemaal alleen doen – daarom is het zoveel moeilijker. 30 seconden, dus jouw getal: 30.',en:'With your eyes closed, the balance organ in your inner ear has to do all the work alone – that is why it is so much harder. 30 seconds, so your number: 30.'}},
+   mayur:{piece:'5',type:'challenge',icon:'🎾',
+     t:{de:'Fangen im Dunkeln',nl:'Vangen in het donker',en:'Catching in the dark'},
+     q:{de:'Wirf einen Ball (oder ein zusammengerolltes Paar Socken) etwa einen Meter hoch und fang ihn – <b>mit geschlossenen Augen</b>. <b>Fünfmal hintereinander.</b> Fällt er runter, fängst du wieder bei null an.',
+        nl:'Gooi een bal (of een opgerold paar sokken) ongeveer een meter omhoog en vang hem – <b>met je ogen dicht</b>. <b>Vijf keer achter elkaar.</b> Valt hij, dan begin je weer bij nul.',
+        en:'Throw a ball (or a rolled-up pair of socks) about a metre up and catch it – <b>with your eyes closed</b>. <b>Five times in a row.</b> If it drops, you start again from zero.'},
+     pieceText:{de:'Dein Gehirn rechnet die Flugbahn aus dem Gefühl im Arm aus – ganz ohne Augen. Fünf Fänge, also deine Zahl: 5.',nl:'Je hersenen berekenen de baan van de bal uit het gevoel in je arm – helemaal zonder ogen. Vijf keer gevangen, dus jouw getal: 5.',en:'Your brain works out the flight path from the feeling in your arm – without any eyes. Five catches, so your number: 5.'}}
   },
-  combo:'6931',
-  comboIntro:{de:'Drei Teile für Kernis zweites Schloss: Maias Zahlwort, Mallikas Atbasch-Zahl und Mayurs RSA-Zahl.',nl:'Drie delen voor Kerni’s tweede slot: Maia’s getalwoord, Mallika’s Atbasj-getal en Mayurs RSA-getal.',en:'Three parts for Kerni’s second lock: Maia’s number word, Mallika’s Atbash number and Mayur’s RSA number.'},
+  combo:'4305',
+  comboIntro:{de:'Drei Mutproben, drei Zahlen: Maias Zutaten, Mallikas Sekunden und Mayurs Fänge.',nl:'Drie uitdagingen, drie getallen: Maia’s ingrediënten, Mallika’s seconden en Mayurs vangballen.',en:'Three challenges, three numbers: Maia’s ingredients, Mallika’s seconds and Mayur’s catches.'},
   title:{de:'Ein neues Kapitel wächst …',nl:'Een nieuw hoofdstuk groeit …',en:'A new chapter is growing …'}
  }
 };
@@ -558,7 +555,19 @@ const BONUS=[
  {id:'binaer',icon:'💻',type:'number',target:5,tol:0,t:{de:'Computer-Zahlen',nl:'Computergetallen',en:'Computer numbers'},
   q:{de:'Computer zählen nur mit 0 und 1:<br>1 = 1, 10 = 2, 11 = 3, 100 = 4.<br>Welche Zahl ist <b>101</b>?',nl:'Computers tellen alleen met 0 en 1:<br>1 = 1, 10 = 2, 11 = 3, 100 = 4.<br>Welk getal is <b>101</b>?',en:'Computers count only with 0 and 1:<br>1 = 1, 10 = 2, 11 = 3, 100 = 4.<br>Which number is <b>101</b>?'},
   hint:{de:'Was kommt nach 100 = 4?',nl:'Wat komt er na 100 = 4?',en:'What comes after 100 = 4?'},
-  after:{de:'5! Jedes Rechenzentrum – auch das im Plan – denkt nur in Nullen und Einsen.',nl:'5! Elk datacenter – ook dat uit het plan – denkt alleen in nullen en enen.',en:'5! Every data centre – including the one in the plan – thinks only in zeros and ones.'}}
+  after:{de:'5! Jedes Rechenzentrum – auch das im Plan – denkt nur in Nullen und Einsen.',nl:'5! Elk datacenter – ook dat uit het plan – denkt alleen in nullen en enen.',en:'5! Every data centre – including the one in the plan – thinks only in zeros and ones.'}},
+{id:'a1z26',icon:'🔤',type:'text',answers:['sechs','zes','six','6'],t:{de:'Buchstaben-Zahlen',nl:'Letters als getallen',en:'Letters as numbers'},
+  q:{de:'A = 1, B = 2, C = 3 … Z = 26.<br><b style="font-size:22px;letter-spacing:2px">19 · 5 · 3 · 8 · 19</b><br>Welches Wort ist das?',nl:'A = 1, B = 2, C = 3 … Z = 26.<br><b style="font-size:22px;letter-spacing:2px">26 · 5 · 19</b><br>Welk woord is dat?',en:'A = 1, B = 2, C = 3 … Z = 26.<br><b style="font-size:22px;letter-spacing:2px">19 · 9 · 24</b><br>Which word is it?'},
+  hint:{de:'S ist der 19. Buchstabe.',nl:'Z is de 26e letter.',en:'S is the 19th letter.'},
+  after:{de:'SECHS! So einfach war Geheimschrift früher.',nl:'ZES! Zo simpel was geheimschrift vroeger.',en:'SIX! That is how simple secret codes used to be.'}},
+ {id:'atbash',icon:'🔁',type:'text',answers:['neun','negen','nine','9'],t:{de:'Das umgedrehte Alphabet',nl:'Het omgedraaide alfabet',en:'The flipped alphabet'},
+  q:{de:'<b>Atbasch</b> ist rund 2500 Jahre alt: A ↔ Z, B ↔ Y, C ↔ X …<br><b style="font-size:22px;letter-spacing:3px">MVFM</b><br>Welches Zahlwort ist das?',nl:'<b>Atbasj</b> is zo’n 2500 jaar oud: A ↔ Z, B ↔ Y, C ↔ X …<br><b style="font-size:22px;letter-spacing:3px">MVTVM</b><br>Welk getal is dat?',en:'<b>Atbash</b> is about 2,500 years old: A ↔ Z, B ↔ Y, C ↔ X …<br><b style="font-size:22px;letter-spacing:3px">MRMV</b><br>Which number word is it?'},
+  hint:{de:'Schreib das Alphabet zweimal untereinander – oben vorwärts, unten rückwärts.',nl:'Schrijf het alfabet twee keer onder elkaar – boven vooruit, onder achteruit.',en:'Write the alphabet twice – forwards on top, backwards below.'},
+  after:{de:'NEUN! Atbasch steht schon in der Bibel.',nl:'NEGEN! Atbasj staat al in de Bijbel.',en:'NINE! Atbash already appears in the Bible.'}},
+ {id:'rsa',icon:'🔑',type:'number',target:31,tol:0,t:{de:'Echtes RSA, ganz klein',nl:'Echte RSA, piepklein',en:'Real RSA, tiny'},
+  q:{de:'RSA mit winzigen Zahlen: n = 33, e = 3. Verschlüsselt wird mit <b>c = m<sup>e</sup> mod n</b> („mod 33“: nur der Rest beim Teilen durch 33 zählt).<br>Verschlüssle <b>m = 4</b>. Was ist c?',nl:'RSA met piepkleine getallen: n = 33, e = 3. Versleutelen gaat met <b>c = m<sup>e</sup> mod n</b> („mod 33”: alleen de rest bij delen door 33 telt).<br>Versleutel <b>m = 4</b>. Wat is c?',en:'RSA with tiny numbers: n = 33, e = 3. Encryption is <b>c = m<sup>e</sup> mod n</b> (“mod 33”: only the remainder when dividing by 33 counts).<br>Encrypt <b>m = 4</b>. What is c?'},
+  hint:{de:'4³ = 64. Und 64 − 33 = ?',nl:'4³ = 64. En 64 − 33 = ?',en:'4³ = 64. And 64 − 33 = ?'},
+  after:{de:'31! Entschlüsseln kann nur, wer 33 in 3 × 11 zerlegen kann. Echte Schlüssel haben über 600 Stellen.',nl:'31! Ontsleutelen kan alleen wie 33 kan ontbinden in 3 × 11. Echte sleutels hebben meer dan 600 cijfers.',en:'31! Only someone who can split 33 into 3 × 11 can decrypt. Real keys have more than 600 digits.'}}
 ];
 // ===== Co-op chapters (kids): no dates, sunflower grows chapter by chapter =====
 const T=(de,nl,en)=>lang==='de'?de:lang==='nl'?nl:en;
@@ -624,7 +633,8 @@ function openChapter(c,btn){
   const msg=t=>document.getElementById('msg').textContent=t;
   function showPiece(){ const P=D.puzzles[kid]; if(!pieces[c]?.[kid]) return; document.getElementById('piece').innerHTML=who===kid?`<div class="piece"><div class="coin">${P.piece}</div><div><b>${T('Dein Teil des Schlüssels','Jouw deel van de sleutel','Your part of the key')}</b><br>${L(P.pieceText)}<br><small>${T('Sag ihn den anderen – sie haben die anderen Teile.','Vertel het de anderen – zij hebben de andere delen.','Tell the others – they have the other parts.')}</small></div></div>`:''; }
   function setWho(k){ who=k; card.querySelectorAll('.tabs button').forEach(b=>b.classList.toggle('on',b.dataset.k===k));
-    const P=D.puzzles[k], mine=k===kid; let tries=0;
+    const P=D.puzzles[k], mine=k===kid; let tries=0; document.getElementById('hint').style.display='';
+    if(P.type==='challenge') return setChallenge(k,P,mine);
     const help=mine?helpFor(c,kid):[];
     let h='';
     if(mine&&help.length&&P.trail&&!pieces[c]?.[kid]) h+=`<div class="trail">✨ ${T('Ein Glühwürmchen leuchtet dir den Weg:','Een glimwormpje wijst je de weg:','A firefly lights your way:')}</div>`+`<div class="box">${L(P.trail)}</div>`;
@@ -646,6 +656,17 @@ function openChapter(c,btn){
     ({text:renderText,sudoku:renderSudoku,chess:renderChess,number:renderNumber})[P.type](pz,P,win,wrong);
     document.getElementById('hint').onclick=()=>msg(L(P.hint));
     if(mine) showPiece();
+  }
+  function setChallenge(k,P,mine){
+    const done=!!pieces[c]?.[k]; document.getElementById('hint').style.display='none'; msg(''); document.getElementById('piece').innerHTML='';
+    const wa=`https://wa.me/${PAPA_WA}?text=${encodeURIComponent(L(P.t)+' – ')}`;
+    document.getElementById('pzh').innerHTML=`<div class="box"><b style="font-size:18px">${P.icon} ${L(P.t)}</b><br><br>${L(P.q)}</div>`;
+    const pz=document.getElementById('pz');
+    if(mine){ pz.innerHTML=done?'':`<div class="box" style="margin-top:8px">👀 ${(()=>{const sib=ORDER.filter(x=>x!==kid).map(x=>KIDS[x].name), o=T(' oder ',' of ',' or ');return T('Wenn du es geschafft hast, zeig es '+sib.join(o)+'. Sie tippen auf ihrem eigenen Handy bei deinem Namen auf <b>„Ich hab’s gesehen!“</b> – dann bekommst du deine Zahl.','Als het je gelukt is, laat het zien aan '+sib.join(o)+'. Zij tikken op hun eigen telefoon bij jouw naam op <b>„Ik heb het gezien!”</b> – dan krijg je je getal.','When you have done it, show '+sib.join(o)+'. They tap <b>“I saw it!”</b> under your name on their own phone – then you get your number.')})()}</div><a class="go" style="display:block;text-align:center;text-decoration:none;margin-top:8px" href="${wa}">📹 ${T('Foto oder Video an Papa schicken (freiwillig)','Foto of video naar papa sturen (mag)','Send Papa a photo or video (optional)')}</a>`; if(done) showPiece(); return; }
+    if(done){ pz.innerHTML=`<div class="box" style="margin-top:8px">✓ ${KIDS[k].name} ${T('hat es geschafft!','heeft het gehaald!','did it!')}</div>`; return; }
+    pz.innerHTML=`<button class="go big" id="saw">👀 ${T('Ich hab gesehen, wie','Ik heb gezien dat','I saw')} ${KIDS[k].name} ${T('es geschafft hat!','het gehaald heeft!','do it!')}</button><small style="display:block;color:#8a6a3a;margin-top:6px">${T('Nur drücken, wenn du es wirklich gesehen hast. Fürs Zuschauen bekommst du einen Sonnenkern 🌻.','Alleen drukken als je het echt gezien hebt. Voor het kijken krijg je een zonnepit 🌻.','Only press if you really saw it. You get a sunflower seed 🌻 for watching.')}</small>`;
+    document.getElementById('saw').onclick=()=>{ (pieces[c]=pieces[c]||{})[k]=P.piece; saveLocal(); push(c,k,P.piece); pushEv('trail',c,k); syncSlots(); drawChapters(); renderWho(); burst(.5);
+      card.querySelectorAll('.tabs button').forEach(b=>{if(b.dataset.k===k&&!b.textContent.includes('✓'))b.textContent+=' ✓'}); setChallenge(k,P,false); };
   }
   card.querySelectorAll('.tabs button').forEach(b=>b.onclick=()=>setWho(b.dataset.k));
   setWho(kid);
