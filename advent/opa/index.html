@@ -626,7 +626,7 @@ function openChapter(c,btn){
     const P=D.puzzles[k], mine=k===kid; let tries=0;
     const help=mine?helpFor(c,kid):[];
     let h='';
-    if(mine&&help.length&&P.trail&&!pieces[c]?.[kid]) h+=help.map(e=>`<div class="trail">${e.kind==='trail'?`🐾 <b>${KIDS[e.from_kid].name}</b> ${T('hat dein Rätsel schon gelöst und dir eine Fährte gelegt:','heeft jouw raadsel al opgelost en een spoor voor je gelegd:','already solved your puzzle and left you a trail:')}`:`✨ <b>${KIDS[e.from_kid].name}</b> ${T('hat dir ein Glühwürmchen geschickt:','heeft je een glimwormpje gestuurd:','sent you a firefly:')}`}</div>`).filter((x,i,a)=>a.indexOf(x)===i).join('')+`<div class="box">${L(P.trail)}</div>`;
+    if(mine&&help.length&&P.trail&&!pieces[c]?.[kid]) h+=`<div class="trail">✨ ${T('Ein Glühwürmchen leuchtet dir den Weg:','Een glimwormpje wijst je de weg:','A firefly lights your way:')}</div>`+`<div class="box">${L(P.trail)}</div>`;
     if(!mine){ const done=!!pieces[c]?.[k], trailed=EVS.some(e=>e.kind==='trail'&&e.door==c&&e.from_kid===kid&&e.to_kid===k);
       h+=`<div class="box">${done?`✓ ${KIDS[k].name} ${T('hat ihr Teil schon. Du kannst trotzdem mitknobeln.','heeft haar deel al. Je mag toch meepuzzelen.','already has their part. You can still have a go.')}`:
         trailed?`🐾 ${T('Du hast hier schon eine Fährte gelegt. Jetzt ist','Je hebt hier al een spoor gelegd. Nu is','You already left a trail here. Now it is')} ${KIDS[k].name} ${T('dran.','aan de beurt.','\'s turn.')}`:
@@ -641,7 +641,7 @@ function openChapter(c,btn){
       if(mine){ (pieces[c]=pieces[c]||{})[kid]=P.piece; saveLocal(); push(c,kid,P.piece); showPiece(); syncSlots(); drawChapters(); renderWho(); burst(.4); }
       else { const first=!pieces[c]?.[k]&&!EVS.some(e=>e.kind==='trail'&&e.door==c&&e.from_kid===kid&&e.to_kid===k);
         if(first){ pushEv('trail',c,k); renderWho(); }
-        document.getElementById('piece').innerHTML=`<div class="piece"><div class="coin">🐾</div><div><b>${T('Gelöst!','Opgelost!','Solved!')}</b><br>${first?T('Du hast eine Fährte gelegt und einen Sonnenkern bekommen. Sag','Je hebt een spoor gelegd en een zonnepit gekregen. Zeg','You left a trail and earned a seed. Tell')+' '+KIDS[k].name+' '+T('Bescheid!','het even!','!'):T('Gut geknobelt!','Goed gepuzzeld!','Well done!')}</div></div>`; burst(.3); } };
+        document.getElementById('piece').innerHTML=`<div class="piece"><div class="coin">🐾</div><div><b>${T('Gelöst!','Opgelost!','Solved!')}</b><br>${first?T('Du hast eine Fährte gelegt und einen Sonnenkern bekommen. Sie erscheint still als Glühwürmchen-Tipp – ohne deinen Namen.','Je hebt een spoor gelegd en een zonnepit gekregen. Het verschijnt stil als glimwormtip – zonder jouw naam.','You left a trail and earned a seed. It appears quietly as a firefly hint – without your name.'):T('Gut geknobelt!','Goed gepuzzeld!','Well done!')}</div></div>`; burst(.3); } };
     ({text:renderText,sudoku:renderSudoku,chess:renderChess,number:renderNumber})[P.type](pz,P,win,wrong);
     document.getElementById('hint').onclick=()=>msg(L(P.hint));
     if(mine) showPiece();
