@@ -95,6 +95,12 @@ button{font:inherit;cursor:pointer}
 .turn .mic{width:100%;margin-top:8px;background:#fff;color:var(--brown);border:2px solid var(--brown)}.turn .mic.on{background:var(--red);color:#fff;border-color:var(--red);animation:pulse2 1.2s infinite}@keyframes pulse2{50%{opacity:.7}}.turn a{display:block;text-align:center;text-decoration:none;margin-top:8px}
 .conf{position:fixed;top:55%;width:9px;height:14px;border-radius:2px;z-index:30;pointer-events:none;animation:conf 1.6s ease-out forwards}
 @keyframes conf{to{transform:translate(var(--dx),var(--dy)) rotate(var(--r));opacity:0}}
+.door .sy{line-height:1}.door .pd{position:absolute;bottom:-9px;left:50%;transform:translateX(-50%);display:flex;gap:2px}.door .pd i{width:5px;height:5px;border-radius:50%;background:#0006;border:1px solid #e8b75a88}.door .pd i.on{background:#ffe28a;border-color:#fff3c0}
+.door.ahead{background:radial-gradient(circle at 40% 35%,#8a6a3a,#4a3218);color:#f3dfb2}
+#who .pill{margin-top:6px;pointer-events:auto}
+.tabs{display:flex;gap:6px;margin:14px 0 8px}.tabs button{flex:1;border:2px solid #e2c98a;background:#fff;border-radius:12px;padding:8px 4px;font-weight:700;color:var(--ink);font-size:14px}.tabs button.on{background:var(--gold);border-color:var(--brown)}
+.trail{margin:6px 0 4px;color:var(--brown)}
+.chest{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin-top:12px}.chest button{border:2px solid #e2c98a;background:#fff;border-radius:14px;padding:10px 4px;font-size:26px;min-height:84px}.chest button small{display:block;font-size:12px;color:#8a6a3a;margin-top:4px}.chest button.done{background:#fff3c4;border-color:var(--gold)}
 @media (prefers-reduced-motion:reduce){.door.today,#glow{animation:none}#intro{display:none}}
 @supports not (aspect-ratio:1){.sgrid .scell{height:52px}.s9 .scell{height:38px}.sq{height:40px}.reveal img,.reveal video.wake{height:auto}}
 </style>
@@ -357,18 +363,21 @@ const DAYS = {
         nl:'Onderaan het plan staat een geheimschrift. Kerni kent de oudste truc ter wereld: de Romeinse keizer Caesar schoof elke letter 3 plaatsen op in het alfabet – van A wordt D, van B wordt E, van C wordt F …<br><br>Het eerste geheime woord is: <b style="font-size:22px;letter-spacing:3px">DFKW</b><br><br>Schuif elke letter 3 plaatsen terug. Welk getal komt eruit?',
         en:'At the bottom of the plan there is a secret code. Kerni knows the oldest trick in the world: the Roman emperor Caesar moved every letter 3 places along the alphabet – A becomes D, B becomes E, C becomes F …<br><br>The first secret word is: <b style="font-size:22px;letter-spacing:3px">HLJKW</b><br><br>Move every letter 3 places back. Which number word comes out?'},
      hint:{de:'Tipp: Schreib das Alphabet auf. D → 3 zurück → A. F → 3 zurück → C …',nl:'Tip: schrijf het alfabet op. D → 3 terug → A. F → 3 terug → C …',en:'Hint: write out the alphabet. H → 3 back → E. L → 3 back → I …'},
+     trail:{de:'D→A, F→C – das Wort beginnt mit A und ist eine Zahl.',nl:'D→A, F→C – het woord begint met A en is een getal.',en:'H→E, L→I – the word starts with E and is a number.'},
      pieceText:{de:'DFKW → ACHT! Deine Zahl für das Entschlüsselungs-Rad: 8.',nl:'DFKW → ACHT! Jouw getal voor het ontcijferwiel: 8.',en:'HLJKW → EIGHT! Your number for the decoder wheel: 8.'}},
    mallika:{piece:'7',type:'number',target:7,tol:0,
      q:{de:'Die zweite Zeile ist schwerer: Hier wurde auch verschoben – aber NICHT um 3. Um wie viel, verrät niemand.<br><br><b style="letter-spacing:2px">KPL IPLULU DLPULU, DLUU KLY DHSK MLOSA</b><br><br>Detektiv-Trick: Im Deutschen ist <b>E</b> der häufigste Buchstabe. Zähl, welcher Buchstabe hier am häufigsten vorkommt. Um wie viele Plätze wurde verschoben? Die Zahl ist dein Teil des Schlüssels.',
         nl:'De tweede regel is moeilijker: hier is ook geschoven – maar NIET met 3. Met hoeveel, verklapt niemand.<br><br><b style="letter-spacing:2px">GVUKLY IVZ SLCLU KL IPQLU UPLA TLLY</b><br><br>Detectivetruc: in het Nederlands is <b>E</b> de letter die het vaakst voorkomt. Tel welke letter hier het vaakst staat. Met hoeveel plaatsen is er geschoven? Dat getal is jouw deel van de sleutel.',
         en:'The second line is harder: it was shifted too – but NOT by 3. Nobody tells you by how much.<br><br><b style="letter-spacing:2px">AOL ILLZ ULLK AOL AYLLZ</b><br><br>Detective trick: in English, <b>E</b> is the most common letter. Count which letter appears most often here. By how many places was it shifted? That number is your part of the key.'},
      hint:{de:'Tipp: Der häufigste Buchstabe ist L. Von E bis L – wie viele Schritte im Alphabet?',nl:'Tip: de letter die het vaakst voorkomt is L. Van E naar L – hoeveel stappen in het alfabet?',en:'Hint: the most common letter is L. From E to L – how many steps along the alphabet?'},
+     trail:{de:'Zähl die L – es sind 8. L steht für E. Zähl jetzt im Alphabet von E bis L.',nl:'Tel de L’s – het zijn er 8. L staat voor E. Tel nu in het alfabet van E tot L.',en:'Count the L’s – there are 8. L stands for E. Now count in the alphabet from E to L.'},
      pieceText:{de:'L kommt 8-mal vor – das muss E sein. E → L sind 7 Schritte. Klartext: „DIE BIENEN WEINEN, WENN DER WALD FEHLT“. Deine Zahl: 7.',nl:'L komt 8 keer voor – dat moet E zijn. E → L is 7 stappen. Gewone tekst: „ZONDER BOS LEVEN DE BIJEN NIET MEER”. Jouw getal: 7.',en:'L appears 8 times – that must be E. E → L is 7 steps. Plain text: “THE BEES NEED THE TREES”. Your number: 7.'}},
    mayur:{piece:'47',type:'number',target:47,tol:0,
      q:{de:'Neben der Geheimschrift ist ein Siegel mit der Zahl <b style="font-size:22px">2491</b>. Sie ist das Produkt von genau zwei Primzahlen.<br><br>So funktionieren die echten Schlösser im Internet (RSA): Zwei Primzahlen zu multiplizieren ist leicht. Aus dem Ergebnis die zwei Primzahlen wiederzufinden ist schwer – bei riesigen Zahlen sogar für Supercomputer.<br><br>Finde die <b>kleinere</b> der beiden Primzahlen. Sie ist dein Teil des Schlüssels.',
         nl:'Naast het geheimschrift staat een zegel met het getal <b style="font-size:22px">2491</b>. Het is het product van precies twee priemgetallen.<br><br>Zo werken de echte sloten op het internet (RSA): twee priemgetallen vermenigvuldigen is makkelijk. Uit de uitkomst de twee priemgetallen terugvinden is moeilijk – bij gigantische getallen zelfs voor supercomputers.<br><br>Vind het <b>kleinste</b> van de twee priemgetallen. Dat is jouw deel van de sleutel.',
         en:'Next to the secret code is a seal with the number <b style="font-size:22px">2491</b>. It is the product of exactly two primes.<br><br>This is how the real locks on the internet work (RSA): multiplying two primes is easy. Finding the two primes again from the result is hard – with huge numbers, even for supercomputers.<br><br>Find the <b>smaller</b> of the two primes. It is your part of the key.'},
      hint:{de:'Tipp: Du musst nur Primzahlen bis √2491 ≈ 49,9 testen. Fang oben an: 47, 43, 41 …',nl:'Tip: je hoeft alleen priemgetallen tot √2491 ≈ 49,9 te testen. Begin bovenaan: 47, 43, 41 …',en:'Hint: you only need to test primes up to √2491 ≈ 49.9. Start at the top: 47, 43, 41 …'},
+     trail:{de:'Die kleinere Primzahl liegt zwischen 40 und 50. Da gibt es nur drei Kandidaten: 41, 43, 47.',nl:'Het kleinste priemgetal ligt tussen 40 en 50. Er zijn maar drie kandidaten: 41, 43, 47.',en:'The smaller prime is between 40 and 50. There are only three candidates: 41, 43, 47.'},
      pieceText:{de:'2491 = 47 × 53. Prüfen geht in Sekunden – finden dauert. Genau das ist die große offene Frage „P gegen NP“: Ist alles, was leicht zu prüfen ist, auch leicht zu finden? Niemand weiß es. Wer es beweist, bekommt eine Million Dollar. Deine Zahl: 47.',nl:'2491 = 47 × 53. Controleren gaat in seconden – vinden duurt lang. Precies dat is de grote open vraag „P tegen NP”: is alles wat makkelijk te controleren is ook makkelijk te vinden? Niemand weet het. Wie het bewijst, krijgt een miljoen dollar. Jouw getal: 47.',en:'2491 = 47 × 53. Checking takes seconds – finding takes ages. That is exactly the big open question “P versus NP”: is everything that is easy to check also easy to find? Nobody knows. Whoever proves it wins a million dollars. Your number: 47.'}}
   },
   combo:'8747',
@@ -403,6 +412,33 @@ const DAYS = {
   cliff:{de:'Doch unter der entschlüsselten Zeile leuchtete plötzlich eine zweite, winzige Zeile auf – in einer ganz anderen Geheimschrift, die keiner kannte. Nur die letzten Zeichen konnte Kerni lesen: „… HILF MIR. – K.“ Kerni schluckte. „Ich … ich hab das nicht geschrieben.“ Wer ist K?',
          nl:'Maar onder de ontcijferde regel lichtte opeens een tweede, piepkleine regel op – in een heel ander geheimschrift dat niemand kende. Alleen de laatste tekens kon Kerni lezen: „… HELP ME. – K.” Kerni slikte. „Ik … ik heb dat niet geschreven.” Wie is K?',
          en:'But under the decoded line, a second, tiny line suddenly lit up – in a completely different code that nobody knew. Kerni could only read the last characters: “… HELP ME. – K.” Kerni gulped. “I … I didn’t write that.” Who is K?'}
+ },6:{
+  puzzles:{
+   maia:{piece:'6',type:'text',answers:['sechs','zes','six','6'],
+     q:{de:'Kerni hat eine zweite Geheimschrift gefunden: Jeder Buchstabe ist eine Zahl. A = 1, B = 2, C = 3 … Z = 26.<br><br><b style="font-size:22px;letter-spacing:2px">19 · 5 · 3 · 8 · 19</b><br><br>Welches Wort ist das?',
+        nl:'Kerni heeft een tweede geheimschrift gevonden: elke letter is een getal. A = 1, B = 2, C = 3 … Z = 26.<br><br><b style="font-size:22px;letter-spacing:2px">26 · 5 · 19</b><br><br>Welk woord is dat?',
+        en:'Kerni found a second secret code: every letter is a number. A = 1, B = 2, C = 3 … Z = 26.<br><br><b style="font-size:22px;letter-spacing:2px">19 · 9 · 24</b><br><br>Which word is it?'},
+     hint:{de:'Tipp: Schreib das Alphabet auf und nummeriere es. S ist der 19. Buchstabe.',nl:'Tip: schrijf het alfabet op en nummer het. Z is de 26e letter.',en:'Hint: write out the alphabet and number it. S is the 19th letter.'},
+     trail:{de:'Das Wort ist eine Zahl – und es beginnt mit S und endet mit S.',nl:'Het woord is een getal – het begint met Z.',en:'The word is a number – it starts with S and ends with X.'},
+     pieceText:{de:'19·5·3·8·19 = SECHS! Deine Zahl: 6.',nl:'26·5·19 = ZES! Jouw getal: 6.',en:'19·9·24 = SIX! Your number: 6.'}},
+   mallika:{piece:'9',type:'text',answers:['neun','negen','nine','9'],
+     q:{de:'Die zweite Zeile ist in <b>Atbasch</b> geschrieben, einer Geheimschrift, die rund 2500 Jahre alt ist: Das Alphabet wird einfach umgedreht. A ↔ Z, B ↔ Y, C ↔ X …<br><br><b style="font-size:22px;letter-spacing:3px">MVFM</b><br><br>Welches Zahlwort steckt dahinter?',
+        nl:'De tweede regel is in <b>Atbasj</b> geschreven, een geheimschrift van zo’n 2500 jaar oud: het alfabet wordt gewoon omgedraaid. A ↔ Z, B ↔ Y, C ↔ X …<br><br><b style="font-size:22px;letter-spacing:3px">MVTVM</b><br><br>Welk getal zit erachter?',
+        en:'The second line is written in <b>Atbash</b>, a secret code about 2,500 years old: the alphabet is simply flipped. A ↔ Z, B ↔ Y, C ↔ X …<br><br><b style="font-size:22px;letter-spacing:3px">MRMV</b><br><br>Which number word is hidden here?'},
+     hint:{de:'Tipp: Schreib das Alphabet zweimal untereinander – oben vorwärts, unten rückwärts.',nl:'Tip: schrijf het alfabet twee keer onder elkaar – boven vooruit, onder achteruit.',en:'Hint: write the alphabet twice, one under the other – forwards on top, backwards below.'},
+     trail:{de:'M wird zu N, V wird zu E.',nl:'M wordt N, V wordt E.',en:'M becomes N, R becomes I.'},
+     pieceText:{de:'MVFM → NEUN! Deine Zahl: 9.',nl:'MVTVM → NEGEN! Jouw getal: 9.',en:'MRMV → NINE! Your number: 9.'}},
+   mayur:{piece:'31',type:'number',target:31,tol:0,
+     q:{de:'Jetzt wird es echt: So verschlüsselt RSA – nur mit winzigen Zahlen. Kernis öffentlicher Schlüssel ist <b>n = 33</b> (= 3 × 11) und <b>e = 3</b>. Eine Nachricht m wird verschlüsselt mit<br><br><b style="font-size:20px">c = m<sup>e</sup> mod n</b><br><br>„mod 33“ heißt: Rechne wie auf einer Uhr mit 33 Stunden – nach 32 kommt wieder 0. Also nur der <b>Rest</b> beim Teilen durch 33 zählt.<br><br>Verschlüssle die Nachricht <b>m = 4</b>. Was ist c?',
+        nl:'Nu wordt het echt: zo versleutelt RSA – alleen met piepkleine getallen. Kerni’s openbare sleutel is <b>n = 33</b> (= 3 × 11) en <b>e = 3</b>. Een bericht m wordt versleuteld met<br><br><b style="font-size:20px">c = m<sup>e</sup> mod n</b><br><br>„mod 33” betekent: reken zoals op een klok met 33 uren – na 32 komt weer 0. Alleen de <b>rest</b> bij delen door 33 telt.<br><br>Versleutel het bericht <b>m = 4</b>. Wat is c?',
+        en:'Now it gets real: this is how RSA encrypts – just with tiny numbers. Kerni’s public key is <b>n = 33</b> (= 3 × 11) and <b>e = 3</b>. A message m is encrypted with<br><br><b style="font-size:20px">c = m<sup>e</sup> mod n</b><br><br>“mod 33” means: count like on a clock with 33 hours – after 32 comes 0 again. Only the <b>remainder</b> when dividing by 33 counts.<br><br>Encrypt the message <b>m = 4</b>. What is c?'},
+     hint:{de:'Tipp: 4³ = 4 × 4 × 4. Und dann: Was bleibt übrig, wenn du das durch 33 teilst?',nl:'Tip: 4³ = 4 × 4 × 4. En dan: wat blijft er over als je dat door 33 deelt?',en:'Hint: 4³ = 4 × 4 × 4. Then: what is left over when you divide that by 33?'},
+     trail:{de:'4³ = 64. Zieh 33 einmal ab – was bleibt?',nl:'4³ = 64. Trek er één keer 33 af – wat blijft er over?',en:'4³ = 64. Subtract 33 once – what is left?'},
+     pieceText:{de:'4³ = 64, und 64 − 33 = 31. Also c = 31. Das Entschlüsseln geht nur mit dem geheimen Schlüssel – und den findet nur, wer 33 in 3 × 11 zerlegen kann. Bei echten Schlüsseln hat n über 600 Stellen. Deine Zahl: 31.',nl:'4³ = 64, en 64 − 33 = 31. Dus c = 31. Ontsleutelen kan alleen met de geheime sleutel – en die vindt alleen wie 33 kan ontbinden in 3 × 11. Bij echte sleutels heeft n meer dan 600 cijfers. Jouw getal: 31.',en:'4³ = 64, and 64 − 33 = 31. So c = 31. Decrypting only works with the secret key – and only someone who can split 33 into 3 × 11 can find it. Real keys have an n with more than 600 digits. Your number: 31.'}}
+  },
+  combo:'6931',
+  comboIntro:{de:'Drei Teile für Kernis zweites Schloss: Maias Zahlwort, Mallikas Atbasch-Zahl und Mayurs RSA-Zahl.',nl:'Drie delen voor Kerni’s tweede slot: Maia’s getalwoord, Mallika’s Atbasj-getal en Mayurs RSA-getal.',en:'Three parts for Kerni’s second lock: Maia’s number word, Mallika’s Atbash number and Mayur’s RSA number.'},
+  title:{de:'Ein neues Kapitel wächst …',nl:'Een nieuw hoofdstuk groeit …',en:'A new chapter is growing …'}
  }
 };
 
@@ -415,6 +451,7 @@ function fitStage(){const W=window.innerWidth,H=window.innerHeight,R=1080/1935;l
 fitStage();window.addEventListener('resize',fitStage);window.addEventListener('orientationchange',()=>setTimeout(fitStage,300));
 
 function drawDoors(){
+  if(!OPA) return drawChapters();
   doorsEl.innerHTML='';
   for(let k=0;k<24;k++){
     const i=k+3, r=RW*0.93*Math.sqrt(i)/Math.sqrt(26), t=i*GA, day=(k*7)%24+1;
@@ -441,7 +478,8 @@ if(load('kerni-intro',0)){ tap.remove(); intro.classList.add('gone'); doorsEl.cl
 function renderWho(){
   const w=document.getElementById('who');
   if(OPA){ w.innerHTML='Opas Kalender · Tippe auf die leuchtende Tür'; return; }
-  w.innerHTML = kid ? (`${X('Du bist','Jij bent')} <b>${KIDS[kid].name}</b> · <u id="chg">${X('wechseln','wisselen')}</u>`) : (X('Tippe auf die leuchtende Tür','Tik op het lichtgevende deurtje'));
+  w.innerHTML = (kid ? `${X('Du bist','Jij bent')} <b>${KIDS[kid].name}</b> · 🌻 ${seeds(kid)} · <u id="chg">${X('wechseln','wisselen')}</u>` : T('Tippe auf die leuchtende Knospe','Tik op de lichtgevende knop','Tap the glowing bud')) + `<br><button class="pill" id="chest">🎁 ${T('Schatzkiste','Schatkist','Treasure chest')}</button>`;
+  const ce=document.getElementById('chest'); if(ce) ce.onclick=openChest;
   const c=document.getElementById('chg'); if(c) c.onclick=()=>{kid='';store('kerni-kid','');renderWho()};
 }
 
@@ -453,6 +491,7 @@ function show(h){card.innerHTML=`<button class="x" aria-label="close">×</button
 const norm=s=>s.toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g,'').replace(/[^a-z0-9]/g,'');
 
 function openDoor(d,btn){
+  if(!OPA) return openChapter(d,btn);
   if(d>today){ btn.classList.remove('shake'); void btn.offsetWidth; btn.classList.add('shake');
     show(`<h2>Psst …</h2><p>${lang==='de'?`Tür ${d} schläft noch. Sie wacht am ${d}. Dezember auf.`:lang==='nl'?`Deurtje ${d} slaapt nog. Het wordt wakker op ${d} december.`:`Door ${d} is still asleep. It wakes up on ${d} December.`}</p>`); return; }
   if(OPA) return openDoorOpa(d);
@@ -493,6 +532,154 @@ function openDoor(d,btn){
   card.dataset.door=d; tick();
 }
 
+
+const BONUS=[
+ {id:'fibo',icon:'🌻',type:'number',target:34,tol:0,t:{de:'Die Sonnenblumen-Zahlen',nl:'De zonnebloemgetallen',en:'The sunflower numbers'},
+  q:{de:'Welche Zahl kommt als Nächstes?<br><b style="font-size:20px">1, 1, 2, 3, 5, 8, 13, 21, …</b>',nl:'Welk getal komt hierna?<br><b style="font-size:20px">1, 1, 2, 3, 5, 8, 13, 21, …</b>',en:'Which number comes next?<br><b style="font-size:20px">1, 1, 2, 3, 5, 8, 13, 21, …</b>'},
+  hint:{de:'Schau dir immer die zwei Zahlen davor an.',nl:'Kijk steeds naar de twee getallen ervoor.',en:'Always look at the two numbers before.'},
+  after:{de:'34! Das sind die Fibonacci-Zahlen. Zähl mal die Kern-Spiralen einer echten Sonnenblume: oft 34 in die eine und 55 in die andere Richtung. Kernis Kalender ist genauso gebaut.',nl:'34! Dat zijn de Fibonacci-getallen. Tel maar eens de spiralen van pitten in een echte zonnebloem: vaak 34 de ene kant op en 55 de andere kant op. Kerni’s kalender is net zo gebouwd.',en:'34! These are the Fibonacci numbers. Count the seed spirals of a real sunflower: often 34 one way and 55 the other. Kerni’s calendar is built the same way.'}},
+ {id:'teich',icon:'🪷',type:'number',target:9,tol:0,t:{de:'Das Seerosen-Rätsel',nl:'Het waterlelieraadsel',en:'The water lily riddle'},
+  q:{de:'Auf dem Teich in Sonsbeek verdoppeln sich die Seerosen jeden Tag. Nach 10 Tagen ist der ganze Teich bedeckt. Nach wie vielen Tagen war er halb bedeckt?',nl:'Op de vijver in Sonsbeek verdubbelen de waterlelies elke dag. Na 10 dagen is de hele vijver bedekt. Na hoeveel dagen was hij half bedekt?',en:'On the pond in Sonsbeek, the water lilies double every day. After 10 days the whole pond is covered. After how many days was it half covered?'},
+  hint:{de:'Denk rückwärts: Wie sah es einen Tag vor dem vollen Teich aus?',nl:'Denk achteruit: hoe zag het eruit één dag voor de volle vijver?',en:'Think backwards: what did it look like one day before the pond was full?'},
+  after:{de:'Am 9. Tag – einen Tag später hat es sich verdoppelt. Wer 5 sagt, ist in die Falle getappt.',nl:'Op dag 9 – een dag later is het verdubbeld. Wie 5 zegt, is in de val getrapt.',en:'On day 9 – one day later it doubled. Anyone who says 5 fell into the trap.'}},
+ {id:'caesar',icon:'🔐',type:'text',answers:['kerni'],t:{de:'Caesars Name',nl:'Caesars naam',en:'Caesar’s name'},
+  q:{de:'Mit Caesars Trick (jeder Buchstabe 3 Plätze weiter) wurde ein Name verschlüsselt:<br><b style="font-size:22px;letter-spacing:3px">NHUQL</b><br>Wer ist das?',nl:'Met Caesars truc (elke letter 3 plaatsen verder) is een naam versleuteld:<br><b style="font-size:22px;letter-spacing:3px">NHUQL</b><br>Wie is dat?',en:'With Caesar’s trick (every letter 3 places on) a name was encrypted:<br><b style="font-size:22px;letter-spacing:3px">NHUQL</b><br>Who is it?'},
+  hint:{de:'N → 3 zurück → K.',nl:'N → 3 terug → K.',en:'N → 3 back → K.'},
+  after:{de:'KERNI – das bin ich! 🌻',nl:'KERNI – dat ben ik! 🌻',en:'KERNI – that’s me! 🌻'}},
+ {id:'prim',icon:'🔢',type:'number',target:8,tol:0,t:{de:'Primzahl-Jagd',nl:'Priemgetallenjacht',en:'Prime hunt'},
+  q:{de:'Primzahlen kann man nur durch 1 und sich selbst teilen. Wie viele Primzahlen gibt es zwischen 1 und 20?',nl:'Priemgetallen kun je alleen delen door 1 en zichzelf. Hoeveel priemgetallen zijn er tussen 1 en 20?',en:'Primes can only be divided by 1 and themselves. How many primes are there between 1 and 20?'},
+  hint:{de:'Die 1 zählt nicht mit. Die kleinste Primzahl ist 2.',nl:'1 telt niet mee. Het kleinste priemgetal is 2.',en:'1 doesn’t count. The smallest prime is 2.'},
+  after:{de:'2, 3, 5, 7, 11, 13, 17, 19 – genau 8. Mit genau solchen Zahlen werden Geheimnisse im Internet verschlossen.',nl:'2, 3, 5, 7, 11, 13, 17, 19 – precies 8. Met precies zulke getallen worden geheimen op het internet op slot gedaan.',en:'2, 3, 5, 7, 11, 13, 17, 19 – exactly 8. Numbers just like these lock up secrets on the internet.'}},
+ {id:'karte',icon:'🗺️',type:'text',answers:['karte','landkarte','kaart','plattegrond','map'],t:{de:'Was bin ich?',nl:'Wat ben ik?',en:'What am I?'},
+  q:{de:'Ich habe Städte, aber keine Häuser. Wälder, aber keine Bäume. Flüsse, aber keine Fische. Was bin ich?',nl:'Ik heb steden, maar geen huizen. Bossen, maar geen bomen. Rivieren, maar geen vissen. Wat ben ik?',en:'I have cities, but no houses. Forests, but no trees. Rivers, but no fish. What am I?'},
+  hint:{de:'Man braucht mich, wenn man sich verlaufen hat.',nl:'Je hebt me nodig als je verdwaald bent.',en:'You need me when you are lost.'},
+  after:{de:'Eine Landkarte! Vielleicht brauchen die Tiere bald eine …',nl:'Een landkaart! Misschien hebben de dieren er binnenkort een nodig …',en:'A map! Maybe the animals will need one soon …'}},
+ {id:'binaer',icon:'💻',type:'number',target:5,tol:0,t:{de:'Computer-Zahlen',nl:'Computergetallen',en:'Computer numbers'},
+  q:{de:'Computer zählen nur mit 0 und 1:<br>1 = 1, 10 = 2, 11 = 3, 100 = 4.<br>Welche Zahl ist <b>101</b>?',nl:'Computers tellen alleen met 0 en 1:<br>1 = 1, 10 = 2, 11 = 3, 100 = 4.<br>Welk getal is <b>101</b>?',en:'Computers count only with 0 and 1:<br>1 = 1, 10 = 2, 11 = 3, 100 = 4.<br>Which number is <b>101</b>?'},
+  hint:{de:'Was kommt nach 100 = 4?',nl:'Wat komt er na 100 = 4?',en:'What comes after 100 = 4?'},
+  after:{de:'5! Jedes Rechenzentrum – auch das im Plan – denkt nur in Nullen und Einsen.',nl:'5! Elk datacenter – ook dat uit het plan – denkt alleen in nullen en enen.',en:'5! Every data centre – including the one in the plan – thinks only in zeros and ones.'}}
+];
+// ===== Co-op chapters (kids): no dates, sunflower grows chapter by chapter =====
+const T=(de,nl,en)=>lang==='de'?de:lang==='nl'?nl:en;
+const EV='https://bbscvofuqucsxvamkwnx.supabase.co/rest/v1/advent_events';
+let EVS=load('kerni-ev'+NS,[]);
+async function pullEv(){ try{ const r=await fetch(`${EV}?select=kind,door,from_kid,to_kid,item&test=eq.${TEST}`,{headers:{apikey:SBK},cache:'no-store'}); if(!r.ok) return false;
+  const rows=await r.json(); const ch=JSON.stringify(rows)!==JSON.stringify(EVS); EVS=rows; store('kerni-ev'+NS,EVS); return ch; }catch(e){return false} }
+function pushEv(kind,door,to,item){ const row={kind,door:door??null,from_kid:kid,to_kid:to??null,item:item??null,test:TEST};
+  if(!EVS.some(e=>e.kind===kind&&e.door===row.door&&e.from_kid===kid&&e.to_kid===row.to_kid&&e.item===row.item)) EVS.push(row); store('kerni-ev'+NS,EVS);
+  fetch(EV,{method:'POST',headers:{apikey:SBK,'Content-Type':'application/json',Prefer:'resolution=ignore-duplicates,return=minimal'},body:JSON.stringify(row)}).catch(()=>{}); }
+const uniq=a=>[...new Set(a)];
+function seeds(k){ if(!k) return 0;
+  const own=Object.keys(pieces).filter(c=>pieces[c]&&pieces[c][k]).length;
+  const tr=uniq(EVS.filter(e=>e.kind==='trail'&&e.from_kid===k).map(e=>e.door+'>'+e.to_kid)).length;
+  const bo=uniq(EVS.filter(e=>e.kind==='bonus'&&e.from_kid===k).map(e=>e.item)).length;
+  const gi=uniq(EVS.filter(e=>e.kind==='gift'&&e.from_kid===k).map(e=>e.door+'>'+e.to_kid)).length;
+  return Math.max(0,own+tr+bo-gi); }
+const helpFor=(c,k)=>EVS.filter(e=>(e.kind==='trail'||e.kind==='gift')&&e.door==c&&e.to_kid===k);
+const chapters=()=>Object.keys(DAYS).map(Number).sort((a,b)=>a-b);
+const reachable=c=>c===1||!!solved[c-1];
+
+function drawChapters(){
+  doorsEl.innerHTML='';
+  const CH=chapters();
+  for(let c=1;c<=24;c++){
+    const k=c-1, i=k+3, r=RW*0.93*Math.sqrt(i)/Math.sqrt(26), t=i*GA, D=DAYS[c];
+    const b=document.createElement('button');
+    let st='locked', sym='';
+    if(D&&solved[c]){st='open';sym='✿'}
+    else if(D&&reachable(c)){st='today';sym='✦'}
+    else if(D){st='ahead';sym='·'}
+    b.className='door '+st+(solved[c]?' solved':'');
+    b.style.left=(CX+r*Math.cos(t))+'%'; b.style.top=(CY+r*Math.sin(t)*ASP)+'%';
+    const dots=D?`<span class="pd">${ORDER.map(q=>`<i class="${pieces[c]?.[q]?'on':''}"></i>`).join('')}</span>`:'';
+    b.innerHTML=`<span class="sy">${sym}</span>${dots}`;
+    b.setAttribute('aria-label',D?L(D.title)||T('Neues Kapitel','Nieuw hoofdstuk','New chapter'):T('Noch eine Knospe','Nog een knop','Still a bud'));
+    b.onclick=()=>openChapter(c,b);
+    doorsEl.appendChild(b);
+  }
+}
+
+function pickKid(after){ show(`<h2>${T('Wer bist du?','Wie ben jij?','Who are you?')}</h2><p>${T('Jeder von euch hat sein eigenes Rätsel. Wähle einmal, wer du bist:','Ieder van jullie heeft een eigen raadsel. Kies één keer wie je bent:','Each of you has your own puzzle. Choose once who you are:')}</p>
+  <div class="kids">${ORDER.map(k=>`<button data-k="${k}">${KIDS[k].name}<small>${L(KIDS[k])}</small></button>`).join('')}</div>`);
+  card.querySelectorAll('.kids button').forEach(b=>b.onclick=()=>{kid=b.dataset.k;store('kerni-kid',kid);renderWho();after()}); }
+
+function openChapter(c,btn){
+  const D=DAYS[c];
+  if(!D){ btn&&(btn.classList.remove('shake'),void btn.offsetWidth,btn.classList.add('shake'));
+    show(`<h2>🌱</h2><p>${T('Hier wächst noch eine Knospe. Sie öffnet sich, wenn die Geschichte so weit ist – und wie sie weitergeht, entscheidet ihr.','Hier groeit nog een knop. Die gaat open als het verhaal zover is – en hoe het verdergaat, bepalen jullie.','A bud is still growing here. It opens when the story gets this far – and you decide how it goes on.')}</p>`); return; }
+  if(!kid) return pickKid(()=>openChapter(c,btn));
+  let who=kid;
+  const title=solved[c]?L(D.title):(D.story?L(D.title):T('Ein neues Kapitel wächst …','Een nieuw hoofdstuk groeit …','A new chapter is growing …'));
+  show(`<h2>${title}</h2>
+    ${!reachable(c)?`<div class="box" style="margin-top:6px">🌱 ${T('Ihr seid schon voraus! Die Rätsel könnt ihr jetzt schon lösen – das Tor öffnet sich aber erst, wenn das Kapitel davor offen ist.','Jullie zijn al vooruit! De raadsels kun je nu al oplossen – het hek gaat pas open als het hoofdstuk ervoor open is.','You are ahead! You can already solve the puzzles – but the gate only opens once the chapter before is open.')}</div>`:''}
+    ${D.voice?`<div class="song" style="margin-top:8px"><h3>🎙 ${T('Eine Nachricht von Papa','Een bericht van papa','A message from Papa')}</h3><audio controls preload="none" src="${D.voice}"></audio></div>`:''}
+    <div class="tabs">${ORDER.map(k=>`<button data-k="${k}">${k===kid?T('Mein Rätsel','Mijn raadsel','My puzzle'):KIDS[k].name}${pieces[c]?.[k]?' ✓':''}</button>`).join('')}</div>
+    <div id="pzh"></div><div id="pz"></div><button class="ghost" id="hint">${T('Tipp?','Tip?','Hint?')}</button><div class="msg" id="msg"></div><div id="piece"></div>
+    <div class="step"><i>2</i>${T('Das gemeinsame Schloss','Het gezamenlijke slot','The shared lock')}</div>
+    <div class="box">${L(D.comboIntro)}<div class="slots" style="margin-top:10px">${ORDER.map(k=>`<label>${KIDS[k].name}<input inputmode="numeric" maxlength="2" data-k="${k}"><small class="st" data-k="${k}"></small></label>`).join('')}</div>
+    <button class="go big" id="open3">${T('Tor öffnen','Hek openen','Open the gate')}</button><div class="msg" id="msg3"></div></div>
+    <div class="reveal" id="rv"></div>`);
+  const msg=t=>document.getElementById('msg').textContent=t;
+  function showPiece(){ const P=D.puzzles[kid]; if(!pieces[c]?.[kid]) return; document.getElementById('piece').innerHTML=who===kid?`<div class="piece"><div class="coin">${P.piece}</div><div><b>${T('Dein Teil des Schlüssels','Jouw deel van de sleutel','Your part of the key')}</b><br>${L(P.pieceText)}<br><small>${T('Sag ihn den anderen – sie haben die anderen Teile.','Vertel het de anderen – zij hebben de andere delen.','Tell the others – they have the other parts.')}</small></div></div>`:''; }
+  function setWho(k){ who=k; card.querySelectorAll('.tabs button').forEach(b=>b.classList.toggle('on',b.dataset.k===k));
+    const P=D.puzzles[k], mine=k===kid; let tries=0;
+    const help=mine?helpFor(c,kid):[];
+    let h='';
+    if(mine&&help.length&&P.trail&&!pieces[c]?.[kid]) h+=help.map(e=>`<div class="trail">${e.kind==='trail'?`🐾 <b>${KIDS[e.from_kid].name}</b> ${T('hat dein Rätsel schon gelöst und dir eine Fährte gelegt:','heeft jouw raadsel al opgelost en een spoor voor je gelegd:','already solved your puzzle and left you a trail:')}`:`✨ <b>${KIDS[e.from_kid].name}</b> ${T('hat dir ein Glühwürmchen geschickt:','heeft je een glimwormpje gestuurd:','sent you a firefly:')}`}</div>`).filter((x,i,a)=>a.indexOf(x)===i).join('')+`<div class="box">${L(P.trail)}</div>`;
+    if(!mine){ const done=!!pieces[c]?.[k], trailed=EVS.some(e=>e.kind==='trail'&&e.door==c&&e.from_kid===kid&&e.to_kid===k);
+      h+=`<div class="box">${done?`✓ ${KIDS[k].name} ${T('hat ihr Teil schon. Du kannst trotzdem mitknobeln.','heeft haar deel al. Je mag toch meepuzzelen.','already has their part. You can still have a go.')}`:
+        trailed?`🐾 ${T('Du hast hier schon eine Fährte gelegt. Jetzt ist','Je hebt hier al een spoor gelegd. Nu is','You already left a trail here. Now it is')} ${KIDS[k].name} ${T('dran.','aan de beurt.','\'s turn.')}`:
+        `🐾 ${T('Das ist das Rätsel von','Dit is het raadsel van','This is the puzzle of')} ${KIDS[k].name}. ${T('Wenn du es löst, legst du eine <b>Fährte</b> – einen extra Tipp für','Als je het oplost, leg je een <b>spoor</b> – een extra tip voor','If you solve it, you leave a <b>trail</b> – an extra hint for')} ${KIDS[k].name} – ${T('und bekommst einen Sonnenkern 🌻. Den Schlüssel muss','en krijg je een zonnepit 🌻. De sleutel moet','and you earn a sunflower seed 🌻. But')} ${KIDS[k].name} ${T('aber selbst finden.','wel zelf vinden.','has to find the key themselves.')}`}</div>`;
+      if(!done&&!helpFor(c,k).some(e=>e.from_kid===kid)) h+=`<button class="go" id="gift" ${seeds(kid)<1?'disabled':''}>✨ ${T('Glühwürmchen schicken','Glimwormpje sturen','Send a firefly')} (1 🌻)</button><small style="display:block;color:#8a6a3a">${seeds(kid)<1?T('Du hast noch keine Sonnenkerne – löse ein Rätsel oder schau in die Schatzkiste.','Je hebt nog geen zonnepitten – los een raadsel op of kijk in de schatkist.','You have no seeds yet – solve a puzzle or open the treasure chest.'):T('Schenkt','Geeft','Gives')+' '+KIDS[k].name+' '+T('sofort den extra Tipp.','meteen de extra tip.','the extra hint right away.')}</small>`;
+    }
+    document.getElementById('pzh').innerHTML=h;
+    const g=document.getElementById('gift'); if(g) g.onclick=()=>{ if(seeds(kid)<1) return; pushEv('gift',c,k); burst(.3); renderWho(); setWho(k); };
+    const pz=document.getElementById('pz'); msg(''); document.getElementById('piece').innerHTML='';
+    const wrong=()=>{tries++; msg(tries>=3?L(P.hint):T('Hmm, noch nicht. Versuch es nochmal!','Hmm, nog niet. Probeer het nog eens!','Hmm, not yet. Try again!')); pz.classList.remove('shake'); void pz.offsetWidth; pz.classList.add('shake');};
+    const win=()=>{ msg('');
+      if(mine){ (pieces[c]=pieces[c]||{})[kid]=P.piece; saveLocal(); push(c,kid,P.piece); showPiece(); syncSlots(); drawChapters(); renderWho(); burst(.4); }
+      else { const first=!pieces[c]?.[k]&&!EVS.some(e=>e.kind==='trail'&&e.door==c&&e.from_kid===kid&&e.to_kid===k);
+        if(first){ pushEv('trail',c,k); renderWho(); }
+        document.getElementById('piece').innerHTML=`<div class="piece"><div class="coin">🐾</div><div><b>${T('Gelöst!','Opgelost!','Solved!')}</b><br>${first?T('Du hast eine Fährte gelegt und einen Sonnenkern bekommen. Sag','Je hebt een spoor gelegd en een zonnepit gekregen. Zeg','You left a trail and earned a seed. Tell')+' '+KIDS[k].name+' '+T('Bescheid!','het even!','!'):T('Gut geknobelt!','Goed gepuzzeld!','Well done!')}</div></div>`; burst(.3); } };
+    ({text:renderText,sudoku:renderSudoku,chess:renderChess,number:renderNumber})[P.type](pz,P,win,wrong);
+    document.getElementById('hint').onclick=()=>msg(L(P.hint));
+    if(mine) showPiece();
+  }
+  card.querySelectorAll('.tabs button').forEach(b=>b.onclick=()=>setWho(b.dataset.k));
+  setWho(kid);
+  document.getElementById('open3').onclick=()=>{
+    const code=ORDER.map(k=>norm(card.querySelector(`.slots input[data-k="${k}"]`).value)||'_').join('');
+    const m3=document.getElementById('msg3');
+    if(code!==D.combo){ m3.textContent=code.includes('_')?T('Es fehlen noch Zahlen – fragt die anderen!','Er ontbreken nog getallen – vraag de anderen!','Numbers are still missing – ask the others!'):T('Das Tor bleibt zu. Stimmt alles?','Het hek blijft dicht. Klopt alles?','The gate stays shut. Is everything right?'); return; }
+    if(!reachable(c)){ m3.textContent=T('Richtig! Aber erst muss das Tor davor aufgehen.','Goed! Maar eerst moet het hek ervoor open.','Correct! But the gate before this one has to open first.'); return; }
+    if(!D.story){ m3.textContent=T('Richtig! Kerni schreibt dieses Kapitel gerade – mit euren Ideen. Bald geht es auf!','Goed! Kerni schrijft dit hoofdstuk nu – met jullie ideeën. Binnenkort gaat het open!','Correct! Kerni is writing this chapter right now – with your ideas. It opens soon!'); burst(.3); return; }
+    solved[c]=1; saveLocal(); push(c,'gate','1'); m3.textContent=''; drawChapters(); reveal(D,c); burst(1);
+  };
+  function syncSlots(){ ORDER.forEach(k=>{const v=pieces[c]?.[k],i=card.querySelector(`.slots input[data-k="${k}"]`),st=card.querySelector(`.st[data-k="${k}"]`); if(!i)return;
+      if(v){i.value=v;i.readOnly=true;i.classList.add('done');st.textContent='✓ '+T('gelöst','opgelost','solved')} else {i.readOnly=false;st.textContent=T('rätselt noch …','puzzelt nog …','still puzzling …')} }); }
+  syncSlots();
+  if(solved[c]) reveal(D,c,true);
+  const tick=async()=>{ if(!sheet.classList.contains('show')||card.dataset.door!=String(c)) return; const a=await pull(), b=await pullEv(); if(a||b){ syncSlots(); drawChapters(); renderWho(); if(a&&who===kid) showPiece(); if(solved[c]&&!document.getElementById('rv').classList.contains('show')) reveal(D,c); } setTimeout(tick,4000); };
+  card.dataset.door=c; tick();
+}
+
+function openChest(){
+  if(!kid) return pickKid(openChest);
+  const mine=new Set(EVS.filter(e=>e.kind==='bonus'&&e.from_kid===kid).map(e=>e.item));
+  show(`<h2>🎁 ${T('Kernis Schatzkiste','Kerni’s schatkist','Kerni’s treasure chest')}</h2><p>${T('Extra-Rätsel für alle, die mehr wollen. Jedes gelöste bringt dir einen Sonnenkern 🌻 – damit kannst du den anderen Glühwürmchen schicken.','Extra raadsels voor wie meer wil. Elk opgelost raadsel geeft je een zonnepit 🌻 – daarmee kun je de anderen glimwormpjes sturen.','Extra puzzles for anyone who wants more. Each one solved earns you a sunflower seed 🌻 – use them to send the others fireflies.')}</p>
+    <div class="chest">${BONUS.map((B,i)=>`<button data-i="${i}" class="${mine.has(B.id)?'done':''}">${mine.has(B.id)?'✓':B.icon}<small>${L(B.t)}</small></button>`).join('')}</div>`);
+  card.querySelectorAll('.chest button').forEach(b=>b.onclick=()=>openChestItem(+b.dataset.i));
+}
+function openChestItem(i){
+  const B=BONUS[i]; const done=EVS.some(e=>e.kind==='bonus'&&e.from_kid===kid&&e.item===B.id);
+  show(`<h2>${B.icon} ${L(B.t)}</h2><div id="pz"></div><div class="msg" id="msg"></div><div id="piece"></div><button class="ghost" id="back">‹ ${T('zurück zur Schatzkiste','terug naar de schatkist','back to the chest')}</button>`);
+  document.getElementById('back').onclick=openChest;
+  const pz=document.getElementById('pz'); let tries=0;
+  const wrong=()=>{tries++; document.getElementById('msg').textContent=tries>=2?L(B.hint):T('Noch nicht – versuch es nochmal!','Nog niet – probeer het nog eens!','Not yet – try again!'); pz.classList.remove('shake'); void pz.offsetWidth; pz.classList.add('shake');};
+  const win=()=>{ if(!done){pushEv('bonus',null,null,B.id); renderWho();} document.getElementById('msg').textContent='';
+    document.getElementById('piece').innerHTML=`<div class="piece"><div class="coin">🌻</div><div><b>${done?T('Schon gelöst!','Al opgelost!','Already solved!'):T('+1 Sonnenkern!','+1 zonnepit!','+1 sunflower seed!')}</b><br>${L(B.after)}</div></div>`; burst(.4); };
+  ({text:renderText,number:renderNumber})[B.type](pz,B,win,wrong);
+}
 
 // ===== Opa mode: one main puzzle per chapter, hints earned by solving bonus puzzles =====
 const OPA_MAIN={1:'maia',2:'mayur',3:'mallika'};
@@ -710,7 +897,7 @@ function openDoorOpa(d){
   PROBE=false;
   if(d>today){ show(`<h2>Psst …</h2><p>Tür ${d} schläft noch. Sie wacht am ${d}. Dezember auf.</p>`); return; }
   if(d===4||d===5) return openProbe(d);
-  const c=d-2, D=DAYS[c];
+  const c=d-2, D=DAYS[c]&&DAYS[c].story?DAYS[c]:null;
   show(`<h2>Tür ${d}</h2>
     ${c===1?`<div class="song" style="margin-top:8px"><h3>🎙 Eine Nachricht von Michael</h3><audio controls preload="none" src="audio/opa-intro.mp3"></audio></div>`:''}
     <div id="lbx"><p style="font-style:italic;color:#8a6a3a">Monikas Geschichte wird geladen …</p></div>
@@ -783,8 +970,8 @@ function reveal(D,d,quiet){
     <div id="after"></div>`;
   const M=OPA?(OPA_MISSION[d-2]||{h:'Opas Mission',t:'Erzähl deinen Enkeln heute, was Kerni erlebt hat.'}):null;
   const after=()=>{document.getElementById('after').innerHTML=`<div class="mission"><h3>${M?M.h:L(D.mission.h)}</h3>${M?M.t:L(D.mission.t)}<span class="say">${M?'':L(D.mission.say)}</span></div>${OPA&&!PROBE?werkBox(d-2):''}
-    <div class="cliff">${L(D.cliff)}<small>${lang==='de'?`Fortsetzung: Tür ${d+1}, morgen`:lang==='nl'?`Wordt vervolgd: deurtje ${d+1}, morgen`:`To be continued: door ${d+1}, tomorrow`}</small></div>
-    <div class="turn"><h3>${X('Ihr seid dran!','Jullie beurt!')}</h3><p>${D.turn?L(D.turn):X('Wer klopft da? Was soll Kerni als Nächstes tun? Fragt ihn etwas – oder sagt etwas völlig Verrücktes. Ihr könnt es auch einfach einsprechen. Es kommt vielleicht morgen in die Geschichte!','Wie klopt daar? Wat moet Kerni nu doen? Stel hem een vraag – of zeg iets heel geks. Je kunt het ook gewoon inspreken. Misschien komt het morgen in het verhaal!')}</p>
+    <div class="cliff">${L(D.cliff)}<small>${!OPA?T('Wie es weitergeht, hängt von euch ab …','Hoe het verder gaat, hangt van jullie af …','What happens next is up to you …'):lang==='de'?`Fortsetzung: Tür ${d+1}, morgen`:lang==='nl'?`Wordt vervolgd: deurtje ${d+1}, morgen`:`To be continued: door ${d+1}, tomorrow`}</small></div>
+    <div class="turn"><h3>${X('Ihr seid dran!','Jullie beurt!')}</h3><p>${D.turn?L(D.turn):X('Wer klopft da? Was soll Kerni als Nächstes tun? Fragt ihn etwas – oder sagt etwas völlig Verrücktes. Ihr könnt es auch einfach einsprechen. Es kommt vielleicht ins nächste Kapitel!','Wie klopt daar? Wat moet Kerni nu doen? Stel hem een vraag – of zeg iets heel geks. Je kunt het ook gewoon inspreken. Misschien komt het in het volgende hoofdstuk!')}</p>
     <textarea id="idea" rows="3" placeholder="${X('Eure Idee …','Jullie idee …')}"></textarea><a class="go" id="send" href="${wa}">${X('An Papa schicken','Naar papa sturen')}</a></div>`;
     const idea=document.getElementById('idea'),send=document.getElementById('send'); idea.oninput=()=>send.href=wa+encodeURIComponent(idea.value);
     const SR=window.SpeechRecognition||window.webkitSpeechRecognition;
@@ -817,7 +1004,7 @@ function setLang(l){lang=l;document.documentElement.lang=l;document.getElementBy
 document.getElementById('bde').onclick=()=>setLang('de'); document.getElementById('bnl').onclick=()=>setLang('nl'); document.getElementById('ben').onclick=()=>setLang('en');
 window.kerniStep='3';setLang(OPA?'de':load('kerni-ui','de')); if(OPA){document.getElementById('bnl').style.display='none';document.getElementById('ben').style.display='none';document.getElementById('bde').style.display='none';document.getElementById('title').textContent='Kernis Adventskalender · für Opa';}window.kerniStep='4';
 window.kerniOK=1;
-pull().then(ch=>{if(ch)drawDoors()});
+Promise.all([pull(),OPA?false:pullEv()]).then(([a,b])=>{if(a||b){drawDoors();renderWho()}});
 })(); }catch(e){kerniLog('catch step '+window.kerniStep+': '+e+' '+(e&&e.stack));window.onerror(String(e),'',0,0,e)}
 </script>
 <script>
