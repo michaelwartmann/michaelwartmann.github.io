@@ -95,7 +95,7 @@ button{font:inherit;cursor:pointer}
 .turn .mic{width:100%;margin-top:8px;background:#fff;color:var(--brown);border:2px solid var(--brown)}.turn .mic.on{background:var(--red);color:#fff;border-color:var(--red);animation:pulse2 1.2s infinite}@keyframes pulse2{50%{opacity:.7}}.turn a{display:block;text-align:center;text-decoration:none;margin-top:8px}
 .conf{position:fixed;top:55%;width:9px;height:14px;border-radius:2px;z-index:30;pointer-events:none;animation:conf 1.6s ease-out forwards}
 @keyframes conf{to{transform:translate(var(--dx),var(--dy)) rotate(var(--r));opacity:0}}
-.door .sy{line-height:1}.door .pd{position:absolute;bottom:-9px;left:50%;transform:translateX(-50%);display:flex;gap:2px}.door .pd i{width:5px;height:5px;border-radius:50%;background:#0006;border:1px solid #e8b75a88}.door .pd i.on{background:#ffe28a;border-color:#fff3c0}
+.door .sy{line-height:1;font-size:1.15em;font-style:italic}.door.locked .sy{opacity:.45}.gk{font:italic 15px Georgia,serif;color:#8a6a3a;margin-bottom:-4px}.door .pd{position:absolute;bottom:-9px;left:50%;transform:translateX(-50%);display:flex;gap:2px}.door .pd i{width:5px;height:5px;border-radius:50%;background:#0006;border:1px solid #e8b75a88}.door .pd i.on{background:#ffe28a;border-color:#fff3c0}
 .door.ahead{background:radial-gradient(circle at 40% 35%,#8a6a3a,#4a3218);color:#f3dfb2}
 #who .pill{margin-top:6px;pointer-events:auto}
 .tabs{display:flex;gap:6px;margin:14px 0 8px}.tabs button{flex:1;border:2px solid #e2c98a;background:#fff;border-radius:12px;padding:8px 4px;font-weight:700;color:var(--ink);font-size:14px}.tabs button.on{background:var(--gold);border-color:var(--brown)}
@@ -576,6 +576,7 @@ function seeds(k){ if(!k) return 0;
   const gi=uniq(EVS.filter(e=>e.kind==='gift'&&e.from_kid===k).map(e=>e.door+'>'+e.to_kid)).length;
   return Math.max(0,own+tr+bo-gi); }
 const helpFor=(c,k)=>EVS.filter(e=>(e.kind==='trail'||e.kind==='gift')&&e.door==c&&e.to_kid===k);
+const GK='αβγδεζηθικλμνξοπρστυφχψω', GKN=['Alpha','Beta','Gamma','Delta','Epsilon','Zeta','Eta','Theta','Iota','Kappa','Lambda','My','Ny','Xi','Omikron','Pi','Rho','Sigma','Tau','Ypsilon','Phi','Chi','Psi','Omega'];
 const chapters=()=>Object.keys(DAYS).map(Number).sort((a,b)=>a-b);
 const reachable=c=>c===1||!!solved[c-1];
 
@@ -585,15 +586,15 @@ function drawChapters(){
   for(let c=1;c<=24;c++){
     const k=c-1, i=k+3, r=RW*0.93*Math.sqrt(i)/Math.sqrt(26), t=i*GA, D=DAYS[c];
     const b=document.createElement('button');
-    let st='locked', sym='';
-    if(D&&solved[c]){st='open';sym='✿'}
-    else if(D&&reachable(c)){st='today';sym='✦'}
-    else if(D){st='ahead';sym='·'}
+    let st='locked', sym=GK[c-1];
+    if(D&&solved[c]){st='open'}
+    else if(D&&reachable(c)){st='today'}
+    else if(D){st='ahead'}
     b.className='door '+st+(solved[c]?' solved':'');
     b.style.left=(CX+r*Math.cos(t))+'%'; b.style.top=(CY+r*Math.sin(t)*ASP)+'%';
     const dots=D?`<span class="pd">${ORDER.map(q=>`<i class="${pieces[c]?.[q]?'on':''}"></i>`).join('')}</span>`:'';
     b.innerHTML=`<span class="sy">${sym}</span>${dots}`;
-    b.setAttribute('aria-label',D?L(D.title)||T('Neues Kapitel','Nieuw hoofdstuk','New chapter'):T('Noch eine Knospe','Nog een knop','Still a bud'));
+    b.setAttribute('aria-label',GKN[c-1]+' – '+(D?L(D.title)||T('Neues Kapitel','Nieuw hoofdstuk','New chapter'):T('Noch eine Knospe','Nog een knop','Still a bud')));
     b.onclick=()=>openChapter(c,b);
     doorsEl.appendChild(b);
   }
@@ -606,11 +607,11 @@ function pickKid(after){ show(`<h2>${T('Wer bist du?','Wie ben jij?','Who are yo
 function openChapter(c,btn){
   const D=DAYS[c];
   if(!D){ btn&&(btn.classList.remove('shake'),void btn.offsetWidth,btn.classList.add('shake'));
-    show(`<h2>🌱</h2><p>${T('Hier wächst noch eine Knospe. Sie öffnet sich, wenn die Geschichte so weit ist – und wie sie weitergeht, entscheidet ihr.','Hier groeit nog een knop. Die gaat open als het verhaal zover is – en hoe het verdergaat, bepalen jullie.','A bud is still growing here. It opens when the story gets this far – and you decide how it goes on.')}</p>`); return; }
+    show(`<h2>${GK[c-1]} · ${GKN[c-1]}</h2><p>🌱 ${T('Hier wächst noch eine Knospe. Sie öffnet sich, wenn die Geschichte so weit ist – und wie sie weitergeht, entscheidet ihr.','Hier groeit nog een knop. Die gaat open als het verhaal zover is – en hoe het verdergaat, bepalen jullie.','A bud is still growing here. It opens when the story gets this far – and you decide how it goes on.')}</p>`); return; }
   if(!kid) return pickKid(()=>openChapter(c,btn));
   let who=kid;
   const title=solved[c]?L(D.title):(D.story?L(D.title):T('Ein neues Kapitel wächst …','Een nieuw hoofdstuk groeit …','A new chapter is growing …'));
-  show(`<h2>${title}</h2>
+  show(`<div class="gk">${GK[c-1]} · ${GKN[c-1]}</div><h2>${title}</h2>
     ${!reachable(c)?`<div class="box" style="margin-top:6px">🌱 ${T('Ihr seid schon voraus! Die Rätsel könnt ihr jetzt schon lösen – das Tor öffnet sich aber erst, wenn das Kapitel davor offen ist.','Jullie zijn al vooruit! De raadsels kun je nu al oplossen – het hek gaat pas open als het hoofdstuk ervoor open is.','You are ahead! You can already solve the puzzles – but the gate only opens once the chapter before is open.')}</div>`:''}
     ${D.voice?`<div class="song" style="margin-top:8px"><h3>🎙 ${T('Eine Nachricht von Papa','Een bericht van papa','A message from Papa')}</h3><audio controls preload="none" src="${D.voice}"></audio></div>`:''}
     <div class="tabs">${ORDER.map(k=>`<button data-k="${k}">${k===kid?T('Mein Rätsel','Mijn raadsel','My puzzle'):KIDS[k].name}${pieces[c]?.[k]?' ✓':''}</button>`).join('')}</div>
