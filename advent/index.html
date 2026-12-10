@@ -142,7 +142,7 @@ const X=(de,nl)=>lang==='de'?de:lang==='nl'?nl:(EN[de]??de);
 
 const store=(k,v)=>{try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}};
 const load=(k,d)=>{try{return JSON.parse(localStorage.getItem(k))??d}catch(e){return d}};
-const RETIRED=true;
+const RETIRED=OPA;
 let kid = load('kerni-kid','');
 const NS=(OPA?'-opa':'')+(TEST?'-t':''); const solved = load('kerni-solved'+NS,{}), pieces = load('kerni-pieces'+NS,{}), langOk = load('kerni-lang',{});
 // Shared progress (so all three see each other's numbers): Supabase table advent_progress
@@ -436,7 +436,31 @@ const DAYS = {
   },
   combo:'4305',
   comboIntro:{de:'Drei Mutproben, drei Zahlen: Maias Zutaten, Mallikas Sekunden und Mayurs Fänge.',nl:'Drie uitdagingen, drie getallen: Maia’s ingrediënten, Mallika’s seconden en Mayurs vangballen.',en:'Three challenges, three numbers: Maia’s ingredients, Mallika’s seconds and Mayur’s catches.'},
-  title:{de:'Ein neues Kapitel wächst …',nl:'Een nieuw hoofdstuk groeit …',en:'A new chapter is growing …'}
+  reward:{de:'Gute Nacht, Kerni!',nl:'Welterusten, Kerni!',en:'Good night, Kerni!'},
+  title:{de:'Der Winterschlaf',nl:'De winterslaap',en:'The winter sleep'},
+  img:'img/d6-winterschlaf.webp',
+  vid:'vid/farewell.mp4',
+  turn:{de:'Wo soll Kerni im Frühling wachsen? Und wer ist K? Schreibt oder sprecht eure Ideen ein!',nl:'Waar moet Kerni in de lente groeien? En wie is K? Schrijf of spreek jullie ideeën in!',en:'Where should Kerni grow in spring? And who is K? Write or speak your ideas!'},
+  story:{de:['Kaum war die Geheimschrift geknackt, gähnte Kerni. Einmal, zweimal – so groß, dass Mr Potato fast hineingefallen wäre. Draußen fielen dicke Flocken. „Was ist denn los mit dir?“, fragte Reinaert.',
+             '„Ich bin ein Sonnenblumenkern“, murmelte Kerni. „Im Winter kann ich nicht wachsen. Mir fehlt die Sonne.“ Da kam der Igel angetrippelt. „Dann mach es wie wir! Wir halten Winterschlaf. Ich rolle mich unters Laub, die Fledermäuse hängen im alten Turm, die Frösche ruhen im Schlamm am Teich – und der Dachs hält Winterruhe in seinem Bau.“',
+             '„Und der Wald?“, fragte Kerni leise. „Der Bau soll doch an Heiligabend beginnen.“ Oehoe plusterte sich auf. „Uhus schlafen im Winter nicht. Ich halte Wache. Und die Kinder auch.“',
+             'Bevor Kerni sich in die warme Erde kuschelte, sah er euch noch einmal an. „Ich brauche einen guten Platz für den Frühling“, flüsterte er. „Viel Sonne. Lockere Erde. Kein Sturm. Sucht ihr ihn für mich?“ Dann war nur noch ein goldenes Leuchten unter dem Schnee.'],
+         nl:['Nauwelijks was het geheimschrift gekraakt, of Kerni gaapte. Eén keer, twee keer – zo groot dat Mr Potato er bijna in viel. Buiten vielen dikke vlokken. „Wat is er met je?”, vroeg Reinaert.',
+             '„Ik ben een zonnebloempit”, mompelde Kerni. „In de winter kan ik niet groeien. Ik mis de zon.” Daar kwam de egel aangetrippeld. „Doe dan zoals wij! Wij houden een winterslaap. Ik rol me op onder de bladeren, de vleermuizen hangen in de oude toren, de kikkers rusten in de modder bij de vijver – en de das houdt winterrust in zijn burcht.”',
+             '„En het bos?”, vroeg Kerni zacht. „De bouw begint toch op kerstavond.” Oehoe zette zijn veren op. „Oehoes slapen in de winter niet. Ik houd de wacht. En de kinderen ook.”',
+             'Voordat Kerni zich in de warme aarde nestelde, keek hij jullie nog één keer aan. „Ik heb een goede plek nodig voor de lente”, fluisterde hij. „Veel zon. Losse aarde. Geen storm. Zoeken jullie die voor mij?” Toen was er alleen nog een gouden gloed onder de sneeuw.'],
+         en:['The secret code had barely been cracked when Kerni yawned. Once, twice – so wide that Mr Potato almost fell in. Outside, thick flakes were falling. “What’s wrong with you?” asked Reinaert.',
+             '“I’m a sunflower seed,” Kerni mumbled. “I can’t grow in winter. I miss the sun.” Then the hedgehog came trotting up. “Then do what we do! We hibernate. I curl up under the leaves, the bats hang in the old tower, the frogs rest in the mud by the pond – and the badger has his winter rest in his sett.”',
+             '“And the forest?” Kerni asked quietly. “The building starts on Christmas Eve.” Oehoe fluffed up his feathers. “Eagle owls don’t sleep in winter. I’ll keep watch. And so will the children.”',
+             'Before Kerni snuggled into the warm earth, he looked at you one more time. “I need a good place for spring,” he whispered. “Lots of sun. Loose soil. No storms. Will you find it for me?” Then there was only a golden glow under the snow.']},
+  song:null,
+  mission:{h:{de:'Kernis Mission: Ein Platz für den Frühling',nl:'Kerni’s missie: een plek voor de lente',en:'Kerni’s mission: a place for spring'},
+    t:{de:'Sucht draußen einen Platz, an dem Kerni im Frühling wachsen könnte. Macht ein Foto und schickt es Papa – und schreibt dazu: Wie viele Stunden Sonne gibt es da? Ist die Erde locker? Ist der Platz vor Wind geschützt?',
+       nl:'Zoek buiten een plek waar Kerni in de lente zou kunnen groeien. Maak een foto en stuur die naar papa – en schrijf erbij: hoeveel uur zon is er? Is de aarde los? Is de plek beschut tegen de wind?',
+       en:'Find a place outside where Kerni could grow in spring. Take a photo and send it to Papa – and add: how many hours of sun does it get? Is the soil loose? Is the spot sheltered from the wind?'}},
+  cliff:{de:'Und die winzige zweite Zeile? Oehoe nahm den Zettel mit „… HILF MIR. – K.“ in den Schnabel und flog auf seinen Wachbaum. Den ganzen Winter würde er darüber nachdenken, wer K ist.',
+         nl:'En de piepkleine tweede regel? Oehoe nam het briefje met „… HELP ME. – K.” in zijn snavel en vloog naar zijn wachtboom. De hele winter zou hij nadenken over wie K is.',
+         en:'And the tiny second line? Oehoe took the note with “… HELP ME. – K.” in his beak and flew up to his watch tree. All winter long he would think about who K is.'}
  }
 };
 
@@ -687,9 +711,11 @@ function openChapter(c,btn){
   card.querySelectorAll('.tabs button').forEach(b=>b.onclick=()=>setWho(b.dataset.k));
   setWho(kid);
   document.getElementById('open3').onclick=()=>{
-    const code=ORDER.map(k=>norm(card.querySelector(`.slots input[data-k="${k}"]`).value)||'_').join('');
+    const vals=ORDER.map(k=>norm(card.querySelector(`.slots input[data-k="${k}"]`).value));
     const m3=document.getElementById('msg3');
-    if(code!==D.combo){ m3.textContent=code.includes('_')?T('Es fehlen noch Zahlen – fragt die anderen!','Er ontbreken nog getallen – vraag de anderen!','Numbers are still missing – ask the others!'):T('Das Tor bleibt zu. Stimmt alles?','Het hek blijft dicht. Klopt alles?','The gate stays shut. Is everything right?'); return; }
+    const right=ORDER.filter((k,i)=>vals[i]&&vals[i]===norm(String(D.puzzles[k].piece))).length, wrongv=ORDER.some((k,i)=>vals[i]&&vals[i]!==norm(String(D.puzzles[k].piece)));
+    const code=(right>=2&&!wrongv)?D.combo:vals.map(v=>v||'_').join('');
+    if(code!==D.combo){ m3.textContent=code.includes('_')?T('Zwei Teile reichen – aber eins fehlt noch!','Twee delen zijn genoeg – maar er ontbreekt er nog één!','Two parts are enough – but one is still missing!'):T('Das Tor bleibt zu. Stimmt alles?','Het hek blijft dicht. Klopt alles?','The gate stays shut. Is everything right?'); return; }
     if(!reachable(c)){ m3.textContent=T('Richtig! Aber erst muss das Tor davor aufgehen.','Goed! Maar eerst moet het hek ervoor open.','Correct! But the gate before this one has to open first.'); return; }
     if(!D.story){ m3.textContent=T('Richtig! Kerni schreibt dieses Kapitel gerade – mit euren Ideen. Bald geht es auf!','Goed! Kerni schrijft dit hoofdstuk nu – met jullie ideeën. Binnenkort gaat het open!','Correct! Kerni is writing this chapter right now – with your ideas. It opens soon!'); burst(.3); return; }
     solved[c]=1; saveLocal(); push(c,'gate','1'); m3.textContent=''; drawChapters(); reveal(D,c); burst(1);
