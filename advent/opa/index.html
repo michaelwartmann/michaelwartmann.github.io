@@ -98,7 +98,7 @@ button{font:inherit;cursor:pointer}
 @keyframes conf{to{transform:translate(var(--dx),var(--dy)) rotate(var(--r));opacity:0}}
 .door .sy{line-height:1;font-size:1.15em;font-style:italic}.door.locked .sy{opacity:.45}.gk{font:italic 15px Georgia,serif;color:#8a6a3a;margin-bottom:-4px}.door .pd{position:absolute;bottom:-9px;left:50%;transform:translateX(-50%);display:flex;gap:2px}.door .pd i{width:5px;height:5px;border-radius:50%;background:#0006;border:1px solid #e8b75a88}.door .pd i.on{background:#ffe28a;border-color:#fff3c0}
 .door.ahead{background:radial-gradient(circle at 40% 35%,#8a6a3a,#4a3218);color:#f3dfb2}
-#who .pill{margin-top:6px;pointer-events:auto}
+#who .pill{margin-top:6px;pointer-events:auto}#who .moon{font-size:17px;padding:10px 20px;box-shadow:0 0 18px #ffe28a88}
 .tabs{display:flex;gap:6px;margin:14px 0 8px}.tabs button{flex:1;border:2px solid #e2c98a;background:#fff;border-radius:12px;padding:8px 4px;font-weight:700;color:var(--ink);font-size:14px}.tabs button.on{background:var(--gold);border-color:var(--brown)}
 .trail{margin:6px 0 4px;color:var(--brown)}
 .chest{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin-top:12px}.chest button{border:2px solid #e2c98a;background:#fff;border-radius:14px;padding:10px 4px;font-size:26px;min-height:84px}.chest button small{display:block;font-size:12px;color:#8a6a3a;margin-top:4px}.chest button.done{background:#fff3c4;border-color:var(--gold)}
@@ -143,6 +143,7 @@ const X=(de,nl)=>lang==='de'?de:lang==='nl'?nl:(EN[de]??de);
 
 const store=(k,v)=>{try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}};
 const load=(k,d)=>{try{return JSON.parse(localStorage.getItem(k))??d}catch(e){return d}};
+const RETIRED=true;
 let kid = load('kerni-kid','');
 const NS=(OPA?'-opa':'')+(TEST?'-t':''); const solved = load('kerni-solved'+NS,{}), pieces = load('kerni-pieces'+NS,{}), langOk = load('kerni-lang',{});
 // Shared progress (so all three see each other's numbers): Supabase table advent_progress
@@ -475,10 +476,23 @@ if(load('kerni-intro',0)){ tap.remove(); intro.classList.add('gone'); doorsEl.cl
 
 function renderWho(){
   const w=document.getElementById('who');
+  if(RETIRED){ w.innerHTML=`<button class="pill moon" id="fw">🌙 ${OPA?'Winterpause':T('Die letzte Tür','Het laatste deurtje','The last door')}</button>`; document.getElementById('fw').onclick=farewell; return; }
   if(OPA){ w.innerHTML='Opas Kalender · Tippe auf die leuchtende Tür'; return; }
   w.innerHTML = (kid ? `${X('Du bist','Jij bent')} <b>${KIDS[kid].name}</b> · 🌻 ${seeds(kid)} · <u id="chg">${X('wechseln','wisselen')}</u>` : T('Tippe auf die leuchtende Knospe','Tik op de lichtgevende knop','Tap the glowing bud')) + `<br><button class="pill" id="chest">🎁 ${T('Schatzkiste','Schatkist','Treasure chest')}</button>`;
   const ce=document.getElementById('chest'); if(ce) ce.onclick=openChest;
   const c=document.getElementById('chg'); if(c) c.onclick=()=>{kid='';store('kerni-kid','');renderWho()};
+}
+
+// ---- Retired: Kerni sleeps until spring (10 Dec 2026) ----
+function farewell(){
+  const txt=OPA?`<p><b>Opas Werkstatt macht Winterpause.</b></p><p style="margin-top:8px">Danke, Papi, fürs Mitmachen – fürs Probieren, Erzählen und Sägen. Der Baum ist richtig schön geworden! Kerni hat sich wieder in die warme Erde gekuschelt und wartet auf den Frühling. Die Werkstatt-Vorlagen bleiben hier – wann immer du Lust hast. 🌻</p>`
+   :T(`<p><b>Kerni hält Winterschlaf.</b></p><p style="margin-top:8px">Vier Kapitel lang habt ihr mit Kerni den Wald beschützt – mit Geheimschriften, einem Löwengebrüll unter der Rheinbrücke und einer Kette am Grund des Rheins. Jetzt ist Kerni müde und hat sich wieder in die warme Erde gekuschelt. Dort wartet er, bis es wärmer wird. Wenn im Frühling die Sonne kommt, wächst er. Was aus dem Wald wird? Vielleicht erzählt er es euch irgendwann. 🌻</p>`,
+     `<p><b>Kerni houdt zijn winterslaap.</b></p><p style="margin-top:8px">Vier hoofdstukken lang hebben jullie samen met Kerni het bos beschermd – met geheimschriften, een leeuwengebrul onder de Rijnbrug en een ketting op de bodem van de Rijn. Nu is Kerni moe en heeft hij zich weer in de warme aarde genesteld. Daar wacht hij tot het warmer wordt. Als in de lente de zon komt, groeit hij. Wat er van het bos wordt? Misschien vertelt hij het jullie ooit. 🌻</p>`,
+     `<p><b>Kerni is hibernating.</b></p><p style="margin-top:8px">For four chapters you protected the forest with Kerni – with secret codes, a lion’s roar under the Rhine bridge and a chain at the bottom of the Rhine. Now Kerni is tired and has snuggled back into the warm earth. There he waits until it gets warmer. When the sun comes in spring, he will grow. What will become of the forest? Maybe he will tell you one day. 🌻</p>`);
+  show(`<h2>🌙 ${OPA?'Winterpause':T('Die letzte Tür','Het laatste deurtje','The last door')}</h2>
+    <video src="vid/farewell.mp4?v=1" autoplay muted playsinline loop controls style="width:100%;border-radius:14px;margin:8px 0;background:#111"></video>
+    <div class="box" style="font-size:17px;line-height:1.55">${txt}<p style="margin-top:10px;color:#8a6a3a"><i>${OPA?'Opas Kalender 2026':T('Kernis Adventskalender 2026','Kerni’s adventskalender 2026','Kerni’s Advent Calendar 2026')}</i></p></div>
+    <p style="margin-top:10px;color:#8a6a3a;font-size:14px">${OPA?'':T('Die gelösten Kapitel könnt ihr weiter auf der Sonnenblume öffnen.','De opgeloste hoofdstukken kun je nog steeds op de zonnebloem openen.','You can still open the solved chapters on the sunflower.')}</p>`);
 }
 
 // ---- Door sheet ----
@@ -490,6 +504,7 @@ const norm=s=>s.toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g,'').replace(/[
 
 function openDoor(d,btn){
   if(!OPA) return openChapter(d,btn);
+  if(RETIRED&&d>4) return farewell();
   if(d>today){ btn.classList.remove('shake'); void btn.offsetWidth; btn.classList.add('shake');
     show(`<h2>Psst …</h2><p>${lang==='de'?`Tür ${d} schläft noch. Sie wacht am ${d}. Dezember auf.`:lang==='nl'?`Deurtje ${d} slaapt nog. Het wordt wakker op ${d} december.`:`Door ${d} is still asleep. It wakes up on ${d} December.`}</p>`); return; }
   if(OPA) return openDoorOpa(d);
@@ -598,11 +613,12 @@ function drawChapters(){
     const b=document.createElement('button');
     let st='locked', sym=GK[c-1];
     if(D&&solved[c]){st='open'}
+    else if(RETIRED){st='locked'}
     else if(D&&reachable(c)){st='today'}
     else if(D){st='ahead'}
     b.className='door '+st+(solved[c]?' solved':'');
     b.style.left=(CX+r*Math.cos(t))+'%'; b.style.top=(CY+r*Math.sin(t)*ASP)+'%';
-    const dots=D?`<span class="pd">${ORDER.map(q=>`<i class="${pieces[c]?.[q]?'on':''}"></i>`).join('')}</span>`:'';
+    const dots=D&&!(RETIRED&&!solved[c])?`<span class="pd">${ORDER.map(q=>`<i class="${pieces[c]?.[q]?'on':''}"></i>`).join('')}</span>`:'';
     b.innerHTML=`<span class="sy">${sym}</span>${dots}`;
     b.setAttribute('aria-label',GKN[c-1]+' – '+(D?L(D.title)||T('Neues Kapitel','Nieuw hoofdstuk','New chapter'):T('Noch eine Knospe','Nog een knop','Still a bud')));
     b.onclick=()=>openChapter(c,b);
@@ -616,6 +632,7 @@ function pickKid(after){ show(`<h2>${T('Wer bist du?','Wie ben jij?','Who are yo
 
 function openChapter(c,btn){
   const D=DAYS[c];
+  if(RETIRED&&!solved[c]) return farewell();
   if(!D){ btn&&(btn.classList.remove('shake'),void btn.offsetWidth,btn.classList.add('shake'));
     show(`<h2>${GK[c-1]} · ${GKN[c-1]}</h2><p>🌱 ${T('Hier wächst noch eine Knospe. Sie öffnet sich, wenn die Geschichte so weit ist – und wie sie weitergeht, entscheidet ihr.','Hier groeit nog een knop. Die gaat open als het verhaal zover is – en hoe het verdergaat, bepalen jullie.','A bud is still growing here. It opens when the story gets this far – and you decide how it goes on.')}</p>`); return; }
   if(!kid) return pickKid(()=>openChapter(c,btn));
@@ -1027,6 +1044,7 @@ function setLang(l){lang=l;document.documentElement.lang=l;document.getElementBy
 document.getElementById('bde').onclick=()=>setLang('de'); document.getElementById('bnl').onclick=()=>setLang('nl'); document.getElementById('ben').onclick=()=>setLang('en');
 window.kerniStep='3';setLang(OPA?'de':load('kerni-ui','de')); if(OPA){document.getElementById('bnl').style.display='none';document.getElementById('ben').style.display='none';document.getElementById('bde').style.display='none';document.getElementById('title').textContent='Kernis Adventskalender · für Opa';}window.kerniStep='4';
 window.kerniOK=1;
+if(RETIRED&&!load('kerni-farewell'+(OPA?'-opa':''),0)) setTimeout(()=>{farewell();store('kerni-farewell'+(OPA?'-opa':''),1)},1200);
 Promise.all([pull(),OPA?false:pullEv()]).then(([a,b])=>{if(a||b){drawDoors();renderWho()}});
 })(); }catch(e){kerniLog('catch step '+window.kerniStep+': '+e+' '+(e&&e.stack));window.onerror(String(e),'',0,0,e)}
 </script>
