@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="de"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<title>Sieben Komma sechs</title>
+<link rel="icon" href="../icons/favicon-64.png">
+<style>
+:root{--tq:#2bb5b8;--deep:#123c42;--or:#f07a2a;--cr:#fff4df;--gold:#ffd24a}
+*{box-sizing:border-box}
+body{margin:0;min-height:100vh;color:var(--cr);font-family:"Jost","Futura","Century Gothic",system-ui,sans-serif;
+ background:radial-gradient(ellipse at 50% 0%,#1f6b70 0%,var(--deep) 60%,#0b2428 100%);display:flex;align-items:center;justify-content:center;padding:18px}
+.tv{width:min(980px,100%);border:3px solid var(--or);border-radius:28px;padding:30px 26px 26px;text-align:center;
+ box-shadow:0 0 0 8px var(--deep),0 0 0 11px var(--tq),0 18px 50px rgba(0,0,0,.5)}
+.bulbs{display:flex;justify-content:center;gap:12px;margin-bottom:14px}
+.bulbs i{width:10px;height:10px;border-radius:50%;background:var(--gold);box-shadow:0 0 10px var(--gold);animation:b 1.6s infinite}
+.bulbs i:nth-child(2n){animation-delay:.8s}@keyframes b{50%{opacity:.35}}
+h1{margin:0;font-size:clamp(30px,7vw,64px);letter-spacing:.06em;color:var(--gold);text-shadow:3px 3px 0 var(--or)}
+.sub{margin:6px 0 22px;letter-spacing:.25em;font-size:13px;color:var(--tq);text-transform:uppercase}
+.poster{position:relative;border-radius:14px;overflow:hidden;margin-bottom:18px}
+.poster img{display:block;width:100%;filter:saturate(1.05) brightness(.8)}
+.poster b{position:absolute;inset:0;display:grid;place-items:center;font-size:clamp(46px,10vw,90px);color:var(--gold);text-shadow:0 0 20px #000}
+form{display:flex;gap:10px;justify-content:center;flex-wrap:wrap}
+input{font:inherit;font-size:1.05rem;min-height:48px;padding:0 16px;border:2px solid var(--tq);border-radius:999px;background:rgba(0,0,0,.25);color:var(--cr);width:min(280px,100%)}
+button{font:inherit;font-weight:700;min-height:48px;padding:0 26px;border:0;border-radius:999px;background:var(--or);color:#fff;letter-spacing:.12em;cursor:pointer}
+#msg{min-height:24px;margin-top:12px;font-size:14px;letter-spacing:.08em;color:var(--gold)}
+.bar{height:6px;border-radius:3px;background:rgba(255,255,255,.12);overflow:hidden;margin:10px auto 0;width:min(420px,90%);display:none}
+.bar div{height:100%;width:0;background:linear-gradient(90deg,var(--tq),var(--gold))}
+video{width:100%;border-radius:14px;display:none;background:#000}
+.foot{margin-top:16px;font-size:12px;color:#8fc9c9;letter-spacing:.05em}
+a{color:inherit}
+</style></head><body>
+<div class="tv">
+ <div class="bulbs"><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
+ <h1>SIEBEN KOMMA SECHS</h1>
+ <p class="sub" id="sub">Ein Film für Rudi und Monika · Altenriet, Dezember 2026</p>
+ <div class="poster" id="poster"><img src="poster.webp" alt=""><b>▶</b></div>
+ <form id="f"><input id="pw" type="password" placeholder="Passwort" autocomplete="current-password" aria-label="Passwort" required><button id="go">ABSPIELEN</button></form>
+ <div class="bar" id="bar"><div></div></div>
+ <div id="msg"></div>
+ <video id="v" controls playsinline controlslist="nodownload noremoteplayback" disablepictureinpicture></video>
+ <p class="foot"><a href="../videos/">← Videokunst</a> · privat · bitte nicht weitergeben</p>
+</div>
+<script>
+const EN=!(navigator.language||"de").startsWith("de");
+const W=EN?{sub:"A film for Rudi and Monika · Altenriet, December 2026",ph:"Password",go:"PLAY",load:"Loading film … ",open:"Unlocking …",bad:"That password doesn't fit – try again",foot:"← Video art · private · please don't share"}
+ :{ph:"Passwort",go:"ABSPIELEN",load:"Film wird geladen … ",open:"Wird entsperrt …",bad:"Das Passwort passt nicht – noch einmal",foot:null};
+if(EN){sub.textContent=W.sub;pw.placeholder=W.ph;go.textContent=W.go;document.querySelector('.foot').innerHTML='<a href="../videos/">← Video art</a> · private · please don’t share'}
+const d64=s=>Uint8Array.from(atob(s),c=>c.charCodeAt(0));
+let enc=null,meta=null;
+async function load(){
+ if(enc) return;
+ meta=await (await fetch('keys.json?'+Date.now())).json();
+ const r=await fetch('film.bin?v='+meta.v), n=+r.headers.get('content-length')||35e6, rd=r.body.getReader(), parts=[]; let got=0;
+ bar.style.display='block';
+ for(;;){const {done,value}=await rd.read(); if(done)break; parts.push(value); got+=value.length;
+  bar.firstChild.style.width=Math.min(100,got/n*100)+'%'; msg.textContent=W.load+Math.round(got/n*100)+' %';}
+ enc=new Uint8Array(got); let o=0; for(const p of parts){enc.set(p,o);o+=p.length}
+}
+async function unwrap(p){
+ const base=await crypto.subtle.importKey('raw',new TextEncoder().encode(p),'PBKDF2',false,['deriveKey']);
+ const kek=await crypto.subtle.deriveKey({name:'PBKDF2',salt:d64(meta.salt),iterations:meta.iter,hash:'SHA-256'},base,{name:'AES-GCM',length:256},false,['decrypt']);
+ for(const s of Object.values(meta.slots)){const u=d64(s);
+  try{return await crypto.subtle.decrypt({name:'AES-GCM',iv:u.slice(0,12)},kek,u.slice(12))}catch(e){}}
+ return null;
+}
+f.onsubmit=async e=>{
+ e.preventDefault(); go.disabled=true;
+ try{
+  await load(); msg.textContent=W.open;
+  const raw=pw.value; let k=await unwrap(raw.trim());
+  if(!k&&raw.trim().toLowerCase()!==raw.trim()) k=await unwrap(raw.trim().toLowerCase());
+  if(!k){msg.textContent=W.bad;go.disabled=false;return}
+  const key=await crypto.subtle.importKey('raw',k,'AES-GCM',false,['decrypt']);
+  const plain=await crypto.subtle.decrypt({name:'AES-GCM',iv:enc.slice(0,12)},key,enc.slice(12));
+  enc=null; v.src=URL.createObjectURL(new Blob([plain],{type:'video/mp4'}));
+  f.style.display='none';poster.style.display='none';bar.style.display='none';msg.textContent='';
+  v.style.display='block'; v.play();
+ }catch(err){msg.textContent=W.bad;go.disabled=false}
+};
+v.oncontextmenu=e=>e.preventDefault();
+</script></body></html>
