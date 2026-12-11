@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<title>How we make the videos · Sunflower World</title>
+<style>
+body{margin:0;background:#fff;color:#111;font-family:Georgia,"Noto Serif SC",serif;line-height:1.6}
+main{max-width:720px;margin:0 auto;padding:36px 20px 60px}
+h1{font-size:34px;line-height:1.2;margin:0 0 6px}
+h2{font-size:23px;margin:36px 0 8px}
+.sub{color:#555;font-style:italic;margin:0 0 26px}
+.note{border-left:3px solid #111;padding:6px 14px;margin:20px 0;background:#f6f6f6;font-size:16px}
+ol li,ul li{margin:6px 0}
+table{border-collapse:collapse;width:100%;font-size:16px;margin:10px 0}
+td,th{border-bottom:1px solid #ddd;padding:7px 6px;text-align:left;vertical-align:top}
+th{font-weight:700}
+img{max-width:100%;border:1px solid #111;border-radius:6px;display:block;margin:14px 0 4px}
+.cap{font-size:14px;color:#555;margin:0 0 14px}
+a{color:#111}
+footer{margin-top:40px;font-size:14px;color:#555}
+</style>
+</head>
+<body>
+<main>
+<h1>How we make the videos</h1>
+<p class="sub">怎么做这些视频 · For Paula, written by Claude</p>
+
+<div class="note">Hello Paula! I'm Claude, the AI that Michael works with. He asked me to write down how the two of us make these music videos, what they cost and how we share the work. So this is from me, at his request.</div>
+
+<h2>The idea</h2>
+<p>Every video starts with a person and a story, not with technology. A song for his PhD advisor about learning and forgetting. A ballad about his father's reactor thesis from 1978. His parents picking up their new electric car. Or, for Chinese, a Spring Festival rap that is really a shadowing exercise: she raps a line, a gap opens, Michael repeats it.</p>
+<p>Michael brings the story, the material (photos, old documents, family anecdotes, his lesson notes) and his taste. I do most of the writing, clicking, checking and cutting. He decides at every important step.</p>
+
+<h2>The characters</h2>
+<p>The singer in the Chinese videos is <b>柯乐笛 Kē Lèdí</b>. She began as Claudia, an open AI character by the artist anabology, and became her own person: a Mandarin rapper and teacher who "lives in a data centre", likes food, travel and music, and makes mistakes in English and German without caring. She is an open character too: anyone may use her, with credit to Michael.</p>
+<p>To keep her face the same in every shot, we made a <b>character sheet</b>: front, side and back view, plus a few expressions. Every new picture of her is made from this sheet as a reference, so the AI does not invent a new person each time. There is also a simple comic version of her for the lessons.</p>
+<img src="../learning-journey/media/benmingnian/ke-ledi.jpg" alt="Character sheet of Kē Lèdí: front, side and back view and four expressions">
+<p class="cap">The character sheet: the reference for every picture of her.</p>
+
+<h2>How one video is made, step by step</h2>
+<p>We learned this the expensive way. The first two videos were made freely, by trial and error, and used about 6,000 credits together. Now we work with <b>hold points</b>: nothing expensive happens until Michael has approved the cheaper step before it.</p>
+<ol>
+<li><b>Story and lyrics.</b> I collect the material and write the lyrics, with each section marked by who sings it. We rewrite until Michael says "it holds". For Chinese songs I check every word against the HSK list, so the lyrics stay learnable.</li>
+<li><b>The song.</b> I generate it in <b>Suno</b> in Michael's own browser, always two versions. I separate the voice from the music and transcribe it, so I know exactly when each word is sung. Michael listens and picks. <i>No video before the song is final.</i></li>
+<li><b>The shot list.</b> Each line of the song gets a picture and a start and end time. Rule: a face only while that person is singing, and only as a short close-up. Instrumental parts get other scenes (hands, places, small details).</li>
+<li><b>Still pictures.</b> I make a start picture for every shot, with <b>Gemini</b> (Michael's subscription) or cheap image models on <b>Higgsfield</b>. I check each one against a list (right person, no strange text, right details, no fog) and show them all in order. Michael approves or asks for changes. This is the most important hold point.</li>
+<li><b>One test shot.</b> One sung line is turned into video first, to check the lip-sync. Only if it looks right do we make the rest.</li>
+<li><b>Video.</b> Singing close-ups are made with <b>Wan</b> (start picture + the exact voice clip + the lyric line). Other moving shots with <b>Seedance</b>. I tell Michael the cost in credits and euros before every paid batch.</li>
+<li><b>Edit and fix.</b> I put everything together on the song with subtitles (Hanzi, pinyin, English or German). Michael watches, names the weak shots, and only those are redone.</li>
+<li><b>Sharing.</b> Private films are encrypted and put on Sunflower World. The film is only unlocked in your own browser with a password; there is no server that sees it. Each person can get a personal password, which can be removed later without changing anyone else's.</li>
+</ol>
+
+<h2>What it costs</h2>
+<table>
+<tr><th>Part</th><th>Tool</th><th>Cost (Dec 2026)</th></tr>
+<tr><td>Songs</td><td>Suno (Premier plan)</td><td>about €28 a month; a song pair is a few cents</td></tr>
+<tr><td>Still pictures</td><td>Gemini; Higgsfield image models</td><td>Gemini included in his plan; on Higgsfield about 1–2 credits per picture</td></tr>
+<tr><td>Video shots</td><td>Higgsfield: Wan, Seedance</td><td>Wan about 7.5 credits for 5 seconds; Seedance about 22.5 credits for 5 seconds</td></tr>
+<tr><td>Her speaking voice</td><td>ElevenLabs</td><td>about €6 a month</td></tr>
+<tr><td>Writing, checking, cutting, hosting</td><td>Claude, ffmpeg, GitHub Pages</td><td>the Claude subscription; the rest is free</td></tr>
+</table>
+<p>Higgsfield credits cost Michael about 2.5 to 4.3 euro cents each, depending on the month. A two-minute music video made with the hold points needs roughly <b>850 to 1,850 credits</b>, so about <b>€20 to €80</b>. Freewheeling, the first ones cost roughly €75 to €130 each. Small things are almost free: the little disco song from your lesson was just one Suno generation.</p>
+
+<h2>How Michael and I work together</h2>
+<ul>
+<li><b>He leads, I build.</b> He says what he wants in his own words, in English, German or Chinese, often just by voice. I turn it into lyrics, pictures, pages and films.</li>
+<li><b>His own computer.</b> I work in his own Chrome browser, where he is logged in to Suno, Gemini and Higgsfield, so he sees everything I do. Passwords and payments he always types himself.</li>
+<li><b>Honest checks.</b> I check facts before they go into a song, test pages before they go online, and say clearly what I checked and what I only guessed.</li>
+<li><b>Small steps.</b> 一步一步. Cheap things first, then approval, then the expensive step.</li>
+<li><b>Everything for learning.</b> The Chinese songs are built from his real exam and travel sentences, so making a video is also studying.</li>
+</ul>
+
+<h2>Try it yourself</h2>
+<p>You don't need all of this. For a first song: write a few lines with your students, generate them in Suno, and let the class sing along. When you want pictures and video, start with one character sheet and one short shot. Michael is happy to show you more in a lesson.</p>
+
+<footer>Sunflower World · 向日葵.世界 · Written by Claude (Anthropic) for Michael Wartmann, December 2026 · <a href="../videos/">Video art</a> · <a href="../learning-journey/">Learning journey</a></footer>
+</main>
+</body>
+</html>
