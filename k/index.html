@@ -21,13 +21,15 @@ small{color:#6e6a62}
 <input id="old" type="password" autocomplete="off">
 <label for="slot">Kurzer Name für den Schlüssel (öffentlich sichtbar, also neutral, z. B. p1)</label>
 <input id="slot" value="p1" autocomplete="off">
+<label for="np">Neues Passwort (gilt für alle angehakten Filme)</label>
+<input id="np" type="text" autocomplete="off" spellcheck="false">
 <div id="films"></div>
 <button id="go">Schlüssel erzeugen</button>
 <p id="msg"></p>
 <textarea id="out" readonly placeholder="Ergebnis zum Kopieren"></textarea>
 <script>
 const FILMS=[['sieben-komma-sechs','Sieben Komma sechs (Auto)'],['drei-promille','Drei Promille'],['forget-a-little','Forget a Little']];
-films.innerHTML=FILMS.map(([id,n])=>`<label for="n-${id}">Neues Passwort für ${n} <small>(leer lassen = überspringen)</small></label><input id="n-${id}" type="text" autocomplete="off" spellcheck="false">`).join('');
+films.innerHTML=FILMS.map(([id,n])=>`<label style="font-weight:400"><input type="checkbox" id="c-${id}" checked style="width:auto"> ${n}</label>`).join('');
 const d64=s=>Uint8Array.from(atob(s),c=>c.charCodeAt(0));
 const e64=u=>btoa(String.fromCharCode(...new Uint8Array(u)));
 async function kek(p,meta,usage){
@@ -43,7 +45,7 @@ go.onclick=async()=>{
   go.disabled=true; out.value=''; const res={}; const log=[];
   const oldp=old.value.trim(), slotName=slot.value.trim()||'p1';
   for(const [id,n] of FILMS){
-    const np=document.getElementById('n-'+id).value.trim(); if(!np) continue;
+    const np=document.getElementById('np').value.trim(); if(!np||!document.getElementById('c-'+id).checked) continue;
     msg.textContent='Arbeite an '+n+' …';
     const meta=await (await fetch('../'+id+'/keys.json?'+Date.now())).json();
     let raw=await unwrap(oldp,meta); if(!raw&&oldp.toLowerCase()!==oldp) raw=await unwrap(oldp.toLowerCase(),meta);
