@@ -1,0 +1,131 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Video art · Sunflower World</title>
+<meta name="description" content="Music videos made with AI for family, friends and Chinese learners.">
+<link rel="icon" href="../icons/favicon-64.png">
+<style>
+:root{--bg:#faf6ec;--card:#fffdf8;--ink:#2b2620;--muted:#6b6257;--line:#e9e1cf;--sun:#e8a317;--leaf:#4a7c59;--r:16px}
+@media (prefers-color-scheme:dark){:root{--bg:#1c1a16;--card:#25221d;--ink:#f3ede2;--muted:#b9ae9c;--line:#3a352c;--sun:#f2b52f;--leaf:#8fc29e}}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.55 system-ui,-apple-system,"Segoe UI",Roboto,"PingFang SC","Noto Sans CJK SC",sans-serif}
+main{max-width:1000px;margin:0 auto;padding:18px 16px 40px}
+a{color:inherit}
+.top{display:flex;align-items:center;gap:12px;margin-bottom:6px}
+.top a{color:var(--muted);text-decoration:none;font-size:.95rem}
+.langs{margin-left:auto;display:flex;border:1px solid var(--line);border-radius:999px;overflow:hidden}
+.langs button{all:unset;cursor:pointer;min-width:44px;min-height:40px;display:grid;place-items:center;font-size:.9rem;color:var(--muted)}
+.langs button[aria-pressed=true]{background:var(--sun);color:#2b2620;font-weight:600}
+h1{font-size:1.8rem;margin:10px 0 2px}
+.lead{color:var(--muted);margin:0 0 22px}
+.grid{display:grid;gap:16px;grid-template-columns:repeat(auto-fill,minmax(280px,1fr));padding:0;margin:0;list-style:none}
+.v{background:var(--card);border:1px solid var(--line);border-radius:var(--r);overflow:hidden;display:flex;flex-direction:column}
+.v .pic{position:relative;aspect-ratio:16/9;background:#2b2620;display:block}
+.v .pic img{width:100%;height:100%;object-fit:cover;display:block}
+.v .pic .play{position:absolute;inset:auto auto 10px 10px;background:rgba(0,0,0,.55);color:#fff;border-radius:999px;padding:4px 12px;font-size:.85rem;font-weight:600}
+.v .body{padding:12px 14px 14px;display:flex;flex-direction:column;gap:6px;flex:1}
+.v h2{font-size:1.1rem;margin:0}
+.v h2 small{display:block;font-weight:400;color:var(--muted);font-size:.85rem}
+.v p{margin:0;color:var(--muted);font-size:.95rem}
+.tags{display:flex;flex-wrap:wrap;gap:6px;margin-top:auto;padding-top:6px}
+.tags span{font-size:.78rem;border-radius:6px;padding:1px 7px;background:var(--bg);border:1px solid var(--line)}
+.soon .pic{display:grid;place-items:center;background:linear-gradient(135deg,#3d2b12,#7a4f00)}
+.soon .pic b{color:#f2b52f;font:700 2rem/1 ui-monospace,monospace;letter-spacing:.05em}
+footer{margin-top:30px;color:var(--muted);font-size:.85rem;text-align:center}
+</style>
+</head>
+<body>
+<main>
+<div class="top">
+  <a href="../">← <span data-i18n="back">Sunflower World</span></a>
+  <div class="langs" role="group" aria-label="Language">
+    <button data-lang="en">EN</button><button data-lang="de">DE</button><button data-lang="zh">中文</button>
+  </div>
+</div>
+<h1 data-i18n="h1">Video art</h1>
+<p class="lead" data-i18n="lead">Music videos I make with Claude, Suno and a few image and video models: for my family, my friends, and anyone learning Chinese.</p>
+
+<ul class="grid">
+  <li class="v">
+    <a class="pic" href="https://xn--iqru82bwkw.xn--rhqv96g/learning-journey/song.html"><img src="img/benmingnian.webp" alt="" loading="lazy"><span class="play">▶</span></a>
+    <div class="body">
+      <h2>本命年 · Běnmìngnián<small data-i18n="bmnS">The Spring Festival rap</small></h2>
+      <p data-i18n="bmn">A call-and-response rap for Chinese New Year. 柯乐笛 raps a line, I answer, and you can join in with the cue sheet.</p>
+      <div class="tags"><span>中文 · pinyin · EN · DE</span><span data-i18n="pub">Open to all</span></div>
+    </div>
+  </li>
+  <li class="v">
+    <a class="pic" href="https://xn--iqru82bwkw.xn--rhqv96g/learning-journey/nihao/"><img src="img/nihao.webp" alt="" loading="lazy"><span class="play">▶</span></a>
+    <div class="body">
+      <h2>你好 · 柯乐笛<small data-i18n="nhS">Meet Kēlèdí</small></h2>
+      <p data-i18n="nh">A first Chinese lesson with a tiny sing-along, taught by my comic singer 柯乐笛. For people who have never heard a word of Chinese.</p>
+      <div class="tags"><span>中文 · pinyin · EN</span><span data-i18n="pub">Open to all</span></div>
+    </div>
+  </li>
+  <li class="v">
+    <a class="pic" href="https://xn--iqru82bwkw.xn--rhqv96g/learning-journey/weanna.html"><img src="img/weanna.webp" alt="" loading="lazy"><span class="play">▶</span></a>
+    <div class="body">
+      <h2>圣诞快乐<small data-i18n="wnS">A Christmas jingle for a friend</small></h2>
+      <p data-i18n="wn">“We Wish You a Merry Christmas” in a Chinese coat, sung in Mandarin and Dutch, with Santa on a dragon delivering a very virtual porcelain dish.</p>
+      <div class="tags"><span>中文 · NL</span><span data-i18n="pub">Open to all</span></div>
+    </div>
+  </li>
+  <li class="v">
+    <a class="pic" href="../forget-a-little/"><img src="img/forget-a-little.webp" alt="" loading="lazy"><span class="play">▶</span></a>
+    <div class="body">
+      <h2>Forget a Little<small data-i18n="flS">For my PhD advisor</small></h2>
+      <p data-i18n="fl">A song about learning and forgetting, about the forgetting factor and a life between Norway, London and Pittsburgh. Sung by Claudia.</p>
+      <div class="tags"><span>EN · FR · NO</span><span data-i18n="pw">Password</span></div>
+    </div>
+  </li>
+  <li class="v soon">
+    <div class="pic" aria-hidden="true"><b>k = 1,003</b></div>
+    <div class="body">
+      <h2>Drei Promille<small data-i18n="dpS">The ballad of 82.5 centimetres</small></h2>
+      <p data-i18n="dp">A Liedermacher ballad for my father about his 1978 reactor thesis, punch cards included. He checked the numbers himself.</p>
+      <div class="tags"><span>DE</span><span data-i18n="fampw">Family password</span><span data-i18n="soon">Coming soon</span></div>
+    </div>
+  </li>
+  <li class="v soon">
+    <div class="pic"><img src="img/leaf.webp" alt="" loading="lazy"></div>
+    <div class="body">
+      <h2>Sieben Komma sechs<small data-i18n="lfS">My parents' new car</small></h2>
+      <p data-i18n="lf">Picking up an electric car: nervous, happy, 0 to 100 in 7.6 seconds, and the great search for the printed manual.</p>
+      <div class="tags"><span>DE</span><span data-i18n="fampw">Family password</span><span data-i18n="soon">Coming soon</span></div>
+    </div>
+  </li>
+</ul>
+
+<footer><p data-i18n="foot">Made with Claude · songs with Suno · pictures with Gemini and Higgsfield</p></footer>
+</main>
+<script>
+const T={
+de:{back:"Sonnenblumen-Welt",h1:"Videokunst",lead:"Musikvideos, die ich mit Claude, Suno und ein paar Bild- und Videomodellen mache: für meine Familie, meine Freunde und alle, die Chinesisch lernen.",
+bmnS:"Der Frühlingsfest-Rap",bmn:"Ein Rap zum Mitmachen für das chinesische Neujahr: 柯乐笛 rappt eine Zeile, ich antworte, und mit dem Spickzettel kannst du einsteigen.",
+nhS:"Darf ich vorstellen: Kēlèdí",nh:"Eine erste Chinesischstunde mit einem kleinen Lied zum Mitsingen, gehalten von meiner Comic-Sängerin 柯乐笛. Für alle, die noch nie ein Wort Chinesisch gehört haben.",
+wnS:"Ein Weihnachtsgruß für eine Freundin",wn:"„We Wish You a Merry Christmas“ im chinesischen Gewand, auf Mandarin und Niederländisch – mit dem Weihnachtsmann auf einem Drachen und einem sehr virtuellen Porzellanteller.",
+flS:"Für meinen Doktorvater",fl:"Ein Lied über Lernen und Vergessen, über den Vergessensfaktor und ein Leben zwischen Norwegen, London und Pittsburgh. Gesungen von Claudia.",
+dpS:"Die Ballade von Zweiundachtzig Komma fünf",dp:"Eine Liedermacher-Ballade für meinen Vater über seine Reaktor-Diplomarbeit von 1978, mit Lochkarten. Die Zahlen hat er selbst geprüft.",
+lfS:"Das neue Auto meiner Eltern",lf:"Ein Elektroauto abholen: aufgeregt, glücklich, in 7,6 Sekunden auf 100 – und die große Suche nach der gedruckten Anleitung.",
+pub:"Für alle",pw:"Passwort",fampw:"Familienpasswort",soon:"Kommt bald",foot:"Gemacht mit Claude · Lieder mit Suno · Bilder mit Gemini und Higgsfield"},
+zh:{back:"向日葵世界",h1:"视频艺术",lead:"我和 Claude、Suno 以及一些图像和视频模型一起做的音乐视频：给家人、朋友，也给所有学中文的人。",
+bmnS:"春节说唱",bmn:"一首春节对唱说唱：柯乐笛唱一句，我接一句，你也可以跟着提示一起来。",
+nhS:"认识柯乐笛",nh:"第一堂中文课，配一首小儿歌，由我的卡通歌手柯乐笛来教。适合从没听过中文的人。",
+wnS:"送给朋友的圣诞歌",wn:"中国风的《我们祝你圣诞快乐》，用普通话和荷兰语唱——圣诞老人骑着龙，送来一只非常“虚拟”的瓷盘。",
+flS:"献给我的博士导师",fl:"一首关于学习和遗忘的歌，关于遗忘因子，也关于一段在挪威、伦敦和匹兹堡之间的人生。由 Claudia 演唱。",
+dpS:"八十二点五厘米之歌",dp:"献给我父亲的民谣，讲他 1978 年关于反应堆的毕业论文，还有穿孔卡片。数字是他亲自核对的（德语）。",
+lfS:"我父母的新车",lf:"去提一辆电动车：紧张、开心，7.6 秒破百，还有寻找纸质说明书的大冒险（德语）。",
+pub:"公开",pw:"需要密码",fampw:"家庭密码",soon:"即将上线",foot:"与 Claude 一起制作 · 歌曲用 Suno · 图片用 Gemini 和 Higgsfield"}};
+const EN={};document.querySelectorAll("[data-i18n]").forEach(e=>EN[e.dataset.i18n]=e.innerHTML);T.en=EN;
+function setLang(l){const d=T[l]||EN;document.documentElement.lang=l==="zh"?"zh-Hans":l;
+document.querySelectorAll("[data-i18n]").forEach(e=>{const k=e.dataset.i18n;if(d[k])e.innerHTML=d[k]});
+document.querySelectorAll(".langs button").forEach(b=>b.setAttribute("aria-pressed",b.dataset.lang===l));
+try{localStorage.setItem("lang",l)}catch(e){}}
+document.querySelectorAll(".langs button").forEach(b=>b.onclick=()=>setLang(b.dataset.lang));
+let s=null;try{s=localStorage.getItem("lang")}catch(e){}
+const n=(navigator.language||"en").slice(0,2);setLang(s||(n==="de"?"de":n==="zh"?"zh":"en"));
+</script>
+</body>
+</html>
