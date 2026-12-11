@@ -19,24 +19,40 @@
  <p class="lab">A PRIVATE FILM FOR ERIK</p>
  <form id="f"><input id="pw" type="password" placeholder="password" autocomplete="off"><button>PLAY</button></form>
  <div id="msg"></div>
- <video id="v" controls playsinline></video>
+ <video id="v" controls playsinline controlslist="nodownload noremoteplayback" disablepictureinpicture></video>
 </div>
 <script>
-const SALT="A0/c0N1kSd3Kv9hlffX2GQ==", IV="dyXowDg03qHiNsxL", ITER=600000;
+const W={load:'LOADING … ',open:'UNLOCKING …',bad:'WRONG PASSWORD — TRY AGAIN'};
+const f=document.getElementById('f'),pw=document.getElementById('pw'),msg=document.getElementById('msg'),v=document.getElementById('v'),bar={style:{},firstChild:{style:{}}};
 const d64=s=>Uint8Array.from(atob(s),c=>c.charCodeAt(0));
-let enc=null;
-document.getElementById('f').onsubmit=async e=>{
- e.preventDefault(); const msg=document.getElementById('msg');
+let enc=null,meta=null;
+async function load(){
+ if(enc) return;
+ meta=await (await fetch('keys.json?'+Date.now())).json();
+ const r=await fetch('film.bin?v='+meta.v), n=+r.headers.get('content-length')||35e6, rd=r.body.getReader(), parts=[]; let got=0;
+ bar.style.display='block';
+ for(;;){const {done,value}=await rd.read(); if(done)break; parts.push(value); got+=value.length;
+  bar.firstChild.style.width=Math.min(100,got/n*100)+'%'; msg.textContent=W.load+Math.round(got/n*100)+' %';}
+ enc=new Uint8Array(got); let o=0; for(const p of parts){enc.set(p,o);o+=p.length}
+}
+async function unwrap(p){
+ const base=await crypto.subtle.importKey('raw',new TextEncoder().encode(p),'PBKDF2',false,['deriveKey']);
+ const kek=await crypto.subtle.deriveKey({name:'PBKDF2',salt:d64(meta.salt),iterations:meta.iter,hash:'SHA-256'},base,{name:'AES-GCM',length:256},false,['decrypt']);
+ for(const s of Object.values(meta.slots)){const u=d64(s);
+  try{return await crypto.subtle.decrypt({name:'AES-GCM',iv:u.slice(0,12)},kek,u.slice(12))}catch(e){}}
+ return null;
+}
+f.onsubmit=async e=>{
+ e.preventDefault();
  try{
-  msg.textContent='LOADING …';
-  if(!enc) enc=await (await fetch('film.bin?v=dyXowDg0')).arrayBuffer();
-  msg.textContent='UNLOCKING …';
-  const base=await crypto.subtle.importKey('raw',new TextEncoder().encode(document.getElementById('pw').value),'PBKDF2',false,['deriveKey']);
-  const key=await crypto.subtle.deriveKey({name:'PBKDF2',salt:d64(SALT),iterations:ITER,hash:'SHA-256'},base,{name:'AES-GCM',length:256},false,['decrypt']);
-  const plain=await crypto.subtle.decrypt({name:'AES-GCM',iv:d64(IV)},key,enc);
-  const v=document.getElementById('v');
-  v.src=URL.createObjectURL(new Blob([plain],{type:'video/mp4'}));
-  document.getElementById('f').style.display='none'; msg.textContent=''; v.style.display='block'; v.play();
- }catch(err){msg.textContent='WRONG PASSWORD — TRY AGAIN';}
+  await load(); msg.textContent=W.open;
+  const raw=pw.value.trim(); let k=await unwrap(raw); if(!k&&raw.toLowerCase()!==raw) k=await unwrap(raw.toLowerCase());
+  if(!k){msg.textContent=W.bad;return}
+  const key=await crypto.subtle.importKey('raw',k,'AES-GCM',false,['decrypt']);
+  const plain=await crypto.subtle.decrypt({name:'AES-GCM',iv:enc.slice(0,12)},key,enc.slice(12));
+  enc=null; v.src=URL.createObjectURL(new Blob([plain],{type:'video/mp4'}));
+  f.style.display='none'; msg.textContent=''; v.style.display='block'; v.play();
+ }catch(err){msg.textContent=W.bad}
 };
+v.oncontextmenu=e=>e.preventDefault();
 </script></body></html>
