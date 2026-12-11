@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<title>Schlüssel</title>
+<style>
+body{font-family:system-ui,sans-serif;max-width:640px;margin:30px auto;padding:0 16px;color:#1a1d2b;background:#fbf8f2;line-height:1.5}
+label{display:block;margin:14px 0 4px;font-weight:600}
+input{width:100%;box-sizing:border-box;padding:10px;font-size:16px;border:1.5px solid #1a1d2b;border-radius:8px}
+button{margin-top:18px;padding:10px 20px;font-size:16px;border:0;border-radius:999px;background:#1a1d2b;color:#fff;cursor:pointer}
+textarea{width:100%;box-sizing:border-box;height:160px;margin-top:14px;font:13px monospace}
+small{color:#6e6a62}
+</style>
+</head>
+<body>
+<h1>Neuen Schlüssel hinzufügen</h1>
+<p><small>Gibt einer Person ein eigenes Passwort für einen Film. Läuft nur hier im Browser, nichts wird gesendet. Das Ergebnis ist kein Geheimnis: Es kommt in die keys.json des Films.</small></p>
+<label for="old">Ein Passwort, das schon funktioniert</label>
+<input id="old" type="password" autocomplete="off">
+<label for="slot">Kurzer Name für den Schlüssel (öffentlich sichtbar, also neutral, z. B. p1)</label>
+<input id="slot" value="p1" autocomplete="off">
+<div id="films"></div>
+<button id="go">Schlüssel erzeugen</button>
+<p id="msg"></p>
+<textarea id="out" readonly placeholder="Ergebnis zum Kopieren"></textarea>
+<script>
+const FILMS=[['sieben-komma-sechs','Sieben Komma sechs (Auto)'],['drei-promille','Drei Promille'],['forget-a-little','Forget a Little']];
+films.innerHTML=FILMS.map(([id,n])=>`<label for="n-${id}">Neues Passwort für ${n} <small>(leer lassen = überspringen)</small></label><input id="n-${id}" type="text" autocomplete="off" spellcheck="false">`).join('');
+const d64=s=>Uint8Array.from(atob(s),c=>c.charCodeAt(0));
+const e64=u=>btoa(String.fromCharCode(...new Uint8Array(u)));
+async function kek(p,meta,usage){
+  const base=await crypto.subtle.importKey('raw',new TextEncoder().encode(p),'PBKDF2',false,['deriveKey']);
+  return crypto.subtle.deriveKey({name:'PBKDF2',salt:d64(meta.salt),iterations:meta.iter,hash:'SHA-256'},base,{name:'AES-GCM',length:256},false,[usage]);
+}
+async function unwrap(p,meta){
+  const k=await kek(p,meta,'decrypt');
+  for(const s of Object.values(meta.slots)){const u=d64(s);try{return await crypto.subtle.decrypt({name:'AES-GCM',iv:u.slice(0,12)},k,u.slice(12))}catch(e){}}
+  return null;
+}
+go.onclick=async()=>{
+  go.disabled=true; out.value=''; const res={}; const log=[];
+  const oldp=old.value.trim(), slotName=slot.value.trim()||'p1';
+  for(const [id,n] of FILMS){
+    const np=document.getElementById('n-'+id).value.trim(); if(!np) continue;
+    msg.textContent='Arbeite an '+n+' …';
+    const meta=await (await fetch('../'+id+'/keys.json?'+Date.now())).json();
+    let raw=await unwrap(oldp,meta); if(!raw&&oldp.toLowerCase()!==oldp) raw=await unwrap(oldp.toLowerCase(),meta);
+    if(!raw){log.push('✗ '+n+': das alte Passwort passt hier nicht');continue}
+    const k=await kek(np,meta,'encrypt'); const iv=crypto.getRandomValues(new Uint8Array(12));
+    const ct=await crypto.subtle.encrypt({name:'AES-GCM',iv},k,raw);
+    const both=new Uint8Array(12+ct.byteLength); both.set(iv); both.set(new Uint8Array(ct),12);
+    res[id]={[slotName]:e64(both)}; log.push('✓ '+n);
+  }
+  msg.textContent=log.join(' · ')||'Nichts zu tun';
+  if(Object.keys(res).length) out.value=JSON.stringify(res,null,1);
+  go.disabled=false;
+};
+</script>
+</body>
+</html>
