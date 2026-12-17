@@ -10,54 +10,75 @@
 <link rel="icon" type="image/png" href="icons/favicon-64.png">
 <link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
 <style>
-:root{--bg:#faf6ec;--card:#fffdf8;--ink:#2b2620;--muted:#6b6257;--line:#e9e1cf;--sun:#e8a317;--sun-ink:#7a4f00;--leaf:#4a7c59;--r:16px}
-@media (prefers-color-scheme:dark){:root{--bg:#1c1a16;--card:#25221d;--ink:#f3ede2;--muted:#b9ae9c;--line:#3a352c;--sun:#f2b52f;--sun-ink:#f2b52f;--leaf:#8fc29e}}
+/* Sunflower World, same family look as the apps: Fraunces titles, DM Sans text, fine-edged cards.
+   The sunflower gold stays the site's own colour; the hero is an evening garden. */
+@font-face{font-family:"DM Sans";src:url(fonts/dm-sans-regular.woff2) format("woff2");font-weight:400;font-display:swap}
+@font-face{font-family:"DM Sans";src:url(fonts/dm-sans-bold.woff2) format("woff2");font-weight:500 700;font-display:swap}
+@font-face{font-family:Fraunces;src:url(fonts/fraunces-regular.woff2) format("woff2");font-weight:400;font-display:swap}
+:root{--bg:#f7f2e9;--card:#fffcf6;--ink:#232c26;--muted:#5f675f;--line:#ddd5c6;--sun:#e8a317;--sun-ink:#7a4f00;--leaf:#2f5d47;--stage:#1d2b24;--on-stage:#fff4e4;--stage-muted:#c9d2c8;--r:18px;
+  --title:Fraunces,"Noto Serif SC","Songti SC",Georgia,serif}
+@media (prefers-color-scheme:dark){:root{--bg:#141c18;--card:#1c2621;--ink:#f3ede2;--muted:#b3bcb2;--line:#2f3b34;--sun:#f2b52f;--sun-ink:#f2b52f;--leaf:#9fd9b2;--stage:#0f1713}}
 *{box-sizing:border-box}
 html{-webkit-text-size-adjust:100%}
-body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.55 system-ui,-apple-system,"Segoe UI",Roboto,"PingFang SC","Noto Sans CJK SC","Microsoft YaHei",sans-serif}
-main{max-width:640px;margin:0 auto;padding:16px 18px 48px}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.55 "DM Sans",system-ui,-apple-system,"Segoe UI",Roboto,"PingFang SC","Noto Sans CJK SC","Microsoft YaHei",sans-serif;-webkit-font-smoothing:antialiased}
+main{max-width:640px;margin:0 auto;padding:0 16px 48px}
 a{color:inherit}
 .skip{position:absolute;left:-999px}.skip:focus{left:12px;top:12px;background:var(--card);padding:8px 12px;border-radius:8px}
-header{display:flex;flex-wrap:wrap;align-items:center;gap:8px 12px;padding:8px 0 4px}
-header img{width:48px;height:48px;border-radius:12px}
-header h1{font-size:1.35rem;margin:0;line-height:1.2;flex:1 0 auto;white-space:nowrap}
-header h1 small{display:block;font-size:.85rem;font-weight:400;color:var(--muted)}
-.langs{margin-left:auto;display:flex;border:1px solid var(--line);border-radius:999px;overflow:hidden}
-.langs button{all:unset;cursor:pointer;min-width:44px;min-height:44px;display:grid;place-items:center;font-size:.9rem;color:var(--muted)}
-.langs button[aria-pressed=true]{background:var(--sun);color:#2b2620;font-weight:600}
+header{position:sticky;top:0;z-index:5;display:flex;align-items:center;gap:8px;min-height:64px;margin:0 -16px;padding:8px 16px;
+  background:color-mix(in srgb,var(--bg) 92%,transparent);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
+header img{width:40px;height:40px;border-radius:10px;flex:none}
+header h1{font-family:var(--title);font-weight:400;font-size:1.3rem;margin:0;line-height:1.15;flex:1;min-width:0;white-space:nowrap}
+header h1 small{display:block;font-family:"DM Sans",system-ui,sans-serif;font-size:.8rem;color:var(--muted)}
+.langs{display:flex;border:1px solid var(--line);border-radius:12px;overflow:hidden;background:var(--card);flex:none}
+.langs button{all:unset;cursor:pointer;min-width:40px;min-height:42px;display:grid;place-items:center;font-size:.85rem;font-weight:700;color:var(--muted);padding:0 2px}
+.langs button[aria-pressed=true]{background:var(--sun);color:#2b2620}
 .langs button:focus-visible,.btn:focus-visible,summary:focus-visible{outline:3px solid var(--leaf);outline-offset:2px}
 .qrb{all:unset;cursor:pointer;flex:none;width:44px;height:44px;display:grid;place-items:center;border:1px solid var(--line);border-radius:12px;color:var(--ink);background:var(--card)}
 .qrb:focus-visible,.qrd button:focus-visible{outline:3px solid var(--leaf);outline-offset:2px}
-.qrd{border:0;border-radius:20px;padding:20px;width:min(92vw,380px);background:#fffdf8;color:#2b2620;text-align:center;box-shadow:0 12px 40px #0006}
+.qrd{border:0;border-radius:24px;padding:20px;width:min(92vw,380px);background:#fffcf6;color:#232c26;text-align:center;box-shadow:0 12px 40px #0006}
 .qrd::backdrop{background:#000a}
-.qrd h2{margin:0 0 2px;font-size:1.25rem}
-.qrd p{margin:0 0 12px;color:#6b6257;font-size:.95rem}
-.actions .qrb{background:none}
+.qrd h2{margin:0 0 2px;font-size:1.35rem}
+.qrd p{margin:0 0 12px;color:#5f675f;font-size:.95rem}
 .qrd svg{display:block;width:100%;height:auto;border-radius:12px;background:#fff}
 .qrd .row{display:flex;gap:8px;margin-top:14px}
-.qrd button{all:unset;cursor:pointer;flex:1;min-height:48px;display:grid;place-items:center;border-radius:12px;font-weight:600;border:1px solid #e9e1cf;box-sizing:border-box}
+.qrd button{all:unset;cursor:pointer;flex:1;min-height:48px;display:grid;place-items:center;border-radius:12px;font-weight:700;border:1px solid #ddd5c6;box-sizing:border-box}
 .qrd button.go{background:#e8a317;border-color:#e8a317}
-.intro{font-size:1.1rem;margin:18px 0 6px}
-.pledge{display:flex;flex-wrap:wrap;gap:6px;margin:0 0 22px;padding:0;list-style:none}
-.pledge li{font-size:.85rem;border:1px solid var(--line);border-radius:999px;padding:4px 10px;color:var(--muted)}
-h2{font-size:1.1rem;margin:28px 0 10px}
-.apps{display:grid;gap:12px;padding:0;margin:0;list-style:none}
-.app{background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:14px;display:grid;grid-template-columns:56px 1fr;gap:4px 14px}
+/* hero: an evening garden with the sunflower */
+.hero{position:relative;overflow:hidden;margin:16px 0 8px;padding:24px 20px 20px;border-radius:24px;background:var(--stage);color:var(--on-stage)}
+.hero::before{content:"";position:absolute;right:-60px;top:-60px;width:240px;height:240px;border-radius:50%;background:radial-gradient(circle,#f2b52f55,#f2b52f00 70%)}
+.hero img{position:absolute;right:16px;top:18px;width:84px;height:84px;border-radius:22px;box-shadow:0 6px 18px #0008}
+.hero h2{font-family:var(--title);font-weight:400;font-size:2rem;line-height:1.1;margin:0 104px 10px 0;color:var(--on-stage)}
+.intro{position:relative;font-size:1.05rem;margin:0 0 16px;color:var(--stage-muted);max-width:30em}
+.pledge{position:relative;display:flex;flex-wrap:wrap;gap:6px;margin:0;padding:0;list-style:none}
+.pledge li{font-size:.85rem;font-weight:700;border:1px solid #ffffff2e;border-radius:999px;padding:4px 12px;color:var(--on-stage);background:#ffffff10}
+main > h2{font-family:var(--title);font-weight:400;font-size:1.6rem;line-height:1.15;margin:32px 0 4px}
+.sechint{color:var(--muted);margin:0 0 12px;font-size:.95rem}
+.apps{display:grid;gap:10px;padding:0;margin:0;list-style:none}
+.app{background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:14px;display:grid;grid-template-columns:56px 1fr;grid-template-rows:auto auto auto 1fr;align-items:start;gap:4px 14px}
 .app .ico{width:56px;height:56px;border-radius:14px;grid-row:span 3;display:grid;place-items:center;font-size:30px;overflow:hidden}
 .app .ico img{width:100%;height:100%}
-.app h3{margin:0;font-size:1.05rem}
+.app h3{margin:0;font-family:var(--title);font-weight:400;font-size:1.3rem;line-height:1.2}
 .app p{margin:0;color:var(--muted);font-size:.95rem}
-.tags{display:flex;flex-wrap:wrap;gap:6px;margin-top:4px}
-.tags span{font-size:.78rem;border-radius:6px;padding:1px 7px;background:var(--bg);border:1px solid var(--line)}
-.actions{grid-column:1/-1;display:flex;gap:8px;margin-top:10px}
-.btn{display:inline-flex;align-items:center;justify-content:center;min-height:44px;padding:0 18px;border-radius:12px;text-decoration:none;font-weight:600;background:var(--sun);color:#2b2620}
-details{background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:0 14px;margin-top:10px}
-summary{cursor:pointer;min-height:48px;display:flex;align-items:center;font-weight:600}
+.tags{display:flex;flex-wrap:wrap;align-items:flex-start;gap:6px;margin-top:6px}
+.tags span{font-size:.78rem;font-weight:700;border-radius:999px;padding:2px 10px;background:var(--bg);border:1px solid var(--line);color:var(--muted)}
+.actions{grid-column:1/-1;display:flex;gap:8px;margin-top:12px;align-self:end}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:44px;padding:0 18px;border-radius:12px;text-decoration:none;font-weight:700;background:var(--sun);color:#2b2620;flex:1;max-width:220px}
+.btn::after{content:"";width:8px;height:8px;border-right:2px solid currentColor;border-top:2px solid currentColor;transform:rotate(45deg);margin-left:2px}
+.actions .qrb{background:none}
+details{background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:0 16px;margin-top:24px}
+summary{cursor:pointer;min-height:56px;display:flex;align-items:center;font-weight:700;list-style:none}
+summary::-webkit-details-marker{display:none}
+summary::after{content:"";margin-left:auto;width:9px;height:9px;border-right:2px solid var(--muted);border-bottom:2px solid var(--muted);transform:rotate(45deg) translate(-2px,-2px);flex:none}
+details[open]>summary::after{transform:rotate(-135deg) translate(-2px,-2px)}
 details > div{padding:0 0 14px}
 details ol{margin:0;padding-left:1.2em}
+.about{margin-top:8px}
 .about p{margin:0 0 12px}
-footer{margin-top:36px;color:var(--muted);font-size:.85rem;text-align:center}
-@media (prefers-reduced-motion:no-preference){.app{transition:transform .15s}.app:hover{transform:translateY(-1px)}}
+footer{margin-top:36px;padding-top:16px;border-top:1px solid var(--line);color:var(--muted);font-size:.85rem;text-align:center}
+@media (min-width:900px){main{max-width:1080px;padding:0 32px 64px}header{margin:0 -32px;padding:8px 32px}
+  .hero{padding:40px 40px 32px}.hero h2{font-size:2.6rem}.hero img{width:120px;height:120px;right:40px;top:32px}
+  .apps{grid-template-columns:1fr 1fr}.about,details{max-width:680px}}
+@media (prefers-reduced-motion:no-preference){.app{transition:border-color .15s}.app:hover{border-color:color-mix(in srgb,var(--sun) 60%,var(--line))}}
 </style>
 </head>
 <body>
@@ -74,12 +95,17 @@ footer{margin-top:36px;color:var(--muted);font-size:.85rem;text-align:center}
   </div>
 </header>
 
-<p class="intro" data-i18n="intro">Small apps, free for everyone. Open one, put it on your home screen, and use it.</p>
-<ul class="pledge">
-  <li data-i18n="p1">No ads</li><li data-i18n="p2">No accounts</li><li data-i18n="p3">No tracking</li><li data-i18n="p4">Free</li>
-</ul>
+<section class="hero" aria-labelledby="heroT">
+  <img src="icons/icon-192.png" alt="" width="84" height="84">
+  <h2 id="heroT" data-i18n="heroT">Small apps for everyday life</h2>
+  <p class="intro" data-i18n="intro">Free for everyone. Open one, put it on your home screen, and use it.</p>
+  <ul class="pledge">
+    <li data-i18n="p1">No ads</li><li data-i18n="p2">No accounts</li><li data-i18n="p3">No tracking</li><li data-i18n="p4">Free</li>
+  </ul>
+</section>
 
 <h2 id="apps" data-i18n="appsH">Apps</h2>
+<p class="sechint" data-i18n="appsP">For everyday life, on any phone.</p>
 <ul class="apps">
   <li class="app">
     <div class="ico"><img src="apps/yoga.png" alt="" width="56" height="56"></div>
@@ -137,6 +163,11 @@ footer{margin-top:36px;color:var(--muted);font-size:.85rem;text-align:center}
     <div class="tags"><span>DE · EN · NL</span><span data-i18n="demo">Demo, no login</span><span data-i18n="offline">Works offline</span></div>
     <div class="actions"><a class="btn" href="https://tennis.xn--iqru82bwkw.xn--rhqv96g/" data-i18n="open">Open</a></div>
   </li>
+</ul>
+
+<h2 id="family" data-i18n="familyH">Made with family</h2>
+<p class="sechint" data-i18n="familyP">Gifts, stories and songs for the people I love. Some open with a family password.</p>
+<ul class="apps">
   <li class="app">
     <div class="ico" style="background:#f3eddd;border:1px solid #cfc6ae" aria-hidden="true"><svg viewBox="0 0 56 56" width="56" height="56"><g fill="#c98a0c"><rect x="10.0" y="10.0" width="8" height="8" rx="1" fill="#b4432c"/><rect x="19.5" y="10.0" width="8" height="8" rx="1" fill="#e0a35a"/><rect x="29.0" y="10.0" width="8" height="8" rx="1" fill="#e0a35a"/><rect x="38.5" y="10.0" width="8" height="8" rx="1" fill="#b4432c"/><rect x="10.0" y="19.5" width="8" height="8" rx="1" fill="#e0a35a"/><rect x="19.5" y="19.5" width="8" height="8" rx="1" fill="#6b2e7a"/><rect x="29.0" y="19.5" width="8" height="8" rx="1" fill="#b4432c"/><rect x="38.5" y="19.5" width="8" height="8" rx="1" fill="#e0a35a"/><rect x="10.0" y="29.0" width="8" height="8" rx="1" fill="#e0a35a"/><rect x="19.5" y="29.0" width="8" height="8" rx="1" fill="#b4432c"/><rect x="29.0" y="29.0" width="8" height="8" rx="1" fill="#6b2e7a"/><rect x="38.5" y="29.0" width="8" height="8" rx="1" fill="#e0a35a"/><rect x="10.0" y="38.5" width="8" height="8" rx="1" fill="#b4432c"/><rect x="19.5" y="38.5" width="8" height="8" rx="1" fill="#e0a35a"/><rect x="29.0" y="38.5" width="8" height="8" rx="1" fill="#e0a35a"/><rect x="38.5" y="38.5" width="8" height="8" rx="1" fill="#b4432c"/></g></svg></div>
     <h3>Opa Rudis Reaktor</h3>
@@ -210,11 +241,11 @@ footer{margin-top:36px;color:var(--muted);font-size:.85rem;text-align:center}
 </main>
 <script>
 const T={
-de:{qrBtn:"QR-Code zum Teilen dieser Seite zeigen",qrT:"Scannen und {N} öffnen",qrFor:"QR-Code für {N} zeigen",qrP:"Einfach hinhalten. Die Kamera des anderen Handys macht den Rest.",qrShare:"Link schicken",qrClose:"Schließen",qrOk:"Link kopiert",musterH:"Das geheime Muster der Musik",muster:"Die chromatische Tonleiter, zu einem sechszackigen Stern gewickelt: Quintenlinie, Spiegel um D, Blume des Lebens und Torus. Erst läuft der Film live in der Simulation, dann spielst du selbst. Nach einer Entdeckung von Áureo Puerta Carreño; gemacht für meinen Vater.",cyber:"Schließ die Türen deines digitalen Zuhauses, bevor Ying, eine freundliche ethische Hackerin, sie findet. Immer ein klarer nächster Schritt, ein Stand für jeden Bereich und deine eigene KI an deiner Seite, weil sich Menüs und Betrugsmaschen jeden Monat ändern.",standby:"Vier Wochen ohne Strom: ein Check, der deine Lücken findet, ein Vorrats-Rechner und klare Hilfe zu Wasser, Wärme, Essen, Erster Hilfe und Kontakt zu Nachbarn, wenn die Handys ausfallen.",giftsH:"Für die, die ich liebe",popely:"Das Gegenteil von Monopoly: Es gewinnt, wer am meisten zurückgibt. Ein Brettspiel für den Tisch mit Karten auf dem Handy, oder virtuell gegen drei Musiker. Gemacht mit meiner Schwester zu Bastis Geburtstag.",videosH:"Videokunst",videos:"Musikvideos, gemacht mit Claude: ein Frühlingsfest-Rap, eine erste Chinesischstunde, Lieder für meinen Vater, meinen Doktorvater und Freunde.",gifts:"Kleine Geschenke für Familie und Freunde: Spiele, Geschichten und Erinnerungen.",giftpw:"Passwort",tennis:"Das Notizbuch eines Tennistrainers: Gruppen, Spieler, Übungen, Anwesenheit und Trainingspläne. Alles bleibt auf deinem Handy; als Backup schickst du dir eine Datei per E-Mail. Probier den Demo-Verein oder starte mit deinen eigenen Gruppen.",demo:"Demo, ohne Login",opa:"Die Diplomarbeit meines Vaters Rudi von 1978 über einen Siedewasserreaktor – erklärt für seine Enkel und für Ingenieure, 2026 nachgerechnet.",fampw:"Familienpasswort",mama:"Das Lebensbuch meiner Mutter Monika: Sie erzählt ihre Geschichten, ein sanfter Begleiter fragt einmal nach, und jede Geschichte bekommt ein gemaltes Bild.",code:"Familien-Codewort",skip:"Zu den Apps",sub:"Sonnenblumen-Welt",intro:"Kleine Apps, kostenlos für alle. Öffnen, auf den Startbildschirm legen, loslegen.",p1:"Keine Werbung",p2:"Keine Konten",p3:"Kein Tracking",p4:"Kostenlos",appsH:"Apps",open:"Öffnen",offline:"Funktioniert offline",
+de:{qrBtn:"QR-Code zum Teilen dieser Seite zeigen",qrT:"Scannen und {N} öffnen",qrFor:"QR-Code für {N} zeigen",qrP:"Einfach hinhalten. Die Kamera des anderen Handys macht den Rest.",qrShare:"Link schicken",qrClose:"Schließen",qrOk:"Link kopiert",musterH:"Das geheime Muster der Musik",muster:"Die chromatische Tonleiter, zu einem sechszackigen Stern gewickelt: Quintenlinie, Spiegel um D, Blume des Lebens und Torus. Erst läuft der Film live in der Simulation, dann spielst du selbst. Nach einer Entdeckung von Áureo Puerta Carreño; gemacht für meinen Vater.",cyber:"Schließ die Türen deines digitalen Zuhauses, bevor Ying, eine freundliche ethische Hackerin, sie findet. Immer ein klarer nächster Schritt, ein Stand für jeden Bereich und deine eigene KI an deiner Seite, weil sich Menüs und Betrugsmaschen jeden Monat ändern.",standby:"Vier Wochen ohne Strom: ein Check, der deine Lücken findet, ein Vorrats-Rechner und klare Hilfe zu Wasser, Wärme, Essen, Erster Hilfe und Kontakt zu Nachbarn, wenn die Handys ausfallen.",giftsH:"Für die, die ich liebe",popely:"Das Gegenteil von Monopoly: Es gewinnt, wer am meisten zurückgibt. Ein Brettspiel für den Tisch mit Karten auf dem Handy, oder virtuell gegen drei Musiker. Gemacht mit meiner Schwester zu Bastis Geburtstag.",videosH:"Videokunst",videos:"Musikvideos, gemacht mit Claude: ein Frühlingsfest-Rap, eine erste Chinesischstunde, Lieder für meinen Vater, meinen Doktorvater und Freunde.",gifts:"Kleine Geschenke für Familie und Freunde: Spiele, Geschichten und Erinnerungen.",giftpw:"Passwort",tennis:"Das Notizbuch eines Tennistrainers: Gruppen, Spieler, Übungen, Anwesenheit und Trainingspläne. Alles bleibt auf deinem Handy; als Backup schickst du dir eine Datei per E-Mail. Probier den Demo-Verein oder starte mit deinen eigenen Gruppen.",demo:"Demo, ohne Login",opa:"Die Diplomarbeit meines Vaters Rudi von 1978 über einen Siedewasserreaktor – erklärt für seine Enkel und für Ingenieure, 2026 nachgerechnet.",fampw:"Familienpasswort",mama:"Das Lebensbuch meiner Mutter Monika: Sie erzählt ihre Geschichten, ein sanfter Begleiter fragt einmal nach, und jede Geschichte bekommt ein gemaltes Bild.",code:"Familien-Codewort",skip:"Zu den Apps",sub:"Sonnenblumen-Welt",intro:"Kostenlos für alle. Öffnen, auf den Startbildschirm legen, loslegen.",heroT:"Kleine Apps für den Alltag",appsH:"Apps",appsP:"Für den Alltag, auf jedem Handy.",familyH:"Mit der Familie gemacht",familyP:"Geschenke, Geschichten und Lieder für die Menschen, die ich liebe. Manche öffnen sich mit einem Familienpasswort.",p1:"Keine Werbung",p2:"Keine Konten",p3:"Kein Tracking",p4:"Kostenlos",appsH:"Apps",open:"Öffnen",offline:"Funktioniert offline",
 yoga:"Eine Yogapraxis, die zu dir passt, angeleitet auf dem Handy.",step:"Ein Weg zum Mandarin, von der Sprach-App bis zur HSK-Prüfung, mit freien Übungen und einem Anki-Deck.",sudoku:"Sudoku lösen wie ein Mensch, erklärt von einem freundlichen schwäbischen Lehrer.",garden:"Ein Gartenbegleiter: 148 Pflanzen, Beetpläne, Wettertipps, Ernte-Tagebuch. Alles bleibt auf deinem Handy; Backup per E-Mail an dich selbst. Probier den Demo-Garten oder leg deinen eigenen an.",aletheia:"Eine kleine Bildsprache dafür, wie wir Freundschaft, Trauer, Freude erleben – gestalte deine eigene und vergleiche.",
 installH:"So kommt eine App auf den Startbildschirm",a1:"App öffnen.",a2:"Oben rechts auf das Menü ⋮ tippen.",a3:"„App installieren“ oder „Zum Startbildschirm hinzufügen“ wählen.",i1:"App in Safari öffnen.",i2:"Unten auf Teilen □↑ tippen.",i3:"„Zum Home-Bildschirm“ wählen.",
 aboutH:"Über mich",ab1:"Hallo, ich bin Michael. Ich baue kleine Apps mit Claude: für meine Familie und Freunde und für alle, die sie brauchen können.",ab2:"Zurzeit übe ich Yoga, lerne Schritt für Schritt Chinesisch und arbeite mit KI. Diese Arbeit macht mich still und wahrhaftig (wie ein Spiegel oder eine ruhige Wasseroberfläche). Darüber habe ich ein Buch geschrieben: <em>Aletheia</em>.",ab3:"Alles hier ist kostenlos und quelloffen. Es kommt von uns, und es ist für uns.",foot:"Gemacht in Deutschland mit Claude · MIT-Lizenz ·"},
-zh:{qrBtn:"显示二维码，分享本站",qrT:"扫一扫，打开 {N}",qrFor:"显示 {N} 的二维码",qrSite:"向日葵世界",qrP:"把屏幕给对方，用手机相机扫一下就行。",qrShare:"发送链接",qrClose:"关闭",qrOk:"链接已复制",musterH:"音乐的秘密图案",muster:"把半音阶绕成六角星：五度线、以 D 为轴的镜像、生命之花和环面。先在模拟中观看影片，再自己动手玩（德语）。灵感来自 Áureo Puerta Carreño 的发现；献给我父亲。",cyber:"在友善的道德黑客影找到之前，锁好你数字之家的每一扇门。始终有清晰的下一步、每个领域的安全等级，并有你自己的 AI 相伴，因为菜单和骗局每个月都在变化（英语、德语）。",standby:"四周停电怎么过：找出缺口的自查、储备计算器，以及关于水、取暖、食物、急救和手机断网时如何与邻居联系的简明指南（英语、德语）。",opa:"我父亲 Rudi 1978 年关于沸水反应堆的毕业论文：讲给他的孙辈和工程师听，并在 2026 年重新计算（德语）。",fampw:"家庭密码",mama:"我母亲 Monika 的人生之书：她讲出自己的故事，温柔的伙伴再问一个问题，每个故事都配一幅画（德语）。",code:"家庭口令",skip:"跳到应用",sub:"向日葵世界",intro:"小应用，人人免费。打开，放到主屏幕，就能用。",p1:"无广告",p2:"无需账号",p3:"无追踪",p4:"免费",appsH:"应用",open:"打开",offline:"可离线使用",
+zh:{qrBtn:"显示二维码，分享本站",qrT:"扫一扫，打开 {N}",qrFor:"显示 {N} 的二维码",qrSite:"向日葵世界",qrP:"把屏幕给对方，用手机相机扫一下就行。",qrShare:"发送链接",qrClose:"关闭",qrOk:"链接已复制",musterH:"音乐的秘密图案",muster:"把半音阶绕成六角星：五度线、以 D 为轴的镜像、生命之花和环面。先在模拟中观看影片，再自己动手玩（德语）。灵感来自 Áureo Puerta Carreño 的发现；献给我父亲。",cyber:"在友善的道德黑客影找到之前，锁好你数字之家的每一扇门。始终有清晰的下一步、每个领域的安全等级，并有你自己的 AI 相伴，因为菜单和骗局每个月都在变化（英语、德语）。",standby:"四周停电怎么过：找出缺口的自查、储备计算器，以及关于水、取暖、食物、急救和手机断网时如何与邻居联系的简明指南（英语、德语）。",opa:"我父亲 Rudi 1978 年关于沸水反应堆的毕业论文：讲给他的孙辈和工程师听，并在 2026 年重新计算（德语）。",fampw:"家庭密码",mama:"我母亲 Monika 的人生之书：她讲出自己的故事，温柔的伙伴再问一个问题，每个故事都配一幅画（德语）。",code:"家庭口令",skip:"跳到应用",sub:"向日葵世界",intro:"人人免费。打开，放到主屏幕，就能用。",heroT:"日常生活的小应用",appsP:"日常用的，任何手机都能用。",familyH:"和家人一起做的",familyP:"送给我爱的人的礼物、故事和歌。有些需要家庭密码。",p1:"无广告",p2:"无需账号",p3:"无追踪",p4:"免费",appsH:"应用",open:"打开",offline:"可离线使用",
 giftsH:"献给我爱的人",popely:"大富翁的反面：谁回馈得最多，谁就赢。一款桌游，卡牌在手机上；也可以在线和三位音乐人对战（德语）。和我妹妹一起为 Basti 的生日做的。",videosH:"视频艺术",videos:"和 Claude 一起做的音乐视频：春节说唱、第一堂中文课，还有献给我父亲、我的博士导师和朋友们的歌。",gifts:"送给家人和朋友的小礼物：游戏、故事和回忆。",giftpw:"需要密码",tennis:"网球教练的笔记本：分组、球员、练习、出勤和训练计划。所有数据都留在你的手机上，用邮件给自己发一个文件就能备份。可以先试试演示俱乐部，也可以直接建自己的分组。",demo:"演示版，无需登录",yoga:"为你量身定制的瑜伽练习，在手机上跟着做。",step:"从语言应用到 HSK 考试的中文学习之路，附免费练习和 Anki 卡组。",sudoku:"像人一样解数独，由一位亲切的施瓦本老师讲解（德语）。",garden:"花园助手：148 种植物、苗床规划、天气提示和收获日记（德语）。所有数据都留在你的手机上，用邮件给自己发一个文件就能备份。可以先看演示花园，也可以建自己的。",aletheia:"一种小小的图像语言，描绘我们如何体验友谊、悲伤、喜悦——创作你自己的，再作比较。",
 installH:"如何把应用放到主屏幕",a1:"打开应用。",a2:"点右上角的菜单 ⋮。",a3:"选择“安装应用”或“添加到主屏幕”。",i1:"用 Safari 打开应用。",i2:"点底部的分享按钮 □↑。",i3:"选择“添加到主屏幕”。",
 aboutH:"关于我",ab1:"你好，我是 Michael（米夏）。我和 Claude 一起做小应用：给家人朋友，也给所有用得上的人。",ab2:"最近我练瑜伽，一步一步学中文，也做人工智能方面的工作。这些功夫让我安静、真实（像一面镜子，或平静的水面）。我为此写了一本书：<em>Aletheia</em>。",ab3:"这里的一切都免费、开源。来自我们，也属于我们。",foot:"在德国与 Claude 一起制作 · MIT 许可 ·"}};
