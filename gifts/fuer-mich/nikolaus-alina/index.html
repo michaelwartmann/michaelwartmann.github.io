@@ -1,0 +1,305 @@
+<!doctype html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<title>Nikolausrätsel für Michi</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600;9..144,700&family=Inter:wght@400;600&family=Noto+Sans+SC:wght@500&family=Noto+Serif:wght@600&display=swap" rel="stylesheet">
+<style>
+  :root{--red:#A3202A;--green:#1F4D3A;--gold:#C8A24A;--paper:#FBF5E9;--ink:#2A1A14;--muted:#6B5A50}
+  *{box-sizing:border-box}
+  body{margin:0;min-height:100vh;background:#7d1820;font-family:Inter,sans-serif;color:var(--ink);overflow-x:hidden}
+  .snow{position:fixed;inset:0;pointer-events:none;z-index:0}
+  .flake{position:absolute;top:-12px;width:7px;height:7px;border-radius:50%;background:#fff;opacity:.8;animation:fall linear infinite}
+  @keyframes fall{to{transform:translateY(110vh) translateX(30px)}}
+  main{position:relative;z-index:1;max-width:560px;margin:0 auto;padding:24px 16px 48px}
+  .card{background:var(--paper);border-radius:18px;padding:22px;box-shadow:0 10px 30px rgba(0,0,0,.3)}
+  .inner{border:2px solid var(--red);border-radius:12px;padding:28px 24px;display:flex;flex-direction:column;gap:14px}
+  .top{display:flex;justify-content:space-between;align-items:center;font-size:12px;font-weight:600;letter-spacing:2px;text-transform:uppercase;color:var(--red)}
+  .top span:last-child{color:var(--green)}
+  h1{margin:6px 0 0;font-family:Fraunces,serif;font-size:36px;line-height:1.08;color:var(--red)}
+  p{margin:0;font-size:16px;line-height:1.55}
+  .muted{color:var(--muted);font-size:14px}
+  .box{background:#fff;border:2px solid var(--gold);border-radius:12px;padding:24px 18px;text-align:center}
+  .zh{font-family:'Noto Sans SC',sans-serif}
+  .gr{font-family:'Noto Serif',serif}
+  .nums{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
+  .nums div{background:#fff;border:2px solid var(--green);border-radius:10px;padding:16px 0;text-align:center;font-family:Fraunces,serif;font-size:32px;color:var(--green)}
+  .code{display:flex;gap:10px;justify-content:center}
+  .slot{width:54px;height:64px;border:2px dashed var(--red);border-radius:10px;display:flex;align-items:center;justify-content:center;font-family:Fraunces,serif;font-size:32px;color:var(--green);background:#fff}
+  .slot.done{border-style:solid;border-color:var(--green)}
+  .answer{display:flex;gap:10px}
+  input.ans{flex:1;min-width:0;font:inherit;font-size:20px;padding:12px 14px;border:2px solid var(--muted);border-radius:10px;background:#fff}
+  button{font:inherit;font-weight:600;font-size:16px;border:0;border-radius:10px;padding:13px 18px;cursor:pointer;min-height:48px}
+  .primary{background:var(--red);color:#fff}
+  .ghost{background:transparent;color:var(--green);border:2px solid var(--green)}
+  .ghost:disabled{opacity:.55;cursor:default}
+  .msg{min-height:24px;font-weight:600}
+  .msg.ok{color:var(--green)} .msg.no{color:var(--red)}
+  .hint{display:none;color:var(--muted);font-size:14px}
+  .sign{font-family:Fraunces,serif;font-size:26px;color:var(--green)}
+  .sudoku{margin:0 auto;display:grid;grid-template-columns:repeat(4,58px);border:3px solid var(--green);background:#fff}
+  .sudoku input,.sudoku div{width:58px;height:58px;border:0;border-right:1px solid #8A7A70;border-bottom:1px solid #8A7A70;text-align:center;font-family:Fraunces,serif;font-size:28px;color:var(--green);display:flex;align-items:center;justify-content:center;background:#fff;border-radius:0;padding:0}
+  .sudoku input{color:var(--red)}
+  .sudoku .c1{border-right:3px solid var(--green)} .sudoku .c3{border-right:0}
+  .sudoku .r1{border-bottom:3px solid var(--green)} .sudoku .r3{border-bottom:0}
+  .hidden{display:none!important}
+  .lock{font-size:64px;text-align:center}
+</style>
+</head>
+<body>
+<div class="snow" id="snow" aria-hidden="true"></div>
+<main>
+  <div class="card"><div class="inner" id="screen"></div></div>
+</main>
+
+<script>
+const solution = ["3","4","5","7"];
+let tipTimer = null;
+let found = [];
+const screen = document.getElementById("screen");
+
+function codeSlots(){
+  return '<div class="code">' + [0,1,2,3].map(i =>
+    `<div class="slot ${found[i]?'done':''}">${found[i]||''}</div>`).join('') + '</div>';
+}
+
+const stations = [
+  {
+    label:"Station 1", tag:'<span class="zh" style="font-size:16px;letter-spacing:0">一步一步</span>',
+    title:"Äpfel zählen auf Chinesisch",
+    body:`<p>Du lernst Mandarin ja Schritt für Schritt. Dann ist das hier dein nächster Schritt. Kein Pinyin, kein Wörterbuch, und lies genau, hier wird gerechnet.</p>
+      <div class="box zh" style="font-size:26px;line-height:1.55">我有十二个饺子。<br>我吃了一半，<br>我朋友吃了三个。<br><span style="color:var(--red)">还有几个？</span></div>
+      <p>Die Antwort ist deine erste Ziffer.</p>`,
+    hint:"饺子 sind Teigtaschen, 一半 heißt die Hälfte."
+  },
+  {
+    label:"Station 2", tag:"Chemie",
+    title:"Wer steckt im Periodensystem?",
+    body:`<p>Jede Zahl ist eine Ordnungszahl. Schreib die Elementsymbole hintereinander und lies, wer heute Nacht unterwegs war.</p>
+      <div class="nums"><div>28</div><div>19</div><div>8</div><div>57</div><div>92</div><div>16</div></div>
+      <p>Hast du ihn? Dann wird's knifflig. Wie viele dieser sechs Elemente sind Metalle?</p>`,
+    hint:"Die erste Zahl ist Nickel, also Ni."
+  },
+  {
+    label:"Station 3", tag:"Verfahrenstechnik",
+    title:"Opa Rudis Reaktor",
+    body:`<p>1978 hat Opa Rudi über Siedewasserreaktoren geschrieben. Du hast ihm dazu eine ganze App gebaut. Dann sollte das hier ein Heimspiel sein.</p>
+      <div class="box"><p style="font-size:18px;font-weight:600">Im Reaktor steht das Wasser unter rund 70 bar. Bei wie viel Grad Celsius siedet es dort ungefähr?</p></div>
+      <p>Rechne die Temperatur danach in Kelvin um. Die erste Ziffer ist deine.</p>`,
+    hint:"Bei 70 bar sind es knapp 290 °C. Und 0 °C sind rund 273 K."
+  },
+  {
+    label:"Station 4", tag:"Dein Wort",
+    title:"Aletheia",
+    body:`<p>Dein Buch, deine App, dein Wort. Was es heißt, weißt du. Aber weißt du auch, wie viele Buchstaben es im griechischen Original hat?</p>
+      <div class="box gr" style="font-size:48px;letter-spacing:5px;color:var(--green)">ἀλήθεια</div>
+      <p>Zähl genau. Die Anzahl ist deine vierte Ziffer.</p>`,
+    hint:"η und θ sind jeweils nur ein Buchstabe."
+  }
+];
+
+const nikolaus = `
+<svg viewBox="0 0 200 230" width="190" height="218" role="img" aria-label="Der Nikolaus mit Mitra und Bischofsstab" style="display:block;margin:0 auto">
+  <path d="M168 40c0-16 22-16 22 0 0 10-10 12-12 6" fill="none" stroke="#C8A24A" stroke-width="6" stroke-linecap="round"/>
+  <line x1="168" y1="40" x2="168" y2="222" stroke="#C8A24A" stroke-width="6" stroke-linecap="round"/>
+  <path d="M40 228c4-58 26-86 60-86s56 28 60 86z" fill="#A3202A"/>
+  <path d="M92 150h16v78H92z" fill="#C8A24A"/>
+  <path d="M100 6 64 44v40h72V44z" fill="#A3202A"/>
+  <path d="M64 78h72v12H64z" fill="#C8A24A"/>
+  <path d="M100 18v44M88 34h24" stroke="#C8A24A" stroke-width="6" stroke-linecap="round"/>
+  <circle cx="100" cy="108" r="26" fill="#F2C9A8"/>
+  <path d="M70 112c0 40 14 62 30 62s30-22 30-62c-8 10-18 14-30 14s-22-4-30-14z" fill="#fff" stroke="#E5DED2" stroke-width="2"/>
+  <path d="M86 120c6-6 22-6 28 0" fill="none" stroke="#E5DED2" stroke-width="5" stroke-linecap="round"/>
+  <circle cx="91" cy="102" r="3" fill="#2A1A14"/><circle cx="109" cy="102" r="3" fill="#2A1A14"/>
+  <circle cx="84" cy="111" r="5" fill="#E9A08A" opacity=".6"/><circle cx="116" cy="111" r="5" fill="#E9A08A" opacity=".6"/>
+  <path d="M84 92c4-3 10-3 14 0M102 92c4-3 10-3 14 0" fill="none" stroke="#fff" stroke-width="4" stroke-linecap="round"/>
+</svg>`;
+
+function startTipTimer(id){
+  clearInterval(tipTimer);
+  let left = 120;
+  tipTimer = setInterval(() => {
+    const b = document.getElementById(id);
+    if (!b) { clearInterval(tipTimer); return; }
+    left--;
+    if (left <= 0) { clearInterval(tipTimer); b.disabled = false; b.textContent = "Ich brauch einen Tipp"; return; }
+    b.textContent = "Tipp in " + Math.floor(left/60) + ":" + String(left%60).padStart(2,"0");
+  }, 1000);
+}
+
+function showStart(){
+  screen.innerHTML = `
+    <div class="top"><span>6. Dezember</span><span>★ ★ ★</span></div>
+    ${nikolaus}
+    <h1 style="text-align:center">Ho ho ho, Michi</h1>
+    <p>Der Nikolaus war heute Nacht bei dir. Sein Sack war schwer, der Stiefel stand bereit, alles lief nach Plan.</p>
+    <p>Bis jemand sein Geschenk für dich in eine Box gesperrt hat. Sie hat einen Brief dagelassen.</p>
+    <button class="primary" onclick="showIntro()">Brief öffnen</button>`;
+}
+
+function showIntro(){
+  screen.innerHTML = `
+    <div class="top"><span>Nikolausrätsel 2026</span><span>★ ★ ★</span></div>
+    <h1>Lieber Michi,</h1>
+    <p>ich bin Ying. Du kennst mich aus Cyber Quest, da suche ich die offenen Türen in deinem digitalen Zuhause. Heute Nacht war ich beim Nikolaus und hab sein Geschenk für dich in eine Box gesperrt. Mit Zahlenschloss, versteht sich.</p>
+    <p>Den Code holst du dir Ziffer für Ziffer zurück. Vier Stationen warten auf dich: Chinesisch, Chemie, Opa Rudis Reaktor und ein Wort, das du besser kennst als jeder andere.</p>
+    <p>Und keine Sorge, ich bin eine von den Guten.</p>
+    ${codeSlots()}
+    <p class="sign">Deine Ying</p>
+    <p class="muted">P.S. Googeln zählt als Sicherheitslücke.</p>
+    <button class="primary" onclick="showStation(0)">Los geht's</button>`;
+}
+
+function showStation(i){
+  const s = stations[i];
+  screen.innerHTML = `
+    <div class="top"><span>${s.label}</span><span>${s.tag}</span></div>
+    <h1>${s.title}</h1>
+    ${s.body}
+    <label for="ans" class="muted">Deine Ziffer</label>
+    <div class="answer">
+      <input id="ans" class="ans" inputmode="numeric" maxlength="3" autocomplete="off">
+      <button class="primary" id="check">Prüfen</button>
+    </div>
+    <p class="msg" id="msg" role="status"></p>
+    <p class="hint" id="hint">${s.hint}</p>
+    <button class="ghost" id="hintBtn" disabled>Tipp in 2:00</button>
+    ${codeSlots()}`;
+  startTipTimer("hintBtn");
+  const input = document.getElementById("ans");
+  const check = () => {
+    const msg = document.getElementById("msg");
+    if (input.value.trim() === solution[i]) {
+      found[i] = solution[i];
+      msg.className = "msg ok"; msg.textContent = "Richtig. Ying nickt anerkennend.";
+      setTimeout(() => i < 3 ? showStation(i+1) : showLock(), 1100);
+    } else {
+      msg.className = "msg no"; msg.textContent = "Leider falsch. Probier's nochmal.";
+    }
+  };
+  document.getElementById("check").onclick = check;
+  input.addEventListener("keydown", e => { if (e.key === "Enter") check(); });
+  document.getElementById("hintBtn").onclick = () => {
+    document.getElementById("hint").style.display = "block";
+    document.getElementById("hintBtn").classList.add("hidden");
+  };
+  input.focus();
+}
+
+function showLock(){
+  screen.innerHTML = `
+    <div class="top"><span>Das Schloss</span><span>★ ★ ★</span></div>
+    <h1>Alle vier Ziffern</h1>
+    <p>Jetzt dreh am Schloss.</p>
+    ${codeSlots()}
+    <div class="lock" id="lock" aria-hidden="true">🔒</div>
+    <button class="primary" id="open">Schloss öffnen</button>`;
+  document.getElementById("open").onclick = () => {
+    document.getElementById("lock").textContent = "🔓";
+    setTimeout(showFinal, 900);
+  };
+}
+
+function showFinal(){
+  screen.innerHTML = `
+    <div class="top"><span>Code geknackt</span><span>★ ★ ★</span></div>
+    <h1>Geschafft</h1>
+    <p>Ying ist beeindruckt. Aber das Geschenk liegt noch woanders. Den letzten Hinweis übersetzt du selbst.</p>
+    <div class="box zh" style="font-size:40px;color:var(--green)">礼物在冰箱里。</div>
+    <p class="hint" id="pinyin">lǐwù zài bīngxiāng lǐ</p>
+    <button class="ghost" id="pyBtn">Pinyin zeigen</button>
+    <p>Bevor du losrennst, hat der Nikolaus noch eine letzte Nachricht für dich. Natürlich verschlüsselt.</p>
+    <button class="primary" onclick="showGreeting()">Letztes Rätsel</button>`;
+  document.getElementById("pyBtn").onclick = () => {
+    document.getElementById("pinyin").style.display = "block";
+    document.getElementById("pyBtn").classList.add("hidden");
+  };
+}
+
+function showGreeting(){
+  screen.innerHTML = `
+    <div class="top"><span>Letztes Rätsel</span><span>Chemie</span></div>
+    <h1>Die Nachricht vom Nikolaus</h1>
+    <p>Du kennst das Spiel. Nur sagt dir diesmal keiner, wo ein Wort aufhört.</p>
+    <div class="box" style="font-family:Fraunces,serif;font-size:28px;line-height:1.6;color:var(--green);word-spacing:10px">87 8 1 10 7 28 19 8 57 92 16</div>
+    <label for="gAns" class="muted">Die Nachricht</label>
+    <div class="answer">
+      <input id="gAns" class="ans" autocomplete="off" style="font-size:18px">
+      <button class="primary" id="gCheck">Prüfen</button>
+    </div>
+    <p class="msg" id="gMsg" role="status"></p>
+    <p class="hint" id="gHint">87 ist Francium, also Fr.</p>
+    <button class="ghost" id="gHintBtn" disabled>Tipp in 2:00</button>`;
+  startTipTimer("gHintBtn");
+  const input = document.getElementById("gAns");
+  const check = () => {
+    const v = input.value.toUpperCase().replace(/[^A-ZÄÖÜ]/g, "");
+    const m = document.getElementById("gMsg");
+    if (v === "FROHENNIKOLAUS") { showEnd(); }
+    else { m.className = "msg no"; m.textContent = "Fast. Schau nochmal genau hin."; }
+  };
+  document.getElementById("gCheck").onclick = check;
+  input.addEventListener("keydown", e => { if (e.key === "Enter") check(); });
+  document.getElementById("gHintBtn").onclick = () => {
+    document.getElementById("gHint").style.display = "block";
+    document.getElementById("gHintBtn").classList.add("hidden");
+  };
+  input.focus();
+}
+
+function showEnd(){
+  screen.innerHTML = `
+    <div class="top"><span>Fr O H Ne N</span><span>Ni K O La U S</span></div>
+    ${nikolaus}
+    <h1 style="text-align:center">Frohen Nikolaus, lieber Michi</h1>
+    <p>Du baust so viele kleine Apps für die Menschen, die du lieb hast. Für Mama, für Opa Rudi, für Freunde. Heute hat mal jemand eine für dich gebaut.</p>
+    <p>Schön, dass du mein Bruder bist. Und jetzt ab zum Kühlschrank.</p>
+    <p class="sign" style="text-align:center">Deine Alina</p>
+    <button class="ghost" onclick="showSudoku()">Bonus: Sudoku vom Meischter Kimchi</button>`;
+}
+
+const sGiven =["1","","","4", "","4","1","", "2","","","3", "","3","2",""];
+const sSol   = ["1","2","3","4", "3","4","1","2", "2","1","4","3", "4","3","2","1"];
+
+function showSudoku(){
+  const cells = sGiven.map((v,k) => {
+    const cls = `c${k%4} r${Math.floor(k/4)}`;
+    return v ? `<div class="${cls}">${v}</div>`
+             : `<input class="${cls}" data-k="${k}" inputmode="numeric" maxlength="1" aria-label="Feld ${k+1}">`;
+  }).join("");
+  screen.innerHTML = `
+    <div class="top"><span>Bonus</span><span>Sudoku</span></div>
+    <h1>Grüße vom Sudoku-Meischter Kimchi</h1>
+    <p style="font-style:italic">„Hano, des isch doch e Kinderschpiel. Jede Zahl von 1 bis 4 kommt in jeder Zeile, jeder Spalte ond jedem Viererkästle genau oimol vor.“</p>
+    <div class="sudoku">${cells}</div>
+    <button class="primary" id="sCheck">Prüfen</button>
+    <p class="msg" id="sMsg" role="status"></p>
+    <button class="ghost" onclick="showEnd()">Zurück</button>`;
+  document.getElementById("sCheck").onclick = () => {
+    const ok = [...document.querySelectorAll(".sudoku input")].every(inp => inp.value.trim() === sSol[inp.dataset.k]);
+    const m = document.getElementById("sMsg");
+    m.className = ok ? "msg ok" : "msg no";
+    m.textContent = ok ? "Bravo, Meischter. Des hosch prima gmacht." : "Hano, do stimmt no ebbes net.";
+  };
+}
+
+// Schnee
+const snow = document.getElementById("snow");
+for (let k = 0; k < 40; k++) {
+  const f = document.createElement("div");
+  f.className = "flake";
+  f.style.left = Math.random()*100 + "vw";
+  const size = 3 + Math.random()*6;
+  f.style.width = f.style.height = size + "px";
+  f.style.animationDuration = (6 + Math.random()*8) + "s";
+  f.style.animationDelay = (-Math.random()*14) + "s";
+  snow.appendChild(f);
+}
+
+showStart();
+</script>
+</body>
+</html>
