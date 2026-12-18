@@ -1,0 +1,30 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex,nofollow"><title>My own work</title><link rel="icon" type="image/png" href="../icons/favicon-64.png">
+<style>
+@font-face{font-family:"DM Sans";src:url(../fonts/dm-sans-regular.woff2) format("woff2");font-weight:400}@font-face{font-family:"DM Sans";src:url(../fonts/dm-sans-bold.woff2) format("woff2");font-weight:500 700}@font-face{font-family:Fraunces;src:url(../fonts/fraunces-regular.woff2) format("woff2")}
+:root{--bg:#f7f2e9;--card:#fffcf6;--ink:#232c26;--muted:#5f675f;--line:#8d8a7d;--sun:#e8a317;--leaf:#2f5d47;--bad:#a3321d}
+@media(prefers-color-scheme:dark){:root{--bg:#141c18;--card:#1c2621;--ink:#f3ede2;--muted:#b3bcb2;--line:#6d7a70;--sun:#f2b52f;--leaf:#9fd9b2;--bad:#ff9d86}}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.55 "DM Sans",system-ui,sans-serif;min-height:100vh;display:grid;place-items:center}
+form{width:min(100%,380px);padding:24px}h1{font-family:Fraunces,Georgia,serif;font-weight:400;font-size:2.2rem;line-height:1.15;margin:0 0 8px}p{color:var(--muted);margin:0 0 20px}
+input[type=password]{width:100%;min-height:50px;font:inherit;padding:0 14px;border:1px solid var(--line);border-radius:12px;background:var(--card);color:var(--ink)}
+label{display:flex;gap:10px;align-items:center;min-height:44px;margin-top:6px;color:var(--muted)}button{width:100%;min-height:50px;margin-top:8px;font:inherit;font-weight:700;border:0;border-radius:12px;background:var(--sun);color:#2b2620;cursor:pointer}
+#msg{min-height:1.6em;margin-top:12px;color:var(--bad)}a{color:inherit}:focus-visible{outline:3px solid var(--leaf);outline-offset:2px}
+</style></head><body><form id="f"><h1 id="t1">My own work</h1><p id="t2">Book, essays, ideas and science. Please enter the family password.</p>
+<input id="pw" type="password" autocomplete="current-password" aria-label="Password" required><label><input id="keep" type="checkbox"> <span id="t3">Remember on this device</span></label>
+<button id="t4">Open</button><div id="msg" role="status" aria-live="polite"></div><a href="../" id="t5">← Sunflower World</a></form>
+<script>
+const WRAPS=["4wt4GJJtxnVUcUQI+Abg1m5L+AtKi4nGs4tweAcV+pdR4UmlSKLwG7nmiQ6ZdC/CQ2Vs8EKE9cFieHLkkudcML8Tv52Hii2WtCWs3g==","TmMrb1vMk3mfGPxfwDqAJCTT1g7PVNAc2VEjnBbOqeZM9gZUL8M1w5AQOgAZV802EZttzCYQMydyZroYHi2HaJ9OGd9MbkcYgRdCjw=="],$=i=>document.getElementById(i);let de;try{de=(localStorage.getItem("lang")||navigator.language||"en").startsWith("de")}catch(e){de=(navigator.language||"").startsWith("de")}
+const M=de?["Wird geöffnet …","Das Passwort stimmt nicht.","Die Seite konnte nicht geladen werden. Bitte Internetverbindung prüfen."]:["Opening …","That password is not right.","The page could not be loaded. Please check your connection."];
+if(de){document.documentElement.lang="de";document.title=$("t1").textContent="Meine eigene Arbeit";$("t2").textContent="Buch, Essays, Ideen und Wissenschaft. Bitte das Familienpasswort eingeben.";$("t3").textContent="Auf diesem Gerät merken";$("t4").textContent="Öffnen";$("t5").textContent="← Sonnenblumen-Welt";$("pw").setAttribute("aria-label","Passwort")}
+const u8=s=>Uint8Array.from(atob(s),c=>c.charCodeAt(0)),S=crypto.subtle;
+async function open_(pw,keep,quiet){$("msg").textContent=M[0];let k;
+ // first lock: password as typed; second: capitals and spaces do not matter
+ for(const [n,W] of WRAPS.entries())try{const w=u8(W),b=await S.importKey("raw",new TextEncoder().encode(n?pw.toLowerCase().replace(/\s/g,""):pw),"PBKDF2",false,["deriveKey"]),g=await S.deriveKey({name:"PBKDF2",salt:w.slice(0,16),iterations:250000,hash:"SHA-256"},b,{name:"AES-GCM",length:256},false,["decrypt"]);
+  k=await S.importKey("raw",await S.decrypt({name:"AES-GCM",iv:w.slice(16,28)},g,w.slice(28)),"AES-GCM",false,["decrypt"]);break}catch(e){}
+ if(!k){$("msg").textContent=quiet?"":M[1];return false}
+ try{const r=await fetch("page.bin?v=321e81ba1a");if(!r.ok)throw 0;const d=new Uint8Array(await r.arrayBuffer()),h=new TextDecoder().decode(await S.decrypt({name:"AES-GCM",iv:d.slice(0,12)},k,d.slice(12)));
+  if(keep)try{localStorage.setItem("work-pw",pw)}catch(e){}document.open();document.write(h);document.close();return true}catch(e){$("msg").textContent=M[2];return true}}
+$("f").onsubmit=e=>{e.preventDefault();open_($("pw").value,$("keep").checked)};
+(async()=>{for(const n of["work-pw","opa-pw","gifts-pw"]){let s;try{s=localStorage.getItem(n)}catch(e){}if(s&&await open_(s,false,true))return}})();
+</script></body></html>
