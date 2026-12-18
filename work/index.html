@@ -23,7 +23,7 @@ async function open_(pw,keep,quiet){$("msg").textContent=M[0];let k;
  for(const [n,W] of WRAPS.entries())try{const w=u8(W),b=await S.importKey("raw",new TextEncoder().encode(n?pw.toLowerCase().replace(/\s/g,""):pw),"PBKDF2",false,["deriveKey"]),g=await S.deriveKey({name:"PBKDF2",salt:w.slice(0,16),iterations:250000,hash:"SHA-256"},b,{name:"AES-GCM",length:256},false,["decrypt"]);
   k=await S.importKey("raw",await S.decrypt({name:"AES-GCM",iv:w.slice(16,28)},g,w.slice(28)),"AES-GCM",false,["decrypt"]);break}catch(e){}
  if(!k){$("msg").textContent=quiet?"":M[1];return false}
- try{const r=await fetch("page.bin?v=8dc6b7a9dd");if(!r.ok)throw 0;const d=new Uint8Array(await r.arrayBuffer()),h=new TextDecoder().decode(await S.decrypt({name:"AES-GCM",iv:d.slice(0,12)},k,d.slice(12)));
+ try{const r=await fetch("page.bin?v=213b1690a6");if(!r.ok)throw 0;const d=new Uint8Array(await r.arrayBuffer()),h=new TextDecoder().decode(await S.decrypt({name:"AES-GCM",iv:d.slice(0,12)},k,d.slice(12)));
   if(keep)try{localStorage.setItem("work-pw",pw)}catch(e){}document.open();document.write(h);document.close();return true}catch(e){$("msg").textContent=M[2];return true}}
 $("f").onsubmit=e=>{e.preventDefault();open_($("pw").value,$("keep").checked)};
 (async()=>{for(const n of["work-pw","opa-pw","gifts-pw"]){let s;try{s=localStorage.getItem(n)}catch(e){}if(s&&await open_(s,false,true))return}})();
