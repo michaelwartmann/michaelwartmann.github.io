@@ -45,7 +45,12 @@ const EN=!(navigator.language||"de").startsWith("de");
 const W=EN?{sub:"A film for Rudi and Monika · Altenriet, December 2026",ph:"Password",go:"PLAY",load:"Loading film … ",open:"Unlocking …",bad:"That password doesn't fit – try again",foot:"← Video art · private · please don't share"}
  :{ph:"Passwort",go:"ABSPIELEN",load:"Film wird geladen … ",open:"Wird entsperrt …",bad:"Das Passwort passt nicht – noch einmal",foot:null};
 if(EN){sub.textContent=W.sub;pw.placeholder=W.ph;go.textContent=W.go;document.querySelector('.foot').innerHTML='<a href="../videos/">← Video art</a> · private · please don’t share'}
-// A private family link may prefill the password; never include it in public source.\nconst suppliedPassword=new URLSearchParams(location.hash.slice(1)).get("pw");\nif(suppliedPassword){pw.value=suppliedPassword;history.replaceState(null,"",location.pathname+location.search);}\nconst d64=s=>Uint8Array.from(atob(s),c=>c.charCodeAt(0));
+// The fragment is a private share credential, never a public source constant.
+const fragment=location.hash.slice(1);
+let suppliedPassword="";
+try{if(fragment)suppliedPassword=fragment.startsWith("pw=")?new URLSearchParams(fragment).get("pw")||"":decodeURIComponent(fragment)}catch(_){}
+if(suppliedPassword){pw.value=suppliedPassword;history.replaceState(null,"",location.pathname+location.search);}
+const d64=s=>Uint8Array.from(atob(s),c=>c.charCodeAt(0));
 let enc=null,meta=null;
 async function load(){
  if(enc) return;
@@ -74,8 +79,9 @@ f.onsubmit=async e=>{
   const plain=await crypto.subtle.decrypt({name:'AES-GCM',iv:enc.slice(0,12)},key,enc.slice(12));
   enc=null; v.src=URL.createObjectURL(new Blob([plain],{type:'video/mp4'}));
   f.style.display='none';poster.style.display='none';bar.style.display='none';msg.textContent='';
-  v.style.display='block'; v.play();
+  v.style.display='block'; v.play().catch(()=>{});
  }catch(err){msg.textContent=W.bad;go.disabled=false}
 };
 v.oncontextmenu=e=>e.preventDefault();
+if(suppliedPassword){if(f.requestSubmit)f.requestSubmit();else f.dispatchEvent(new Event('submit',{cancelable:true}));}
 </script></body></html>
