@@ -45,7 +45,7 @@ const EN=!(navigator.language||"de").startsWith("de");
 const W=EN?{sub:"A film for Rudi and Monika · Altenriet, December 2026",ph:"Password",go:"PLAY",load:"Loading film … ",open:"Unlocking …",bad:"That password doesn't fit – try again",foot:"← Video art · private · please don't share"}
  :{ph:"Passwort",go:"ABSPIELEN",load:"Film wird geladen … ",open:"Wird entsperrt …",bad:"Das Passwort passt nicht – noch einmal",foot:null};
 if(EN){sub.textContent=W.sub;pw.placeholder=W.ph;go.textContent=W.go;document.querySelector('.foot').innerHTML='<a href="../videos/">← Video art</a> · private · please don’t share'}
-const d64=s=>Uint8Array.from(atob(s),c=>c.charCodeAt(0));
+// A private family link may prefill the password; never include it in public source.\nconst suppliedPassword=new URLSearchParams(location.hash.slice(1)).get("pw");\nif(suppliedPassword){pw.value=suppliedPassword;history.replaceState(null,"",location.pathname+location.search);}\nconst d64=s=>Uint8Array.from(atob(s),c=>c.charCodeAt(0));
 let enc=null,meta=null;
 async function load(){
  if(enc) return;

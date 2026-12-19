@@ -25,8 +25,9 @@ function rank(question,items){const q=tokens(question);return items.map(item=>{
  if(item.keys){const keys=norm(item.keys);for(const t of q)if(keys.includes(t))score+=2;}
  return {...item,score};}).filter(x=>x.score>=1).sort((a,b)=>b.score-a.score);}
 const API='https://leaf-lotse.vercel.app/api/ask';
+function timeoutSignal(ms){if(typeof AbortSignal.timeout==='function')return AbortSignal.timeout(ms);const c=new AbortController();setTimeout(()=>c.abort(),ms);return c.signal;}
 let history=[],busy=false,recognition=null,listening=false,installEvent=null;
-async function checkManual(){try{const r=await fetch(API,{signal:AbortSignal.timeout(10000)});const j=await r.json();if(!r.ok||!j.ready)throw Error();$('docstatus').textContent='Originalhandbuch bereit · '+j.pages+' PDF-Seiten · '+j.edition;}catch{$('docstatus').textContent='Handbuchserver gerade nicht erreichbar. Original-PDF unten öffnen.';}}
+async function checkManual(){try{const r=await fetch(API,{signal:timeoutSignal(10000)});const j=await r.json();if(!r.ok||!j.ready)throw Error();$('docstatus').textContent='Originalhandbuch bereit · '+j.pages+' PDF-Seiten · '+j.edition;}catch{$('docstatus').textContent='Handbuchserver gerade nicht erreichbar. Original-PDF unten öffnen.';}}
 for(const [id,n] of [['manualLink',0],['navLink',1],['quickLink',2]])$(id).href=DOCS[n].url;
 function speak(s){if(!('speechSynthesis' in window))return;window.speechSynthesis.cancel();const u=new SpeechSynthesisUtterance(s.replace(/\[\d+\]/g,''));u.lang='de-DE';u.rate=.95;const v=speechSynthesis.getVoices().find(v=>v.lang.startsWith('de'));if(v)u.voice=v;speechSynthesis.speak(u);}
 function message(text,kind,refs=[],heading='Leaf Lotse'){
@@ -39,7 +40,7 @@ function redact(s){return s.replace(/\b(?=[A-HJ-NPR-Z0-9]{17}\b)(?=[A-HJ-NPR-Z0-
 async function ask(q){q=q.trim();if(!q||busy)return;window.speechSynthesis?.cancel();busy=true;$('send').disabled=true;$('mic').disabled=true;$('question').value='';$('suggestions').hidden=true;message(q,'user');$('status').textContent='Suche im deutschen Originalhandbuch …';
  let ans,heading='Handbuchhilfe';
  try{
-  try{const r=await fetch(API,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({question:redact(q).slice(0,700),prior:redact(history.at(-1)?.q||''),ai:$('ai').checked}),signal:AbortSignal.timeout(35000)});if(!r.ok)throw Error('Server '+r.status);const j=await r.json();if(typeof j.text!=='string')throw Error('Antwort');ans={text:j.text,refs:Array.isArray(j.refs)?j.refs:[]};heading=j.mode==='ai'?'KI · deutsches Originalhandbuch':$('ai').checked?'Handbuchsuche · KI nicht verfügbar':'Handbuchsuche';
+  try{const r=await fetch(API,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({question:redact(q).slice(0,700),prior:redact(history.at(-1)?.q||''),ai:$('ai').checked}),signal:timeoutSignal(35000)});if(!r.ok)throw Error('Server '+r.status);const j=await r.json();if(typeof j.text!=='string')throw Error('Antwort');ans={text:j.text,refs:Array.isArray(j.refs)?j.refs:[]};heading=j.mode==='ai'?'KI · deutsches Originalhandbuch':$('ai').checked?'Handbuchsuche · KI nicht verfügbar':'Handbuchsuche';
   }catch{const guide=rank(q,GUIDE).slice(0,2).filter(x=>x.score>=3);ans=guide.length?{text:guide.map(x=>x.title+': '+x.text).join('\n\n'),refs:guide}:{text:'Der Handbuchserver ist gerade nicht erreichbar. Bitte versuche es erneut oder öffne das Originalhandbuch in den Einstellungen.',refs:[{label:DOCS[0].label,url:DOCS[0].url}]};heading='Offline-Kurzhilfe · keine KI';}
   message(ans.text,'bot',ans.refs,heading);history.push({q});if(history.length>8)history.shift();if($('voice').checked)speak(ans.text);$('status').textContent='Bereit für deine nächste Frage';
  }finally{busy=false;$('send').disabled=false;$('mic').disabled=false;$('chat').lastElementChild?.scrollIntoView({block:'nearest',behavior:'smooth'});}
