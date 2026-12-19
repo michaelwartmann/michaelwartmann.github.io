@@ -1,12 +1,14 @@
 # Leaf Lotse
 
-Deutschsprachige installierbare PWA für den Nissan LEAF ZE2 (europäische Generation Modelljahr 2026).
-Unabhängig von Nissan; keine Fahrzeugsteuerung, keinerlei VIN im Quellcode.
+Deutschsprachige installierbare PWA für den Nissan LEAF ZE2 (Europa, Modelljahr 2026).
+Unabhängig von Nissan; keine Fahrzeugsteuerung, keine FIN im Quellcode.
 
-- Spracheingabe: Web Speech API, falls vom Browser unterstützt; sonst Tastatur.
-- Sprachausgabe: lokale Browser-Sprachsynthese.
-- Handbuch: PDF.js (CDN, Version 4.10.38); Original-Nissan-PDFs direkt laden, bei CORS-Fehler einmal manuell herunterladen und importieren; seitenweiser Textindex in IndexedDB. Kein Spiegeln der Hersteller-PDFs.
-- KI: vorhandener, von Michael genehmigter OpenRouter-Proxy; nur Frage und passende Auszüge werden gesendet. Quellen werden numerisch zugeordnet. Keine persönliche FIN speichern. Ohne Treffer keine generative Antwort; bei Ausfall kuratierte Kurzantworten bzw. Handbuchfundstellen.
-- Installation: Chrome/Android oder Safari/iOS, über Browser-Menü „Zum Startbildschirm“. App-Shell wird offline gecacht; KI und erster PDF-Import benötigen Internet.
+- Spracheingabe: Web Speech API; Tastatur als Alternative.
+- Sprachausgabe: Browser-Sprachsynthese.
+- Handbuch: zentraler Vercel-Server, Index aus dem deutschen Originalhandbuch OM25DE-0ZE2E1EUR (Februar 2026, 545 PDF-Seiten); kein Upload durch Nutzer, keine Hersteller-PDFs im öffentlichen Repository.
+- KI: vorhandener OpenRouter-Proxy; Frage und passende Handbuchauszüge, verlinkte PDF-Seiten. Bei Ausfall Handbuchfundstellen / Offline-Kurzhilfe.
+- Installation: Chrome/Android oder Safari/iOS, Browser-Menü „Zum Startbildschirm“. App-Shell offline verfügbar; zentrale Suche und KI benötigen Internet.
 
 Keine sicherheitskritischen Entscheidungen allein auf Basis einer KI treffen. Nicht während der Fahrt bedienen.
+
+Backend source is in `backend-source/`. Generate the private manual module locally using `python index_manual.py /path/to/manual.pdf` (requires pdftotext); deploy the backend folder to Vercel, not the generated module to GitHub. Production API: https://leaf-lotse.vercel.app/api/ask. The server uses best-effort per-instance throttling, not a hard global spending cap.
