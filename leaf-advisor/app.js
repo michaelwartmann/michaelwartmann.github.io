@@ -37,7 +37,7 @@ function message(text,kind,refs=[],heading='Leaf Lotse'){
  const ctl=document.createElement('div');ctl.className='tools';const read=document.createElement('button');read.textContent='🔊 Vorlesen';read.onclick=()=>speak(text);const stop=document.createElement('button');stop.textContent='⏹ Stop';stop.onclick=()=>window.speechSynthesis?.cancel();ctl.append(read,stop);el.append(ctl);$('chat').append(el);return el;
 }
 function redact(s){return s.replace(/\b(?=[A-HJ-NPR-Z0-9]{17}\b)(?=[A-HJ-NPR-Z0-9]*\d)[A-HJ-NPR-Z0-9]{17}\b/gi,'[FIN entfernt]').replace(/\b[A-Z0-9._%+-]+@[A-Z0-9.-]+\.[A-Z]{2,}\b/gi,'[E-Mail entfernt]');}
-async function ask(q){q=q.trim();if(!q||busy)return;window.speechSynthesis?.cancel();busy=true;$('send').disabled=true;$('mic').disabled=true;$('question').value='';$('suggestions').hidden=true;message(q,'user');$('status').textContent='Suche im deutschen Originalhandbuch …';
+async function ask(q){q=q.trim();if(!q||busy||listening)return;window.speechSynthesis?.cancel();busy=true;$('send').disabled=true;$('mic').disabled=true;$('question').value='';$('suggestions').hidden=true;message(q,'user');$('status').textContent='Suche im deutschen Originalhandbuch …';
  let ans,heading='Handbuchhilfe';
  try{
   try{const r=await fetch(API,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({question:redact(q).slice(0,700),prior:redact(history.at(-1)?.q||''),ai:$('ai').checked}),signal:timeoutSignal(35000)});if(!r.ok)throw Error('Server '+r.status);const j=await r.json();if(typeof j.text!=='string')throw Error('Antwort');ans={text:j.text,refs:Array.isArray(j.refs)?j.refs:[]};heading=j.mode==='ai'?'KI · deutsches Originalhandbuch':$('ai').checked?'Handbuchsuche · KI nicht verfügbar':'Handbuchsuche';
@@ -48,9 +48,81 @@ async function ask(q){q=q.trim();if(!q||busy)return;window.speechSynthesis?.canc
 $('form').onsubmit=e=>{e.preventDefault();ask($('question').value)};
 document.querySelectorAll('[data-q]').forEach(btn=>btn.onclick=()=>ask(btn.dataset.q));
 const SR=window.SpeechRecognition||window.webkitSpeechRecognition;
-if(SR){$('mic').onclick=()=>{if(listening){recognition.stop();return;}window.speechSynthesis?.cancel();const r=recognition=new SR();r.lang='de-DE';r.continuous=false;r.interimResults=false;let spoken='';r.onstart=()=>{listening=true;$('mic').classList.add('active');$('mic').setAttribute('aria-pressed','true');$('miclabel').textContent='Stopp';$('status').textContent='Ich höre zu …'};r.onresult=e=>{spoken=Array.from(e.results).map(x=>x[0].transcript).join(' ');$('question').value=spoken};r.onerror=e=>{$('status').textContent='Mikrofon nicht verfügbar – bitte tippen.'};r.onend=()=>{listening=false;$('mic').classList.remove('active');$('mic').setAttribute('aria-pressed','false');$('miclabel').textContent='Sprechen';if(spoken)ask(spoken);else if($('status').textContent==='Ich höre zu …')$('status').textContent='Bereit für deine Frage';};try{r.start()}catch(e){$('status').textContent='Spracheingabe nicht verfügbar.'}};}else{$('mic').onclick=()=>{$('status').textContent='Dieser Browser unterstützt keine Spracheingabe. Bitte Tastaturmikrofon verwenden.';$('question').focus()};}
+let speechRun=null;
+const joinSpeech=(a,b)=>[a.trim(),b.trim()].filter(Boolean).join(' ');
+function speechText(run){return joinSpeech(run.done,run.part).slice(0,700)}
+function renderSpeech(active){
+ $('mic').classList.toggle('active',active);
+ $('mic').setAttribute('aria-pressed',String(active));
+ $('miclabel').textContent=active?'Fertig':'Sprechen';
+ $('send').disabled=active||busy;
+}
+function finishSpeech(run,submit){
+ if(speechRun!==run)return;
+ const q=speechText(run);
+ clearTimeout(run.restartTimer);clearTimeout(run.stopTimer);
+ speechRun=null;recognition=null;listening=false;
+ try{run.r?.abort()}catch(_){}
+ renderSpeech(false);$('question').value=q;
+ if(submit&&q){ask(q);return;}
+ $('status').textContent=submit?'Keine Sprache erkannt. Bitte erneut versuchen oder tippen.':'Bereit für deine Frage';
+}
+function pauseSpeech(run,msg){
+ if(speechRun!==run)return;
+ run.failed=true;clearTimeout(run.restartTimer);
+ $('status').textContent=msg+' Tippe auf „Fertig“ oder benutze das Tastaturmikrofon.';
+}
+function openSpeechSession(run){
+ if(speechRun!==run||run.stopping)return;
+ const r=recognition=run.r=new SR();
+ run.part='';run.failed=false;
+ r.lang='de-DE';r.continuous=true;r.interimResults=true;
+ r.onstart=()=>{
+  if(speechRun!==run||run.r!==r)return;
+  if(run.stopping){try{r.stop()}catch(_){}return;}
+  $('status').textContent='Ich höre zu … Tippe auf „Fertig“, wenn du fertig bist.';
+ };
+ r.onresult=e=>{
+  if(speechRun!==run||run.r!==r)return;
+  run.part=Array.from(e.results).map(x=>x[0]?.transcript||'').join(' ').trim();
+  $('question').value=speechText(run);
+ };
+ r.onerror=e=>{
+  if(speechRun!==run||run.r!==r||run.stopping)return;
+  if(e.error==='no-speech'||e.error==='aborted')return;
+  pauseSpeech(run,'Spracherkennung unterbrochen.');
+ };
+ r.onend=()=>{
+  if(speechRun!==run||run.r!==r)return;
+  run.done=speechText(run);run.part='';run.r=null;recognition=null;
+  if(run.stopping){finishSpeech(run,true);return;}
+  if(run.failed)return;
+  // Browser may stop at silence; keep the recording session active and
+  // resume recognition. Never submit automatically.
+  $('status').textContent='Ich höre weiter zu … Tippe auf „Fertig“ zum Senden.';
+  run.restartTimer=setTimeout(()=>openSpeechSession(run),350);
+ };
+ try{r.start()}catch(_){run.r=null;recognition=null;pauseSpeech(run,'Spracherkennung konnte nicht gestartet werden.');}
+}
+function startSpeech(){
+ window.speechSynthesis?.cancel();
+ const run=speechRun={done:$('question').value.trim(),part:'',r:null,stopping:false,failed:false};
+ listening=true;renderSpeech(true);$('status').textContent='Mikrofon wird eingeschaltet …';
+ openSpeechSession(run);
+}
+function stopSpeech(){
+ const run=speechRun;if(!run||run.stopping)return;
+ run.stopping=true;clearTimeout(run.restartTimer);
+ $('status').textContent='Frage wird übernommen …';
+ if(!run.r){finishSpeech(run,true);return;}
+ // Give the browser time to deliver the final recognition result.
+ run.stopTimer=setTimeout(()=>finishSpeech(run,true),2500);
+ try{run.r.stop()}catch(_){finishSpeech(run,true);}
+}
+if(SR){$('mic').onclick=()=>{if(busy)return;if(speechRun)stopSpeech();else startSpeech()};}
+else{$('mic').onclick=()=>{$('status').textContent='Dieser Browser unterstützt keine Spracheingabe. Bitte Tastaturmikrofon verwenden.';$('question').focus()};}
 $('settingsBtn').onclick=()=>{$('settings').open=true;$('settings').scrollIntoView({behavior:'smooth'})};
-$('clear').onclick=()=>{history=[];$('chat').replaceChildren();$('suggestions').hidden=false;window.speechSynthesis?.cancel();$('status').textContent='Bereit für deine Frage';};
+$('clear').onclick=()=>{if(speechRun)finishSpeech(speechRun,false);$('question').value='';history=[];$('chat').replaceChildren();$('suggestions').hidden=false;window.speechSynthesis?.cancel();$('status').textContent='Bereit für deine Frage';};
 for(const id of ['voice','ai']){try{const saved=localStorage.getItem('leaf-lotse-'+id);if(saved!==null)$(id).checked=saved==='true'}catch(e){}$(id).onchange=()=>{try{localStorage.setItem('leaf-lotse-'+id,$(id).checked)}catch(e){};if(id==='voice'&&!$(id).checked)window.speechSynthesis?.cancel()}}
 window.addEventListener('beforeinstallprompt',e=>{e.preventDefault();installEvent=e;$('install').hidden=false;});
 $('install').onclick=async()=>{if(installEvent){await installEvent.prompt();await installEvent.userChoice;installEvent=null;$('install').hidden=true;}};
