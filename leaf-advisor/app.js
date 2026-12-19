@@ -29,10 +29,37 @@ function timeoutSignal(ms){if(typeof AbortSignal.timeout==='function')return Abo
 let history=[],busy=false,recognition=null,listening=false,installEvent=null;
 async function checkManual(){try{const r=await fetch(API,{signal:timeoutSignal(10000)});const j=await r.json();if(!r.ok||!j.ready)throw Error();$('docstatus').textContent='Originalhandbuch bereit · '+j.pages+' PDF-Seiten · '+j.edition;}catch{$('docstatus').textContent='Handbuchserver gerade nicht erreichbar. Original-PDF unten öffnen.';}}
 for(const [id,n] of [['manualLink',0],['navLink',1],['quickLink',2]])$(id).href=DOCS[n].url;
-function speak(s){if(!('speechSynthesis' in window))return;window.speechSynthesis.cancel();const u=new SpeechSynthesisUtterance(s.replace(/\[\d+\]/g,''));u.lang='de-DE';u.rate=.95;const v=speechSynthesis.getVoices().find(v=>v.lang.startsWith('de'));if(v)u.voice=v;speechSynthesis.speak(u);}
+function readableAnswer(s){
+ return String(s)
+  .replace(/\[([^\]]+)\]\([^\n)]*\)/g,'$1')
+  .replace(/^\s{0,3}#{1,6}\s+/gm,'')
+  .replace(/^\s*[-*+]\s+/gm,'• ')
+  .replace(/^[\t ]*[-*_]{3,}[\t ]*$/gm,'')
+  .replace(/[*_`~]+/g,'')
+  .trim();
+}
+function spokenAnswer(s){
+ return readableAnswer(s)
+  .replace(/\[\s*\d+(?:\s*[,;–-]\s*\d+)*\s*\]/g,'')
+  .replace(/https?:\/\/[^\s]+/g,'')
+  .replace(/[•●▪◦#|<>\[\]{}]/g,' ')
+  .replace(/[\p{Extended_Pictographic}\uFE0F\u200D]/gu,'')
+  .replace(/^[\t ]*\d+[.)][\t ]+/gm,'')
+  .replace(/[\t ]+([,.!?;:])/g,'$1')
+  .replace(/([!?])\1+/g,'$1')
+  .replace(/\s+/g,' ').trim();
+}
+function speak(s){
+ if(!('speechSynthesis' in window))return;
+ const text=spokenAnswer(s);if(!text)return;
+ window.speechSynthesis.cancel();
+ const u=new SpeechSynthesisUtterance(text);u.lang='de-DE';u.rate=.95;
+ const v=speechSynthesis.getVoices().find(v=>v.lang.startsWith('de'));if(v)u.voice=v;
+ speechSynthesis.speak(u);
+}
 function message(text,kind,refs=[],heading='Leaf Lotse'){
  const el=document.createElement('article');el.className='message '+kind;if(kind==='user'){el.textContent=text;$('chat').append(el);return el;}
- const h=document.createElement('h3');h.textContent=heading;el.append(h);const p=document.createElement('p');p.className='answer';p.textContent=text;el.append(p);
+ const h=document.createElement('h3');h.textContent=heading;el.append(h);const p=document.createElement('p');p.className='answer';p.textContent=readableAnswer(text);el.append(p);
  if(refs.length){const rr=document.createElement('div');rr.className='refs';const label=document.createElement('strong');label.textContent='Quellen zum Nachlesen';rr.append(label);for(const [i,src] of refs.entries()){const a=document.createElement(src.url?'a':'span');a.textContent='['+(i+1)+'] '+src.label;if(src.url){a.href=src.url;a.target='_blank';a.rel='noopener'}rr.append(a);}el.append(rr);}
  const ctl=document.createElement('div');ctl.className='tools';const read=document.createElement('button');read.textContent='🔊 Vorlesen';read.onclick=()=>speak(text);const stop=document.createElement('button');stop.textContent='⏹ Stop';stop.onclick=()=>window.speechSynthesis?.cancel();ctl.append(read,stop);el.append(ctl);$('chat').append(el);return el;
 }
@@ -42,7 +69,7 @@ async function ask(q){q=q.trim();if(!q||busy||listening)return;window.speechSynt
  try{
   try{const r=await fetch(API,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({question:redact(q).slice(0,700),prior:redact(history.at(-1)?.q||''),ai:$('ai').checked}),signal:timeoutSignal(35000)});if(!r.ok)throw Error('Server '+r.status);const j=await r.json();if(typeof j.text!=='string')throw Error('Antwort');ans={text:j.text,refs:Array.isArray(j.refs)?j.refs:[]};heading=j.mode==='ai'?'KI · deutsches Originalhandbuch':$('ai').checked?'Handbuchsuche · KI nicht verfügbar':'Handbuchsuche';
   }catch{const guide=rank(q,GUIDE).slice(0,2).filter(x=>x.score>=3);ans=guide.length?{text:guide.map(x=>x.title+': '+x.text).join('\n\n'),refs:guide}:{text:'Der Handbuchserver ist gerade nicht erreichbar. Bitte versuche es erneut oder öffne das Originalhandbuch in den Einstellungen.',refs:[{label:DOCS[0].label,url:DOCS[0].url}]};heading='Offline-Kurzhilfe · keine KI';}
-  message(ans.text,'bot',ans.refs,heading);history.push({q});if(history.length>8)history.shift();if($('voice').checked)speak(ans.text);$('status').textContent='Bereit für deine nächste Frage';
+  message(ans.text,'bot',ans.refs,heading);history.push({q});if(history.length>8)history.shift();$('status').textContent='Bereit für deine nächste Frage';
  }finally{busy=false;$('send').disabled=false;$('mic').disabled=false;$('chat').lastElementChild?.scrollIntoView({block:'nearest',behavior:'smooth'});}
 }
 $('form').onsubmit=e=>{e.preventDefault();ask($('question').value)};
@@ -123,7 +150,7 @@ if(SR){$('mic').onclick=()=>{if(busy)return;if(speechRun)stopSpeech();else start
 else{$('mic').onclick=()=>{$('status').textContent='Dieser Browser unterstützt keine Spracheingabe. Bitte Tastaturmikrofon verwenden.';$('question').focus()};}
 $('settingsBtn').onclick=()=>{$('settings').open=true;$('settings').scrollIntoView({behavior:'smooth'})};
 $('clear').onclick=()=>{if(speechRun)finishSpeech(speechRun,false);$('question').value='';history=[];$('chat').replaceChildren();$('suggestions').hidden=false;window.speechSynthesis?.cancel();$('status').textContent='Bereit für deine Frage';};
-for(const id of ['voice','ai']){try{const saved=localStorage.getItem('leaf-lotse-'+id);if(saved!==null)$(id).checked=saved==='true'}catch(e){}$(id).onchange=()=>{try{localStorage.setItem('leaf-lotse-'+id,$(id).checked)}catch(e){};if(id==='voice'&&!$(id).checked)window.speechSynthesis?.cancel()}}
+for(const id of ['ai']){try{const saved=localStorage.getItem('leaf-lotse-'+id);if(saved!==null)$(id).checked=saved==='true'}catch(e){}$(id).onchange=()=>{try{localStorage.setItem('leaf-lotse-'+id,$(id).checked)}catch(e){}}}
 window.addEventListener('beforeinstallprompt',e=>{e.preventDefault();installEvent=e;$('install').hidden=false;});
 $('install').onclick=async()=>{if(installEvent){await installEvent.prompt();await installEvent.userChoice;installEvent=null;$('install').hidden=true;}};
 if('serviceWorker'in navigator)navigator.serviceWorker.register('./sw.js').catch(()=>{});
