@@ -19,21 +19,21 @@ const T={
   err:'I can’t answer right now. Please try again in a moment.',fast:'One moment, that was a bit fast for me.',
   st:'AI · here when you ask',typing:'typing…',speaking:'speaking…',listening:'listening…',
   mic:'Speak',micStop:'Stop and send',cancel:'Discard',vl:'Voice language',hearing:'Listening… tap the square when you are done',
-  noMic:'I can’t hear you: the microphone is blocked for this page.',hidden:'Philia is hidden on this device. You can bring her back on her page.',open:'Open',lock:'needs a password'},
+  noMic:'I can’t hear you: the microphone is blocked for this page.',hidden:'Philia is hidden on this device. You can bring her back on her page.',open:'Open',lock:'needs a password',photo:'sending a photo…',noPhoto:'The photo did not come through.'},
  de:{ask:'Philia fragen',hello:'Ich bin Philia, eine KI. Frag mich etwas zu dieser Seite oder zu mir.',ph:'Nachricht',send:'Senden',close:'Schließen',menu:'Optionen',
   aloud:'Sie spricht ihre Antworten',rem:'Auf diesem Gerät an mich erinnern',hide:'Philia ausblenden',about:'Über diesen Chat',
   aboutT:'Philia ist eine KI (Claude, über OpenRouter). Was du schreibst, wird dorthin geschickt und beantwortet. Auf unserem Server wird nichts gespeichert. Wenn du „an mich erinnern“ ankreuzt, liegt eine kurze Notiz über deinen Besuch nur in diesem Browser, und ohne Häkchen wird sie gelöscht. Ihre Stimme kommt von ElevenLabs.',
   err:'Ich kann gerade nicht antworten. Bitte versuch es gleich noch einmal.',fast:'Einen Moment, das war mir etwas zu schnell.',
   st:'KI · da, wenn du fragst',typing:'schreibt…',speaking:'spricht…',listening:'hört zu…',
   mic:'Sprechen',micStop:'Stopp und senden',cancel:'Verwerfen',vl:'Sprache beim Sprechen',hearing:'Ich höre zu… tipp auf das Quadrat, wenn du fertig bist',
-  noMic:'Ich höre dich nicht: Das Mikrofon ist für diese Seite gesperrt.',hidden:'Philia ist auf diesem Gerät ausgeblendet. Auf ihrer Seite holst du sie zurück.',open:'Öffnen',lock:'braucht ein Passwort'},
+  noMic:'Ich höre dich nicht: Das Mikrofon ist für diese Seite gesperrt.',hidden:'Philia ist auf diesem Gerät ausgeblendet. Auf ihrer Seite holst du sie zurück.',open:'Öffnen',lock:'braucht ein Passwort',photo:'schickt ein Foto…',noPhoto:'Das Foto ist nicht angekommen.'},
  zh:{ask:'问问 Philia',hello:'我是 Philia，一个人工智能。可以问我这个网站的事，或者问问我自己。',ph:'发消息',send:'发送',close:'关闭',menu:'选项',
   aloud:'让她把回答说出来',rem:'在这台设备上记住我',hide:'隐藏 Philia',about:'关于这个聊天',
   aboutT:'Philia 是人工智能（Claude，经由 OpenRouter）。你写的内容会发送过去用于回答。我们的服务器不保存任何内容。勾选“记住我”后，只在这个浏览器里保存一条关于你来访的简短笔记，取消勾选即删除。她的声音来自 ElevenLabs。',
   err:'我现在无法回答，请稍后再试。',fast:'稍等，这对我来说有点快。',
   st:'人工智能 · 你问我就在',typing:'正在输入…',speaking:'正在说话…',listening:'正在听…',
   mic:'说话',micStop:'停止并发送',cancel:'取消',vl:'语音语言',hearing:'我在听…说完请点方块',
-  noMic:'我听不到你：这个页面的麦克风被禁止了。',hidden:'Philia 已在这台设备上隐藏。可以在她的页面把她找回来。',open:'打开',lock:'需要密码'}
+  noMic:'我听不到你：这个页面的麦克风被禁止了。',hidden:'Philia 已在这台设备上隐藏。可以在她的页面把她找回来。',open:'打开',lock:'需要密码',photo:'正在发照片…',noPhoto:'照片没有发过来。'}
 };
 const t=T[lang]||T.en;
 
@@ -99,6 +99,7 @@ button{font:inherit;color:inherit}
 .m.s{align-self:center;max-width:92%;font-size:.84rem;color:#783724;background:#f5f0e6;border-radius:10px;padding:4px 10px;box-shadow:none;text-align:center}
 .m.pic{padding:4px;background:#fffaf0;align-self:flex-start;border-top-left-radius:3px}
 .m.pic img{display:block;width:210px;max-width:100%;border-radius:9px;cursor:zoom-in;background:#e2e8cd}
+.m.pic .wait{width:210px;height:150px;border-radius:9px;background:#e2e8cd;display:grid;place-items:center;color:#783724;font-size:.85rem}
 .m.pic.big{max-width:100%}.m.pic.big img{width:100%;cursor:zoom-out}
 .card{align-self:flex-start;width:min(270px,84%);background:#fffaf0;border-radius:12px;border-top-left-radius:3px;padding:10px 12px;box-shadow:0 1px 0 #45251f1f}
 .card b{display:block;font:400 1.08rem/1.2 Fraunces,Georgia,serif}
@@ -179,7 +180,7 @@ const face=(()=>{
 /* ---- the conversation: kept for this visit only, in this tab ---- */
 let chat=[];try{chat=JSON.parse(SS('chat')||'[]')}catch(e){}
 let busy=false,sinceNote=0;
-const save=()=>SS('chat',JSON.stringify(chat.slice(-30)));
+const save=()=>{const c=chat.slice(-30).map(m=>({role:m.role,content:m.content,ts:m.ts,sel:m.sel}));try{sessionStorage.setItem('philia.chat',JSON.stringify(c))}catch(e){try{sessionStorage.setItem('philia.chat',JSON.stringify(c.map(m=>({role:m.role,content:m.content,ts:m.ts}))))}catch(x){}}};
 const hhmm=ts=>{const d=new Date(ts||Date.now());return String(d.getHours()).padStart(2,'0')+':'+String(d.getMinutes()).padStart(2,'0')};
 const down=()=>{log.scrollTop=log.scrollHeight};
 const put=el=>{log.appendChild(el);down();return el};
@@ -189,17 +190,29 @@ const card=k=>{const a=APPS[k];if(!a)return;const d=document.createElement('div'
  const b=document.createElement('b');b.textContent=a[0];const s=document.createElement('span');s.textContent=a[1];
  const l=document.createElement('a');l.href=a[2];l.target='_blank';l.rel='noopener';l.textContent=t.open+' ›';d.append(b,s,l);
  if(a[3]){const sm=document.createElement('small');sm.textContent=t.lock;d.appendChild(sm)}return put(d)};
-const pic=k=>{if(!PICS[k])return;const d=document.createElement('div');d.className='m pic';const im=document.createElement('img');
- im.src=SITE+'philia/pics/'+k+'.jpg';im.alt=PICS[k];im.loading='lazy';im.addEventListener('load',down);im.addEventListener('click',()=>d.classList.toggle('big'));d.appendChild(im);return put(d)};
+const pic=(k,src)=>{if(!src&&!PICS[k])return;const d=document.createElement('div');d.className='m pic';const im=document.createElement('img');
+ im.src=src||SITE+'philia/pics/'+k+'.jpg';im.alt=src?'Philia: '+k:PICS[k];im.loading='lazy';im.addEventListener('load',down);im.addEventListener('click',()=>d.classList.toggle('big'));d.appendChild(im);return put(d)};
 /* Her reply may hold [app:…] and [pic:…]; blank lines separate messages. */
 const parse=raw=>{const items=[];let said='';
- for(const para of String(raw).split(/\n\s*\n/)){let txt=para.replace(/\[(app|pic):([a-z]+)\]/g,(m,k,v)=>{items.push({later:k,v});return''}).replace(/[ \t]+\n/g,'\n').trim();
+ for(const para of String(raw).split(/\n\s*\n/)){let txt=para.replace(/\[(app|pic):([a-z]+)\]|\[selfie:\s*([^\]]{3,300})\]/g,(m,k,v,sc)=>{items.push(sc?{later:'selfie',v:sc.trim()}:{later:k,v});return''}).replace(/[ \t]+\n/g,'\n').trim();
   const later=items.filter(x=>x.later);items.length-=later.length;
   if(txt){items.push({k:'text',v:txt});said+=(said?' ':'')+txt}
   later.forEach(x=>items.push({k:x.later,v:x.v}))}
  return{items,said}};
-const show=(items,ts)=>items.forEach(it=>it.k==='text'?bubble('p',it.v,ts):it.k==='app'?card(it.v):pic(it.v));
-const paint=()=>{log.textContent='';bubble('p',t.hello);chat.forEach(m=>m.role==='user'?bubble('u',m.content,m.ts):show(parse(m.content).items,m.ts))};
+/* A selfie is a new picture made on the server. It is kept with the message for this visit, and never made twice. */
+const PIC_API=API.replace(/philia$/,'philia-pic');
+async function shrink(url){const im=new Image();im.src=url;await im.decode();const k=Math.min(1,640/Math.max(im.width,im.height));
+ const c=document.createElement('canvas');c.width=Math.round(im.width*k);c.height=Math.round(im.height*k);c.getContext('2d').drawImage(im,0,0,c.width,c.height);return c.toDataURL('image/jpeg',.8)}
+function selfie(scene,msg,n){
+ const have=msg&&msg.sel&&msg.sel[n];if(have){pic(scene,have);return}
+ if(!msg||msg.old)return;
+ const d=document.createElement('div');d.className='m pic';const w=document.createElement('div');w.className='wait';w.textContent=t.photo;d.appendChild(w);put(d);
+ call({scene},PIC_API).then(async r=>{if(!r.image)throw new Error('none');const small=await shrink(r.image);
+   const im=document.createElement('img');im.src=small;im.alt='Philia: '+scene;im.addEventListener('click',()=>d.classList.toggle('big'));w.replaceWith(im);down();
+   (msg.sel=msg.sel||[])[n]=small;save()})
+  .catch(()=>{d.className='m s';d.textContent=t.noPhoto})}
+const show=(items,ts,msg)=>{let n=0;items.forEach(it=>it.k==='text'?bubble('p',it.v,ts):it.k==='app'?card(it.v):it.k==='selfie'?selfie(it.v,msg,n++):pic(it.v))};
+const paint=()=>{log.textContent='';bubble('p',t.hello);chat.forEach(m=>{if(m.role==='user')bubble('u',m.content,m.ts);else{m.old=1;show(parse(m.content).items,m.ts,m)}})};
 
 /* ---- languages and voices ---- */
 const count=(s,re)=>(s.match(re)||[]).length;
@@ -247,8 +260,8 @@ async function send(text){
   const d=await call({messages:chat.map(m=>({role:m.role,content:m.content})),note:rem.checked?(LS('note')||''):'',page:where()});
   dots.remove();face.pose('');
   const raw=String(d.reply||'').replace(/\*\*(.+?)\*\*/g,'$1').replace(/^#+\s*/gm,'');
-  const ts=Date.now();chat.push({role:'assistant',content:raw,ts});save();sinceNote++;
-  const p=parse(raw);const first=log.children.length;show(p.items,ts);
+  const ts=Date.now(),msg={role:'assistant',content:raw,ts};chat.push(msg);save();sinceNote++;
+  const p=parse(raw);const first=log.children.length;show(p.items,ts,msg);
   const top=log.children[first];if(top)log.scrollTop=Math.max(0,top.offsetTop-log.offsetTop-8);
   const dl=speechLang(p.said);if(dl!==vlang.value){vlang.value=dl;LS('vlang',dl);chip()}
   if(aloud.checked&&p.said)sayAloud(p.said);else{status('');if(!still&&p.said)face.start(p.said,Math.max(25,Math.min(55,3500/p.said.length)))}
