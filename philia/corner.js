@@ -14,15 +14,15 @@ const T={
  en:{ask:'Ask Philia',hello:'I’m Philia, an AI. Ask me about this site, or about me.',ph:'Write to Philia…',send:'Send',close:'Close',
   aloud:'Read her answers aloud',rem:'Remember me on this device',hide:'Hide Philia',about:'About this chat',
   aboutT:'Philia is an AI (Claude, reached through OpenRouter). What you write is sent there to be answered. Nothing is kept on our server. If you tick “Remember me”, a short note about your visit is saved in this browser only, and unticking deletes it.',
-  err:'I can’t answer right now. Please try again in a moment.',fast:'One moment, that was a bit fast for me.',think:'Philia is thinking…',hidden:'Philia is hidden on this device. You can bring her back on her page.'},
+  err:'I can’t answer right now. Please try again in a moment.',fast:'One moment, that was a bit fast for me.',think:'Philia is thinking…',mic:'Speak',micStop:'Stop and send',vl:'Voice language',noMic:'I can’t hear you: the microphone is blocked for this page.',hidden:'Philia is hidden on this device. You can bring her back on her page.'},
  de:{ask:'Philia fragen',hello:'Ich bin Philia, eine KI. Frag mich etwas zu dieser Seite oder zu mir.',ph:'Schreib Philia…',send:'Senden',close:'Schließen',
   aloud:'Antworten vorlesen',rem:'Auf diesem Gerät an mich erinnern',hide:'Philia ausblenden',about:'Über diesen Chat',
   aboutT:'Philia ist eine KI (Claude, über OpenRouter). Was du schreibst, wird dorthin geschickt und beantwortet. Auf unserem Server wird nichts gespeichert. Wenn du „an mich erinnern“ ankreuzt, liegt eine kurze Notiz über deinen Besuch nur in diesem Browser, und ohne Häkchen wird sie gelöscht.',
-  err:'Ich kann gerade nicht antworten. Bitte versuch es gleich noch einmal.',fast:'Einen Moment, das war mir etwas zu schnell.',think:'Philia denkt nach…',hidden:'Philia ist auf diesem Gerät ausgeblendet. Auf ihrer Seite holst du sie zurück.'},
+  err:'Ich kann gerade nicht antworten. Bitte versuch es gleich noch einmal.',fast:'Einen Moment, das war mir etwas zu schnell.',think:'Philia denkt nach…',mic:'Sprechen',micStop:'Stopp und senden',vl:'Sprache beim Sprechen',noMic:'Ich höre dich nicht: Das Mikrofon ist für diese Seite gesperrt.',hidden:'Philia ist auf diesem Gerät ausgeblendet. Auf ihrer Seite holst du sie zurück.'},
  zh:{ask:'问问 Philia',hello:'我是 Philia，一个人工智能。可以问我这个网站的事，或者问问我自己。',ph:'写给 Philia…',send:'发送',close:'关闭',
   aloud:'朗读她的回答',rem:'在这台设备上记住我',hide:'隐藏 Philia',about:'关于这个聊天',
   aboutT:'Philia 是人工智能（Claude，经由 OpenRouter）。你写的内容会发送过去用于回答。我们的服务器不保存任何内容。勾选“记住我”后，只在这个浏览器里保存一条关于你来访的简短笔记，取消勾选即删除。',
-  err:'我现在无法回答，请稍后再试。',fast:'稍等，这对我来说有点快。',think:'Philia 正在想…',hidden:'Philia 已在这台设备上隐藏。可以在她的页面把她找回来。'}
+  err:'我现在无法回答，请稍后再试。',fast:'稍等，这对我来说有点快。',think:'Philia 正在想…',mic:'说话',micStop:'停止并发送',vl:'语音语言',noMic:'我听不到你：这个页面的麦克风被禁止了。',hidden:'Philia 已在这台设备上隐藏。可以在她的页面把她找回来。'}
 };
 const t=T[lang]||T.en;
 
@@ -59,6 +59,13 @@ form{display:flex;gap:8px;padding:10px 12px;border-top:1px solid #45251f26}
 textarea{flex:1;min-height:46px;max-height:120px;resize:none;border:1px solid #45251f55;border-radius:12px;background:#fffaf0;color:#22344f;padding:10px 12px;font:inherit}
 .send{all:unset;cursor:pointer;min-width:64px;min-height:46px;display:grid;place-items:center;border-radius:12px;background:#9a4b2f;color:#fffaf0;font-weight:700;padding:0 12px}
 .send[disabled]{opacity:.5;cursor:default}
+.mic{all:unset;cursor:pointer;width:46px;min-height:46px;flex:none;display:grid;place-items:center;border-radius:12px;border:1px solid #45251f55;background:#fffaf0;color:#22344f}
+.mic svg{width:22px;height:22px}
+.mic.on{background:#22344f;color:#f5f0e6;border-color:#22344f}
+.mic:focus-visible,select:focus-visible{outline:3px solid #9a4b2f;outline-offset:2px}
+.vl{display:flex;align-items:center;gap:8px;min-height:38px}
+select{font:inherit;color:#22344f;background:#fffaf0;border:1px solid #45251f55;border-radius:8px;min-height:32px;padding:0 6px}
+[hidden]{display:none!important}
 .opts{padding:2px 14px 12px;font-size:.85rem;color:#45251f}
 .opts label{display:flex;align-items:center;gap:8px;min-height:34px;cursor:pointer}
 .opts input{width:18px;height:18px;accent-color:#9a4b2f;margin:0}
@@ -77,12 +84,12 @@ const root=host.attachShadow({mode:'open'});
 root.innerHTML='<style>'+CSS+'</style><div class="wrap"><button class="fab" type="button" aria-haspopup="dialog" aria-label="'+t.ask+'"><span class="fig">'+SVG+'</span><span class="tip">'+t.ask+'</span></button>'+
  '<div class="panel" role="dialog" aria-label="Philia"><div class="head"><div class="face"></div><div class="who"><b>Philia</b><i>AI · programmer-philosopher</i></div><button class="x" type="button" aria-label="'+t.close+'">×</button></div>'+
  '<div class="log" aria-live="polite"></div>'+
- '<form><textarea rows="1" maxlength="1500" placeholder="'+t.ph+'" aria-label="'+t.ph+'"></textarea><button class="send" type="submit">'+t.send+'</button></form>'+
- '<div class="opts"><label><input type="checkbox" class="aloud"> '+t.aloud+'</label><label><input type="checkbox" class="rem"> '+t.rem+'</label>'+
+ '<form><textarea rows="1" maxlength="1500" placeholder="'+t.ph+'" aria-label="'+t.ph+'"></textarea><button class="mic" type="button" aria-label="'+t.mic+'" title="'+t.mic+'" hidden><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect class="i-mic" x="9" y="3" width="6" height="11" rx="3"/><path class="i-mic" d="M5 11a7 7 0 0 0 14 0M12 18v3"/><rect class="i-stop" x="7" y="7" width="10" height="10" rx="2" fill="currentColor" style="display:none"/></svg></button><button class="send" type="submit">'+t.send+'</button></form>'+
+ '<div class="opts"><label><input type="checkbox" class="aloud"> '+t.aloud+'</label><label><input type="checkbox" class="rem"> '+t.rem+'</label><div class="vl" hidden><span>'+t.vl+'</span><select class="vlang" aria-label="'+t.vl+'"><option value="de-DE">Deutsch</option><option value="en-GB">English</option><option value="nl-NL">Nederlands</option><option value="zh-CN">中文</option></select></div>'+
  '<details><summary>'+t.about+'</summary><p>'+t.aboutT+'</p></details>'+
  '<div class="row"><span class="love">Keep working on love.</span><button class="hide" type="button">'+t.hide+'</button></div></div></div></div>';
 const $=s=>root.querySelector(s);
-const wrap=$('.wrap'),fab=$('.fab'),fig=$('.fig'),faceBox=$('.face'),log=$('.log'),form=$('form'),ta=$('textarea'),sendB=$('.send'),aloud=$('.aloud'),rem=$('.rem');
+const wrap=$('.wrap'),fab=$('.fab'),fig=$('.fig'),faceBox=$('.face'),log=$('.log'),form=$('form'),ta=$('textarea'),sendB=$('.send'),aloud=$('.aloud'),rem=$('.rem'),micB=$('.mic'),vlang=$('.vlang');
 const still=matchMedia('(prefers-reduced-motion:reduce)').matches;
 
 /* ---- her face: six mouths driven by the letters of the line, a blink, two poses ---- */
@@ -111,13 +118,21 @@ const save=()=>SS('chat',JSON.stringify(chat.slice(-30)));
 const add=(cls,text)=>{const d=document.createElement('div');d.className='m '+cls;d.textContent=text;log.appendChild(d);log.scrollTop=log.scrollHeight;return d};
 const paint=()=>{log.textContent='';add('p',t.hello);chat.forEach(m=>add(m.role==='user'?'u':'p',m.content))};
 
-const speechLang=s=>/[\u4e00-\u9fff]/.test(s)?'zh-CN':/\b(und|nicht|ich|ist|das|eine?)\b/i.test(s)?'de-DE':/\b(het|een|niet|ik|maar|ook)\b/i.test(s)?'nl-NL':'en-GB';
+const count=(s,re)=>(s.match(re)||[]).length;
+const speechLang=s=>{if(/[\u4e00-\u9fff]/.test(s))return'zh-CN';
+ const de=count(s,/\b(und|nicht|ich|ist|das|der|die|eine?|mit|auch|für|du|dir|dich)\b/gi)+count(s,/[äöüß]/g),
+  nl=count(s,/\b(het|een|niet|ik|maar|ook|van|voor|je|jij|dat|deze)\b/gi),en=count(s,/\b(the|and|is|you|of|to|it|that|with|for|are)\b/gi);
+ const top=Math.max(de,nl,en);if(!top)return vlang.value;return top===de&&de>en?'de-DE':top===nl&&nl>en?'nl-NL':top===en&&en>de&&en>nl?'en-GB':vlang.value};
+const pickVoice=l=>{let v=[];try{v=speechSynthesis.getVoices()}catch(e){}const p=l.slice(0,2);
+ v=v.filter(x=>x.lang&&x.lang.replace('_','-').toLowerCase().startsWith(p));
+ return v.find(x=>/natural|online|google|premium|enhanced/i.test(x.name))||v.find(x=>x.lang.replace('_','-')===l)||v[0]||null};
+try{speechSynthesis.getVoices();speechSynthesis.onvoiceschanged=()=>{}}catch(e){}
 const stopVoice=()=>{try{speechSynthesis.cancel()}catch(e){}};
 function say(text,bubble){
  face.pose('');
  if(aloud.checked&&'speechSynthesis'in window){
   bubble.textContent=text;log.scrollTop=log.scrollHeight;
-  const u=new SpeechSynthesisUtterance(text);u.lang=speechLang(text);u.rate=1;
+  const u=new SpeechSynthesisUtterance(text);u.lang=speechLang(text);const vo=pickVoice(u.lang);if(vo)u.voice=vo;u.rate=1;
   u.onstart=()=>face.start(text,62);u.onboundary=e=>face.at(e.charIndex||0);u.onend=u.onerror=()=>face.stop();
   stopVoice();speechSynthesis.speak(u);return}
  if(still){bubble.textContent=text;log.scrollTop=log.scrollHeight;return}
@@ -143,10 +158,30 @@ async function remember(){
  if(!rem.checked||sinceNote<2||busy)return;const n=sinceNote;sinceNote=0;
  try{const d=await call({mode:'note',messages:chat,note:LS('note')||''});if(d.note)LS('note',d.note)}catch(e){sinceNote=n}}
 
+/* ---- speaking to her: press, talk, press again. The browser turns speech into text; nothing is recorded by us. ---- */
+const SR=window.SpeechRecognition||window.webkitSpeechRecognition;let rec=null,heard='',interim='';
+const micLook=on=>{micB.classList.toggle('on',on);micB.setAttribute('aria-label',on?t.micStop:t.mic);micB.title=on?t.micStop:t.mic;
+ micB.querySelectorAll('.i-mic').forEach(e=>e.style.display=on?'none':'');micB.querySelector('.i-stop').style.display=on?'':'none'};
+function listen(){
+ if(rec){try{rec.stop()}catch(e){}return}
+ if(busy)return;stopVoice();face.stop();heard='';interim='';
+ rec=new SR();rec.lang=vlang.value;rec.continuous=true;rec.interimResults=true;
+ rec.onresult=e=>{interim='';for(let i=e.resultIndex;i<e.results.length;i++){const r=e.results[i];if(r.isFinal)heard+=r[0].transcript+' ';else interim+=r[0].transcript}
+  ta.value=(heard+interim).replace(/\s+/g,' ').trim();ta.dispatchEvent(new Event('input'))};
+ rec.onerror=e=>{if(e.error==='not-allowed'||e.error==='service-not-allowed')add('s',t.noMic)};
+ rec.onend=()=>{rec=null;micLook(false);face.pose('');const v=(heard+interim).replace(/\s+/g,' ').trim();ta.value='';ta.style.height='';if(v)send(v)};
+ try{rec.start();micLook(true);face.pose('listening')}catch(e){rec=null;micLook(false)}}
+if(SR){micB.hidden=false;micB.addEventListener('click',listen)}
+if(SR||'speechSynthesis'in window)$('.vl').hidden=false;
+if(!('speechSynthesis'in window))aloud.parentElement.hidden=true;
+const nav=(navigator.language||'en').slice(0,2).toLowerCase();
+vlang.value=LS('vlang')||({de:'de-DE',zh:'zh-CN',nl:'nl-NL'}[lang]||{de:'de-DE',zh:'zh-CN',nl:'nl-NL'}[nav]||'en-GB');
+vlang.addEventListener('change',()=>LS('vlang',vlang.value));
+
 /* ---- opening and closing ---- */
 function open(){wrap.classList.add('open');faceBox.appendChild(fig.firstElementChild);paint();fab.setAttribute('aria-expanded','true');
  if(matchMedia('(min-width:521px)').matches)ta.focus()}
-function close(){stopVoice();face.stop();face.pose('');fig.appendChild(faceBox.firstElementChild);wrap.classList.remove('open');fab.setAttribute('aria-expanded','false');fab.focus();remember()}
+function close(){if(rec){heard='';interim='';try{rec.abort()}catch(e){}}stopVoice();face.stop();face.pose('');fig.appendChild(faceBox.firstElementChild);wrap.classList.remove('open');fab.setAttribute('aria-expanded','false');fab.focus();remember()}
 fab.addEventListener('click',open);
 $('.x').addEventListener('click',close);
 root.addEventListener('keydown',e=>{if(e.key==='Escape'&&wrap.classList.contains('open'))close()});
