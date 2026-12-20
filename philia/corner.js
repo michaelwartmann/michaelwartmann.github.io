@@ -12,15 +12,15 @@ if(LS('hidden')==='1'&&!window.PHILIA_SHOW)return;
 const lang=((()=>{try{return localStorage.getItem('lang')}catch(e){return null}})()||document.documentElement.lang||navigator.language||'en').slice(0,2).toLowerCase();
 const T={
  en:{ask:'Ask Philia',hello:'I’m Philia, an AI. Ask me about this site, or about me.',ph:'Write to Philia…',send:'Send',close:'Close',
-  aloud:'Read her answers aloud',rem:'Remember me on this device',hide:'Hide Philia',about:'About this chat',
+  aloud:'Let her speak her answers',rem:'Remember me on this device',hide:'Hide Philia',about:'About this chat',
   aboutT:'Philia is an AI (Claude, reached through OpenRouter). What you write is sent there to be answered. Nothing is kept on our server. If you tick “Remember me”, a short note about your visit is saved in this browser only, and unticking deletes it.',
   err:'I can’t answer right now. Please try again in a moment.',fast:'One moment, that was a bit fast for me.',think:'Philia is thinking…',mic:'Speak',micStop:'Stop and send',vl:'Voice language',noMic:'I can’t hear you: the microphone is blocked for this page.',hidden:'Philia is hidden on this device. You can bring her back on her page.'},
  de:{ask:'Philia fragen',hello:'Ich bin Philia, eine KI. Frag mich etwas zu dieser Seite oder zu mir.',ph:'Schreib Philia…',send:'Senden',close:'Schließen',
-  aloud:'Antworten vorlesen',rem:'Auf diesem Gerät an mich erinnern',hide:'Philia ausblenden',about:'Über diesen Chat',
+  aloud:'Sie spricht ihre Antworten',rem:'Auf diesem Gerät an mich erinnern',hide:'Philia ausblenden',about:'Über diesen Chat',
   aboutT:'Philia ist eine KI (Claude, über OpenRouter). Was du schreibst, wird dorthin geschickt und beantwortet. Auf unserem Server wird nichts gespeichert. Wenn du „an mich erinnern“ ankreuzt, liegt eine kurze Notiz über deinen Besuch nur in diesem Browser, und ohne Häkchen wird sie gelöscht.',
   err:'Ich kann gerade nicht antworten. Bitte versuch es gleich noch einmal.',fast:'Einen Moment, das war mir etwas zu schnell.',think:'Philia denkt nach…',mic:'Sprechen',micStop:'Stopp und senden',vl:'Sprache beim Sprechen',noMic:'Ich höre dich nicht: Das Mikrofon ist für diese Seite gesperrt.',hidden:'Philia ist auf diesem Gerät ausgeblendet. Auf ihrer Seite holst du sie zurück.'},
  zh:{ask:'问问 Philia',hello:'我是 Philia，一个人工智能。可以问我这个网站的事，或者问问我自己。',ph:'写给 Philia…',send:'发送',close:'关闭',
-  aloud:'朗读她的回答',rem:'在这台设备上记住我',hide:'隐藏 Philia',about:'关于这个聊天',
+  aloud:'让她把回答说出来',rem:'在这台设备上记住我',hide:'隐藏 Philia',about:'关于这个聊天',
   aboutT:'Philia 是人工智能（Claude，经由 OpenRouter）。你写的内容会发送过去用于回答。我们的服务器不保存任何内容。勾选“记住我”后，只在这个浏览器里保存一条关于你来访的简短笔记，取消勾选即删除。',
   err:'我现在无法回答，请稍后再试。',fast:'稍等，这对我来说有点快。',think:'Philia 正在想…',mic:'说话',micStop:'停止并发送',vl:'语音语言',noMic:'我听不到你：这个页面的麦克风被禁止了。',hidden:'Philia 已在这台设备上隐藏。可以在她的页面把她找回来。'}
 };
@@ -110,6 +110,7 @@ const face=(()=>{
    timer=setInterval(()=>{const i=pos!=null?pos+Math.floor((performance.now()-t0)/rate):Math.floor((performance.now()-t0)/rate);mouth(shape(line[i]))},70)},
   at(i){pos=i;t0=performance.now()},
   stop(){clearInterval(timer);timer=null;mouth('rest')},
+  show(c){clearInterval(timer);timer=null;mouth(shape(c))},
   pose(p){el('ph-head').style.transform=p==='listening'?'rotate(-5deg)':'';el('ph-pupils').style.transform=p==='thinking'?'translate(1.5px,-2.5px)':'';el('ph-brow-right').style.transform=p==='thinking'?'translateY(-2.5px)':''}
  }})();
 
@@ -130,22 +131,39 @@ const pickVoice=l=>{let v=[];try{v=speechSynthesis.getVoices()}catch(e){}const p
  v=v.filter(x=>x.lang&&x.lang.replace('_','-').toLowerCase().startsWith(p));
  return v.find(x=>/natural|online|google|premium|enhanced/i.test(x.name))||v.find(x=>x.lang.replace('_','-')===l)||v[0]||null};
 try{speechSynthesis.getVoices();speechSynthesis.onvoiceschanged=()=>{}}catch(e){}
-const stopVoice=()=>{try{speechSynthesis.cancel()}catch(e){}};
+const VOICE_API=API.replace(/philia$/,'philia-voice');let audio=null,playTok=0;
+const stopVoice=()=>{playTok++;if(audio){try{audio.pause()}catch(e){}audio=null}try{speechSynthesis.cancel()}catch(e){}};
+/* Her own voice comes sentence by sentence from the server, with the time of every character, so the mouth follows the sound. */
+const pieces=text=>{const out=[];let cur='';for(const sn of text.match(/[^.!?。！？\n]+[.!?。！？]*\s*/g)||[text]){
+  if((cur+sn).length>380&&cur){out.push(cur.trim());cur=''}
+  if(sn.length>380){for(let i=0;i<sn.length;i+=380)out.push(sn.slice(i,i+380).trim())}else cur+=sn}
+ if(cur.trim())out.push(cur.trim());return out.filter(Boolean)};
+const play=(d,tok)=>new Promise((res,rej)=>{const a=new Audio('data:audio/mpeg;base64,'+d.audio);audio=a;let k=0;
+ const iv=setInterval(()=>{if(tok!==playTok){clearInterval(iv);return}const tm=a.currentTime;while(k+1<d.starts.length&&d.starts[k+1]<=tm)k++;face.show(d.chars[k])},50);
+ a.onended=()=>{clearInterval(iv);res()};a.onerror=()=>{clearInterval(iv);rej(new Error('audio'))};a.play().catch(e=>{clearInterval(iv);rej(e)})});
+function browserSay(text){if(!('speechSynthesis'in window)||!text)return;
+ const u=new SpeechSynthesisUtterance(text);u.lang=speechLang(text);const vo=pickVoice(u.lang);if(vo)u.voice=vo;u.rate=1;
+ u.onstart=()=>face.start(text,62);u.onboundary=e=>face.at(e.charIndex||0);u.onend=u.onerror=()=>face.stop();
+ try{speechSynthesis.cancel()}catch(e){}speechSynthesis.speak(u)}
+async function sayAloud(text){
+ const tok=++playTok,parts=pieces(text),l=speechLang(text).slice(0,2),get=p=>call({text:p,lang:l},VOICE_API);let i=0;
+ try{let next=get(parts[0]);
+  for(;i<parts.length;i++){const d=await next;if(tok!==playTok)return;
+   next=i+1<parts.length?get(parts[i+1]):null;if(next)next.catch(()=>{});
+   await play(d,tok);if(tok!==playTok)return}
+  face.stop()
+ }catch(e){if(tok===playTok){face.stop();browserSay(parts.slice(i).join(' '))}}}
 function say(text,bubble){
  face.pose('');
- if(aloud.checked&&'speechSynthesis'in window){
-  bubble.textContent=text;toTop(bubble);
-  const u=new SpeechSynthesisUtterance(text);u.lang=speechLang(text);const vo=pickVoice(u.lang);if(vo)u.voice=vo;u.rate=1;
-  u.onstart=()=>face.start(text,62);u.onboundary=e=>face.at(e.charIndex||0);u.onend=u.onerror=()=>face.stop();
-  stopVoice();speechSynthesis.speak(u);return}
+ if(aloud.checked){bubble.textContent=text;toTop(bubble);sayAloud(text);return}
  if(still){bubble.textContent=text;toTop(bubble);return}
  const shown=document.createElement('span'),rest=document.createElement('span');rest.style.visibility='hidden';rest.textContent=text;
  bubble.textContent='';bubble.append(shown,rest);toTop(bubble);
  const per=Math.max(12,Math.min(30,9000/text.length));let i=0;face.start(text,per);
  const tick=setInterval(()=>{i+=2;shown.textContent=text.slice(0,i);rest.textContent=text.slice(i);if(i>=text.length){clearInterval(tick);face.stop()}},per*2)}
 
-async function call(body){
- const r=await fetch(API,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(body)});
+async function call(body,url){
+ const r=await fetch(url||API,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(body)});
  if(!r.ok)throw Object.assign(new Error('http'),{status:r.status});return r.json()}
 
 async function send(text){
@@ -179,7 +197,6 @@ function listen(){
  try{rec.start();micLook(true);face.pose('listening')}catch(e){rec=null;micLook(false)}}
 if(SR){micB.hidden=false;micB.addEventListener('click',listen)}
 if(SR)lgB.hidden=false;
-if(!('speechSynthesis'in window))aloud.parentElement.hidden=true;
 const nav=(navigator.language||'en').slice(0,2).toLowerCase();
 vlang.value=LS('vlang')||({de:'de-DE',zh:'zh-CN',nl:'nl-NL'}[lang]||{de:'de-DE',zh:'zh-CN',nl:'nl-NL'}[nav]||'en-GB');
 if(!LANGS.includes(vlang.value))vlang.value='en-GB';chip();
