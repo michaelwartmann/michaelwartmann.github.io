@@ -14,7 +14,7 @@ label{display:flex;gap:10px;align-items:center;min-height:44px;margin-top:6px;co
 <input id="pw" type="password" autocomplete="current-password" aria-label="Password" required><label><input id="keep" type="checkbox"> <span id="t3">Remember on this device</span></label>
 <button id="t4">Open</button><div id="msg" role="status" aria-live="polite"></div><a href="../" id="t5">← Sunflower World</a></form>
 <script>
-const WRAPS=["4wt4GJJtxnVUcUQI+Abg1m5L+AtKi4nGs4tweAcV+pdR4UmlSKLwG7nmiQ6ZdC/CQ2Vs8EKE9cFieHLkkudcML8Tv52Hii2WtCWs3g==","TmMrb1vMk3mfGPxfwDqAJCTT1g7PVNAc2VEjnBbOqeZM9gZUL8M1w5AQOgAZV802EZttzCYQMydyZroYHi2HaJ9OGd9MbkcYgRdCjw=="],$=i=>document.getElementById(i);let de;try{de=(localStorage.getItem("lang")||navigator.language||"en").startsWith("de")}catch(e){de=(navigator.language||"").startsWith("de")}
+{const WRAPS=["4wt4GJJtxnVUcUQI+Abg1m5L+AtKi4nGs4tweAcV+pdR4UmlSKLwG7nmiQ6ZdC/CQ2Vs8EKE9cFieHLkkudcML8Tv52Hii2WtCWs3g==","TmMrb1vMk3mfGPxfwDqAJCTT1g7PVNAc2VEjnBbOqeZM9gZUL8M1w5AQOgAZV802EZttzCYQMydyZroYHi2HaJ9OGd9MbkcYgRdCjw=="],$=i=>document.getElementById(i);let de;try{de=(localStorage.getItem("lang")||navigator.language||"en").startsWith("de")}catch(e){de=(navigator.language||"").startsWith("de")}
 const M=de?["Wird geöffnet …","Das Passwort stimmt nicht.","Die Seite konnte nicht geladen werden. Bitte Internetverbindung prüfen."]:["Opening …","That password is not right.","The page could not be loaded. Please check your connection."];
 if(de){document.documentElement.lang="de";document.title=$("t1").textContent="Meine eigene Arbeit";$("t2").textContent="Buch, Essays, Ideen und Wissenschaft. Bitte das Familienpasswort eingeben.";$("t3").textContent="Auf diesem Gerät merken";$("t4").textContent="Öffnen";$("t5").textContent="← Sonnenblumen-Welt";$("pw").setAttribute("aria-label","Passwort")}
 const u8=s=>Uint8Array.from(atob(s),c=>c.charCodeAt(0)),S=crypto.subtle;
@@ -23,8 +23,8 @@ async function open_(pw,keep,quiet){$("msg").textContent=M[0];let k;
  for(const [n,W] of WRAPS.entries())try{const w=u8(W),b=await S.importKey("raw",new TextEncoder().encode(n?pw.toLowerCase().replace(/\s/g,""):pw),"PBKDF2",false,["deriveKey"]),g=await S.deriveKey({name:"PBKDF2",salt:w.slice(0,16),iterations:250000,hash:"SHA-256"},b,{name:"AES-GCM",length:256},false,["decrypt"]);
   k=await S.importKey("raw",await S.decrypt({name:"AES-GCM",iv:w.slice(16,28)},g,w.slice(28)),"AES-GCM",false,["decrypt"]);break}catch(e){}
  if(!k){$("msg").textContent=quiet?"":M[1];return false}
- try{const r=await fetch("page.bin?v=213b1690a6");if(!r.ok)throw 0;const d=new Uint8Array(await r.arrayBuffer()),h=new TextDecoder().decode(await S.decrypt({name:"AES-GCM",iv:d.slice(0,12)},k,d.slice(12)));
-  if(keep)try{localStorage.setItem("work-pw",pw)}catch(e){}document.open();document.write(h);document.close();return true}catch(e){$("msg").textContent=M[2];return true}}
+ try{const r=await fetch("page.bin?v=c6e5277071");if(!r.ok)throw 0;const d=new Uint8Array(await r.arrayBuffer()),h=new TextDecoder().decode(await S.decrypt({name:"AES-GCM",iv:d.slice(0,12)},k,d.slice(12)));
+  try{sessionStorage.setItem("work-pw",pw);if(keep)localStorage.setItem("work-pw",pw)}catch(e){}document.open();document.write(h);document.close();return true}catch(e){$("msg").textContent=M[2];return true}}
 $("f").onsubmit=e=>{e.preventDefault();open_($("pw").value,$("keep").checked)};
-(async()=>{for(const n of["work-pw","opa-pw","gifts-pw"]){let s;try{s=localStorage.getItem(n)}catch(e){}if(s&&await open_(s,false,true))return}})();
+(async()=>{for(const n of["work-pw","opa-pw","gifts-pw"]){let s;try{s=sessionStorage.getItem(n)||localStorage.getItem(n)}catch(e){}if(s&&await open_(s,false,true))return}})();}
 </script></body></html>
