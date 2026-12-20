@@ -55,16 +55,16 @@ const CSS=`
 .m.p{align-self:flex-start;background:#fffaf0;border:1px solid #45251f26;border-bottom-left-radius:4px}
 .m.u{align-self:flex-end;background:#22344f;color:#f5f0e6;border-bottom-right-radius:4px}
 .m.s{align-self:center;font-size:.85rem;color:#783724;background:none;padding:0}
-form{display:flex;gap:8px;padding:10px 12px;border-top:1px solid #45251f26}
+form{display:flex;gap:6px;padding:10px 12px;align-items:flex-end;border-top:1px solid #45251f26}
 textarea{flex:1;min-height:46px;max-height:120px;resize:none;border:1px solid #45251f55;border-radius:12px;background:#fffaf0;color:#22344f;padding:10px 12px;font:inherit}
 .send{all:unset;cursor:pointer;min-width:64px;min-height:46px;display:grid;place-items:center;border-radius:12px;background:#9a4b2f;color:#fffaf0;font-weight:700;padding:0 12px}
 .send[disabled]{opacity:.5;cursor:default}
 .mic{all:unset;cursor:pointer;width:46px;min-height:46px;flex:none;display:grid;place-items:center;border-radius:12px;border:1px solid #45251f55;background:#fffaf0;color:#22344f}
 .mic svg{width:22px;height:22px}
 .mic.on{background:#22344f;color:#f5f0e6;border-color:#22344f}
-.mic:focus-visible,select:focus-visible{outline:3px solid #9a4b2f;outline-offset:2px}
-.vl{display:flex;align-items:center;gap:8px;min-height:38px}
-select{font:inherit;color:#22344f;background:#fffaf0;border:1px solid #45251f55;border-radius:8px;min-height:32px;padding:0 6px}
+.mic:focus-visible{outline:3px solid #9a4b2f;outline-offset:2px}
+.lg{all:unset;cursor:pointer;width:40px;min-height:46px;flex:none;display:grid;place-items:center;border-radius:12px;border:1px solid #45251f55;background:#fffaf0;color:#22344f;font-weight:700;font-size:.85rem}
+.lg:focus-visible{outline:3px solid #9a4b2f;outline-offset:2px}
 [hidden]{display:none!important}
 .opts{padding:2px 14px 12px;font-size:.85rem;color:#45251f}
 .opts label{display:flex;align-items:center;gap:8px;min-height:34px;cursor:pointer}
@@ -75,7 +75,7 @@ details{margin-top:2px}summary{cursor:pointer;min-height:34px;display:flex;align
 details p{margin:4px 0 6px}
 .love{font-style:italic;color:#783724}
 #ph-head,#ph-pupils,#ph-brow-right{transition:transform .25s;transform-box:fill-box;transform-origin:50% 80%}
-@media (max-width:520px){.fab{width:62px;height:62px}.tip{display:none}.face{width:60px;height:60px}}
+@media (max-width:520px){.fab{width:62px;height:62px}.tip{display:none}.face{width:52px;height:52px}.head{padding:8px 8px 8px 12px}.panel{width:calc(100vw - 16px);max-height:calc(var(--vh,100dvh) - 16px)}.open.wrap{right:8px;bottom:8px}.send{min-width:56px}.opts{padding-bottom:8px}.opts details,.opts .love{display:none}}
 @media (prefers-reduced-motion:reduce){#ph-head,#ph-pupils,#ph-brow-right{transition:none}}
 `;
 
@@ -84,12 +84,14 @@ const root=host.attachShadow({mode:'open'});
 root.innerHTML='<style>'+CSS+'</style><div class="wrap"><button class="fab" type="button" aria-haspopup="dialog" aria-label="'+t.ask+'"><span class="fig">'+SVG+'</span><span class="tip">'+t.ask+'</span></button>'+
  '<div class="panel" role="dialog" aria-label="Philia"><div class="head"><div class="face"></div><div class="who"><b>Philia</b><i>AI · programmer-philosopher</i></div><button class="x" type="button" aria-label="'+t.close+'">×</button></div>'+
  '<div class="log" aria-live="polite"></div>'+
- '<form><textarea rows="1" maxlength="1500" placeholder="'+t.ph+'" aria-label="'+t.ph+'"></textarea><button class="mic" type="button" aria-label="'+t.mic+'" title="'+t.mic+'" hidden><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect class="i-mic" x="9" y="3" width="6" height="11" rx="3"/><path class="i-mic" d="M5 11a7 7 0 0 0 14 0M12 18v3"/><rect class="i-stop" x="7" y="7" width="10" height="10" rx="2" fill="currentColor" style="display:none"/></svg></button><button class="send" type="submit">'+t.send+'</button></form>'+
- '<div class="opts"><label><input type="checkbox" class="aloud"> '+t.aloud+'</label><label><input type="checkbox" class="rem"> '+t.rem+'</label><div class="vl" hidden><span>'+t.vl+'</span><select class="vlang" aria-label="'+t.vl+'"><option value="de-DE">Deutsch</option><option value="en-GB">English</option><option value="nl-NL">Nederlands</option><option value="zh-CN">中文</option></select></div>'+
+ '<form><textarea rows="1" maxlength="1500" placeholder="'+t.ph+'" aria-label="'+t.ph+'"></textarea><button class="lg" type="button" hidden></button><button class="mic" type="button" aria-label="'+t.mic+'" title="'+t.mic+'" hidden><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect class="i-mic" x="9" y="3" width="6" height="11" rx="3"/><path class="i-mic" d="M5 11a7 7 0 0 0 14 0M12 18v3"/><rect class="i-stop" x="7" y="7" width="10" height="10" rx="2" fill="currentColor" style="display:none"/></svg></button><button class="send" type="submit">'+t.send+'</button></form>'+
+ '<div class="opts"><label><input type="checkbox" class="aloud"> '+t.aloud+'</label><label><input type="checkbox" class="rem"> '+t.rem+'</label>'+
  '<details><summary>'+t.about+'</summary><p>'+t.aboutT+'</p></details>'+
  '<div class="row"><span class="love">Keep working on love.</span><button class="hide" type="button">'+t.hide+'</button></div></div></div></div>';
 const $=s=>root.querySelector(s);
-const wrap=$('.wrap'),fab=$('.fab'),fig=$('.fig'),faceBox=$('.face'),log=$('.log'),form=$('form'),ta=$('textarea'),sendB=$('.send'),aloud=$('.aloud'),rem=$('.rem'),micB=$('.mic'),vlang=$('.vlang');
+const wrap=$('.wrap'),fab=$('.fab'),fig=$('.fig'),faceBox=$('.face'),log=$('.log'),form=$('form'),ta=$('textarea'),sendB=$('.send'),aloud=$('.aloud'),rem=$('.rem'),micB=$('.mic'),lgB=$('.lg');
+const LANGS=['de-DE','en-GB','nl-NL','zh-CN'],LNAME={'de-DE':'DE','en-GB':'EN','nl-NL':'NL','zh-CN':'中'},vlang={value:'en-GB'};
+const chip=()=>{lgB.textContent=LNAME[vlang.value]||'EN';lgB.setAttribute('aria-label',t.vl+': '+lgB.textContent);lgB.title=t.vl};
 const still=matchMedia('(prefers-reduced-motion:reduce)').matches;
 
 /* ---- her face: six mouths driven by the letters of the line, a blink, two poses ---- */
@@ -116,6 +118,7 @@ let chat=[];try{chat=JSON.parse(SS('chat')||'[]')}catch(e){}
 let busy=false,sinceNote=0;
 const save=()=>SS('chat',JSON.stringify(chat.slice(-30)));
 const add=(cls,text)=>{const d=document.createElement('div');d.className='m '+cls;d.textContent=text;log.appendChild(d);log.scrollTop=log.scrollHeight;return d};
+const toTop=b=>{log.scrollTop=Math.max(0,b.offsetTop-log.offsetTop-8)};
 const paint=()=>{log.textContent='';add('p',t.hello);chat.forEach(m=>add(m.role==='user'?'u':'p',m.content))};
 
 const count=(s,re)=>(s.match(re)||[]).length;
@@ -131,13 +134,15 @@ const stopVoice=()=>{try{speechSynthesis.cancel()}catch(e){}};
 function say(text,bubble){
  face.pose('');
  if(aloud.checked&&'speechSynthesis'in window){
-  bubble.textContent=text;log.scrollTop=log.scrollHeight;
+  bubble.textContent=text;toTop(bubble);
   const u=new SpeechSynthesisUtterance(text);u.lang=speechLang(text);const vo=pickVoice(u.lang);if(vo)u.voice=vo;u.rate=1;
   u.onstart=()=>face.start(text,62);u.onboundary=e=>face.at(e.charIndex||0);u.onend=u.onerror=()=>face.stop();
   stopVoice();speechSynthesis.speak(u);return}
- if(still){bubble.textContent=text;log.scrollTop=log.scrollHeight;return}
+ if(still){bubble.textContent=text;toTop(bubble);return}
+ const shown=document.createElement('span'),rest=document.createElement('span');rest.style.visibility='hidden';rest.textContent=text;
+ bubble.textContent='';bubble.append(shown,rest);toTop(bubble);
  const per=Math.max(12,Math.min(30,9000/text.length));let i=0;face.start(text,per);
- const tick=setInterval(()=>{i+=2;bubble.textContent=text.slice(0,i);log.scrollTop=log.scrollHeight;if(i>=text.length){clearInterval(tick);face.stop()}},per*2)}
+ const tick=setInterval(()=>{i+=2;shown.textContent=text.slice(0,i);rest.textContent=text.slice(i);if(i>=text.length){clearInterval(tick);face.stop()}},per*2)}
 
 async function call(body){
  const r=await fetch(API,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(body)});
@@ -150,6 +155,7 @@ async function send(text){
  try{
   const d=await call({messages:chat,note:rem.checked?(LS('note')||''):''});
   wait.remove();d.reply=String(d.reply||'').replace(/\*\*(.+?)\*\*/g,'$1').replace(/^#+\s*/gm,'');chat.push({role:'assistant',content:d.reply});save();sinceNote++;
+  const dl=speechLang(d.reply);if(dl!==vlang.value){vlang.value=dl;LS('vlang',dl);chip()}
   say(d.reply,add('p',''))
  }catch(e){wait.remove();face.pose('');chat.pop();save();add('s',e.status===429?t.fast:t.err)}
  busy=false;sendB.disabled=false}
@@ -172,11 +178,12 @@ function listen(){
  rec.onend=()=>{rec=null;micLook(false);face.pose('');const v=(heard+interim).replace(/\s+/g,' ').trim();ta.value='';ta.style.height='';if(v)send(v)};
  try{rec.start();micLook(true);face.pose('listening')}catch(e){rec=null;micLook(false)}}
 if(SR){micB.hidden=false;micB.addEventListener('click',listen)}
-if(SR||'speechSynthesis'in window)$('.vl').hidden=false;
+if(SR)lgB.hidden=false;
 if(!('speechSynthesis'in window))aloud.parentElement.hidden=true;
 const nav=(navigator.language||'en').slice(0,2).toLowerCase();
 vlang.value=LS('vlang')||({de:'de-DE',zh:'zh-CN',nl:'nl-NL'}[lang]||{de:'de-DE',zh:'zh-CN',nl:'nl-NL'}[nav]||'en-GB');
-vlang.addEventListener('change',()=>LS('vlang',vlang.value));
+if(!LANGS.includes(vlang.value))vlang.value='en-GB';chip();
+lgB.addEventListener('click',()=>{vlang.value=LANGS[(LANGS.indexOf(vlang.value)+1)%LANGS.length];LS('vlang',vlang.value);chip();if(rec){try{rec.abort()}catch(e){}}});
 
 /* ---- opening and closing ---- */
 function open(){wrap.classList.add('open');faceBox.appendChild(fig.firstElementChild);paint();fab.setAttribute('aria-expanded','true');
@@ -193,5 +200,6 @@ rem.checked=LS('rem')==='1';rem.addEventListener('change',()=>{LS('rem',rem.chec
 $('.hide').addEventListener('click',()=>{LS('hidden','1');add('s',t.hidden);setTimeout(()=>{stopVoice();host.remove()},3500)});
 addEventListener('pagehide',()=>{stopVoice()});
 
+const vv=window.visualViewport;if(vv){const fit=()=>{wrap.style.setProperty('--vh',vv.height+'px')};vv.addEventListener('resize',fit);fit()}
 (document.body||document.documentElement).appendChild(host);
 })();
