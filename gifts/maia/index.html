@@ -1,0 +1,61 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex,nofollow"><title>Maia</title><meta name="theme-color" content="#fcf6ec"><link rel="icon" type="image/png" href="../../icons/favicon-64.png">
+<style>
+@font-face{font-family:"DM Sans";src:url(../../fonts/dm-sans-regular.woff2) format("woff2");font-weight:400}@font-face{font-family:"DM Sans";src:url(../../fonts/dm-sans-bold.woff2) format("woff2");font-weight:500 700}@font-face{font-family:Fraunces;src:url(../../fonts/fraunces-regular.woff2) format("woff2")}
+:root{color-scheme:light;--paper:#fcf6ec;--ink:#2c303e;--soft:#5d6070;--line:#8a8c98;--sun:#f0b429;--bad:#a3321d}
+*{box-sizing:border-box}[hidden]{display:none!important}
+body{margin:0;background:var(--paper);color:var(--ink);font:17px/1.5 "DM Sans",system-ui,sans-serif}
+a{color:inherit}button,input{font:inherit}:focus-visible{outline:3px solid #2f6f8f;outline-offset:3px}
+#lock{min-height:100svh;display:grid;place-items:center}form{width:min(100%,380px);padding:24px}
+h1{font:400 2.2rem/1.15 Fraunces,Georgia,serif;margin:0 0 8px}form p{color:var(--soft);margin:0 0 20px}
+input[type=password]{width:100%;min-height:50px;padding:0 14px;border:1px solid var(--line);border-radius:12px;background:#fffdf8;color:var(--ink)}
+label{display:flex;gap:10px;align-items:center;min-height:44px;margin-top:6px;color:var(--soft)}
+#go{width:100%;min-height:50px;margin:8px 0 0;font-weight:700;border:0;border-radius:12px;background:var(--sun);color:var(--ink);cursor:pointer}
+#msg{min-height:1.6em;margin-top:12px;color:var(--bad)}
+main{max-width:720px;margin:0 auto;padding:12px 20px 64px}
+.top{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;font-size:.95rem}.top a{min-height:44px;display:inline-flex;align-items:center}
+.tabs{display:flex;border:1px solid var(--line);border-radius:12px;overflow:hidden}.tabs button{min-height:44px;padding:0 14px;border:0;background:none;color:var(--ink);cursor:pointer}.tabs button[aria-pressed=true]{background:var(--ink);color:var(--paper)}.tabs button:focus-visible{outline-offset:-4px}
+figure{margin:36px 0}figure img{display:block;width:100%;height:auto}.cover{margin:8px auto 8px;max-width:560px}
+figcaption{text-align:center;margin-top:6px}.orig{min-height:44px;padding:0 12px;border:0;background:none;color:var(--soft);text-decoration:underline;text-underline-offset:4px;cursor:pointer;font-size:.95rem}
+.by{text-align:center;font:400 1.35rem/1.3 Fraunces,Georgia,serif;margin:8px 0 40px}
+.story{font:400 1.2rem/1.7 Fraunces,Georgia,serif;max-width:36em;margin:0 auto}.story p{margin:0 0 1em}
+blockquote{margin:1.4em 0;padding:18px 22px;background:#f4e6c6;border-radius:4px;transform:rotate(-.4deg)}
+hr{border:0;height:44px;margin:0}
+u{text-decoration:underline dotted #a67a12 2px;text-underline-offset:5px}
+.end{text-align:center;font-size:1.5rem;margin-top:48px!important}
+.note{color:var(--soft);font-size:.95rem;margin:40px 0 0}
+#scans img{display:block;width:100%;min-height:300px;margin:0 0 20px;background:#f1e9da}
+.dl{display:inline-flex;align-items:center;min-height:48px;padding:0 18px;margin:16px 0 20px;border:1px solid var(--ink);border-radius:12px;background:none;color:var(--ink);cursor:pointer}
+@media print{.top,.orig,.note,figcaption{display:none}}
+</style></head><body>
+<div id="lock"><form id="f"><h1 data-de="Maias Buch" data-en="Maia’s book">Maia’s book</h1><p data-de="„The animals“, geschrieben und gezeichnet von Maia. Bitte das Familienpasswort eingeben." data-en="“The animals”, written and drawn by Maia. Please enter the family password.">“The animals”, written and drawn by Maia. Please enter the family password.</p>
+<input id="pw" type="password" autocomplete="current-password" aria-label="Password" required><label><input id="keep" type="checkbox"> <span data-de="Auf diesem Gerät merken" data-en="Remember on this device">Remember on this device</span></label>
+<button id="go" data-de="Öffnen" data-en="Open">Open</button><div id="msg" role="status" aria-live="polite"></div></form></div>
+<main id="book" hidden><div class="top"><a href="../" data-de="← Zurück" data-en="← Back">← Back</a><div class="tabs"><button type="button" id="t0" aria-pressed="true" data-de="Geschichte" data-en="Story">Story</button><button type="button" id="t1" aria-pressed="false" data-de="Maias Original" data-en="Maia’s original">Maia’s original</button></div></div>
+<section id="read"></section>
+<section id="scans" hidden><button type="button" class="dl" id="dl" data-de="Original als PDF speichern" data-en="Save the original as PDF">Save the original as PDF</button></section></main>
+<script>
+const WRAP="BJE/lE58YOOjgk017ttA+PiDkGroHOP9OCwKBUeb8Pf732lWYEKupp45UWzSehs72Gj1SRfjf1fRbhwg3qUrf6rwcgRX/1JQXDerKg==",V="?v=d1032b2c7800",$=i=>document.getElementById(i),S=crypto.subtle,u8=s=>Uint8Array.from(atob(s),c=>c.charCodeAt(0));
+let de;try{de=(localStorage.getItem("lang")||navigator.language||"en").startsWith("de")}catch(e){de=(navigator.language||"").startsWith("de")}
+const T=r=>r.querySelectorAll("[data-de]").forEach(n=>n.textContent=de?n.dataset.de:n.dataset.en);T(document);document.documentElement.lang=de?"de":"en";document.title=de?"Maias Buch":"Maia’s book";if(de)$("pw").setAttribute("aria-label","Passwort");
+const M=de?["Wird geöffnet …","Das Passwort stimmt nicht.","Das konnte nicht geladen werden. Bitte Internetverbindung prüfen."]:["Opening …","That password is not right.","This could not be loaded. Please check your connection."];
+let K;const get=async f=>{const r=await fetch(f+V);if(!r.ok)throw 0;const d=new Uint8Array(await r.arrayBuffer());return S.decrypt({name:"AES-GCM",iv:d.slice(0,12)},K,d.slice(12))};
+const urls={},page=n=>urls[n]||(urls[n]=get("p"+n+".bin").then(b=>URL.createObjectURL(new Blob([b],{type:"image/webp"}))).catch(e=>{delete urls[n];throw e}));
+async function open_(pw,keep,quiet,raw){$("msg").textContent=M[0];
+ try{if(raw){K=await S.importKey("raw",u8(raw.replace(/-/g,"+").replace(/_/g,"/")),"AES-GCM",false,["decrypt"]);await get("page.bin")}else{const w=u8(WRAP),b=await S.importKey("raw",new TextEncoder().encode(pw.toLowerCase().replace(/\s/g,"")),"PBKDF2",false,["deriveKey"]),g=await S.deriveKey({name:"PBKDF2",salt:w.slice(0,16),iterations:250000,hash:"SHA-256"},b,{name:"AES-GCM",length:256},false,["decrypt"]);
+  K=await S.importKey("raw",await S.decrypt({name:"AES-GCM",iv:w.slice(16,28)},g,w.slice(28)),"AES-GCM",false,["decrypt"])}}catch(e){$("msg").textContent=quiet?"":M[1];return}
+ try{$("read").innerHTML=new TextDecoder().decode(await get("page.bin"))}catch(e){$("msg").textContent=M[2];return}
+ if(keep)try{localStorage.setItem("gifts-pw",pw)}catch(e){}
+ const by=document.createElement("p");by.className="by";by.dataset.de="Geschrieben und gezeichnet von Maia";by.dataset.en="Written and drawn by Maia";document.querySelector(".cover").after(by);
+ const n=document.createElement("p");n.className="note";n.dataset.de="Abgetippt aus Maias Handschrift, nur Rechtschreibung und kleine Schreibfehler sind geglättet. Gepunktet unterstrichen: Der Bleistift war dort kaum noch lesbar, das ist geraten.";n.dataset.en="Typed from Maia’s handwriting; only spelling, punctuation and small slips are tidied. Dotted underline: the pencil was almost gone there, so it is a guess.";$("read").append(n);
+ T($("read"));$("lock").hidden=true;$("book").hidden=false;
+ document.querySelectorAll(".orig").forEach(b=>{const im=b.closest("figure").querySelector("img"),c=im.src,s=b.firstElementChild,l=[s.dataset.de,s.dataset.en];b.onclick=async()=>{const on=b.getAttribute("aria-pressed")!=="true";
+  try{im.src=on?await page(b.dataset.p):c;on?(im.removeAttribute("width"),im.removeAttribute("height")):0;b.setAttribute("aria-pressed",on);s.textContent=on?(de?"Aufgefrischt zeigen":"Show cleaned-up"):l[de?0:1]}catch(e){s.textContent=M[2]}}})}
+let filled=false;const tab=i=>{$("read").hidden=!!i;$("scans").hidden=!i;$("t0").setAttribute("aria-pressed",!i);$("t1").setAttribute("aria-pressed",!!i);scrollTo(0,0);
+ if(i&&!filled){filled=true;for(let n=0;n<13;n++){const im=new Image;im.alt=(de?"Originalseite ":"Original page ")+(n+1);$("scans").append(im);page(n).then(u=>im.src=u).catch(()=>{im.alt=M[2]})}}};
+$("t0").onclick=()=>tab(0);$("t1").onclick=()=>tab(1);
+$("dl").onclick=async()=>{try{const a=document.createElement("a");a.href=URL.createObjectURL(new Blob([await get("original.bin")],{type:"application/pdf"}));a.download="Maia - The animals.pdf";document.body.append(a);a.click();a.remove()}catch(e){$("dl").textContent=M[2]}};
+$("f").onsubmit=e=>{e.preventDefault();open_($("pw").value,$("keep").checked)};
+const L=location.hash.match(/^#k=([\w-]{43})/);if(L)open_("",false,false,L[1]);else try{const s=localStorage.getItem("gifts-pw");if(s)open_(s,false,true)}catch(e){}
+</script></body></html>
