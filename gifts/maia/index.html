@@ -36,15 +36,15 @@ u{text-decoration:underline dotted #a67a12 2px;text-underline-offset:5px}
 <section id="read"></section>
 <section id="scans" hidden><button type="button" class="dl" id="dl" data-de="Original als PDF speichern" data-en="Save the original as PDF">Save the original as PDF</button></section></main>
 <script>
-const WRAP="BJE/lE58YOOjgk017ttA+PiDkGroHOP9OCwKBUeb8Pf732lWYEKupp45UWzSehs72Gj1SRfjf1fRbhwg3qUrf6rwcgRX/1JQXDerKg==",V="?v=d1032b2c7800",$=i=>document.getElementById(i),S=crypto.subtle,u8=s=>Uint8Array.from(atob(s),c=>c.charCodeAt(0));
+const WRAPS=["4SK/Zrez2aiJ/9kS1x3hvWUj4Q2Rt3jv20IZfjLuCJQeBwpGt7CtR7C5TDK7Q8+rNK6cPumFBX0TSDwpyfX/mS88b9x5RpvNa8G21w==","NGtCQsoYxulrqlcpliYgtX4cJx60DHzyN2NoaYS6rx30gxfHBSh3jNVmq0FyAZj3SNxcpqlEwbML74ALRedI7+ryb65RlNAGK+Nrbw=="],V="?v=d1032b2c7800",$=i=>document.getElementById(i),S=crypto.subtle,u8=s=>Uint8Array.from(atob(s),c=>c.charCodeAt(0));
 let de;try{de=(localStorage.getItem("lang")||navigator.language||"en").startsWith("de")}catch(e){de=(navigator.language||"").startsWith("de")}
 const T=r=>r.querySelectorAll("[data-de]").forEach(n=>n.textContent=de?n.dataset.de:n.dataset.en);T(document);document.documentElement.lang=de?"de":"en";document.title=de?"Maias Buch":"Maia’s book";if(de)$("pw").setAttribute("aria-label","Passwort");
 const M=de?["Wird geöffnet …","Das Passwort stimmt nicht.","Das konnte nicht geladen werden. Bitte Internetverbindung prüfen."]:["Opening …","That password is not right.","This could not be loaded. Please check your connection."];
 let K;const get=async f=>{const r=await fetch(f+V);if(!r.ok)throw 0;const d=new Uint8Array(await r.arrayBuffer());return S.decrypt({name:"AES-GCM",iv:d.slice(0,12)},K,d.slice(12))};
 const urls={},page=n=>urls[n]||(urls[n]=get("p"+n+".bin").then(b=>URL.createObjectURL(new Blob([b],{type:"image/webp"}))).catch(e=>{delete urls[n];throw e}));
 async function open_(pw,keep,quiet,raw){$("msg").textContent=M[0];
- try{if(raw){K=await S.importKey("raw",u8(raw.replace(/-/g,"+").replace(/_/g,"/")),"AES-GCM",false,["decrypt"]);await get("page.bin")}else{const w=u8(WRAP),b=await S.importKey("raw",new TextEncoder().encode(pw.toLowerCase().replace(/\s/g,"")),"PBKDF2",false,["deriveKey"]),g=await S.deriveKey({name:"PBKDF2",salt:w.slice(0,16),iterations:250000,hash:"SHA-256"},b,{name:"AES-GCM",length:256},false,["decrypt"]);
-  K=await S.importKey("raw",await S.decrypt({name:"AES-GCM",iv:w.slice(16,28)},g,w.slice(28)),"AES-GCM",false,["decrypt"])}}catch(e){$("msg").textContent=quiet?"":M[1];return}
+ try{if(raw){K=await S.importKey("raw",u8(raw.replace(/-/g,"+").replace(/_/g,"/")),"AES-GCM",false,["decrypt"]);await get("page.bin")}else{const b=await S.importKey("raw",new TextEncoder().encode(pw.toLowerCase().replace(/\s/g,"")),"PBKDF2",false,["deriveKey"]);let r=null;for(const W of WRAPS){try{const w=u8(W),g=await S.deriveKey({name:"PBKDF2",salt:w.slice(0,16),iterations:250000,hash:"SHA-256"},b,{name:"AES-GCM",length:256},false,["decrypt"]);r=await S.decrypt({name:"AES-GCM",iv:w.slice(16,28)},g,w.slice(28));break}catch(e){}}
+  if(!r)throw 0;K=await S.importKey("raw",r,"AES-GCM",false,["decrypt"])}}catch(e){$("msg").textContent=quiet?"":M[1];return}
  try{$("read").innerHTML=new TextDecoder().decode(await get("page.bin"))}catch(e){$("msg").textContent=M[2];return}
  if(keep)try{localStorage.setItem("gifts-pw",pw)}catch(e){}
  const by=document.createElement("p");by.className="by";by.dataset.de="Geschrieben und gezeichnet von Maia";by.dataset.en="Written and drawn by Maia";document.querySelector(".cover").after(by);

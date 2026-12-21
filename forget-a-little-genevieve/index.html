@@ -46,7 +46,7 @@ f.onsubmit=async e=>{
  e.preventDefault();
  try{
   await load(); msg.textContent=W.open;
-  const raw=pw.value.trim(); let k=await unwrap(raw); if(!k&&raw.toLowerCase()!==raw) k=await unwrap(raw.toLowerCase());
+  const raw=pw.value.trim(); let k=await unwrap(raw); if(!k&&raw.toLowerCase()!==raw) k=await unwrap(raw.toLowerCase()); if(!k) k=await unwrap(raw.toLowerCase().replace(/\s+/g,''));
   if(!k){msg.textContent=W.bad;return}
   const key=await crypto.subtle.importKey('raw',k,'AES-GCM',false,['decrypt']);
   const plain=await crypto.subtle.decrypt({name:'AES-GCM',iv:enc.slice(0,12)},key,enc.slice(12));

@@ -23,8 +23,11 @@ const W=EN?{t1:"Philia's Tornado Tales",t2:"Stories Philia wrote for us. Please 
 if(EN){for(const k of["t1","t2","t3","t4"])document.getElementById(k).textContent=W[k];document.documentElement.lang="en";document.title=W.t1}
 const SALT="RtLlQYiHjaYjiIqLiz9z8w==",ITER=250000;
 const b64=s=>Uint8Array.from(atob(s),c=>c.charCodeAt(0));
-async function key(pw){pw=pw.trim().toLowerCase().replace(/\s+/g,"");const k=await crypto.subtle.importKey("raw",new TextEncoder().encode(pw),"PBKDF2",false,["deriveKey"]);
- return crypto.subtle.deriveKey({name:"PBKDF2",salt:b64(SALT),iterations:ITER,hash:"SHA-256"},k,{name:"AES-GCM",length:256},false,["decrypt"])}
+const ALT=["5En9Fi7yXdM5gJjAwNDNI+//x7jHEjG5MDT1+Ar+OVjfkUoZVb/BoxUaCvUxjAWqv2JHNzWVGpvJ0/zaCmI/xsjoA5o31stXnqxxDg==","VOCRKWoYiYZiQJevr1Jpi0BDE7HO2GLYJegA+zUmxumdMQRiOiDBEw9Jcg9HDdiupzW0+kAD0G4Y1Rvx9kv4muzACluGvT8Aj6gtKg=="];
+async function key(pw){const S=crypto.subtle,der=async(p,salt)=>S.deriveKey({name:"PBKDF2",salt,iterations:ITER,hash:"SHA-256"},await S.importKey("raw",new TextEncoder().encode(p),"PBKDF2",false,["deriveKey"]),{name:"AES-GCM",length:256},false,["decrypt"]);
+ const n=pw.trim().toLowerCase().replace(/\s+/g,"");
+ for(const a of ALT){try{const w=b64(a),g=await der(n,w.slice(0,16));return await S.importKey("raw",await S.decrypt({name:"AES-GCM",iv:w.slice(16,28)},g,w.slice(28)),"AES-GCM",false,["decrypt"])}catch(e){}}
+ return der(n,b64(SALT))}
 let P={},U={};const v=document.getElementById("v");
 function show(name){name=(name||"index.html").replace(/^.*\//,"");if(!P[name])name="index.html";
  let h=P[name];for(const[f,u]of Object.entries(U))h=h.split('src="'+f+'"').join('src="'+u+'"');
