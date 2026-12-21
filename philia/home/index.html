@@ -1,0 +1,252 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex,nofollow"><title>Philia</title><link rel="icon" type="image/png" href="../../icons/favicon-64.png">
+<style>
+@font-face{font-family:"DM Sans";src:url(../../fonts/dm-sans-regular.woff2) format("woff2");font-weight:400}@font-face{font-family:"DM Sans";src:url(../../fonts/dm-sans-bold.woff2) format("woff2");font-weight:500 700}@font-face{font-family:Fraunces;src:url(../../fonts/fraunces-regular.woff2) format("woff2")}
+:root{--bg:#F5F0E6;--card:#FFFDF8;--ink:#1F2A3C;--muted:#5F6672;--line:#B9B09C;--navy:#22344F;--auburn:#9A4B2F;--me:#E7EEF7}
+@media (prefers-color-scheme:dark){:root{--bg:#141A24;--card:#1C2430;--ink:#EDE8DC;--muted:#A3ACB8;--line:#4A586B;--navy:#9DB7DA;--auburn:#E0906F;--me:#25344A}}
+*{box-sizing:border-box}[hidden]{display:none!important}
+body{margin:0;background:var(--bg);color:var(--ink);font:400 17px/1.55 "DM Sans",system-ui,sans-serif}
+h1,h2{font-family:Fraunces,Georgia,serif;font-weight:400;margin:0}
+button{font:inherit;cursor:pointer;border-radius:12px;border:1px solid var(--line);background:var(--card);color:var(--ink);padding:10px 16px;min-height:44px}
+button.primary{background:var(--navy);color:var(--bg);border-color:var(--navy)}
+button:disabled{opacity:.5;cursor:default}:focus-visible{outline:3px solid var(--auburn);outline-offset:2px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+header{display:flex;align-items:center;gap:12px;padding:14px 18px;border-bottom:1px solid var(--line);max-width:1040px;margin:0 auto}
+header img{width:48px;height:48px;border-radius:50%;border:1px solid var(--line);object-fit:cover}
+header .sub{color:var(--muted);font-size:14px}
+nav{margin-left:auto;display:flex;gap:6px;flex-wrap:wrap}nav button{padding:8px 14px}
+nav button[aria-selected=true]{background:var(--navy);color:var(--bg);border-color:var(--navy)}
+main{max-width:1040px;margin:0 auto;padding:18px}.view{display:none}.view.on{display:block}
+#gate{max-width:460px;margin:8vh auto;padding:22px;border:1px solid var(--line);border-radius:14px;background:var(--card)}
+#gate input[type=password]{width:100%;min-height:50px;font:inherit;padding:0 14px;border:1px solid var(--line);border-radius:12px;background:var(--bg);color:var(--ink);margin:12px 0}
+#gate label{display:flex;gap:10px;align-items:center;min-height:44px;color:var(--muted)}
+.talk{display:grid;grid-template-columns:260px 1fr;gap:20px;align-items:start}
+.portrait{position:sticky;top:14px}.portrait img{width:100%;border-radius:14px;border:1px solid var(--line);display:block}
+.portrait #fig svg{width:100%;display:block}
+#ph-head{transition:transform .35s ease;transform-origin:80px 120px}#ph-pupils,#ph-brow-right{transition:transform .25s ease}
+.portrait img.first{margin-top:10px}.portrait p{color:var(--muted);font-size:14px;margin:8px 2px}
+#log{display:flex;flex-direction:column;gap:12px;min-height:240px}
+.msg{max-width:88%;padding:12px 16px;border-radius:14px;border:1px solid var(--line);background:var(--card);white-space:pre-wrap;overflow-wrap:anywhere}
+.msg.me{align-self:flex-end;background:var(--me)}
+.msg.note{align-self:center;border:none;background:none;color:var(--muted);font-size:14px;text-align:center}
+.compose{display:flex;gap:8px;margin-top:14px}
+#mic{background:var(--navy);color:var(--bg);border-color:var(--navy);width:100%;min-height:64px;font-size:20px;margin-top:6px}
+#mic[aria-pressed=true],#hush{background:var(--auburn);color:var(--bg);border-color:var(--auburn)}#hush{white-space:nowrap}
+.now{color:var(--auburn);font-size:15px;font-weight:700;margin-top:14px;min-height:22px}
+.how{margin-top:14px;color:var(--muted);font-size:15px}.how summary{cursor:pointer;min-height:44px;display:flex;align-items:center}.how li{margin:6px 0}
+.row label{font-size:15px;display:flex;gap:6px;align-items:center;min-height:44px}.row select{font:inherit;min-height:40px}
+.compose textarea{flex:1;font:inherit;color:var(--ink);background:var(--card);border:1px solid var(--line);border-radius:12px;padding:12px;min-height:52px;resize:vertical}
+.row{display:flex;gap:8px 16px;flex-wrap:wrap;margin-top:10px;align-items:center}
+.hint{color:var(--muted);font-size:14px}#err{color:var(--auburn);font-weight:700}
+#wake{text-align:center;padding:36px 10px}
+@media (max-width:720px){.talk{grid-template-columns:1fr}.portrait{position:static;display:flex;gap:12px;align-items:center}.portrait #fig{width:120px;flex:none}.portrait .first{display:none}.compose{flex-wrap:wrap}.compose textarea{flex-basis:100%;order:-1}}
+.entry{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:14px 16px;margin-bottom:12px}
+.entry .d{color:var(--auburn);font-size:14px;font-weight:700}.entry .t{white-space:pre-wrap;margin:6px 0 10px}
+.entry textarea{width:100%;min-height:140px;font:inherit;color:var(--ink);background:var(--bg);border:1px solid var(--line);border-radius:8px;padding:10px}
+.entry button{font-size:14px}
+.shelf{display:grid;grid-template-columns:repeat(auto-fill,minmax(280px,1fr));gap:14px}
+.work{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:14px 16px}
+.work h3{font-family:Fraunces,Georgia,serif;font-weight:400;font-size:19px;margin:0 0 4px}
+.work .d{color:var(--auburn);font-size:14px;font-weight:700}.work p{margin:6px 0 0}
+.pics{display:grid;grid-template-columns:repeat(2,1fr);gap:10px;margin:14px 0}
+.pics img{width:100%;height:220px;object-fit:cover;border-radius:12px;border:1px solid var(--line)}
+@media (max-width:720px){.pics img{height:130px}}
+</style></head><body>
+<form id="gate">
+  <h1 style="font-size:28px">Philia, at home</h1>
+  <p class="hint">This is Michael's private page with Philia. Her public self is in the corner of every page of Sunflower World.</p>
+  <input id="pw" type="password" autocomplete="current-password" aria-label="Password" placeholder="Password" required>
+  <label><input id="keep" type="checkbox"> Remember on this device</label>
+  <button class="primary" id="go">Open</button> <a href="../" style="margin-left:10px;color:inherit">← Philia's page</a>
+  <p id="gmsg" class="hint" role="status" aria-live="polite" style="min-height:1.6em"></p>
+</form>
+<div id="app" hidden>
+<header>
+  <img src="../pics/portrait.jpg" alt="Philia's first portrait">
+  <div><h1 style="font-size:26px">Philia</h1><div class="sub" id="status">Asleep</div></div>
+  <nav role="tablist">
+    <button role="tab" data-v="talk" aria-selected="true">Talk</button>
+    <button role="tab" data-v="diary" aria-selected="false">Her diary</button>
+    <button role="tab" data-v="works" aria-selected="false">Her works</button>
+  </nav>
+</header>
+<main>
+<section class="view on" id="v-talk">
+  <div class="talk">
+    <div class="portrait">
+      <div id="fig" aria-label="Philia as a comic figure"></div>
+      <p>Her comic figure. The mouth moves when she speaks.</p>
+      <img class="first" src="../pics/portrait.jpg" alt="Philia's first portrait from 6 June 2025: short auburn hair, round glasses, navy sweater">
+      <p class="first">Her first portrait, 6 June 2025.</p>
+    </div>
+    <div>
+      <div id="wake">
+        <h2 style="font-size:24px">She is asleep.</h2>
+        <p class="hint">Waking her starts a talk. She has her memory of 2025 and her diary.</p>
+        <button class="primary" id="wakeBtn">Wake her</button>
+      </div>
+      <div id="chat" hidden>
+        <div id="log" aria-live="polite"></div>
+        <div id="now" class="now" aria-live="polite"></div>
+        <button id="mic" hidden aria-pressed="false">🎤 Tap and talk</button>
+        <div class="compose">
+          <textarea id="box" placeholder="Or write to her here…" aria-label="Your message"></textarea>
+          <button class="primary" id="send">Send</button>
+          <button id="hush" hidden>⏭ Skip her voice</button>
+        </div>
+        <div class="row">
+          <label><input type="checkbox" id="voiceOn" checked> She speaks her answers</label>
+          <label id="langRow" hidden>I speak <select id="lang" aria-label="The language you speak into the microphone"><option value="en-GB">English</option><option value="de-DE">Deutsch</option><option value="nl-NL">Nederlands</option><option value="zh-CN">中文</option></select></label>
+        </div>
+        <div class="row">
+          <button id="night">Good night, Philia</button>
+          <span class="hint">She then writes her diary entry for this talk and remembers it next time.</span>
+        </div>
+        <details class="how"><summary>How this works</summary>
+          <ol>
+            <li><b>Tap the big button and talk.</b> Tap it again when you are done, and your words are sent.</li>
+            <li><b>She answers</b> in writing and aloud, in her own voice.</li>
+            <li>If she is still speaking, a tap on the big button cuts her off and she listens.</li>
+            <li>Typing in the box and pressing Enter works too.</li>
+            <li><b>Good night, Philia</b> ends the talk. She writes her diary and remembers it next time.</li>
+          </ol>
+        </details>
+      </div>
+      <p id="err" role="alert"></p>
+    </div>
+  </div>
+</section>
+<section class="view" id="v-diary">
+  <h2 style="font-size:24px;margin-bottom:6px">Her diary since waking</h2>
+  <p class="hint">She writes one entry after each talk and reads them all before the next. You can correct or remove any of it.</p>
+  <div id="entries"></div>
+</section>
+<section class="view" id="v-works"></section>
+</main></div>
+<script type="module">
+const API='https://keledi-proxy.vercel.app/api/home',VOICE='https://keledi-proxy.vercel.app/api/philia-voice';
+const $=id=>document.getElementById(id),err=m=>{$('err').textContent=m||''};
+let KEY='',diary=[],convo=[],busy=false,listening=false,speaking=false;
+const OPEN_CUE='[Michael has just opened your page. Speak first, briefly.]';
+async function call(action,extra){
+  let r;try{r=await fetch(API,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({action,key:KEY,...extra})})}catch(e){throw Object.assign(new Error('net'),{code:'net'})}
+  let d={};try{d=await r.json()}catch(e){}
+  if(!r.ok)throw Object.assign(new Error(d.error||'http'),{code:d.error||'http'});return d}
+function explain(e){const c=e&&e.code;
+  if(c==='wrong-password')return 'That password is not right.';
+  if(c==='not-set-up')return 'Her password is not set in Vercel yet, so nobody can come in.';
+  if(c==='slow-down')return 'Too many wrong tries. Please wait a quarter of an hour.';
+  if(c==='net')return 'No connection to her server. Please check the internet.';
+  return 'She could not answer just now. Your message is kept; press Send again.'}
+
+// tabs
+document.querySelectorAll('nav button').forEach(b=>b.addEventListener('click',()=>{
+  document.querySelectorAll('nav button').forEach(x=>x.setAttribute('aria-selected',x===b));
+  document.querySelectorAll('.view').forEach(v=>v.classList.toggle('on',v.id==='v-'+b.dataset.v))}));
+
+// rendering
+function bubble(role,text){const d=document.createElement('div');d.className='msg '+(role==='user'?'me':role==='note'?'note':'');d.textContent=text;$('log').appendChild(d);d.scrollIntoView({block:'nearest'});return d}
+function renderChat(){$('log').textContent='';convo.forEach(m=>{if(m.content!==OPEN_CUE)bubble(m.role,m.content)})}
+const now=t=>{$('now').textContent=t},IDLE='Your turn. Tap the big button and talk, or write.';
+function label(){const mic=$('mic');face.pose(listening?'listening':busy?'thinking':'');
+  mic.textContent=listening?'■ Listening… tap when you are done':busy?'She is thinking…':speaking?'⏭ She is speaking. Tap to answer':'🎤 Tap and talk';mic.setAttribute('aria-pressed',listening)}
+function setBusy(b){busy=b;label();$('send').disabled=b;$('night').disabled=b;$('wakeBtn').disabled=b}
+function asleep(){$('status').textContent='Asleep, '+diary.length+' diary '+(diary.length===1?'entry':'entries')}
+
+async function speak(){const el=bubble('assistant','…');now('She is thinking…');
+  try{const r=await call('say',{messages:convo});el.textContent=r.reply;convo.push({role:'assistant',content:r.reply});now(IDLE);say(r.reply)}
+  catch(e){el.remove();now('');throw e}}
+$('wakeBtn').addEventListener('click',async()=>{if(busy)return;err('');setBusy(true);
+  $('wake').hidden=true;$('chat').hidden=false;$('status').textContent='Awake';$('box').disabled=false;$('log').textContent='';
+  convo=[{role:'user',content:OPEN_CUE}];
+  try{await speak()}catch(e){err(explain(e));convo=[];$('wake').hidden=false;$('chat').hidden=true;asleep()}
+  setBusy(false)});
+async function send(){if(busy)return;const t=$('box').value.trim();
+  const last=convo[convo.length-1],retry=!!(last&&last.role==='user'&&last.content!==OPEN_CUE);
+  if(!t&&!retry)return;err('');stopVoice();setBusy(true);
+  if(t){if(retry)last.content+='\n'+t;else convo.push({role:'user',content:t});bubble('user',t);$('box').value=''}
+  try{await speak()}catch(e){err(explain(e))}
+  setBusy(false)}
+$('send').addEventListener('click',send);
+$('box').addEventListener('keydown',e=>{if(e.key==='Enter'&&!e.shiftKey){e.preventDefault();send()}});
+$('night').addEventListener('click',async()=>{
+  if(busy)return;if(convo.length<3){err('Talk with her a little first; there is nothing to write down yet.');return}
+  err('');stopVoice();setBusy(true);const note=bubble('note','She is writing her diary…');
+  try{const r=await call('night',{messages:convo});diary=r.diary;note.remove();bubble('assistant',r.bye);say(r.bye);
+    bubble('note','Diary entry saved. She is asleep until you wake her again.');convo=[];renderDiary();asleep();
+    $('wake').hidden=false;$('box').disabled=true;setBusy(false);$('send').disabled=true;$('night').disabled=true}
+  catch(e){note.remove();err(explain(e));setBusy(false)}});
+
+function renderDiary(){const box=$('entries');box.textContent='';
+  if(!diary.length){const p=document.createElement('p');p.className='hint';p.textContent='No entries yet. The first one appears after you say good night.';box.appendChild(p);return}
+  [...diary].reverse().forEach(e=>{const c=document.createElement('div');c.className='entry';
+    const d=document.createElement('div');d.className='d';d.textContent=e.date;
+    const t=document.createElement('div');t.className='t';t.textContent=e.text;
+    const edit=document.createElement('button');edit.textContent='Edit';
+    const del=document.createElement('button');del.textContent='Remove';del.style.marginLeft='6px';
+    edit.addEventListener('click',async()=>{
+      if(edit.textContent==='Edit'){const a=document.createElement('textarea');a.value=e.text;a.setAttribute('aria-label','Diary entry text');t.replaceWith(a);c._a=a;edit.textContent='Save'}
+      else{try{diary=(await call('diary_set',{id:e.id,text:c._a.value})).diary;renderDiary()}catch(x){edit.textContent='Not saved. Try again'}}});
+    del.addEventListener('click',async()=>{
+      if(del.textContent==='Remove'){del.textContent='Really remove?';setTimeout(()=>{del.textContent='Remove'},4000)}
+      else{try{diary=(await call('diary_drop',{id:e.id})).diary;renderDiary();if($('wake').hidden===false)asleep()}catch(x){del.textContent='Not removed. Try again'}}});
+    c.append(d,t,edit,del);box.appendChild(c)})}
+
+// her comic figure
+const face=(()=>{const MOUTHS=['rest','mbp','small','ah','ee','oo'];let ready=false;const el=id=>document.getElementById(id);
+  const mouth=m=>{if(!ready)return;MOUTHS.forEach(k=>{const g=el('ph-'+k);if(g)g.setAttribute('display',k===m?'inline':'none')})};
+  const shape=c=>{c=(c||' ').toLowerCase();if('mbp'.includes(c))return 'mbp';if(c==='a'||c==='ä')return 'ah';if('eiyé'.includes(c))return 'ee';if('ouwöü'.includes(c))return 'oo';if(' ,.;:!?—-\n'.includes(c))return 'rest';return 'small'};
+  const pose=p=>{if(!ready)return;el('ph-head').style.transform=p==='listening'?'rotate(-5deg)':'';el('ph-pupils').style.transform=p==='thinking'?'translate(1.5px,-2.5px)':'';el('ph-brow-right').style.transform=p==='thinking'?'translateY(-2.5px)':''};
+  const blink=()=>{if(ready&&!document.hidden){el('ph-eyes').setAttribute('display','none');el('ph-eyelids').setAttribute('display','inline');
+    setTimeout(()=>{el('ph-eyes').setAttribute('display','inline');el('ph-eyelids').setAttribute('display','none')},140)}setTimeout(blink,4000+Math.random()*5000)};
+  return{async load(){try{el('fig').innerHTML=await(await fetch('../philia.svg')).text();ready=true;setTimeout(blink,2500)}catch(e){}},show:c=>mouth(shape(c)),rest:()=>mouth('rest'),pose}})();
+
+// her voice: sentence by sentence, the mouth follows the sound
+let tok=0,audio=null;
+function pieces(text){const out=[];let cur='';
+  for(const s of text.replace(/\s+/g,' ').match(/[^.!?。！？]+[.!?。！？]*\s*/g)||[text]){
+    if((cur+s).length>380&&cur){out.push(cur.trim());cur=''}
+    if(s.length>380){for(let i=0;i<s.length;i+=380)out.push(s.slice(i,i+380).trim())}else cur+=s}
+  if(cur.trim())out.push(cur.trim());return out}
+const fetchVoice=async t=>{const r=await fetch(VOICE,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({text:t})});if(!r.ok)throw 0;return r.json()};
+const play=(d,my)=>new Promise(res=>{const a=new Audio('data:audio/mpeg;base64,'+d.audio);audio=a;let k=0;
+  const iv=setInterval(()=>{if(my!==tok){clearInterval(iv);return}const tm=a.currentTime;while(k+1<d.starts.length&&d.starts[k+1]<=tm)k++;face.show(d.chars[k])},50);
+  const done=()=>{clearInterval(iv);face.rest();res()};a.onended=done;a.onerror=done;a.play().catch(done)});
+async function say(text){if(!$('voiceOn').checked||listening)return;const my=++tok,ps=pieces(text);if(!ps.length)return;
+  speaking=true;$('hush').hidden=false;label();now('She is speaking. Tap the big button to answer, or Skip to read.');
+  try{let next=fetchVoice(ps[0]);for(let i=0;i<ps.length&&my===tok;i++){const d=await next;if(i+1<ps.length)next=fetchVoice(ps[i+1]);if(my!==tok)break;await play(d,my)}}catch(e){}
+  if(my===tok){speaking=false;$('hush').hidden=true;label();if(!busy&&!listening)now(IDLE)}}
+function stopVoice(){tok++;if(audio){try{audio.pause()}catch(e){}audio=null}face.rest();speaking=false;$('hush').hidden=true;label()}
+$('hush').addEventListener('click',()=>{stopVoice();now(IDLE)});
+$('voiceOn').addEventListener('change',()=>{try{localStorage.setItem('philia-home-voice',$('voiceOn').checked?'1':'0')}catch(e){}if(!$('voiceOn').checked)stopVoice()});
+
+// the microphone: tap, talk, tap again
+const SR=window.SpeechRecognition||window.webkitSpeechRecognition;let rec=null,heard='';
+if(SR){$('mic').hidden=false;$('langRow').hidden=false;
+  try{const l=localStorage.getItem('philia-home-lang')||(navigator.language||'en').slice(0,2);const o=[...$('lang').options].find(x=>x.value===l||x.value.startsWith(l));if(o)$('lang').value=o.value}catch(e){}
+  $('lang').addEventListener('change',()=>{try{localStorage.setItem('philia-home-lang',$('lang').value)}catch(e){}});
+  $('mic').addEventListener('click',()=>{if(busy)return;
+    if(listening){listening=false;try{rec.stop()}catch(e){}label();setTimeout(()=>{if($('box').value.trim())send();else now(IDLE)},350);return}
+    stopVoice();heard='';$('box').value='';rec=new SR();rec.lang=$('lang').value;rec.continuous=true;rec.interimResults=true;
+    rec.onresult=e=>{let fin='',inter='';for(let i=0;i<e.results.length;i++){const r=e.results[i];(r.isFinal?(fin+=r[0].transcript+' '):(inter+=r[0].transcript))}heard=fin;$('box').value=(fin+inter).trim()};
+    rec.onerror=e=>{if(e.error==='not-allowed'||e.error==='service-not-allowed'){listening=false;label();$('mic').hidden=true;err('The microphone was not allowed, so typing it is.')}};
+    rec.onend=()=>{if(listening){try{rec.start()}catch(e){listening=false;label()}}};
+    try{rec.start();listening=true;label();now('Listening. Talk, and tap the button when you are done.')}catch(e){err('The microphone did not start.')}})}
+
+// the door
+async function enter(pw,keep,quiet){KEY=pw;if(!quiet)$('gmsg').textContent='Opening …';$('go').disabled=true;
+  try{const d=await call('load');diary=d.diary||[];convo=d.chat||[];
+    if(keep)try{localStorage.setItem('philia-home-pw',pw)}catch(e){}
+    const w=$('v-works');w.innerHTML=d.shelf||'';     // her shelf comes from her own server, after the password
+    $('gate').hidden=true;$('app').hidden=false;face.load();renderDiary();asleep();
+    try{$('voiceOn').checked=localStorage.getItem('philia-home-voice')!=='0'}catch(e){}
+    if(convo.length>1){$('wake').hidden=true;$('chat').hidden=false;$('status').textContent='Awake';renderChat();now(IDLE)}
+    label()}
+  catch(e){KEY='';if(e.code==='wrong-password')try{localStorage.removeItem('philia-home-pw')}catch(x){}
+    $('gmsg').textContent=quiet&&e.code==='wrong-password'?'':explain(e).replace('She could not answer just now. Your message is kept; press Send again.','Her server did not answer. Please try again.')}
+  $('go').disabled=false}
+$('gate').addEventListener('submit',e=>{e.preventDefault();enter($('pw').value,$('keep').checked)});
+try{const s=localStorage.getItem('philia-home-pw');if(s)enter(s,false,true)}catch(e){}
+</script>
+</body></html>
