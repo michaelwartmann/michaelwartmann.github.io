@@ -97,6 +97,16 @@ dialog{border:1px solid var(--line);border-radius:12px;background:var(--card);co
 dialog::backdrop{background:rgba(20,28,24,.45)}
 .big img{max-width:100%}
 @media(min-width:900px){.two{display:grid;grid-template-columns:1.4fr 1fr;gap:24px;align-items:start}}
+
+.tour{position:fixed;inset:0;z-index:40;pointer-events:none}
+.tour .hole{position:absolute;border-radius:14px;box-shadow:0 0 0 9999px rgba(20,28,24,.55);transition:all .35s ease;pointer-events:none}
+.tour .finger{position:absolute;font-size:2.6rem;line-height:1;transition:all .35s ease;filter:drop-shadow(0 2px 3px rgba(0,0,0,.35));animation:tap 1.4s ease-in-out infinite}
+@keyframes tap{0%,100%{transform:translate(0,0)}50%{transform:translate(-4px,-8px)}}
+@media (prefers-reduced-motion:reduce){.tour .finger{animation:none}.tour .hole,.tour .finger{transition:none}}
+.tour .tip{position:absolute;left:16px;right:16px;max-width:420px;margin:0 auto;background:var(--card);color:var(--ink);border:1px solid var(--line);border-radius:12px;padding:16px;pointer-events:auto;box-shadow:0 8px 30px rgba(0,0,0,.25)}
+.tour .tip p{font-family:Fraunces,Georgia,serif;font-size:1.15rem;margin:0 0 12px}
+.tour .tip .row .btn{min-height:44px;flex:0 1 auto}
+.tour .dots{color:var(--soft);font-size:.85rem;margin-right:auto}
 @media print{.top,.steps,.bar,.noprint,.pencil{display:none!important}body{background:#fff}.reader .page{break-inside:avoid;page-break-inside:avoid}.wrap{padding:0}}
 </style>
 </head>
@@ -112,6 +122,23 @@ const store = { get(k, d) { try { const v = localStorage.getItem(k); return v ==
 
 // ---------- words (EN / DE / NL), most from the design in the "Story and sketches to video" chat
 const W = {
+ tourNext:["Next","Weiter","Verder"], tourDone:["Let's go","Los geht's","Aan de slag"], tourSkip:["Skip","Überspringen","Overslaan"], help:["Show me how","Zeig mir wie","Laat zien hoe"],
+ tShelf1:["Start here: a new story gets its own ticket with a code.","Hier geht's los: Jede neue Geschichte bekommt eine Karte mit Code.","Hier begin je: een nieuw verhaal krijgt een eigen kaartje met code."],
+ tShelf2:["Already started? Type your code here to open it again.","Schon angefangen? Gib hier deinen Code ein.","Al begonnen? Typ hier je code om het weer te openen."],
+ tStory1:["Write your story here, or paste it in.","Schreib hier deine Geschichte oder füge sie ein.","Schrijf hier je verhaal of plak het erin."],
+ tStory2:["Or tap the microphone and just tell it. Tap again when you're done.","Oder tipp aufs Mikrofon und erzähl einfach. Nochmal tippen, wenn du fertig bist.","Of tik op de microfoon en vertel het gewoon. Tik nog eens als je klaar bent."],
+ tStory3:["Pick how your pictures should look. With 'My own style' you describe it yourself.","Wähle, wie deine Bilder aussehen sollen. Bei „Mein eigener Stil“ beschreibst du ihn selbst.","Kies hoe je plaatjes eruit moeten zien. Bij 'Mijn eigen stijl' beschrijf je het zelf."],
+ tStory4:["Then tap here. Somnia reads your story and finds everyone in it.","Dann tipp hier. Somnia liest deine Geschichte und findet alle Figuren.","Tik dan hier. Somnia leest je verhaal en vindt iedereen erin."],
+ tCast1:["These are your characters and places. Tap one to look at it.","Das sind deine Figuren und Orte. Tipp eine an, um sie anzusehen.","Dit zijn je personages en plekken. Tik er een aan om te kijken."],
+ tCast2:["Here you see how Somnia draws them. No picture yet? Tap Draw.","Hier siehst du, wie Somnia sie zeichnet. Noch kein Bild? Tipp auf Zeichnen.","Hier zie je hoe Somnia ze tekent. Nog geen plaatje? Tik op Tekenen."],
+ tCast3:["Not quite right? Tap the microphone and say what to change, like 'her hair is longer'.","Nicht ganz richtig? Tipp aufs Mikrofon und sag, was anders sein soll, zum Beispiel „ihre Haare sind länger“.","Niet helemaal goed? Tik op de microfoon en zeg wat anders moet, bijvoorbeeld 'haar haar is langer'."],
+ tCast4:["When it's right, tap the yellow button. Then on to the next one.","Wenn es passt, tipp auf den gelben Knopf. Dann zur nächsten Figur.","Klopt het? Tik op de gele knop. Dan naar de volgende."],
+ tPics1:["One picture for each scene, with your own words underneath.","Ein Bild für jede Szene, mit deinen eigenen Worten darunter.","Eén plaatje per scène, met je eigen woorden eronder."],
+ tPics2:["Tap here to draw a picture. It takes about half a minute.","Tipp hier, um ein Bild zu zeichnen. Das dauert etwa eine halbe Minute.","Tik hier om een plaatje te tekenen. Dat duurt ongeveer een halve minuut."],
+ tPics3:["Something wrong in a picture? Tap the microphone and say it.","Stimmt etwas nicht im Bild? Tipp aufs Mikrofon und sag es.","Klopt er iets niet? Tik op de microfoon en zeg het."],
+ tPics4:["When you like the first pictures, let Somnia draw all the rest.","Wenn dir die ersten Bilder gefallen, lass Somnia den Rest zeichnen.","Vind je de eerste plaatjes mooi? Laat Somnia de rest tekenen."],
+ tBook1:["Your finished book: keep it as a web page or a PDF.","Dein fertiges Buch: als Webseite oder PDF behalten.","Je boek is klaar: bewaar het als webpagina of PDF."],
+ tBook2:["And if you dream of a film, ask Michael here. Nothing costs anything yet.","Und wenn du von einem Film träumst, frag hier Michael. Noch kostet nichts.","En droom je van een film? Vraag het Michael hier. Er kost nog niets."],
  tagline:["Every story deserves pictures.","Jede Geschichte verdient Bilder.","Elk verhaal verdient plaatjes."],
  welcome:["Welcome to Somnia","Willkommen bei Somnia","Welkom bij Somnia"],
  bring:["Let's bring your story to life.","Lass uns deine Geschichte zum Leben erwecken.","Laten we je verhaal tot leven brengen."],
@@ -219,6 +246,7 @@ const t = (k) => (W[k] || [k])[LANGS.indexOf(L)] ?? W[k][0];
 // ---------- server
 let ACCESS = store.get("somnia-access", "");
 let P = null;              // current project
+let CURVIEW = "shelf";
 let busy = {};             // id -> true while drawing
 async function api(action, body = {}, code = P?.code) {
   const r = await fetch(API, { method: "POST", headers: { "content-type": "application/json", "x-access": ACCESS, ...(code ? { "x-project": code } : {}) },
@@ -268,13 +296,53 @@ async function toggleRecord(btn, onDone) {
   rec = r; r.start(); btn.classList.add("rec");
 }
 
+
+// ---------- guided tour: a finger points at the real buttons, once per screen
+const TOURS = {
+  shelf: [["#new", "tShelf1"], ["#c", "tShelf2"]],
+  story: [["#st", "tStory1"], ["#mic", "tStory2"], [".styles", "tStory3"], ["#go", "tStory4"]],
+  cast: [[".cast", "tCast1"], ["#pv", "tCast2"], ["#mic,#draw", "tCast3"], ["#ok,#unok,#draw", "tCast4"]],
+  pictures: [[".scene .pic", "tPics1"], ["[data-draw],[data-mic]", "tPics2"], ["[data-mic],[data-draw]", "tPics3"], ["#rest,.bar .btn", "tPics4"]],
+  book: [["#dl", "tBook1"], ["[href$='/film']", "tBook2"]],
+};
+function tour(view, force = false) {
+  const seen = store.get("somnia-tour", {});
+  if ((!force && seen[view]) || !TOURS[view] || $(".tour")) return;
+  const steps = TOURS[view].filter(([sel]) => document.querySelector(sel));
+  if (!steps.length) return;
+  const el = document.createElement("div"); el.className = "tour";
+  el.innerHTML = `<div class="hole"></div><div class="finger" aria-hidden="true">👆</div><div class="tip" role="dialog" aria-live="polite"><p></p><div class="row"><span class="dots"></span><button class="btn quiet" data-t="skip">${t("tourSkip")}</button><button class="btn main" data-t="next"></button></div></div>`;
+  document.body.append(el);
+  let i = 0;
+  const end = () => { el.remove(); seen[view] = 1; store.set("somnia-tour", seen); removeEventListener("resize", show); };
+  function show() {
+    const [sel, w] = steps[i]; const target = document.querySelector(sel);
+    if (!target) { i++; return i < steps.length ? show() : end(); }
+    target.scrollIntoView({ block: "center", behavior: "instant" in document.documentElement.style ? "instant" : "auto" });
+    requestAnimationFrame(() => {
+      const r = target.getBoundingClientRect(), pad = 6, H = innerHeight;
+      const top = Math.max(4, r.top - pad), h = Math.min(r.height + pad * 2, H * 0.55);
+      Object.assign(el.querySelector(".hole").style, { left: r.left - pad + "px", top: top + "px", width: r.width + pad * 2 + "px", height: h + "px" });
+      const f = el.querySelector(".finger"); f.style.left = Math.min(innerWidth - 50, r.left + r.width / 2 - 14) + "px"; f.style.top = top + Math.min(h, 120) - 20 + "px";
+      const tip = el.querySelector(".tip"); const below = top + h + 70 < H - 170;
+      tip.style.top = below ? top + Math.min(h, 120) + 50 + "px" : ""; tip.style.bottom = below ? "" : H - top + 14 + "px";
+      tip.querySelector("p").textContent = t(w);
+      tip.querySelector(".dots").textContent = `${i + 1} / ${steps.length}`;
+      tip.querySelector("[data-t=next]").textContent = i === steps.length - 1 ? t("tourDone") : t("tourNext");
+    });
+  }
+  el.onclick = (e) => { const b = e.target.closest("[data-t]"); if (!b) return; if (b.dataset.t === "skip" || ++i >= steps.length) return end(); show(); };
+  addEventListener("resize", show); show();
+}
+window.somniaTour = tour;
+
 // ---------- routing
 const app = $("#app");
 function go(h) { if (location.hash === h) route(); else location.hash = h; }
 addEventListener("hashchange", route);
 function header(title, back) {
   return `<div class="top">${back ? `<a class="icon" href="${back}" aria-label="Back">←</a>` : `<span class="sun" aria-hidden="true">🌻</span>`}
-  <div class="t">${esc(title)}</div>
+  <div class="t">${esc(title)}</div><button class="icon" onclick="somniaTour(CURVIEW, true)" aria-label="${t("help")}" title="${t("help")}">?</button>
   <select class="lang" aria-label="Language" onchange="setLang(this.value)">${LANGS.map((l) => `<option value="${l}" ${l === L ? "selected" : ""}>${l.toUpperCase()}</option>`).join("")}</select></div>`;
 }
 function setLang(l) { L = l; store.set("somnia-lang", l); document.documentElement.lang = l; route(); }
@@ -290,15 +358,16 @@ async function route() {
   const h = location.hash || "#/";
   const m = h.match(/^#\/(p|ticket)\/([A-Z0-9-]+)(?:\/(\w+))?/i);
   if (!ACCESS) return door();
-  if (!m) return shelf();
+  if (!m) { CURVIEW = "shelf"; document.querySelector(".tour")?.remove(); shelf(); return setTimeout(() => tour("shelf"), 500); }
   const code = m[2].toUpperCase();
   try {
     if (!P || P.code !== code) { app.innerHTML = header("Somnia") + `<p class="hint">…</p>`; P = await api("get", {}, code); remember(P); }
   } catch (e) { P = null; fail(e); return shelf(); }
   if (m[1] === "ticket") return ticket();
   const view = m[3] || (P.scenes.length ? "pictures" : "story");
+  CURVIEW = view; document.querySelector(".tour")?.remove();
   ({ story, cast, pictures, book, film }[view] ?? story)();
-  scrollTo(0, 0);
+  scrollTo(0, 0); setTimeout(() => tour(view), 600);
 }
 
 // ---------- front door
