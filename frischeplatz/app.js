@@ -5,7 +5,7 @@ const T = {
   f: ["Obst", "Fruit", "水果"], v: ["Gemüse", "Vegetables", "蔬菜"], avoid: ["Nicht daneben", "Not next to these", "不要放在一起"],
   src: ["Nach Angaben von", "Based on advice from", "资料来源："], mould: ["Zeiten sind Richtwerte. Schimmeliges wegwerfen.", "Times are a guide. Throw away anything mouldy.", "时间仅供参考。发霉的请扔掉。"],
   cam: ["Foto vom Kühlschrank: Liegt alles richtig?", "Photo of your fridge: is it all in the right place?", "拍一下冰箱：东西放对了吗？"], camP: ["Eine KI (Claude) erkennt Obst und Gemüse auf dem Foto. Es wird dafür verschickt, aber bei uns nicht gespeichert.", "An AI (Claude) recognises the fruit and vegetables. The photo is sent to it for that, but we don't keep it.", "由人工智能（Claude）识别照片里的水果和蔬菜。照片会发送过去识别，我们不保存。"],
-  look: ["Ich schaue nach …", "Having a look …", "正在看……"], move: ["Besser woanders", "Better somewhere else", "换个地方更好"], chk: ["Genau anschauen", "Have a closer look", "仔细看看"], chkP: ["Sieht auf dem Foto nicht mehr frisch aus.", "Doesn't look fresh in the photo.", "照片里看起来不太新鲜。"], apart: ["Auseinander legen", "Keep these apart", "分开放"], good: ["Liegt richtig", "In the right place", "放对了"], also: ["Auch gesehen:", "Also spotted:", "还看到："], maybe: ["Unsicher, ob es das ist.", "Not sure that's what it is.", "不太确定是不是它。"], soon: ["Hier nur ein paar Tage", "Only a few days here", "这里只能放几天"], nf: ["Auf dem Foto habe ich kein Obst oder Gemüse erkannt. Versuch es näher dran oder mit mehr Licht.", "I couldn't spot any fruit or vegetables. Try closer up or with more light.", "没认出水果或蔬菜。靠近一点或光线亮一点再试试。"], err: ["Das hat gerade nicht geklappt. Bitte versuch es gleich noch einmal.", "That didn't work just now. Please try again in a moment.", "刚才没成功，请稍后再试。"], wrong: ["Die KI kann sich irren. Tipp auf ein Bild, dann siehst du, wie es gelagert wird.", "The AI can be wrong. Tap a picture to see how to store it.", "人工智能可能会认错。点图片看看怎么存放。"], allok: ["Alles, was ich erkenne, liegt gut.", "Everything I can make out is in a good place.", "我认出来的都放对了。"],
+  look: ["Ich schaue nach …", "Having a look …", "正在看……"], move: ["Besser woanders", "Better somewhere else", "换个地方更好"], chk: ["Genau anschauen", "Have a closer look", "仔细看看"], chkP: ["Sieht auf dem Foto nicht mehr frisch aus.", "Doesn't look fresh in the photo.", "照片里看起来不太新鲜。"], apart: ["Auseinander legen", "Keep these apart", "分开放"], good: ["Liegt richtig", "In the right place", "放对了"], also: ["Auch gesehen:", "Also spotted:", "还看到："], maybe: ["Unsicher, ob es das ist.", "Not sure that's what it is.", "不太确定是不是它。"], soon: ["Hier nur ein paar Tage", "Only a few days here", "这里只能放几天"], nf: ["Auf dem Foto habe ich kein Obst oder Gemüse erkannt. Versuch es näher dran oder mit mehr Licht.", "I couldn't spot any fruit or vegetables. Try closer up or with more light.", "没认出水果或蔬菜。靠近一点或光线亮一点再试试。"], err: ["Das hat gerade nicht geklappt. Bitte versuch es gleich noch einmal.", "That didn't work just now. Please try again in a moment.", "刚才没成功，请稍后再试。"], eP: ["Dein Handy konnte das Foto nicht öffnen. Mach es noch einmal oder nimm einen Screenshot davon.", "Your phone couldn't open that photo. Take it again, or use a screenshot of it.", "手机打不开这张照片。请重拍，或者用它的截图。"], eN: ["Das Foto kam nicht durch. Ist die Verbindung gut?", "The photo didn't get through. Is your connection good?", "照片没传过去。网络好吗？"], eF: ["Das waren viele Fotos auf einmal. Bitte warte ein paar Minuten.", "That was a lot of photos at once. Please wait a few minutes.", "照片发得太多了，请等几分钟。"], again: ["Noch einmal versuchen", "Try again", "再试一次"], wrong: ["Die KI kann sich irren. Tipp auf ein Bild, dann siehst du, wie es gelagert wird.", "The AI can be wrong. Tap a picture to see how to store it.", "人工智能可能会认错。点图片看看怎么存放。"], allok: ["Alles, was ich erkenne, liegt gut.", "Everything I can make out is in a good place.", "我认出来的都放对了。"],
   send: ["Link senden", "Send the link", "发送链接"], close: ["Schließen", "Close", "关闭"], back: ["Zurück", "Back", "返回"], qr: ["QR-Code zum Teilen", "QR code to share", "分享二维码"], ok: ["Kopiert", "Copied", "已复制"]
 };
 const PLACE = { t: ["Offen in die Küche", "Out in the kitchen", "放在厨房台面上"], f: ["In den Kühlschrank", "Into the fridge", "放进冰箱"], g: ["Ins Gemüsefach", "Into the vegetable drawer", "放进冰箱果蔬抽屉"], k: ["Kühl und dunkel", "Cool and dark", "放在阴凉避光处"] };
@@ -99,7 +99,8 @@ function judge(i) {
 function result() {
   if (!seen) return;
   const r = $("res");
-  if (seen === "busy" || seen === "err") { r.innerHTML = `<h2>${t(T[seen === "busy" ? "look" : "err"])}</h2>`; return; }
+  if (seen === "busy") { r.innerHTML = `<h2>${t(T.look)}</h2>`; return; }
+  if (seen === "err") { const m = why === "photo" ? "eP" : why === "net" ? "eN" : why === "s429" ? "eF" : "err"; r.innerHTML = `<h2>${t(T[m])}</h2>${photo ? `<button type="button" class="camb" id="again" style="border:0;width:100%">${t(T.again)}</button>` : ""}<p class="fine">(${why})</p>`; return; }
   const uniq = {}; seen.items.forEach(i => { if (F[i.key]) uniq[i.key + i.at] ??= judge(i); });
   const l = Object.values(uniq), mv = l.filter(i => i.move), chk = l.filter(i => i.look === "check"), ok = l.filter(i => !i.move);
   const extra = [...seen.items.filter(i => !F[i.key] && i.name).map(i => i.name), ...seen.other];
@@ -113,21 +114,45 @@ function result() {
     + (ok.length ? `<h2>${t(T.good)}</h2><ul class="grid">${ok.map(i => `<li><a href="#${i.key}">${pic(i.key)}<span>${t(F[i.key].n)}${i.sure === false ? " ?" : ""}${i.soon ? `<br><small>${t(T.soon)}</small>` : ""}</span></a></li>`).join("")}</ul>` : "")
     + `<p class="fine">${extra.length ? t(T.also) + " " + esc(extra.join(", ")) + ". " : ""}${t(T.wrong)}</p>`;
 }
-$("file").onchange = async e => {
-  const file = e.target.files[0]; if (!file) return;
-  const url = URL.createObjectURL(file), im = $("phI");
+// Read the photo as small as the AI needs it. Some phones refuse to decode a big photo one way but manage the other.
+async function shrink(file, im) {
+  let src = null;
+  try { src = await createImageBitmap(file); } catch (e) {
+    if (!im.complete || !im.naturalWidth) await new Promise((ok, no) => { im.onload = ok; im.onerror = no; });
+    src = im;
+  }
+  const w = src.naturalWidth || src.width, h = src.naturalHeight || src.height, c = document.createElement("canvas");
+  let out = "";
+  for (const [max, q] of [[1568, .85], [1568, .72], [1300, .7]]) {
+    const k = Math.min(1, max / Math.max(w, h)); c.width = Math.round(w * k); c.height = Math.round(h * k);
+    c.getContext("2d").drawImage(src, 0, 0, c.width, c.height); out = c.toDataURL("image/jpeg", q);
+    if (out.length < 1200000) break;
+  }
+  if (src.close) src.close();
+  if (out.length < 2000) throw new Error("empty");
+  return out;
+}
+let photo = null, why = "";
+async function send(file) {
   $("shot").hidden = false; $("shot").className = "busy"; $("camL").style.opacity = .5; $("file").disabled = true; seen = "busy"; result();
+  $("shot").scrollIntoView({ behavior: still.matches ? "auto" : "smooth", block: "start" });
   try {
-    im.src = url; await im.decode();
-    const k = Math.min(1, 1400 / Math.max(im.naturalWidth, im.naturalHeight)), c = document.createElement("canvas");
-    c.width = im.naturalWidth * k; c.height = im.naturalHeight * k; c.getContext("2d").drawImage(im, 0, 0, c.width, c.height);
-    $("shot").scrollIntoView({ behavior: still.matches ? "auto" : "smooth", block: "start" });
-    const r = await fetch("https://keledi-proxy.vercel.app/api/fridge", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ image: c.toDataURL("image/jpeg", .82), lang: ["de", "en", "zh"][L] }) });
-    if (!r.ok) throw 0; seen = await r.json(); seen.items.length + seen.other.length;
+    if (file) { why = "photo"; photo = null; photo = await shrink(file, $("phI")); }
+    let r = null; why = "net";
+    for (let n = 0; n < 3 && !(r && r.ok); n++) {
+      if (n) await new Promise(ok => setTimeout(ok, 1200 * n));
+      const stop = new AbortController(), timer = setTimeout(() => stop.abort(), 40000);
+      try { r = await fetch("https://keledi-proxy.vercel.app/api/fridge", { method: "POST", signal: stop.signal, headers: { "Content-Type": "application/json" }, body: JSON.stringify({ image: photo, lang: ["de", "en", "zh"][L] }) }); why = "s" + r.status; if (r.status === 429) break; }
+      catch (e) { why = "net"; } finally { clearTimeout(timer); }
+    }
+    if (!r || !r.ok) throw 0;
+    const d = await r.json(); if (!Array.isArray(d.items) || !Array.isArray(d.other)) throw 0; seen = d;
   } catch (x) { seen = "err"; }
-  $("shot").className = ""; $("camL").style.opacity = 1; $("file").disabled = false; e.target.value = ""; result();
-};
-$("phX").onclick = () => { seen = null; $("shot").hidden = true; URL.revokeObjectURL($("phI").src); $("phI").removeAttribute("src"); };
+  $("shot").className = ""; $("camL").style.opacity = 1; $("file").disabled = false; result();
+}
+$("file").onchange = e => { const f = e.target.files[0]; if (!f) return; if ($("phI").src) URL.revokeObjectURL($("phI").src); $("phI").src = URL.createObjectURL(f); send(f).then(() => { $("file").value = ""; }); };
+$("res").onclick = e => { if (e.target.closest("#again")) send(null); };
+$("phX").onclick = () => { seen = null; $("shot").hidden = true; URL.revokeObjectURL($("phI").src); $("phI").removeAttribute("src"); photo = null; };
 document.querySelectorAll("[data-l]").forEach(b => b.onclick = () => { lang(+b.dataset.l); try { localStorage.setItem("lang", ["de", "en", "zh"][L]); } catch (e) {} });
 $("q").oninput = home;
 $("seg").onclick = e => { const b = e.target.closest("[data-s]"); if (b) { st = b.dataset.s; one(false); $("seg").querySelector(`[data-s=${st}]`).focus(); } };
