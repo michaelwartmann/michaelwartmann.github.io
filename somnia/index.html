@@ -6,7 +6,7 @@
 <meta name="robots" content="noindex,nofollow">
 <title>Somnia</title>
 <meta name="theme-color" content="#F5F0E6">
-<link rel="icon" type="image/png" href="../icons/favicon-64.png">
+<link rel="icon" type="image/svg+xml" href="icon.svg"><link rel="icon" type="image/png" href="favicon-32.png"><link rel="apple-touch-icon" href="apple-touch-icon.png">
 <style>
 @font-face{font-family:"DM Sans";src:url(../fonts/dm-sans-regular.woff2) format("woff2");font-weight:400}
 @font-face{font-family:"DM Sans";src:url(../fonts/dm-sans-bold.woff2) format("woff2");font-weight:500 700}
@@ -107,6 +107,7 @@ dialog::backdrop{background:rgba(20,28,24,.45)}
 .tour .tip p{font-family:Fraunces,Georgia,serif;font-size:1.15rem;margin:0 0 12px}
 .tour .tip .row .btn{min-height:44px;flex:0 1 auto}
 .tour .dots{color:var(--soft);font-size:.85rem;margin-right:auto}
+.logo{border-radius:8px;display:block}.logo.big{border-radius:24px;margin:8px auto 12px}
 @media print{.top,.steps,.bar,.noprint,.pencil{display:none!important}body{background:#fff}.reader .page{break-inside:avoid;page-break-inside:avoid}.wrap{padding:0}}
 </style>
 </head>
@@ -341,7 +342,7 @@ const app = $("#app");
 function go(h) { if (location.hash === h) route(); else location.hash = h; }
 addEventListener("hashchange", route);
 function header(title, back) {
-  return `<div class="top">${back ? `<a class="icon" href="${back}" aria-label="Back">←</a>` : `<span class="sun" aria-hidden="true">🌻</span>`}
+  return `<div class="top">${back ? `<a class="icon" href="${back}" aria-label="Back">←</a>` : `<img class="logo" src="icon.svg" alt="" width="30" height="30">`}
   <div class="t">${esc(title)}</div><button class="icon" onclick="somniaTour(CURVIEW, true)" aria-label="${t("help")}" title="${t("help")}">?</button>
   <select class="lang" aria-label="Language" onchange="setLang(this.value)">${LANGS.map((l) => `<option value="${l}" ${l === L ? "selected" : ""}>${l.toUpperCase()}</option>`).join("")}</select></div>`;
 }
@@ -373,7 +374,7 @@ async function route() {
 // ---------- front door
 function door() {
   app.innerHTML = header("Somnia") + `<div class="door"><form id="f" class="center">
-    <div class="sun">🌻</div><h1>${t("welcome")}</h1><p class="hint">${t("tagline")}</p><p>${t("bring")}</p>
+    <img class="logo big" src="icon.svg" alt="Somnia" width="96" height="96"><h1>${t("welcome")}</h1><p class="hint">${t("tagline")}</p><p>${t("bring")}</p>
     <label class="f" for="w" style="text-align:left">${t("access")}</label>
     <input id="w" type="password" autocomplete="off" required>
     <p class="hint" style="text-align:left">${t("accessHint")}</p>
