@@ -1,0 +1,56 @@
+<!doctype html>
+<html lang="de"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex,nofollow"><title>Monis Bilderbuch</title><meta name="theme-color" content="#f6ead0"><link rel="icon" type="image/png" href="../../icons/favicon-64.png">
+<style>
+@font-face{font-family:"DM Sans";src:url(../../fonts/dm-sans-regular.woff2) format("woff2");font-weight:400}@font-face{font-family:"DM Sans";src:url(../../fonts/dm-sans-bold.woff2) format("woff2");font-weight:500 700}@font-face{font-family:Fraunces;src:url(../../fonts/fraunces-regular.woff2) format("woff2")}
+:root{color-scheme:light;--paper:#f6ead0;--ink:#33291c;--soft:#675739;--line:#8f7b55;--sun:#f0b429;--bad:#a3321d}
+*{box-sizing:border-box}[hidden]{display:none!important}
+body{margin:0;background:var(--paper);color:var(--ink);font:17px/1.5 "DM Sans",system-ui,sans-serif}
+a{color:inherit}button,input{font:inherit}:focus-visible{outline:3px solid #2f6f8f;outline-offset:3px}
+#lock{min-height:100svh;display:grid;place-items:center}form{width:min(100%,380px);padding:24px}
+h1{font:400 2.1rem/1.15 Fraunces,Georgia,serif;margin:0 0 8px;text-wrap:balance}form p{color:var(--soft);margin:0 0 20px}
+input[type=password]{width:100%;min-height:50px;padding:0 14px;border:1px solid var(--line);border-radius:12px;background:#fffdf8;color:var(--ink)}
+label{display:flex;gap:10px;align-items:center;min-height:44px;margin-top:6px;color:var(--soft)}
+#go{width:100%;min-height:50px;margin:8px 0 0;font-weight:700;border:0;border-radius:12px;background:var(--sun);color:var(--ink);cursor:pointer}
+#msg{min-height:1.6em;margin-top:12px;color:var(--bad)}
+main{max-width:960px;margin:0 auto;padding:12px 16px 72px}
+.top a{min-height:44px;display:inline-flex;align-items:center}
+header{text-align:center;margin:12px 0 20px}header p{margin:0;color:var(--soft);font:400 1.15rem/1.4 Fraunces,Georgia,serif}
+img{display:block;width:100%;height:auto;border-radius:6px}
+section{margin:0 0 56px}section>img{margin-top:16px}
+.tell{position:relative;container-type:inline-size}
+.say{font-family:Fraunces,Georgia,serif;margin:0}
+.tell .say{position:absolute;left:var(--x);top:var(--y);width:var(--w);height:var(--h);display:flex;flex-direction:column;justify-content:center;text-align:center;text-wrap:balance;color:#2b2216;font-size:var(--fs,2.45cqw);line-height:1.32}
+.plain{font-size:1.25rem;line-height:1.6;max-width:36em;margin:18px auto 0}
+.tall{max-width:560px;margin-left:auto;margin-right:auto}.slim{max-width:360px;margin-left:auto;margin-right:auto}
+.end{text-align:center;font:400 2.6rem/1.2 Fraunces,Georgia,serif;margin:0 0 40px}
+@media(max-width:899px){
+ .tell .face{overflow:hidden;width:134px;height:168px;border-radius:10px;margin-left:12px}
+ .tell .face img{width:auto;max-width:none;height:100%;border-radius:0;transform:translateX(var(--sh))}
+ .tell .say{position:relative;left:auto;top:auto;width:auto;height:auto;display:block;text-align:left;text-wrap:pretty;font-size:1.2rem;line-height:1.55;background:#fffdf6;border:1.5px solid var(--ink);border-radius:22px;padding:18px 20px;margin-top:16px}
+ .tell .say:before{content:"";position:absolute;left:60px;top:-10px;width:17px;height:17px;background:#fffdf6;border:solid var(--ink);border-width:1.5px 0 0 1.5px;transform:rotate(45deg)}
+}
+</style></head><body>
+<div id="lock"><form id="f"><h1>Monis Faxen mit Faxi und dem Wind</h1><p data-en="A picture book for Moni’s 71st birthday, in German. Please enter the family password.">Monis Geburtstagsbilderbuch zum 71sten. Bitte das Familienpasswort eingeben.</p>
+<input id="pw" type="password" autocomplete="current-password" aria-label="Passwort" required><label><input id="keep" type="checkbox"> <span data-en="Remember on this device">Auf diesem Gerät merken</span></label>
+<button id="go" data-en="Open">Öffnen</button><div id="msg" role="status" aria-live="polite"></div></form></div>
+<main id="book" hidden><div class="top"><a href="../" data-en="← Back">← Zurück</a></div><div id="read" lang="de"></div></main>
+<script>
+const WRAPS=["YcOYoUrBFV9ZVIw1YXZPsCXe5gOTtX3uc72mG8bVbUF+rUIsjTRcWHFWf8ljCYbkri31QFUyJ1Ni0ZsZ79+8AAetdXe4igPlSyOi7A==", "m+U/grTfpLlqPHAwv7MuzBa6LYh59whn5MRe35/GyFidTXb+shIoK3M4ieNjBKQxrhEY/ZDCzIA4D8TKYTe/Tl6ShuRted2vWuf3pA=="],V="?v=f7a55db43003",$=i=>document.getElementById(i),S=crypto.subtle,u8=s=>Uint8Array.from(atob(s),c=>c.charCodeAt(0));
+let de;try{de=(localStorage.getItem("lang")||navigator.language||"de").startsWith("de")}catch(e){de=(navigator.language||"de").startsWith("de")}
+if(!de){document.documentElement.lang="en";document.querySelectorAll("[data-en]").forEach(n=>n.textContent=n.dataset.en);$("pw").setAttribute("aria-label","Password")}
+const M=de?["Wird geöffnet …","Das Passwort stimmt nicht.","Das konnte nicht geladen werden. Bitte Internetverbindung prüfen."]:["Opening …","That password is not right.","This could not be loaded. Please check your connection."];
+let K;const get=async f=>{const r=await fetch(f+V);if(!r.ok)throw 0;const d=new Uint8Array(await r.arrayBuffer());return S.decrypt({name:"AES-GCM",iv:d.slice(0,12)},K,d.slice(12))};
+async function open_(pw,keep,quiet,raw){$("msg").textContent=M[0];
+ try{let r=null;if(raw)r=u8(raw.replace(/-/g,"+").replace(/_/g,"/"));else{const b=await S.importKey("raw",new TextEncoder().encode(pw.toLowerCase().replace(/\s/g,"")),"PBKDF2",false,["deriveKey"]);
+  for(const W of WRAPS){try{const w=u8(W),g=await S.deriveKey({name:"PBKDF2",salt:w.slice(0,16),iterations:250000,hash:"SHA-256"},b,{name:"AES-GCM",length:256},false,["decrypt"]);r=await S.decrypt({name:"AES-GCM",iv:w.slice(16,28)},g,w.slice(28));break}catch(e){}}}
+  if(!r)throw 0;K=await S.importKey("raw",r,"AES-GCM",false,["decrypt"])}catch(e){$("msg").textContent=quiet?"":M[1];return}
+ try{$("read").innerHTML=new TextDecoder().decode(await get("page.bin"))}catch(e){$("msg").textContent=M[2];return}
+ if(keep)try{localStorage.setItem("gifts-pw",pw)}catch(e){}
+ document.title="Monis Faxen mit Faxi und dem Wind";$("lock").hidden=true;$("book").hidden=false;
+ const load=im=>get(im.dataset.p+".bin").then(b=>im.src=URL.createObjectURL(new Blob([b],{type:"image/webp"}))).catch(()=>{im.alt+=" ("+M[2]+")"});
+ const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){io.unobserve(e.target);load(e.target)}}),{rootMargin:"1500px"});
+ document.querySelectorAll("#read img").forEach(i=>io.observe(i))}
+$("f").onsubmit=e=>{e.preventDefault();open_($("pw").value,$("keep").checked)};
+const L=location.hash.match(/^#k=([\w-]{43})/);if(L)open_("",false,false,L[1]);else try{const s=localStorage.getItem("gifts-pw");if(s)open_(s,false,true)}catch(e){}
+</script></body></html>
