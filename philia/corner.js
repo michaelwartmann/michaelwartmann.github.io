@@ -5,6 +5,7 @@
    Drawing: GPT-6.3 Astra. Everything else: Claude. */
 (()=>{
 if(document.getElementById('philia-corner'))return;
+const ME=document.currentScript,OFF=Math.max(0,Math.min(200,+(ME&&ME.dataset.bottom||0)||0));
 const API=window.PHILIA_API||'https://keledi-proxy.vercel.app/api/philia';
 const SITE='https://xn--iqru82bwkw.xn--rhqv96g/';
 const LS=(k,v)=>{try{if(v===undefined)return localStorage.getItem('philia.'+k);if(v===null)localStorage.removeItem('philia.'+k);else localStorage.setItem('philia.'+k,v)}catch(e){return null}};
@@ -36,6 +37,12 @@ const T={
   noMic:'我听不到你：这个页面的麦克风被禁止了。',hidden:'Philia 已在这台设备上隐藏。可以在她的页面把她找回来。',open:'打开',lock:'需要密码',photo:'正在发照片…',noPhoto:'照片没有发过来。'}
 };
 const t=T[lang]||T.en;
+const PLACES=[[/^\/standby\//,'Standby']];
+const place=(PLACES.find(p=>p[0].test(location.pathname))||[])[1]||'';
+const L3=(en,de,zh)=>lang==='de'?de:lang==='zh'?zh:en;
+const HELLO=place?L3('I’m Philia, an AI. You’re in '+place+'. Ask me what you can do here.','Ich bin Philia, eine KI. Du bist in '+place+'. Frag mich, was du hier machen kannst.','我是 Philia，一个人工智能。你现在在 '+place+'。可以问我在这里能做什么。'):t.hello;
+const CHIPS=place?L3(['What can I do here?','Where do I start?','Show me around'],['Was kann ich hier machen?','Womit fange ich an?','Führ mich herum'],['我在这里能做什么？','从哪里开始？','带我看看'])
+ :L3(['What is this site?','Which app fits me?','Who are you?'],['Was ist das für eine Seite?','Welche App passt zu mir?','Wer bist du?'],['这是什么网站？','哪个应用适合我？','你是谁？']);
 
 /* Things she can send besides words: a card for one of the apps, or a picture of herself. */
 const APPS={
@@ -58,13 +65,13 @@ const APPS={
 };
 const PICS={portrait:'Philia, portrait',cycling:'Philia laughing on a bicycle',dancing:'Philia dancing'};
 
-const SVG='<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 160 160" aria-hidden="true"><g stroke="#45251f" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="80" cy="80" r="77" fill="#e2e8cd" stroke="none"/><path fill="#22344f" d="M25 151Q26 126 48 121L80 113 113 121Q135 126 136 151Q80 166 25 151Z"/><path fill="#ffcfaf" d="M68 97L66 118 79 133 95 117 93 97Z"/><path fill="#fffaf0" d="M66 110Q65 120 79 132L65 128 57 133 60 118ZM95 110Q93 121 79 132L94 128 102 133 100 118Z"/><path fill="none" stroke="#dfbd84" stroke-width="1" d="M61 132Q70 141 79 143Q91 141 98 132M79 143l5 4-2 6h-6l-2-6Z M74 147l8 6-3-10-3 10 8-6"/><g id="ph-head"><path fill="#783724" d="M61 114Q44 121 39 110Q23 111 27 97Q17 95 17 85Q25 92 29 78Q17 72 26 52C30 19 63 0 88 11Q109 3 125 35C132 53 148 58 135 77Q130 84 144 92Q145 99 134 101Q135 115 119 111Q111 122 98 114L80 92Z"/><path fill="#ffdbbd" d="M42 54Q40 86 55 100Q68 114 78 112Q100 108 112 86C127 87 130 61 115 65L111 43 84 22Z"/><path fill="#9a4b2f" d="M32 79Q20 65 34 43Q47 6 86 12Q105 6 120 32Q135 56 125 67Q118 60 112 71C108 51 98 28 85 29C68 45 38 41 36 70Z"/><path fill="none" stroke="#bf6742" d="M39 46Q53 16 79 17M98 17Q118 27 120 52M33 87Q24 103 41 105M126 83Q138 96 124 105"/><path fill="none" stroke="#793623" d="M45 42Q55 28 70 26M93 23Q106 28 111 47M38 81Q46 89 39 97M116 91Q122 99 114 105"/><path fill="none" stroke="#c27a5c" d="M116 76q4-9 5-3M75 73l-4 8 6 1"/><path stroke="#f3c980" fill="none" d="M117 84c4 10-7 11-5 3"/><path stroke="#f6af92" stroke-width="4" d="M51 81l8 1M94 81l7-1"/><g id="ph-brows" stroke-width="3.3" fill="none"><path d="M48 56q8-7 18-2"/><path id="ph-brow-right" d="M84 53q10-6 19 0"/></g><g id="ph-eyes"><path fill="#fffaf0" stroke="none" d="M49 66q10-9 18 0-7 11-18 0M84 65q10-10 18 0-9 11-18 0"/><g id="ph-pupils" fill="#38231f" stroke="none"><ellipse cx="58" cy="66" rx="4.6" ry="5.6"/><ellipse cx="93" cy="65" rx="4.6" ry="5.6"/><path stroke="white" stroke-width="2.6" d="M59 64h.1M94 63h.1"/></g><path fill="none" stroke-width="2.2" d="M48 65q10-8 19 0M84 64q10-9 19-1"/></g><g id="ph-eyelids" display="none" fill="none" stroke-width="2.6"><path d="M50 67q8 6 16 0M85 66q8 6 16-1"/></g><g id="ph-glasses" fill="none" stroke="#30201e" stroke-width="2.6"><path d="M42 63C42 56 71 56 71 64C71 85 42 84 42 63ZM79 63C79 55 109 54 109 62C109 83 79 85 79 63ZM71 65q4-4 8 0M109 62l9 2M42 63l-5-1"/></g><g id="ph-mouth" fill="#64252a" stroke="#73352b"><g id="ph-rest"><path fill="none" stroke-width="2.2" d="M64 91Q75 98 88 89"/></g><g id="ph-mbp" display="none"><path stroke-width="3" d="M67 92q9 1 17-1"/></g><g id="ph-small" display="none"><path d="M66 91q10 2 20-1-8 11-20 1Z"/></g><g id="ph-ah" display="none"><path d="M65 90Q75 92 86 89C85 105 68 106 65 90Z"/><path fill="#ef9487" stroke="none" d="M70 98q5-5 12-1-5 7-12 1"/></g><g id="ph-ee" display="none"><path d="M62 90Q76 92 89 88Q77 105 62 90Z"/><path stroke="#fff9ef" stroke-width="2.7" d="M67 92q9 2 17-1"/></g><g id="ph-oo" display="none"><ellipse cx="75" cy="94" rx="5" ry="6"/></g></g></g></g></svg>';
+const SVG='<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 160 160" aria-hidden="true"><g stroke="#45251f" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="80" cy="80" r="77" fill="#e2e8cd" stroke="none"/><path fill="#22344f" d="M25 151Q26 126 48 121L80 113 113 121Q135 126 136 151Q80 166 25 151Z"/><path fill="#ffcfaf" d="M68 97L66 118 79 133 95 117 93 97Z"/><path fill="#fffaf0" d="M66 110Q65 120 79 132L65 128 57 133 60 118ZM95 110Q93 121 79 132L94 128 102 133 100 118Z"/><path fill="none" stroke="#dfbd84" stroke-width="1" d="M61 132Q70 141 79 143Q91 141 98 132M79 143l5 4-2 6h-6l-2-6Z M74 147l8 6-3-10-3 10 8-6"/><g id="ph-head"><path fill="#783724" d="M61 114Q44 121 39 110Q23 111 27 97Q17 95 17 85Q25 92 29 78Q17 72 26 52C30 19 63 0 88 11Q109 3 125 35C132 53 148 58 135 77Q130 84 144 92Q145 99 134 101Q135 115 119 111Q111 122 98 114L80 92Z"/><path fill="#ffdbbd" d="M42 54Q40 86 55 100Q68 114 78 112Q100 108 112 86C127 87 130 61 115 65L111 43 84 22Z"/><path fill="#9a4b2f" d="M32 79Q20 65 34 43Q47 6 86 12Q105 6 120 32Q135 56 125 67Q118 60 112 71C108 51 98 28 85 29C68 45 38 41 36 70Z"/><path fill="none" stroke="#bf6742" d="M39 46Q53 16 79 17M98 17Q118 27 120 52M33 87Q24 103 41 105M126 83Q138 96 124 105"/><path fill="none" stroke="#793623" d="M45 42Q55 28 70 26M93 23Q106 28 111 47M38 81Q46 89 39 97M116 91Q122 99 114 105"/><path fill="none" stroke="#c27a5c" d="M116 76q4-9 5-3M75 73l-4 8 6 1"/><path stroke="#f3c980" fill="none" d="M117 84c4 10-7 11-5 3"/><path stroke="#f6af92" stroke-width="4" d="M51 81l8 1M94 81l7-1"/><g id="ph-brows" stroke-width="3.3" fill="none"><path d="M48 56q8-7 18-2"/><path id="ph-brow-right" d="M84 53q10-6 19 0"/></g><g id="ph-eyes"><path fill="#fffaf0" stroke="none" d="M49 66q10-9 18 0-7 11-18 0M84 65q10-10 18 0-9 11-18 0"/><g id="ph-pupils" fill="#38231f" stroke="none"><ellipse cx="58" cy="66" rx="4.6" ry="5.6"/><ellipse cx="93" cy="65" rx="4.6" ry="5.6"/><path stroke="white" stroke-width="2.6" d="M59 64h.1M94 63h.1"/></g><path fill="none" stroke-width="2.2" d="M48 65q10-8 19 0M84 64q10-9 19-1"/></g><g id="ph-eyelids" display="none" fill="none" stroke-width="2.6"><path d="M50 67q8 6 16 0M85 66q8 6 16-1"/></g><g id="ph-glasses" fill="none" stroke="#30201e" stroke-width="2.6"><path d="M42 63C42 56 71 56 71 64C71 85 42 84 42 63ZM79 63C79 55 109 54 109 62C109 83 79 85 79 63ZM71 65q4-4 8 0M109 62l9 2M42 63l-5-1"/></g><g id="ph-mouth" fill="#64252a" stroke="#73352b"><g id="ph-rest"><path fill="none" stroke-width="2.2" d="M64 91Q75 98 88 89"/></g><g id="ph-mbp" display="none"><path stroke-width="3" d="M67 92q9 1 17-1"/></g><g id="ph-small" display="none"><path d="M66 91q10 2 20-1-8 11-20 1Z"/></g><g id="ph-ah" display="none"><path d="M65 90Q75 92 86 89C85 105 68 106 65 90Z"/><path fill="#ef9487" stroke="none" d="M70 98q5-5 12-1-5 7-12 1"/></g><g id="ph-ee" display="none"><path d="M62 90Q76 92 89 88Q77 105 62 90Z"/><path stroke="#fff9ef" stroke-width="2.7" d="M67 92q9 2 17-1"/></g><g id="ph-oo" display="none"><ellipse cx="75" cy="94" rx="5" ry="6"/></g></g></g><g id="ph-hand" display="none"><path fill="#22344f" d="M113 166 118 132 136 134 141 166Z"/><path fill="#fffaf0" d="M117 134 137 136 136 128 118 126Z"/><path fill="#ffdbbd" d="M116 127C113 117 115 108 118 104L118 92Q120 88 122 92L122 101 123 88Q125 84 127 88L127 100 128.5 89Q130.5 85 132.5 89L132 102 134 94Q136 91 137.5 95L137 112C138 120 137 124 137 128ZM116 118 111 110Q109 106 112 105L118 112"/></g></g></svg>';
 
 const CSS=`
 :host{all:initial}
 *{box-sizing:border-box}
 [hidden]{display:none!important}
-.wrap{position:fixed;right:max(14px,env(safe-area-inset-right));bottom:max(14px,env(safe-area-inset-bottom));z-index:2147483000;
+.wrap{position:fixed;right:max(14px,env(safe-area-inset-right));bottom:calc(max(14px,env(safe-area-inset-bottom)) + var(--off,0px));z-index:2147483000;
  font:16px/1.45 "DM Sans",system-ui,-apple-system,"Segoe UI",Roboto,"PingFang SC","Microsoft YaHei",sans-serif;color:#22344f}
 button{font:inherit;color:inherit}
 .fab{all:unset;display:block;width:80px;height:80px;border-radius:50%;cursor:pointer;position:relative;
@@ -73,7 +80,14 @@ button{font:inherit;color:inherit}
 .fab svg,.face svg{display:block;width:100%;height:100%;border-radius:50%}
 .tip{position:absolute;right:calc(100% + 10px);top:50%;transform:translateY(-50%);white-space:nowrap;background:#f5f0e6;color:#22344f;
  border:1px solid #45251f33;border-radius:12px;padding:6px 12px;font-size:.9rem;opacity:0;pointer-events:none;transition:opacity .15s}
-.fab:hover .tip,.fab:focus-visible .tip{opacity:1}
+.fab:hover .tip,.fab:focus-visible .tip,.tip.show{opacity:1}
+#ph-hand{transform-box:view-box;transform-origin:127px 150px}
+#ph-hand.wave{animation:wave 2.1s ease-in-out both}
+@keyframes wave{0%{transform:translateY(46px)}16%{transform:translateY(0) rotate(-9deg)}32%{transform:rotate(12deg)}48%{transform:rotate(-9deg)}64%{transform:rotate(12deg)}80%{transform:rotate(0)}100%{transform:translateY(46px)}}
+.chips{display:flex;flex-wrap:wrap;gap:6px;align-self:flex-start;max-width:92%}
+.chips button{all:unset;cursor:pointer;min-height:38px;padding:0 14px;border-radius:19px;border:1px solid #9a4b2f88;color:#783724;background:#fffaf0;font-size:.92rem;display:inline-flex;align-items:center}
+.chips button:focus-visible{outline:3px solid #9a4b2f;outline-offset:2px}
+@media print{.wrap{display:none}}
 .panel{display:none;width:min(400px,calc(100vw - 28px));height:min(660px,calc(100dvh - 28px));background:#efe9dc;border:1px solid #45251f40;border-radius:18px;
  box-shadow:0 14px 44px #22344f40;overflow:hidden;flex-direction:column;position:relative}
 .open .panel{display:flex}.open .fab{display:none}
@@ -124,7 +138,7 @@ textarea{flex:1;min-width:0;border:0;outline:0;background:none;resize:none;font:
 .round.on{background:#22344f}
 #ph-head,#ph-pupils,#ph-brow-right{transition:transform .25s;transform-box:fill-box;transform-origin:50% 80%}
 @media (max-width:520px){
- .fab{width:62px;height:62px}.tip{display:none}
+ .fab{width:62px;height:62px}.tip:not(.show){display:none}
  .open.wrap{right:0;bottom:0;left:0;top:0}
  .panel{width:100vw;height:var(--vh,100dvh);border:0;border-radius:0}
  .face{width:56px;height:56px}
@@ -212,7 +226,8 @@ function selfie(scene,msg,n){
    (msg.sel=msg.sel||[])[n]=small;save()})
   .catch(()=>{d.className='m s';d.textContent=t.noPhoto})}
 const show=(items,ts,msg)=>{let n=0;items.forEach(it=>it.k==='text'?bubble('p',it.v,ts):it.k==='app'?card(it.v):it.k==='selfie'?selfie(it.v,msg,n++):pic(it.v))};
-const paint=()=>{log.textContent='';bubble('p',t.hello);chat.forEach(m=>{if(m.role==='user')bubble('u',m.content,m.ts);else{m.old=1;show(parse(m.content).items,m.ts,m)}})};
+const chips=()=>{if(chat.length)return;const d=document.createElement('div');d.className='chips';CHIPS.forEach(q=>{const b=document.createElement('button');b.type='button';b.textContent=q;b.addEventListener('click',()=>send(q));d.appendChild(b)});put(d)};
+const paint=()=>{log.textContent='';bubble('p',HELLO);chips();chat.forEach(m=>{if(m.role==='user')bubble('u',m.content,m.ts);else{m.old=1;show(parse(m.content).items,m.ts,m)}})};
 
 /* ---- languages and voices ---- */
 const count=(s,re)=>(s.match(re)||[]).length;
@@ -254,6 +269,7 @@ const where=()=>({title:(document.title||'').slice(0,120),path:(location.pathnam
 
 async function send(text){
  if(busy||!text)return;busy=true;sync();stopVoice();face.stop();menu.hidden=true;
+ const ch=log.querySelector('.chips');if(ch)ch.remove();
  const mine={role:'user',content:text,ts:Date.now()};chat.push(mine);save();bubble('u',text,mine.ts);
  const dots=document.createElement('div');dots.className='dots';dots.innerHTML='<i></i><i></i><i></i>';put(dots);status('typing');face.pose('thinking');
  try{
@@ -299,8 +315,29 @@ vlang.value=LS('vlang')||({de:'de-DE',zh:'zh-CN',nl:'nl-NL'}[lang]||{de:'de-DE',
 if(!LANGS.includes(vlang.value))vlang.value='en-GB';chip();
 lgB.addEventListener('click',()=>{vlang.value=LANGS[(LANGS.indexOf(vlang.value)+1)%LANGS.length];LS('vlang',vlang.value);chip()});
 
+/* ---- while she waits: a glance at what the guest taps, one wave ever, a short label when a guest seems stuck.
+   She never opens by herself, never speaks unasked, and gestures at most twice in a visit. ---- */
+const tip=$('.tip'),isClosed=()=>!wrap.classList.contains('open');
+let used=chat.length>0,nudges=+(SS('nudges')||0),lastNudge=0,gt=0,idleT=0;
+function glance(x,y){if(still||!isClosed())return;const r=fab.getBoundingClientRect(),dx=x-(r.left+r.width/2),dy=y-(r.top+r.height/2),d=Math.hypot(dx,dy)||1;
+ const pu=root.getElementById('ph-pupils');pu.style.transform='translate('+(dx/d*2.2).toFixed(1)+'px,'+(dy/d*1.8).toFixed(1)+'px)';clearTimeout(gt);gt=setTimeout(()=>{pu.style.transform=''},900)}
+function wave(){if(still||!isClosed()||document.hidden)return false;const h=root.getElementById('ph-hand');h.setAttribute('display','inline');h.classList.add('wave');
+ setTimeout(()=>{h.classList.remove('wave');h.setAttribute('display','none')},2200);return true}
+function nudge(){if(!isClosed()||used||document.hidden||nudges>=2||Date.now()-lastNudge<45000)return;
+ const a=document.activeElement;if(a&&/^(INPUT|TEXTAREA|SELECT)$/.test(a.tagName)&&a.type!=='password')return;
+ nudges++;SS('nudges',String(nudges));lastNudge=Date.now();tip.classList.add('show');if(!still)face.pose('listening');
+ setTimeout(()=>{tip.classList.remove('show');if(isClosed())face.pose('')},3200)}
+const activity=()=>{clearTimeout(idleT);idleT=setTimeout(nudge,place?40000:25000)};
+document.addEventListener('pointerdown',e=>{if(e.composedPath().includes(host))return;glance(e.clientX,e.clientY);activity()},{passive:true,capture:true});
+document.addEventListener('keydown',activity,{passive:true,capture:true});
+let sy=scrollY,sdir=0,turns=[];
+addEventListener('scroll',()=>{activity();const d=Math.sign(scrollY-sy);if(d&&Math.abs(scrollY-sy)>40){if(sdir&&d!==sdir){const n=Date.now();turns=turns.filter(x=>n-x<20000);turns.push(n);if(turns.length>=4){turns=[];nudge()}}sdir=d;sy=scrollY}},{passive:true});
+document.addEventListener('focusin',e=>{const el=e.target;if(el&&el.matches&&el.matches('input[type=password]'))setTimeout(nudge,1500)});
+setTimeout(()=>{if(!used&&!LS('waved')&&wave())LS('waved','1')},10000);
+activity();
+
 /* ---- opening, closing, options ---- */
-function open(){wrap.classList.add('open');faceBox.appendChild(fig.firstElementChild);paint();sync();fab.setAttribute('aria-expanded','true');
+function open(){used=true;tip.classList.remove('show');wrap.classList.add('open');faceBox.appendChild(fig.firstElementChild);paint();sync();fab.setAttribute('aria-expanded','true');
  if(matchMedia('(min-width:521px)').matches)ta.focus()}
 function close(){if(rec){drop=true;try{rec.abort()}catch(e){}}stopVoice();face.stop();face.pose('');status('');menu.hidden=true;
  fig.appendChild(faceBox.firstElementChild);wrap.classList.remove('open');fab.setAttribute('aria-expanded','false');fab.focus();remember()}
@@ -315,5 +352,6 @@ rem.checked=LS('rem')==='1';rem.addEventListener('change',()=>{LS('rem',rem.chec
 $('.hide').addEventListener('click',()=>{menu.hidden=true;LS('hidden','1');bubble('s',t.hidden);setTimeout(()=>{stopVoice();host.remove()},3500)});
 addEventListener('pagehide',()=>{stopVoice()});
 const vv=window.visualViewport;if(vv){const fit=()=>{wrap.style.setProperty('--vh',vv.height+'px');if(wrap.classList.contains('open'))down()};vv.addEventListener('resize',fit);fit()}
+if(OFF)wrap.style.setProperty('--off',OFF+'px');
 (document.body||document.documentElement).appendChild(host);
 })();
