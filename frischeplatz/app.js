@@ -4,6 +4,8 @@ const T = {
   none: ["Das ist noch nicht dabei.", "That one isn't in here yet.", "这个还没有。"], all: ["Alles auf einen Blick", "Everything at a glance", "一图看懂"],
   f: ["Obst", "Fruit", "水果"], v: ["Gemüse", "Vegetables", "蔬菜"], avoid: ["Nicht daneben", "Not next to these", "不要放在一起"],
   src: ["Nach Angaben von", "Based on advice from", "资料来源："], mould: ["Zeiten sind Richtwerte. Schimmeliges wegwerfen.", "Times are a guide. Throw away anything mouldy.", "时间仅供参考。发霉的请扔掉。"],
+  cam: ["Foto vom Kühlschrank: Liegt alles richtig?", "Photo of your fridge: is it all in the right place?", "拍一下冰箱：东西放对了吗？"], camP: ["Eine KI (Claude) erkennt Obst und Gemüse auf dem Foto. Es wird dafür verschickt, aber bei uns nicht gespeichert.", "An AI (Claude) recognises the fruit and vegetables. The photo is sent to it for that, but we don't keep it.", "由人工智能（Claude）识别照片里的水果和蔬菜。照片会发送过去识别，我们不保存。"],
+  look: ["Ich schaue nach …", "Having a look …", "正在看……"], move: ["Besser woanders", "Better somewhere else", "换个地方更好"], chk: ["Genau anschauen", "Have a closer look", "仔细看看"], chkP: ["Sieht auf dem Foto nicht mehr frisch aus.", "Doesn't look fresh in the photo.", "照片里看起来不太新鲜。"], apart: ["Auseinander legen", "Keep these apart", "分开放"], good: ["Liegt richtig", "In the right place", "放对了"], also: ["Auch gesehen:", "Also spotted:", "还看到："], maybe: ["Unsicher, ob es das ist.", "Not sure that's what it is.", "不太确定是不是它。"], soon: ["Hier nur ein paar Tage", "Only a few days here", "这里只能放几天"], nf: ["Auf dem Foto habe ich kein Obst oder Gemüse erkannt. Versuch es näher dran oder mit mehr Licht.", "I couldn't spot any fruit or vegetables. Try closer up or with more light.", "没认出水果或蔬菜。靠近一点或光线亮一点再试试。"], err: ["Das hat gerade nicht geklappt. Bitte versuch es gleich noch einmal.", "That didn't work just now. Please try again in a moment.", "刚才没成功，请稍后再试。"], wrong: ["Die KI kann sich irren. Tipp auf ein Bild, dann siehst du, wie es gelagert wird.", "The AI can be wrong. Tap a picture to see how to store it.", "人工智能可能会认错。点图片看看怎么存放。"], allok: ["Alles, was ich erkenne, liegt gut.", "Everything I can make out is in a good place.", "我认出来的都放对了。"],
   send: ["Link senden", "Send the link", "发送链接"], close: ["Schließen", "Close", "关闭"], back: ["Zurück", "Back", "返回"], qr: ["QR-Code zum Teilen", "QR code to share", "分享二维码"], ok: ["Kopiert", "Copied", "已复制"]
 };
 const PLACE = { t: ["Offen in die Küche", "Out in the kitchen", "放在厨房台面上"], f: ["In den Kühlschrank", "Into the fridge", "放进冰箱"], g: ["Ins Gemüsefach", "Into the vegetable drawer", "放进冰箱果蔬抽屉"], k: ["Kühl und dunkel", "Cool and dark", "放在阴凉避光处"] };
@@ -83,8 +85,49 @@ function lang(l) {
   document.querySelectorAll("[data-t]").forEach(e => e.textContent = t(T[e.dataset.t]));
   document.querySelectorAll("[data-l]").forEach(b => b.setAttribute("aria-pressed", b.dataset.l == l));
   $("q").placeholder = t(T.ph); $("q").setAttribute("aria-label", t(T.ask)); $("back").setAttribute("aria-label", t(T.back)); $("qrB").setAttribute("aria-label", t(T.qr));
-  home(); overview(); if (key) one(false);
+  $("phX").setAttribute("aria-label", t(T.close)); home(); overview(); result(); if (key) one(false);
 }
+// photo check: the AI only says what lies where; where it belongs comes from data.js
+let seen = null;
+const esc = x => String(x).replace(/[&<>"']/g, c => "&#" + c.charCodeAt(0) + ";");
+function judge(i) {
+  const f = F[i.key], inF = i.at !== "out";
+  const s = i.state === "cut" && f.c ? "c" : f.w ? "w" : i.state === "unripe" || (!inF && i.state !== "ripe") ? "u" : "r";
+  const p = f[s][0], want = p === "f" || p === "g", soon = inF && !want && f.alt === 2;
+  return { ...i, s, p, soon, move: want !== inF && !soon };
+}
+function result() {
+  if (!seen) return;
+  const r = $("res");
+  if (seen === "busy" || seen === "err") { r.innerHTML = `<h2>${t(T[seen === "busy" ? "look" : "err"])}</h2>`; return; }
+  const uniq = {}; seen.items.forEach(i => { if (F[i.key]) uniq[i.key + i.at] ??= judge(i); });
+  const l = Object.values(uniq), mv = l.filter(i => i.move), chk = l.filter(i => i.look === "check"), ok = l.filter(i => !i.move);
+  const extra = [...seen.items.filter(i => !F[i.key] && i.name).map(i => i.name), ...seen.other];
+  if (!l.length) { r.innerHTML = `<p>${t(T.nf)}</p>` + (extra.length ? `<p class="fine">${t(T.also)} ${esc(extra.join(", "))}</p>` : ""); return; }
+  const go = `<svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg>`;
+  const row = (i, txt) => `<li><a href="#${i.key}">${pic(i.key)}<div><b>${txt}</b><span>${t(F[i.key].n)}${i.sure === false ? " · " + t(T.maybe) : ""}</span></div>${go}</a></li>`;
+  const pairs = ok.filter(i => F[i.key].e && i.s !== "c").map(i => [i, ok.filter(j => j.at === i.at && (i.at !== "out" || j.p === i.p) && j.s !== "c" && F[j.key].s && !F[j.key].e)]).filter(x => x[1].length).slice(0, 3);
+  r.innerHTML = (mv.length ? `<h2>${t(T.move)}</h2><ul class="mv">${mv.map(i => row(i, t(PLACE[i.p]))).join("")}</ul>` : `<h2>${t(T.allok)}</h2>`)
+    + (chk.length ? `<h2>${t(T.chk)}</h2><ul class="mv">${chk.map(i => row(i, t(T.chkP))).join("")}</ul>` : "")
+    + (pairs.length ? `<h2>${t(T.apart)}</h2>` + pairs.map(([a, b]) => `<div class="pair">${pic(a.key)}<svg viewBox="0 0 100 100" style="width:30px;height:30px" aria-hidden="true"><path d="M14 14L86 86M86 14L14 86" stroke="var(--no)" stroke-width="16" stroke-linecap="round"/></svg>${b.slice(0, 3).map(j => pic(j.key)).join("")}<p>${t(F[a.key].n)} ↔ ${b.map(j => t(F[j.key].n)).join(", ")}</p></div>`).join("") : "")
+    + (ok.length ? `<h2>${t(T.good)}</h2><ul class="grid">${ok.map(i => `<li><a href="#${i.key}">${pic(i.key)}<span>${t(F[i.key].n)}${i.sure === false ? " ?" : ""}${i.soon ? `<br><small>${t(T.soon)}</small>` : ""}</span></a></li>`).join("")}</ul>` : "")
+    + `<p class="fine">${extra.length ? t(T.also) + " " + esc(extra.join(", ")) + ". " : ""}${t(T.wrong)}</p>`;
+}
+$("file").onchange = async e => {
+  const file = e.target.files[0]; if (!file) return;
+  const url = URL.createObjectURL(file), im = $("phI");
+  $("shot").hidden = false; $("shot").className = "busy"; $("camL").style.opacity = .5; $("file").disabled = true; seen = "busy"; result();
+  try {
+    im.src = url; await im.decode();
+    const k = Math.min(1, 1400 / Math.max(im.naturalWidth, im.naturalHeight)), c = document.createElement("canvas");
+    c.width = im.naturalWidth * k; c.height = im.naturalHeight * k; c.getContext("2d").drawImage(im, 0, 0, c.width, c.height);
+    $("shot").scrollIntoView({ behavior: still.matches ? "auto" : "smooth", block: "start" });
+    const r = await fetch("https://keledi-proxy.vercel.app/api/fridge", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ image: c.toDataURL("image/jpeg", .82), lang: ["de", "en", "zh"][L] }) });
+    if (!r.ok) throw 0; seen = await r.json(); seen.items.length + seen.other.length;
+  } catch (x) { seen = "err"; }
+  $("shot").className = ""; $("camL").style.opacity = 1; $("file").disabled = false; e.target.value = ""; result();
+};
+$("phX").onclick = () => { seen = null; $("shot").hidden = true; URL.revokeObjectURL($("phI").src); $("phI").removeAttribute("src"); };
 document.querySelectorAll("[data-l]").forEach(b => b.onclick = () => { lang(+b.dataset.l); try { localStorage.setItem("lang", ["de", "en", "zh"][L]); } catch (e) {} });
 $("q").oninput = home;
 $("seg").onclick = e => { const b = e.target.closest("[data-s]"); if (b) { st = b.dataset.s; one(false); $("seg").querySelector(`[data-s=${st}]`).focus(); } };
