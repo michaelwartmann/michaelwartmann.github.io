@@ -1,0 +1,32 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 160 160" role="img" aria-label="Philia">
+<g stroke="#45251f" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+<circle cx="80" cy="80" r="77" fill="#e2e8cd" stroke="none"/>
+<path fill="#22344f" d="M25 151Q26 126 48 121L80 113 113 121Q135 126 136 151Q80 166 25 151Z"/>
+<path fill="#ffcfaf" d="M68 97L66 118 79 133 95 117 93 97Z"/>
+<path fill="#fffaf0" d="M66 110Q65 120 79 132L65 128 57 133 60 118ZM95 110Q93 121 79 132L94 128 102 133 100 118Z"/>
+<path fill="none" stroke="#dfbd84" stroke-width="1" d="M61 132Q70 141 79 143Q91 141 98 132M79 143l5 4-2 6h-6l-2-6Z M74 147l8 6-3-10-3 10 8-6"/>
+<g id="ph-head">
+<path fill="#783724" d="M61 114Q44 121 39 110Q23 111 27 97Q17 95 17 85Q25 92 29 78Q17 72 26 52C30 19 63 0 88 11Q109 3 125 35C132 53 148 58 135 77Q130 84 144 92Q145 99 134 101Q135 115 119 111Q111 122 98 114L80 92Z"/>
+<path fill="#ffdbbd" d="M42 54Q40 86 55 100Q68 114 78 112Q100 108 112 86C127 87 130 61 115 65L111 43 84 22Z"/>
+<path fill="#9a4b2f" d="M32 79Q20 65 34 43Q47 6 86 12Q105 6 120 32Q135 56 125 67Q118 60 112 71C108 51 98 28 85 29C68 45 38 41 36 70Z"/>
+<path fill="none" stroke="#bf6742" d="M39 46Q53 16 79 17M98 17Q118 27 120 52M33 87Q24 103 41 105M126 83Q138 96 124 105"/>
+<path fill="none" stroke="#793623" d="M45 42Q55 28 70 26M93 23Q106 28 111 47M38 81Q46 89 39 97M116 91Q122 99 114 105"/>
+<path fill="none" stroke="#c27a5c" d="M116 76q4-9 5-3M75 73l-4 8 6 1"/>
+<path stroke="#f3c980" fill="none" d="M117 84c4 10-7 11-5 3"/>
+<path stroke="#f6af92" stroke-width="4" d="M51 81l8 1M94 81l7-1"/>
+<g id="ph-brows" stroke-width="3.3" fill="none"><path d="M48 56q8-7 18-2"/><path id="ph-brow-right" d="M84 53q10-6 19 0"/></g>
+<g id="ph-eyes">
+<path fill="#fffaf0" stroke="none" d="M49 66q10-9 18 0-7 11-18 0M84 65q10-10 18 0-9 11-18 0"/>
+<g id="ph-pupils" fill="#38231f" stroke="none"><ellipse cx="58" cy="66" rx="4.6" ry="5.6"/><ellipse cx="93" cy="65" rx="4.6" ry="5.6"/><path stroke="white" stroke-width="2.6" d="M59 64h.1M94 63h.1"/></g>
+<path fill="none" stroke-width="2.2" d="M48 65q10-8 19 0M84 64q10-9 19-1"/>
+</g>
+<g id="ph-eyelids" display="none" fill="none" stroke-width="2.6"><path d="M50 67q8 6 16 0M85 66q8 6 16-1"/></g>
+<g id="ph-glasses" fill="none" stroke="#30201e" stroke-width="2.6"><path d="M42 63C42 56 71 56 71 64C71 85 42 84 42 63ZM79 63C79 55 109 54 109 62C109 83 79 85 79 63ZM71 65q4-4 8 0M109 62l9 2M42 63l-5-1"/></g>
+<g id="ph-mouth" fill="#64252a" stroke="#73352b">
+<g id="ph-rest"><path fill="none" stroke-width="2.2" d="M64 91Q75 98 88 89"/></g>
+<g id="ph-mbp" display="none"><path stroke-width="3" d="M67 92q9 1 17-1"/></g>
+<g id="ph-small" display="none"><path d="M66 91q10 2 20-1-8 11-20 1Z"/></g>
+<g id="ph-ah" display="none"><path d="M65 90Q75 92 86 89C85 105 68 106 65 90Z"/><path fill="#ef9487" stroke="none" d="M70 98q5-5 12-1-5 7-12 1"/></g>
+<g id="ph-ee" display="none"><path d="M62 90Q76 92 89 88Q77 105 62 90Z"/><path stroke="#fff9ef" stroke-width="2.7" d="M67 92q9 2 17-1"/></g>
+<g id="ph-oo" display="none"><ellipse cx="75" cy="94" rx="5" ry="6"/></g>
+</g></g></g></svg>

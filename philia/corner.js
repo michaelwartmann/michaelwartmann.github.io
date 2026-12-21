@@ -4,12 +4,12 @@
    Her brief and the key to her section live on the server (keledi-proxy /api/philia), never in this file.
    Drawing: GPT-6.3 Astra. Everything else: Claude. */
 (()=>{
-if(window.__philiaCorner)return;window.__philiaCorner=1;
+if(document.getElementById('philia-corner'))return;
 const API=window.PHILIA_API||'https://keledi-proxy.vercel.app/api/philia';
 const SITE='https://xn--iqru82bwkw.xn--rhqv96g/';
 const LS=(k,v)=>{try{if(v===undefined)return localStorage.getItem('philia.'+k);if(v===null)localStorage.removeItem('philia.'+k);else localStorage.setItem('philia.'+k,v)}catch(e){return null}};
 const SS=(k,v)=>{try{if(v===undefined)return sessionStorage.getItem('philia.'+k);sessionStorage.setItem('philia.'+k,v)}catch(e){return null}};
-if(LS('hidden')==='1'&&!window.PHILIA_SHOW)return;
+if(LS('hidden')==='1')return;
 
 const lang=((()=>{try{return localStorage.getItem('lang')}catch(e){return null}})()||document.documentElement.lang||navigator.language||'en').slice(0,2).toLowerCase();
 const T={
@@ -305,6 +305,7 @@ function open(){wrap.classList.add('open');faceBox.appendChild(fig.firstElementC
 function close(){if(rec){drop=true;try{rec.abort()}catch(e){}}stopVoice();face.stop();face.pose('');status('');menu.hidden=true;
  fig.appendChild(faceBox.firstElementChild);wrap.classList.remove('open');fab.setAttribute('aria-expanded','false');fab.focus();remember()}
 fab.addEventListener('click',open);
+window.philiaOpen=()=>{if(!wrap.classList.contains('open'))open()};
 $('.x').addEventListener('click',close);
 menuB.addEventListener('click',()=>{menu.hidden=!menu.hidden;menuB.setAttribute('aria-expanded',String(!menu.hidden))});
 log.addEventListener('click',()=>{menu.hidden=true});
