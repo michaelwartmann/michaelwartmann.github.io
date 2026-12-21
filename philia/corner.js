@@ -326,7 +326,10 @@ lgB.addEventListener('click',()=>{vlang.value=LANGS[(LANGS.indexOf(vlang.value)+
 const tip=$('.tip'),isClosed=()=>!wrap.classList.contains('open');
 let used=chat.length>0,nudges=+(SS('nudges')||0),lastNudge=0,gt=0,idleT=0;
 function glance(x,y){if(still||!isClosed())return;const r=fab.getBoundingClientRect(),dx=x-(r.left+r.width/2),dy=y-(r.top+r.height/2),d=Math.hypot(dx,dy)||1;
- const pu=root.getElementById('ph-pupils');pu.style.transform='translate('+(dx/d*2.2).toFixed(1)+'px,'+(dy/d*1.8).toFixed(1)+'px)';clearTimeout(gt);gt=setTimeout(()=>{pu.style.transform=''},900)}
+ const pu=root.getElementById('ph-pupils'),hd=root.getElementById('ph-head');pu.style.transform='translate('+(dx/d*2.2).toFixed(1)+'px,'+(dy/d*1.8).toFixed(1)+'px)';
+ /* The eyes alone are too small to read at this size, so her head turns a little as well. */
+ hd.style.transform='translate('+(dx/d*4).toFixed(1)+'px,'+(dy/d*2.5).toFixed(1)+'px) rotate('+(dx/d*6).toFixed(1)+'deg)';
+ clearTimeout(gt);gt=setTimeout(()=>{pu.style.transform='';hd.style.transform=''},1000)}
 function wave(){if(sig.aborted||still||!isClosed()||document.hidden)return false;const h=root.getElementById('ph-hand');h.setAttribute('display','inline');h.classList.add('wave');
  setTimeout(()=>{h.classList.remove('wave');h.setAttribute('display','none')},2200);return true}
 function nudge(){if(sig.aborted||!isClosed()||used||document.hidden||nudges>=2||Date.now()-lastNudge<45000)return;
