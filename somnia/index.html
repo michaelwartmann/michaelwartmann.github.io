@@ -123,7 +123,7 @@ const store = { get(k, d) { try { const v = localStorage.getItem(k); return v ==
 
 // ---------- words (EN / DE / NL), most from the design in the "Story and sketches to video" chat
 const W = {
- tourNext:["Next","Weiter","Verder"], tourDone:["Let's go","Los geht's","Aan de slag"], tourSkip:["Skip","Überspringen","Overslaan"], help:["Show me how","Zeig mir wie","Laat zien hoe"],
+ howto:["▶ How it works (45 s)","▶ So geht's (45 Sek.)","▶ Zo werkt het (45 sec.)"], tourNext:["Next","Weiter","Verder"], tourDone:["Let's go","Los geht's","Aan de slag"], tourSkip:["Skip","Überspringen","Overslaan"], help:["Show me how","Zeig mir wie","Laat zien hoe"],
  tShelf1:["Start here: a new story gets its own ticket with a code.","Hier geht's los: Jede neue Geschichte bekommt eine Karte mit Code.","Hier begin je: een nieuw verhaal krijgt een eigen kaartje met code."],
  tShelf2:["Already started? Type your code here to open it again.","Schon angefangen? Gib hier deinen Code ein.","Al begonnen? Typ hier je code om het weer te openen."],
  tStory1:["Write your story here, or paste it in.","Schreib hier deine Geschichte oder füge sie ein.","Schrijf hier je verhaal of plak het erin."],
@@ -374,7 +374,7 @@ async function route() {
 // ---------- front door
 function door() {
   app.innerHTML = header("Somnia") + `<div class="door"><form id="f" class="center">
-    <img class="logo big" src="icon.svg" alt="Somnia" width="96" height="96"><h1>${t("welcome")}</h1><p class="hint">${t("tagline")}</p><p>${t("bring")}</p>
+    <img class="logo big" src="icon.svg" alt="Somnia" width="96" height="96"><h1>${t("welcome")}</h1><p class="hint">${t("tagline")}</p><p>${t("bring")}</p><p><a href="how-it-works.mp4" target="_blank" rel="noopener">${t("howto")}</a></p>
     <label class="f" for="w" style="text-align:left">${t("access")}</label>
     <input id="w" type="password" autocomplete="off" required>
     <p class="hint" style="text-align:left">${t("accessHint")}</p>
@@ -390,7 +390,7 @@ function door() {
 function shelf() {
   const list = store.get("somnia-shelf", []);
   app.innerHTML = header("Somnia") + `<h1>${t("shelf")}</h1>
-  <div class="row" style="margin:16px 0"><button class="btn main" id="new">${t("newStory")}</button></div>
+  <div class="row" style="margin:16px 0"><button class="btn main" id="new">${t("newStory")}</button></div><p style="margin:0 0 16px"><a href="how-it-works.mp4" target="_blank" rel="noopener">${t("howto")}</a></p>
   <form class="card" id="o"><label class="f" for="c" style="margin-top:0">${t("openStory")}</label>
    <div class="row"><input id="c" type="text" placeholder="ABCD-12345" autocapitalize="characters" style="flex:2 1 180px"><button class="btn">${t("cont")}</button></div></form>
   ${list.length ? `<h3>${t("recent")}</h3><div class="shelf">${list.map((b) => `<a class="book" href="#/p/${b.code}" style="${b.cover ? `background-image:url('${esc(b.cover)}')` : ""}"><span>${esc(b.title)}</span></a>`).join("")}</div>` : ""}`;
