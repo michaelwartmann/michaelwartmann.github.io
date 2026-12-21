@@ -1,31 +1,10 @@
 // Frischeplatz: the kitchen, 400 x 400. Fridge on the left, worktop on the right, the cool dark cellar below.
 const R = (x, y, w, h, c, r = 0, o = "") => `<rect x="${x}" y="${y}" width="${w}" height="${h}" rx="${r}" fill="${c}" ${o}/>`;
-const ROOMART = (() => {
-  const tiles = [...Array(5)].map((_, i) => line(`M184 ${92 + i * 18}H400`, "#ecd3ab", 1)).join("") + [...Array(12)].map((_, i) => line(`M${194 + i * 18} 92V182`, "#ecd3ab", 1)).join("");
-  const stones = [[0, 272, 62], [66, 272, 80], [150, 272, 58], [212, 272, 84], [300, 272, 100], [0, 296, 34], [38, 296, 72], [114, 296, 92], [210, 296, 56], [270, 296, 88], [362, 296, 38], [0, 320, 70], [74, 320, 60], [138, 320, 84], [226, 320, 70], [300, 320, 100], [0, 344, 44], [48, 344, 86], [138, 344, 60], [202, 344, 90], [296, 344, 70], [370, 344, 30], [0, 368, 80], [84, 368, 70], [158, 368, 90], [252, 368, 60], [316, 368, 84]].map(([x, y, w], i) => R(x, y, w, 20, ["#5d5049", "#64564e", "#574a44"][i % 3], 5)).join("");
-  return `<g data-z="t">${R(0, 0, 400, 252, "url(#gW)")}${R(184, 92, 216, 92, "#fbe9cb")}${tiles}
-${R(330, 14, 60, 74, "#fffaf0", 5)}${R(335, 19, 50, 64, "url(#gS)", 2)}<circle cx="371" cy="36" r="9" fill="#ffd64f"/>${fill("M335 70C345 58 356 62 364 70C372 62 380 62 385 66V83H335Z", "#7db35c")}${line("M360 19V83M335 51H385", "#fffaf0", 3.4)}
-${R(206, 52, 116, 8, "#b9814a", 2)}${R(206, 58, 116, 3, "#8f5f31", 1)}${line("M218 60v9M310 60v9", "#8f5f31", 3)}
-${R(212, 26, 18, 26, "#e9eef0", 4)}${R(212, 34, 18, 18, "#d9a24b", 3)}${R(210, 22, 22, 6, "#8f5f31", 2)}${R(236, 32, 16, 20, "#e9eef0", 4)}${R(236, 40, 16, 12, "#a9473a", 3)}${R(234, 28, 20, 6, "#8f5f31", 2)}
-${fill("M290 52l-3-16h20l-3 16Z", "#cf7048")}${big(297, 38, .34, -30, "#5f9a3c", "#9dcb7d")}${big(297, 38, .38, 0, "#6bab46", "#a9d78a")}${big(297, 38, .34, 30, "#5f9a3c", "#9dcb7d")}
-${R(184, 182, 216, 10, "#c58f56", 0)}${R(184, 190, 216, 4, "#94632f")}${R(184, 194, 216, 58, "#5e8a76")}${R(192, 201, 62, 44, "#6d9b86", 3)}${R(261, 201, 62, 44, "#6d9b86", 3)}${R(330, 201, 62, 44, "#6d9b86", 3)}${R(214, 207, 18, 4, "#f0d9a8", 2)}${R(283, 207, 18, 4, "#f0d9a8", 2)}${R(352, 207, 18, 4, "#f0d9a8", 2)}</g>
-<g data-z="f">${R(12, 8, 174, 243, "#8fa5ad", 14)}${R(12, 8, 170, 243, "#e4ecef", 14)}${R(24, 20, 148, 218, "url(#gF)", 7)}${R(88, 20, 22, 4, "#fffbe0", 2)}
-${R(24, 78, 148, 5, "#ffffff", 1)}${R(24, 82, 148, 2, "#9dbfce")}
-${fill("M36 78V44l5-9h15l5 9v34Z", "#fffdf8")}${R(36, 54, 25, 13, "#4e8fc0")}${R(41, 31, 15, 5, "#4e8fc0", 1)}
-${fill("M72 78V62L108 54V78Z", "#f8cd55")}${fill("M72 62L108 54L104 50L74 58Z", "#ffe08c")}<circle cx="84" cy="70" r="3" fill="#dca72f"/><circle cx="98" cy="65" r="4" fill="#dca72f"/><circle cx="99" cy="74" r="2" fill="#dca72f"/>
-${R(120, 48, 20, 30, "#c8453b", 4)}${R(119, 43, 22, 7, "#f0e2c2", 2)}${R(122, 57, 16, 12, "#fff6e4", 2)}${R(146, 54, 16, 24, "#8fb06a", 4)}${R(145, 49, 18, 7, "#f0e2c2", 2)}
-${R(24, 154, 148, 5, "#ffffff", 1)}${R(24, 158, 148, 2, "#9dbfce")}</g>
-<g data-z="g">${R(24, 162, 148, 76, "#d3e9d4", 0)}${R(24, 162, 148, 10, "#b5d6bb")}</g>
-${R(0, 251, 400, 15, "#b98a58")}${R(0, 263, 400, 5, "#7d5630")}
-<g data-z="k">${R(0, 268, 400, 132, "#453a35")}${stones}${R(0, 268, 400, 132, "url(#gC)")}
-<circle cx="250" cy="304" r="64" fill="url(#gL)"/>${line("M250 268V294", "#2b2320", 2)}<circle cx="250" cy="300" r="7" fill="#ffe3a0"/>
-${fill("M400 268H346V292H364V318H382V344H400Z", "#8b6a45")}${fill("M346 292H364V297H346ZM364 318H382V323H364ZM382 344H400V349H382Z", "#5f452b")}
-${R(16, 384, 326, 8, "#a57444", 1)}${R(16, 390, 326, 4, "#6d4925")}
-${R(28, 352, 20, 32, "#d9e4e0", 5)}${R(28, 362, 20, 22, "#b3402f", 4)}${R(26, 347, 24, 7, "#c9a15c", 2)}${R(54, 356, 18, 28, "#d9e4e0", 5)}${R(54, 364, 18, 20, "#d9912f", 4)}${R(52, 351, 22, 7, "#c9a15c", 2)}
-${fill("M284 384V352C284 344 288 342 288 336V324H296V336C296 342 300 344 300 352V384Z", "#35563f")}${R(286, 358, 12, 14, "#efe3c8", 1)}${fill("M308 384V352C308 344 312 342 312 336V324H320V336C320 342 324 344 324 352V384Z", "#6b2f3c")}${R(310, 358, 12, 14, "#efe3c8", 1)}</g>`;
-})();
-const DRAWER = `<g data-z="g">${R(19, 224, 158, 22, "#7fb793", 5)}${R(19, 221, 158, 21, "#bfe3c8", 5)}${R(19, 221, 158, 5, "#e4f5e6", 3)}${R(78, 230, 40, 6, "#f7fff8", 3)}</g>`;
-{ const d = document.createElement("div"); d.innerHTML = `<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs><linearGradient id="gW" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#fde8c4"/><stop offset="1" stop-color="#f6d6a4"/></linearGradient><linearGradient id="gF" x1="0" y1="0" x2="0" y2="1"><stop stop-color="#f3fbff"/><stop offset="1" stop-color="#c9e4f0"/></linearGradient><linearGradient id="gS" x1="0" y1="0" x2="0" y2="1"><stop stop-color="#8fd0ee"/><stop offset="1" stop-color="#d9f0f7"/></linearGradient><linearGradient id="gC" x1="0" y1="0" x2="0" y2="1"><stop stop-color="#2b2320" stop-opacity=".62"/><stop offset=".5" stop-color="#2b2320" stop-opacity=".18"/><stop offset="1" stop-color="#2b2320" stop-opacity=".45"/></linearGradient><radialGradient id="gL"><stop stop-color="#ffd98a" stop-opacity=".6"/><stop offset="1" stop-color="#ffd98a" stop-opacity="0"/></radialGradient></defs></svg>`; document.body.prepend(d.firstChild); }
+// The room itself is one painted picture (kitchen.webp, made with Gemini from the first drawn version). The clear squares over it can be tapped.
+const PAINT = `<image href="kitchen.webp" width="400" height="400"/>`;
+const ROOMART = PAINT + [["t", 184, 0, 216, 251], ["f", 12, 8, 172, 151], ["g", 12, 159, 172, 92], ["k", 0, 251, 400, 149]].map(([z, x, y, w, h]) => `<g data-z="${z}">${R(x, y, w, h, "#000", 0, 'fill-opacity="0"')}</g>`).join("");
+// the drawer front once more, so that the food stands behind it
+const DRAWER = `<g data-z="g"><svg x="19.5" y="220.8" width="158" height="25.4" viewBox="19.5 220.8 158 25.4">${PAINT}</svg></g>`;
 // where the food stands: centre, base line, size, and the square the picture zooms to
 const SPOT = { f: [98, 154, 66, [36, 50, 124]], g: [98, 227, 66, [35, 126, 126]], t: [264, 182, 80, [200, 58, 130]], k: [166, 384, 84, [101, 270, 130]] };
 
