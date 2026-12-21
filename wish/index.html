@@ -1,0 +1,81 @@
+<!doctype html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Wünsch dir eine App</title>
+<meta name="description" content="Erzähl Philia, welche App dir fehlt. Sie fragt nach und gibt deinen Wunsch an Michael weiter.">
+<meta name="theme-color" content="#f6b93b">
+<link rel="icon" type="image/png" href="../icons/favicon-64.png">
+<link rel="apple-touch-icon" href="../icons/apple-touch-icon.png">
+<style>
+@font-face{font-family:"DM Sans";src:url(../fonts/dm-sans-regular.woff2) format("woff2");font-weight:400;font-display:swap}
+@font-face{font-family:"DM Sans";src:url(../fonts/dm-sans-bold.woff2) format("woff2");font-weight:500 700;font-display:swap}
+@font-face{font-family:Fraunces;src:url(../fonts/fraunces-regular.woff2) format("woff2");font-weight:400;font-display:swap}
+:root{--gold:#f6b93b;--ink:#2b2110;--card:#fffaf0;--dark:#2b2110;--on:#fff4dc;--mine:#dbe6bd;--soft:#5b4a27;--title:Fraunces,"Noto Serif SC","Songti SC",Georgia,serif;color-scheme:light}
+*{box-sizing:border-box;min-width:0}[hidden]{display:none!important}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--gold);color:var(--ink);font:17px/1.5 "DM Sans",system-ui,"PingFang SC","Noto Sans CJK SC","Microsoft YaHei",sans-serif;-webkit-font-smoothing:antialiased;overflow-x:clip}
+main{max-width:640px;margin:0 auto;padding:0 max(16px,env(safe-area-inset-right)) 28px max(16px,env(safe-area-inset-left))}
+button,input,textarea{font:inherit;color:inherit}a{color:inherit}
+:focus-visible{outline:3px solid var(--dark);outline-offset:2px}
+header{display:flex;align-items:center;gap:8px;min-height:62px}header a{display:flex;align-items:center;gap:8px;min-height:44px;flex:1;text-decoration:none;font-weight:700}
+header img{width:38px;height:38px;border-radius:10px}
+.langs{display:flex;border:1px solid #2b211040;border-radius:12px;overflow:hidden;background:var(--card)}
+.langs button{all:unset;cursor:pointer;min-width:40px;min-height:42px;display:grid;place-items:center;font-size:.85rem;font-weight:700}
+.langs button[aria-pressed=true]{background:var(--dark);color:var(--on)}.langs button:focus-visible{outline:3px solid var(--dark);outline-offset:-4px}
+h1{font:400 clamp(2.2rem,9vw,3.2rem)/1.04 var(--title);margin:8px 0 12px;text-wrap:balance}
+.story{display:grid;grid-template-columns:minmax(0,1fr) 116px;gap:14px;align-items:start;margin:0 0 18px}.story img{display:block;width:116px;height:116px;border-radius:22px;object-fit:cover}.story p{margin:0}
+/* Philia */
+.phil{display:grid;grid-template-columns:auto minmax(0,1fr);gap:12px;align-items:center}
+#fig{width:132px;height:132px;transition:width .3s,height .3s}#fig svg{display:block;width:100%;height:100%}
+.talk #fig{width:84px;height:84px}
+.bub{background:var(--card);border-radius:18px;padding:12px 16px;position:relative}.phil .bub::before{content:"";position:absolute;left:-7px;top:50%;width:16px;height:16px;margin-top:-8px;background:inherit;transform:rotate(45deg);border-radius:3px}
+.who{display:flex;align-items:center;gap:8px}.who b{font:400 1.35rem/1.1 var(--title);flex:1}.who small{display:block;font:400 .84rem/1.3 "DM Sans",system-ui,sans-serif}
+#ph-head,#ph-pupils,#ph-brow-right{transition:transform .25s;transform-box:fill-box;transform-origin:50% 80%}
+.row{display:flex;gap:8px;margin-top:16px}
+.btn{all:unset;box-sizing:border-box;cursor:pointer;display:flex;align-items:center;justify-content:center;gap:8px;min-height:56px;padding:6px 18px;border-radius:16px;background:var(--dark);color:var(--on);font-weight:700;flex:1;text-align:center}
+.btn.alt{background:var(--card);color:var(--ink)}.btn:focus-visible{outline:3px solid var(--dark);outline-offset:2px}.btn:disabled{opacity:.6;cursor:default}
+.ib{all:unset;cursor:pointer;width:46px;height:46px;display:grid;place-items:center;border-radius:50%;background:var(--card);flex:none}.ib:focus-visible{outline:3px solid var(--dark)}
+#log{display:flex;flex-direction:column;gap:8px;margin:14px 0}
+.m{max-width:86%;padding:10px 14px;border-radius:18px;overflow-wrap:anywhere;white-space:pre-wrap}.m.p{align-self:flex-start;background:var(--card);border-bottom-left-radius:5px}.m.u{align-self:flex-end;background:var(--mine);border-bottom-right-radius:5px}.m.s{align-self:center;text-align:center;font-weight:700}
+.dots{align-self:flex-start;display:flex;gap:5px;padding:16px;border-radius:18px;background:var(--card)}.dots i{width:8px;height:8px;border-radius:50%;background:var(--soft);animation:d 1s infinite alternate}.dots i:nth-child(2){animation-delay:.2s}.dots i:nth-child(3){animation-delay:.4s}@keyframes d{to{opacity:.25}}
+#comp{position:sticky;bottom:0;margin:0 -16px;padding:10px 16px max(12px,env(safe-area-inset-bottom));background:var(--gold)}
+#f{display:flex;align-items:flex-end;gap:8px}
+#tx{flex:1;resize:none;height:54px;max-height:150px;padding:14px 16px;border:1px solid #2b211040;border-radius:18px;background:var(--card);line-height:1.45}
+textarea::placeholder,input::placeholder{color:#75664a;opacity:1}
+#go{all:unset;cursor:pointer;width:54px;height:54px;flex:none;border-radius:50%;background:var(--dark);color:var(--on);display:grid;place-items:center}#go.on{background:#b3261e}#go:disabled{opacity:.5}#go:focus-visible{outline:3px solid var(--dark);outline-offset:2px}
+#hear{flex:1;min-height:54px;display:flex;align-items:center;padding:8px 16px;border-radius:18px;background:var(--card);font-weight:700}
+#end{all:unset;cursor:pointer;display:block;margin:8px auto 0;padding:8px 12px;text-decoration:underline;font-weight:700;font-size:.95rem}#end:focus-visible{outline:3px solid var(--dark)}
+.sum{background:var(--card);border-radius:22px;padding:18px;margin:14px 0}.sum h2{font:400 1.6rem/1.15 var(--title);margin:0 0 10px}
+.sum label{display:block;font-weight:700;font-size:.95rem;margin:12px 0 4px}.sum input,.sum textarea{width:100%;padding:12px;border:1px solid #2b211055;border-radius:12px;background:#fff;min-height:48px}.sum textarea{resize:vertical;line-height:1.45}
+.sum .row{margin-top:14px}.sum .btn.alt{border:1px solid #2b211055;background:none}
+.fine{font-size:.88rem;line-height:1.45;margin:14px 0 0}
+#ok{text-align:center;padding:12px 0}#ok h2{font:400 2rem/1.1 var(--title);margin:14px 0 8px}
+@media (max-width:360px){#fig{width:104px;height:104px}.story{grid-template-columns:minmax(0,1fr) 88px}.story img{width:88px;height:88px}}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<main id="main">
+<header><a href="../"><img src="../icons/icon-192.png" alt="" width="38" height="38"><span data-t="site"></span></a>
+<div class="langs" role="group" aria-label="Language"><button type="button" data-l="de" lang="de">DE</button><button type="button" data-l="en" lang="en">EN</button><button type="button" data-l="zh" lang="zh">中文</button></div></header>
+<div id="intro"><h1 data-t="title"></h1>
+<div class="story"><p id="story"></p><a href="../frischeplatz/#orange"><img src="../apps/wish-orange.jpg" alt="Frischeplatz" width="116" height="116"></a></div></div>
+<section class="phil" id="phil"><div id="fig" aria-hidden="true"></div>
+  <div class="bub" id="hello"></div>
+  <div class="who" id="who" hidden><b>Philia<small id="stat"></small></b><button type="button" class="ib" id="snd"></button></div></section>
+<div class="row" id="start"><button type="button" class="btn" id="say"></button><button type="button" class="btn alt" id="write" data-t="write"></button></div>
+<div id="log" aria-live="polite"></div>
+<section class="sum" id="sum" hidden><h2 data-t="sumH"></h2>
+  <label for="sT" data-t="sT"></label><input id="sT" maxlength="80"><label for="sB" data-t="sB"></label><textarea id="sB" rows="8" maxlength="1300"></textarea>
+  <label for="sN" data-t="sN"></label><input id="sN" autocomplete="name" maxlength="80"><label for="sE" data-t="sE"></label><input id="sE" type="email" inputmode="email" autocomplete="email" maxlength="120">
+  <input id="sW" name="website" tabindex="-1" autocomplete="off" aria-hidden="true" style="position:absolute;left:-9999px;width:1px">
+  <div class="row"><button type="button" class="btn" id="send" data-t="send"></button><button type="button" class="btn alt" id="more" data-t="more"></button></div><p id="sM" role="status" style="font-weight:700;margin:12px 0 0" hidden></p></section>
+<section id="ok" hidden><h2 data-t="okH"></h2><p data-t="okP"></p><div class="row"><button type="button" class="btn" id="again" data-t="again"></button><a class="btn alt" href="../" data-t="home" style="text-decoration:none"></a></div></section>
+<div id="comp" hidden><form id="f"><textarea id="tx" rows="1" maxlength="1500"></textarea><div id="hear" hidden></div><button id="go"></button></form><button type="button" id="end" data-t="end" hidden></button></div>
+<p class="fine" id="note" data-t="note"></p>
+</main>
+<script src="figure.js"></script><script src="wish.js"></script>
+</body>
+</html>
