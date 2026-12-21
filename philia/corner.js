@@ -3,8 +3,9 @@
    No greeting bubble, no sound unless the guest turns it on, and a way to hide her.
    Her brief and the key to her section live on the server (keledi-proxy /api/philia), never in this file.
    Drawing: GPT-6.3 Astra. Everything else: Claude. */
-(()=>{
+(function boot(){
 if(document.getElementById('philia-corner'))return;
+const ac=new AbortController(),sig=ac.signal;
 const ME=document.currentScript,OFF=Math.max(0,Math.min(200,+(ME&&ME.dataset.bottom||0)||0));
 const API=window.PHILIA_API||'https://keledi-proxy.vercel.app/api/philia';
 const SITE='https://xn--iqru82bwkw.xn--rhqv96g/';
@@ -12,7 +13,9 @@ const LS=(k,v)=>{try{if(v===undefined)return localStorage.getItem('philia.'+k);i
 const SS=(k,v)=>{try{if(v===undefined)return sessionStorage.getItem('philia.'+k);sessionStorage.setItem('philia.'+k,v)}catch(e){return null}};
 if(LS('hidden')==='1')return;
 
-const lang=((()=>{try{return localStorage.getItem('lang')}catch(e){return null}})()||document.documentElement.lang||navigator.language||'en').slice(0,2).toLowerCase();
+/* She speaks the language the page is shown in. Every app here sets <html lang> when the guest switches. */
+const pageLang=()=>(document.documentElement.lang||(()=>{try{return localStorage.getItem('lang')}catch(e){return null}})()||navigator.language||'en').slice(0,2).toLowerCase();
+const lang=pageLang();
 const T={
  en:{ask:'Ask Philia',hello:'I’m Philia, an AI. Ask me about this site, or about me.',ph:'Message',send:'Send',close:'Close',menu:'Options',
   aloud:'Let her speak her answers',rem:'Remember me on this device',hide:'Hide Philia',about:'About this chat',
@@ -37,7 +40,7 @@ const T={
   noMic:'我听不到你：这个页面的麦克风被禁止了。',hidden:'Philia 已在这台设备上隐藏。可以在她的页面把她找回来。',open:'打开',lock:'需要密码',photo:'正在发照片…',noPhoto:'照片没有发过来。'}
 };
 const t=T[lang]||T.en;
-const PLACES=[[/^\/standby\//,'Standby']];
+const PLACES=[[/^\/standby\//,'Standby'],[/^\/cyber-quest\//,'Cyber Quest']];
 const place=(PLACES.find(p=>p[0].test(location.pathname))||[])[1]||'';
 const L3=(en,de,zh)=>lang==='de'?de:lang==='zh'?zh:en;
 const HELLO=place?L3('I’m Philia, an AI. You’re in '+place+'. Ask me what you can do here.','Ich bin Philia, eine KI. Du bist in '+place+'. Frag mich, was du hier machen kannst.','我是 Philia，一个人工智能。你现在在 '+place+'。可以问我在这里能做什么。'):t.hello;
@@ -55,6 +58,7 @@ const APPS={
  garden:['Gartenapp','A garden companion: 148 plants, bed plans, weather tips.','https://garten.xn--iqru82bwkw.xn--rhqv96g/'],
  tennis:['ass-istent','A tennis coach’s notebook: groups, drills, training plans.','https://tennis.xn--iqru82bwkw.xn--rhqv96g/'],
  music:['The Secret Pattern of Music','The chromatic scale wound into a six-pointed star.',SITE+'musik-muster/'],
+ fresh:['Frischeplatz','Tap a fruit or vegetable and see where it keeps best.',SITE+'frischeplatz/'],
  aufguss:['Aufguss Studio','Towel-waving techniques for sauna masters. Work in progress.',SITE+'aufguss/'],
  work:['Texts and research','Michael’s book Aletheia, essays and science papers.',SITE+'work/',1],
  opa:['Opa Rudis Reaktor','A 1978 reactor thesis, explained for grandchildren and engineers.',SITE+'opa/',1],
@@ -321,18 +325,18 @@ const tip=$('.tip'),isClosed=()=>!wrap.classList.contains('open');
 let used=chat.length>0,nudges=+(SS('nudges')||0),lastNudge=0,gt=0,idleT=0;
 function glance(x,y){if(still||!isClosed())return;const r=fab.getBoundingClientRect(),dx=x-(r.left+r.width/2),dy=y-(r.top+r.height/2),d=Math.hypot(dx,dy)||1;
  const pu=root.getElementById('ph-pupils');pu.style.transform='translate('+(dx/d*2.2).toFixed(1)+'px,'+(dy/d*1.8).toFixed(1)+'px)';clearTimeout(gt);gt=setTimeout(()=>{pu.style.transform=''},900)}
-function wave(){if(still||!isClosed()||document.hidden)return false;const h=root.getElementById('ph-hand');h.setAttribute('display','inline');h.classList.add('wave');
+function wave(){if(sig.aborted||still||!isClosed()||document.hidden)return false;const h=root.getElementById('ph-hand');h.setAttribute('display','inline');h.classList.add('wave');
  setTimeout(()=>{h.classList.remove('wave');h.setAttribute('display','none')},2200);return true}
-function nudge(){if(!isClosed()||used||document.hidden||nudges>=2||Date.now()-lastNudge<45000)return;
+function nudge(){if(sig.aborted||!isClosed()||used||document.hidden||nudges>=2||Date.now()-lastNudge<45000)return;
  const a=document.activeElement;if(a&&/^(INPUT|TEXTAREA|SELECT)$/.test(a.tagName)&&a.type!=='password')return;
  nudges++;SS('nudges',String(nudges));lastNudge=Date.now();tip.classList.add('show');if(!still)face.pose('listening');
  setTimeout(()=>{tip.classList.remove('show');if(isClosed())face.pose('')},3200)}
 const activity=()=>{clearTimeout(idleT);idleT=setTimeout(nudge,place?40000:25000)};
-document.addEventListener('pointerdown',e=>{if(e.composedPath().includes(host))return;glance(e.clientX,e.clientY);activity()},{passive:true,capture:true});
-document.addEventListener('keydown',activity,{passive:true,capture:true});
+document.addEventListener('pointerdown',e=>{if(e.composedPath().includes(host))return;glance(e.clientX,e.clientY);activity()},{passive:true,capture:true,signal:sig});
+document.addEventListener('keydown',activity,{passive:true,capture:true,signal:sig});
 let sy=scrollY,sdir=0,turns=[];
-addEventListener('scroll',()=>{activity();const d=Math.sign(scrollY-sy);if(d&&Math.abs(scrollY-sy)>40){if(sdir&&d!==sdir){const n=Date.now();turns=turns.filter(x=>n-x<20000);turns.push(n);if(turns.length>=4){turns=[];nudge()}}sdir=d;sy=scrollY}},{passive:true});
-document.addEventListener('focusin',e=>{const el=e.target;if(el&&el.matches&&el.matches('input[type=password]'))setTimeout(nudge,1500)});
+addEventListener('scroll',()=>{activity();const d=Math.sign(scrollY-sy);if(d&&Math.abs(scrollY-sy)>40){if(sdir&&d!==sdir){const n=Date.now();turns=turns.filter(x=>n-x<20000);turns.push(n);if(turns.length>=4){turns=[];nudge()}}sdir=d;sy=scrollY}},{passive:true,signal:sig});
+document.addEventListener('focusin',e=>{const el=e.target;if(el&&el.matches&&el.matches('input[type=password]'))setTimeout(nudge,1500)},{signal:sig});
 setTimeout(()=>{if(!used&&!LS('waved')&&wave())LS('waved','1')},10000);
 activity();
 
@@ -350,8 +354,11 @@ root.addEventListener('keydown',e=>{if(e.key==='Escape'&&wrap.classList.contains
 aloud.checked=LS('aloud')==='1';aloud.addEventListener('change',()=>{LS('aloud',aloud.checked?'1':null);if(!aloud.checked){stopVoice();face.stop();status('')}});
 rem.checked=LS('rem')==='1';rem.addEventListener('change',()=>{LS('rem',rem.checked?'1':null);if(!rem.checked)LS('note',null)});
 $('.hide').addEventListener('click',()=>{menu.hidden=true;LS('hidden','1');bubble('s',t.hidden);setTimeout(()=>{stopVoice();host.remove()},3500)});
-addEventListener('pagehide',()=>{stopVoice()});
-const vv=window.visualViewport;if(vv){const fit=()=>{wrap.style.setProperty('--vh',vv.height+'px');if(wrap.classList.contains('open'))down()};vv.addEventListener('resize',fit);fit()}
+addEventListener('pagehide',()=>{stopVoice()},{signal:sig});
+const vv=window.visualViewport;if(vv){const fit=()=>{wrap.style.setProperty('--vh',vv.height+'px');if(wrap.classList.contains('open'))down()};vv.addEventListener('resize',fit,{signal:sig});fit()}
 if(OFF)wrap.style.setProperty('--off',OFF+'px');
 (document.body||document.documentElement).appendChild(host);
+/* When the guest switches the page's language while she is closed, she starts again in the new one. */
+const mo=new MutationObserver(()=>{if(pageLang()!==lang&&isClosed()){mo.disconnect();ac.abort();clearTimeout(idleT);host.remove();boot()}});
+mo.observe(document.documentElement,{attributes:true,attributeFilter:['lang']});
 })();
