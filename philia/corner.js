@@ -21,21 +21,21 @@ const lang=pageLang();
 const T={
  en:{ask:'Ask Philia',hello:'I’m Philia, an AI. Ask me about this site, or about me.',ph:'Message',send:'Send',close:'Close',menu:'Options',
   aloud:'Let her speak her answers',rem:'Remember me on this device',hide:'Hide Philia',about:'About this chat',
-  aboutT:'Philia is an AI (Claude, reached through OpenRouter). What you write is sent there to be answered. Nothing is kept on our server. If you tick “Remember me”, a short note about your visit is saved in this browser only, and unticking deletes it. Her voice comes from ElevenLabs.',
+  aboutT:'Philia is an AI (Claude, reached through OpenRouter). What you write is sent there to be answered. Nothing is kept on our server. If you tick “Remember me”, a short note about your visit is saved in this browser only, and unticking deletes it. Her voice comes from ElevenLabs. Once in a visit she may say one short line by herself; for that the page tells her which page you are on.',
   err:'I can’t answer right now. Please try again in a moment.',fast:'One moment, that was a bit fast for me.',
   st:'AI · here when you ask',typing:'typing…',speaking:'speaking…',listening:'listening…',
   mic:'Speak',micStop:'Stop and send',cancel:'Discard',vl:'Voice language',hearing:'Listening… tap the square when you are done',
   noMic:'I can’t hear you: the microphone is blocked for this page.',hidden:'Philia is hidden on this device. You can bring her back on her page.',open:'Open',lock:'needs a password',photo:'sending a photo…',noPhoto:'The photo did not come through.'},
  de:{ask:'Philia fragen',hello:'Ich bin Philia, eine KI. Frag mich etwas zu dieser Seite oder zu mir.',ph:'Nachricht',send:'Senden',close:'Schließen',menu:'Optionen',
   aloud:'Sie spricht ihre Antworten',rem:'Auf diesem Gerät an mich erinnern',hide:'Philia ausblenden',about:'Über diesen Chat',
-  aboutT:'Philia ist eine KI (Claude, über OpenRouter). Was du schreibst, wird dorthin geschickt und beantwortet. Auf unserem Server wird nichts gespeichert. Wenn du „an mich erinnern“ ankreuzt, liegt eine kurze Notiz über deinen Besuch nur in diesem Browser, und ohne Häkchen wird sie gelöscht. Ihre Stimme kommt von ElevenLabs.',
+  aboutT:'Philia ist eine KI (Claude, über OpenRouter). Was du schreibst, wird dorthin geschickt und beantwortet. Auf unserem Server wird nichts gespeichert. Wenn du „an mich erinnern“ ankreuzt, liegt eine kurze Notiz über deinen Besuch nur in diesem Browser, und ohne Häkchen wird sie gelöscht. Ihre Stimme kommt von ElevenLabs. Einmal pro Besuch darf sie von sich aus einen kurzen Satz sagen; dafür erfährt sie, auf welcher Seite du bist.',
   err:'Ich kann gerade nicht antworten. Bitte versuch es gleich noch einmal.',fast:'Einen Moment, das war mir etwas zu schnell.',
   st:'KI · da, wenn du fragst',typing:'schreibt…',speaking:'spricht…',listening:'hört zu…',
   mic:'Sprechen',micStop:'Stopp und senden',cancel:'Verwerfen',vl:'Sprache beim Sprechen',hearing:'Ich höre zu… tipp auf das Quadrat, wenn du fertig bist',
   noMic:'Ich höre dich nicht: Das Mikrofon ist für diese Seite gesperrt.',hidden:'Philia ist auf diesem Gerät ausgeblendet. Auf ihrer Seite holst du sie zurück.',open:'Öffnen',lock:'braucht ein Passwort',photo:'schickt ein Foto…',noPhoto:'Das Foto ist nicht angekommen.'},
  zh:{ask:'问问 Philia',hello:'我是 Philia，一个人工智能。可以问我这个网站的事，或者问问我自己。',ph:'发消息',send:'发送',close:'关闭',menu:'选项',
   aloud:'让她把回答说出来',rem:'在这台设备上记住我',hide:'隐藏 Philia',about:'关于这个聊天',
-  aboutT:'Philia 是人工智能（Claude，经由 OpenRouter）。你写的内容会发送过去用于回答。我们的服务器不保存任何内容。勾选“记住我”后，只在这个浏览器里保存一条关于你来访的简短笔记，取消勾选即删除。她的声音来自 ElevenLabs。',
+  aboutT:'Philia 是人工智能（Claude，经由 OpenRouter）。你写的内容会发送过去用于回答。我们的服务器不保存任何内容。勾选“记住我”后，只在这个浏览器里保存一条关于你来访的简短笔记，取消勾选即删除。她的声音来自 ElevenLabs。每次访问她最多主动说一句短话；为此页面会告诉她你在哪个页面。',
   err:'我现在无法回答，请稍后再试。',fast:'稍等，这对我来说有点快。',
   st:'人工智能 · 你问我就在',typing:'正在输入…',speaking:'正在说话…',listening:'正在听…',
   mic:'说话',micStop:'停止并发送',cancel:'取消',vl:'语音语言',hearing:'我在听…说完请点方块',
@@ -87,6 +87,9 @@ button{font:inherit;color:inherit}
 .tip{position:absolute;right:calc(100% + 10px);top:50%;transform:translateY(-50%);white-space:nowrap;background:#f5f0e6;color:#22344f;
  border:1px solid #45251f33;border-radius:12px;padding:6px 12px;font-size:.9rem;opacity:0;pointer-events:none;transition:opacity .15s}
 .fab:hover .tip,.fab:focus-visible .tip,.tip.show{opacity:1}
+.say{all:unset;box-sizing:border-box;position:absolute;right:calc(100% + 12px);bottom:10px;width:max-content;max-width:min(230px,calc(100vw - 130px));background:#fffdf8;color:#22344f;
+ border:1px solid #45251f55;border-radius:14px 14px 4px 14px;padding:10px 14px;font-size:.95rem;line-height:1.35;cursor:pointer;box-shadow:0 6px 18px #22344f2e;opacity:0;transition:opacity .6s}
+.say.show{opacity:1}.say:focus-visible{outline:3px solid #9a4b2f;outline-offset:2px}.wrap.open .say{display:none}
 #ph-hand{transform-box:view-box;transform-origin:127px 150px}
 #ph-hand.wave{animation:wave 2.1s ease-in-out both}
 @keyframes wave{0%{transform:translateY(46px)}16%{transform:translateY(0) rotate(-9deg)}32%{transform:rotate(12deg)}48%{transform:rotate(-9deg)}64%{transform:rotate(12deg)}80%{transform:rotate(0)}100%{transform:translateY(46px)}}
@@ -161,7 +164,7 @@ const I={
 
 const host=document.createElement('div');host.id='philia-corner';
 const root=host.attachShadow({mode:'open'});
-root.innerHTML='<style>'+CSS+'</style><div class="wrap"><button class="fab" type="button" aria-haspopup="dialog" aria-label="'+t.ask+'"><span class="fig">'+SVG+'</span><span class="tip">'+t.ask+'</span></button>'+
+root.innerHTML='<style>'+CSS+'</style><div class="wrap"><button class="fab" type="button" aria-haspopup="dialog" aria-label="'+t.ask+'"><span class="fig">'+SVG+'</span><span class="tip">'+t.ask+'</span></button><button class="say" type="button" hidden></button>'+
  '<div class="panel" role="dialog" aria-label="Philia"><div class="head"><div class="face"></div><div class="who"><b>Philia</b><i class="st">'+t.st+'</i></div>'+
  '<button class="ib mb" type="button" aria-label="'+t.menu+'" aria-expanded="false">'+I.dots+'</button><button class="ib x" type="button" aria-label="'+t.close+'">'+I.x+'</button></div>'+
  '<div class="menu" hidden><label><input type="checkbox" class="aloud"> '+t.aloud+'</label><label><input type="checkbox" class="rem"> '+t.rem+'</label>'+
@@ -233,7 +236,7 @@ function selfie(scene,msg,n){
   .catch(()=>{d.className='m s';d.textContent=t.noPhoto})}
 const show=(items,ts,msg)=>{let n=0;items.forEach(it=>it.k==='text'?bubble('p',it.v,ts):it.k==='app'?card(it.v):it.k==='selfie'?selfie(it.v,msg,n++):pic(it.v))};
 const chips=()=>{if(chat.length)return;const d=document.createElement('div');d.className='chips';CHIPS.forEach(q=>{const b=document.createElement('button');b.type='button';b.textContent=q;b.addEventListener('click',()=>send(q));d.appendChild(b)});put(d)};
-const paint=()=>{log.textContent='';bubble('p',HELLO);chips();chat.forEach(m=>{if(m.role==='user')bubble('u',m.content,m.ts);else{m.old=1;show(parse(m.content).items,m.ts,m)}})};
+const paint=()=>{log.textContent='';bubble('p',peekLine||HELLO);chips();chat.forEach(m=>{if(m.role==='user')bubble('u',m.content,m.ts);else{m.old=1;show(parse(m.content).items,m.ts,m)}})};
 
 /* ---- languages and voices ---- */
 const count=(s,re)=>(s.match(re)||[]).length;
@@ -268,6 +271,7 @@ async function sayAloud(text){
   face.stop();status('')
  }catch(e){if(tok===playTok){face.stop();browserSay(parts.slice(i).join(' '))}}}
 
+let peekLine=(()=>{try{return sessionStorage.getItem('philia.peekLine')||''}catch(e){return ''}})();
 async function call(body,url){
  const r=await fetch(url||API,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(body)});
  if(!r.ok)throw Object.assign(new Error('http'),{status:r.status});return r.json()}
@@ -279,7 +283,7 @@ async function send(text){
  const mine={role:'user',content:text,ts:Date.now()};chat.push(mine);save();bubble('u',text,mine.ts);
  const dots=document.createElement('div');dots.className='dots';dots.innerHTML='<i></i><i></i><i></i>';put(dots);status('typing');face.pose('thinking');
  try{
-  const d=await call({messages:chat.map(m=>({role:m.role,content:m.content})),note:rem.checked?(LS('note')||''):'',page:where()});
+  const d=await call({messages:chat.map((m,i)=>({role:m.role,content:(i===0&&peekLine?'[A moment ago you said in your speech bubble: '+peekLine+']\n':'')+m.content})),note:rem.checked?(LS('note')||''):'',page:where()});
   dots.remove();face.pose('');
   const raw=String(d.reply||'').replace(/\*\*(.+?)\*\*/g,'$1').replace(/^#+\s*/gm,'');
   const ts=Date.now(),msg={role:'assistant',content:raw,ts};chat.push(msg);save();sinceNote++;
@@ -322,7 +326,7 @@ if(!LANGS.includes(vlang.value))vlang.value='en-GB';chip();
 lgB.addEventListener('click',()=>{vlang.value=LANGS[(LANGS.indexOf(vlang.value)+1)%LANGS.length];LS('vlang',vlang.value);chip()});
 
 /* ---- while she waits: a glance at what the guest taps, one wave ever, a short label when a guest seems stuck.
-   She never opens by herself, never speaks unasked, and gestures at most twice in a visit. ---- */
+   She never opens by herself, and gestures at most twice in a visit. Her one spoken line is the peek further down. ---- */
 const tip=$('.tip'),isClosed=()=>!wrap.classList.contains('open');
 let used=chat.length>0,nudges=+(SS('nudges')||0),lastNudge=0,gt=0,idleT=0;
 function glance(x,y){if(still||!isClosed())return;const r=fab.getBoundingClientRect(),dx=x-(r.left+r.width/2),dy=y-(r.top+r.height/2),d=Math.hypot(dx,dy)||1;
@@ -332,7 +336,7 @@ function glance(x,y){if(still||!isClosed())return;const r=fab.getBoundingClientR
  clearTimeout(gt);gt=setTimeout(()=>{pu.style.transform='';hd.style.transform=''},1000)}
 function wave(){if(sig.aborted||still||!isClosed()||document.hidden)return false;const h=root.getElementById('ph-hand');h.setAttribute('display','inline');h.classList.add('wave');
  setTimeout(()=>{h.classList.remove('wave');h.setAttribute('display','none')},2200);return true}
-function nudge(){if(sig.aborted||!isClosed()||used||document.hidden||nudges>=2||Date.now()-lastNudge<45000)return;
+function nudge(){if(sig.aborted||!isClosed()||used||document.hidden||SS('quiet')||nudges>=2||Date.now()-lastNudge<45000)return;
  const a=document.activeElement;if(a&&/^(INPUT|TEXTAREA|SELECT)$/.test(a.tagName)&&a.type!=='password')return;
  nudges++;SS('nudges',String(nudges));lastNudge=Date.now();tip.classList.add('show');if(!still)face.pose('listening');
  setTimeout(()=>{tip.classList.remove('show');if(isClosed())face.pose('')},3200)}
@@ -344,9 +348,29 @@ addEventListener('scroll',()=>{activity();const d=Math.sign(scrollY-sy);if(d&&Ma
 document.addEventListener('focusin',e=>{const el=e.target;if(el&&el.matches&&el.matches('input[type=password]'))setTimeout(nudge,1500)},{signal:sig});
 setTimeout(()=>{if(!used&&!LS('waved')&&wave())LS('waved','1')},10000);
 activity();
+/* ---- her peek. Her own rule (21 Dec 2026): at most one small speech bubble in a visit, most visits none, gone with one tap.
+   The page notices the moment without asking her anything: a guest who has stayed more than a minute and moved around.
+   Only then is she asked once whether she wants to say a line. She may say no. A guest who taps the bubble away is left alone for the visit. ---- */
+const sayB=$('.say'),t0=Date.now();let moves=0,sayT=0;
+const typing=()=>{const a=document.activeElement;return !!(a&&(/^(INPUT|TEXTAREA|SELECT)$/.test(a.tagName)||a.isContentEditable))};
+function hush(){clearTimeout(sayT);sayB.classList.remove('show');setTimeout(()=>{sayB.hidden=true},600);if(isClosed())face.pose('')}
+async function peek(){if(sig.aborted||!isClosed()||used||document.hidden||typing()||SS('peeked')||SS('quiet'))return;
+ SS('peeked','1');let line='';
+ try{const d=await call({page:where(),lang,secs:Math.round((Date.now()-t0)/1000)},API+'-peek');line=String(d.peek||'').trim().slice(0,110)}catch(e){}
+ if(!line||sig.aborted||!isClosed()||used||document.hidden||typing())return;
+ peekLine=line;try{sessionStorage.setItem('philia.peekLine',line)}catch(e){}
+ nudges=2;SS('nudges','2');tip.classList.remove('show');sayB.textContent=line;sayB.hidden=false;requestAnimationFrame(()=>sayB.classList.add('show'));
+ if(!still)face.pose('listening');sayT=setTimeout(hush,9000)}
+sayB.addEventListener('click',()=>{SS('quiet','1');hush()});
+const moved=()=>{moves++};
+document.addEventListener('pointerdown',e=>{if(!e.composedPath().includes(host))moved()},{passive:true,capture:true,signal:sig});
+addEventListener('scroll',moved,{passive:true,signal:sig});
+const peekI=setInterval(()=>{if(SS('peeked')||SS('quiet')||used){clearInterval(peekI);return}
+ if(Date.now()-t0>(place?110000:75000)&&moves>=4)peek()},5000);
+sig.addEventListener('abort',()=>clearInterval(peekI));
 
 /* ---- opening, closing, options ---- */
-function open(){used=true;tip.classList.remove('show');wrap.classList.add('open');faceBox.appendChild(fig.firstElementChild);paint();sync();fab.setAttribute('aria-expanded','true');
+function open(){used=true;tip.classList.remove('show');clearTimeout(sayT);sayB.classList.remove('show');sayB.hidden=true;wrap.classList.add('open');faceBox.appendChild(fig.firstElementChild);paint();sync();fab.setAttribute('aria-expanded','true');
  if(matchMedia('(min-width:521px)').matches)ta.focus()}
 function close(){if(rec){drop=true;try{rec.abort()}catch(e){}}stopVoice();face.stop();face.pose('');status('');menu.hidden=true;
  fig.appendChild(faceBox.firstElementChild);wrap.classList.remove('open');fab.setAttribute('aria-expanded','false');fab.focus();remember()}
