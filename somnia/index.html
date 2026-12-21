@@ -1,0 +1,556 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex,nofollow">
+<title>Somnia</title>
+<meta name="theme-color" content="#F5F0E6">
+<link rel="icon" type="image/png" href="../icons/favicon-64.png">
+<style>
+@font-face{font-family:"DM Sans";src:url(../fonts/dm-sans-regular.woff2) format("woff2");font-weight:400}
+@font-face{font-family:"DM Sans";src:url(../fonts/dm-sans-bold.woff2) format("woff2");font-weight:500 700}
+@font-face{font-family:Fraunces;src:url(../fonts/fraunces-regular.woff2) format("woff2")}
+:root{--paper:#F5F0E6;--card:#FFFDF8;--ink:#22344F;--soft:#5a6578;--act:#9A4B2F;--ok:#426B50;--sun:#E9B949;--line:#DCD4C6;--bad:#a3321d}
+*{box-sizing:border-box}[hidden]{display:none!important}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--paper);color:var(--ink);font:17px/1.5 "DM Sans",system-ui,sans-serif;padding-bottom:env(safe-area-inset-bottom)}
+h1,h2,h3{font-family:Fraunces,Georgia,serif;font-weight:400;line-height:1.2;margin:0 0 8px}
+h1{font-size:2rem}h2{font-size:1.6rem}h3{font-size:1.25rem}
+p{margin:0 0 12px}a{color:inherit}
+button,input,textarea,select{font:inherit;color:inherit}
+:focus-visible{outline:3px solid #2f6f8f;outline-offset:2px}
+.wrap{max-width:760px;margin:0 auto;padding:0 16px 96px}
+.top{display:flex;align-items:center;gap:8px;min-height:52px;position:sticky;top:0;background:var(--paper);z-index:5}
+.top .t{flex:1;font-family:Fraunces,serif;font-size:1.1rem;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.icon{min-width:44px;min-height:44px;border:0;background:none;border-radius:12px;cursor:pointer;font-size:1.2rem}
+.lang{width:auto;border:1px solid var(--line);background:var(--card);border-radius:12px;min-height:40px;padding:0 8px}
+.steps{display:flex;gap:4px;margin:0 0 20px;overflow-x:auto}
+.steps a{flex:1;min-width:76px;text-align:center;text-decoration:none;padding:8px 4px;border-bottom:3px solid var(--line);color:var(--soft);font-size:.92rem}
+.steps a.on{border-color:var(--act);color:var(--ink);font-weight:600}.steps a.done{border-color:var(--ok)}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:52px;padding:0 20px;border-radius:12px;border:1px solid var(--ink);background:var(--card);cursor:pointer;text-decoration:none;font-weight:500}
+.btn.main{background:var(--act);border-color:var(--act);color:#fff}
+.btn.ok{background:var(--ok);border-color:var(--ok);color:#fff}
+.btn.quiet{border-color:var(--line)}
+.btn.wide{width:100%}
+.btn:disabled{opacity:.5;cursor:default}
+.row{display:flex;gap:10px;flex-wrap:wrap;align-items:center}
+.row>.btn{flex:1 1 140px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:16px;margin:0 0 16px}
+label.f{display:block;font-weight:500;margin:14px 0 6px}
+input[type=text],input[type=email],input[type=password],textarea,select{width:100%;border:1px solid var(--line);border-radius:12px;background:#fff;padding:12px 14px;min-height:50px}
+textarea{min-height:120px;resize:vertical}
+textarea.story{min-height:46vh;font:19px/1.65 Fraunces,Georgia,serif}
+.hint{color:var(--soft);font-size:.95rem}
+.err{color:var(--bad);min-height:1.5em}
+.center{text-align:center}
+.door{min-height:80svh;display:grid;place-items:center}
+.door form{width:min(100%,380px)}
+.sun{font-size:2.4rem;line-height:1}
+.shelf{display:grid;grid-template-columns:repeat(auto-fill,minmax(140px,1fr));gap:14px;margin:12px 0 24px}
+.book{display:block;aspect-ratio:3/4;border-radius:6px 12px 12px 6px;border:1px solid var(--line);background:var(--card) center/cover;box-shadow:inset 6px 0 0 rgba(0,0,0,.06);position:relative;overflow:hidden;text-decoration:none;cursor:pointer;padding:0}
+.book span{position:absolute;inset:auto 0 0 0;background:linear-gradient(transparent,rgba(255,253,248,.95) 40%);padding:28px 10px 10px;font-family:Fraunces,serif;text-align:left}
+.ticket{position:relative;background:var(--card);border:1px solid var(--line);border-radius:12px;padding:24px;text-align:center;margin:16px 0;overflow:hidden}
+.ticket:before,.ticket:after{content:"";position:absolute;top:50%;width:24px;height:24px;border-radius:50%;background:var(--paper);border:1px solid var(--line);transform:translateY(-50%)}
+.ticket:before{left:-13px}.ticket:after{right:-13px}
+.ticket .code{font:600 2rem/1.2 ui-monospace,Menlo,monospace;letter-spacing:.08em;margin:10px 0;user-select:all}
+.mic{width:64px;height:64px;border-radius:50%;border:0;background:var(--act);color:#fff;font-size:1.6rem;cursor:pointer;flex:none}
+.mic.rec{background:var(--bad);animation:pulse 1.2s infinite}
+@keyframes pulse{50%{box-shadow:0 0 0 10px rgba(163,50,29,.15)}}
+@media (prefers-reduced-motion:reduce){.mic.rec{animation:none}}
+.styles{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:10px}
+.styles label{display:flex;gap:8px;align-items:center;border:1px solid var(--line);border-radius:12px;padding:10px 12px;min-height:52px;background:#fff;cursor:pointer}
+.styles input{width:20px;height:20px;accent-color:var(--act)}
+.chip{display:inline-flex;align-items:center;gap:6px;border:1px solid var(--line);border-radius:999px;padding:4px 12px;font-size:.9rem;background:#fff;margin:0 6px 6px 0}
+.cast{display:flex;align-items:flex-start;gap:10px;overflow-x:auto;padding:4px 0 12px}
+.cast button{flex:none;width:72px;border:0;background:none;cursor:pointer;padding:0;font-size:.8rem;color:var(--soft)}
+.cast img,.cast i{display:block;width:64px;height:64px;border-radius:50%;object-fit:cover;object-position:50% 15%;border:2px solid var(--line);margin:0 auto 4px;background:var(--card);font-style:normal;line-height:60px;font-size:1.6rem}
+.cast button.on img,.cast button.on i{border-color:var(--act)}
+.cast .ok img,.cast .ok i{box-shadow:0 0 0 3px var(--ok)}
+.pic{position:relative;border-radius:12px;overflow:hidden;background:#efe8da;border:1px solid var(--line)}
+.pic img{display:block;width:100%;height:auto}
+.pic .empty{aspect-ratio:16/9;display:grid;place-items:center;color:var(--soft);padding:20px;text-align:center}
+.pic.sheet .empty{aspect-ratio:3/2}
+.pic .pencil{position:absolute;top:8px;right:8px;min-height:40px;border:0;border-radius:999px;background:rgba(255,253,248,.92);padding:0 12px;cursor:pointer;font-size:.9rem}
+.busy{position:absolute;inset:0;display:grid;place-items:center;background:rgba(245,240,230,.75);font-family:Fraunces,serif}
+.vers{display:flex;gap:8px;overflow-x:auto;margin:10px 0}
+.vers button{flex:none;border:2px solid var(--line);border-radius:8px;padding:0;background:none;cursor:pointer;width:84px}
+.vers button.on{border-color:var(--act)}
+.vers img{display:block;width:100%;border-radius:6px}
+.ok-badge{color:var(--ok);font-weight:600}
+.storytext{font:19px/1.7 Fraunces,Georgia,serif;margin:14px 0 6px;white-space:pre-wrap}
+.scene{border-top:1px solid var(--line);padding:24px 0}
+.scene:first-child{border-top:0}
+.scene .n{color:var(--soft);font-size:.9rem;margin-bottom:6px}
+.desc{background:#fff;border:1px dashed var(--line);border-radius:12px;padding:10px 12px;color:var(--soft);font-size:.95rem;margin:8px 0}
+.bar{position:sticky;bottom:0;background:linear-gradient(transparent,var(--paper) 30%);padding:18px 0 calc(10px + env(safe-area-inset-bottom));z-index:4}
+.progress{height:6px;background:var(--line);border-radius:3px;overflow:hidden;margin:8px 0}.progress i{display:block;height:100%;background:var(--ok);width:0}
+.reader{max-width:720px;margin:0 auto}
+.reader .page{margin:0 0 40px}
+.reader .title{text-align:center;padding:40px 0}
+.reader .title h1{font-size:2.4rem}
+.promise{color:var(--soft);font-style:italic;text-align:center;margin-top:16px}
+.toast{position:fixed;left:50%;bottom:24px;transform:translateX(-50%);background:var(--ink);color:#fff;padding:12px 18px;border-radius:12px;z-index:50;max-width:90vw}
+dialog{border:1px solid var(--line);border-radius:12px;background:var(--card);color:var(--ink);max-width:min(92vw,480px);padding:20px}
+dialog::backdrop{background:rgba(34,52,79,.35)}
+.big img{max-width:100%}
+@media(min-width:900px){.two{display:grid;grid-template-columns:1.4fr 1fr;gap:24px;align-items:start}}
+@media print{.top,.steps,.bar,.noprint,.pencil{display:none!important}body{background:#fff}.reader .page{break-inside:avoid;page-break-inside:avoid}.wrap{padding:0}}
+</style>
+</head>
+<body>
+<div class="wrap" id="app"></div>
+<dialog id="dlg"></dialog>
+<script>
+const API = "https://bbscvofuqucsxvamkwnx.supabase.co/functions/v1/somnia";
+const $ = (s, r = document) => r.querySelector(s);
+const esc = (s) => String(s ?? "").replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
+const store = { get(k, d) { try { const v = localStorage.getItem(k); return v == null ? d : JSON.parse(v); } catch { return d; } },
+  set(k, v) { try { localStorage.setItem(k, JSON.stringify(v)); } catch {} } };
+
+// ---------- words (EN / DE / NL), most from the design in the "Story and sketches to video" chat
+const W = {
+ tagline:["Every story deserves pictures.","Jede Geschichte verdient Bilder.","Elk verhaal verdient plaatjes."],
+ welcome:["Welcome to Somnia","Willkommen bei Somnia","Welkom bij Somnia"],
+ bring:["Let's bring your story to life.","Lass uns deine Geschichte zum Leben erwecken.","Laten we je verhaal tot leven brengen."],
+ access:["Access word","Zugangswort","Toegangswoord"],
+ accessHint:["Michael gave you this word.","Dieses Wort hast du von Michael bekommen.","Dit woord heb je van Michael gekregen."],
+ comeIn:["Come in","Eintreten","Kom binnen"],
+ wrongWord:["That word didn't work. Try again.","Das Wort stimmt noch nicht. Versuch es noch einmal.","Dat woord klopt nog niet. Probeer het opnieuw."],
+ shelf:["Your bookshelf","Dein Bücherregal","Je boekenplank"],
+ newStory:["Start a new story","Neue Geschichte beginnen","Begin een nieuw verhaal"],
+ openStory:["Open a story","Geschichte öffnen","Open een verhaal"],
+ code:["Project code","Projektcode","Projectcode"],
+ recent:["Recently opened","Zuletzt geöffnet","Onlangs geopend"],
+ cont:["Continue","Weiter","Verder"],
+ noCode:["No story with this code.","Keine Geschichte mit diesem Code.","Geen verhaal met deze code."],
+ ticket:["Your story ticket","Deine Geschichtenkarte","Je verhaalkaartje"],
+ keepCode:["Keep this code. It opens your story on any device.","Bewahre diesen Code auf. Damit öffnest du deine Geschichte auf jedem Gerät.","Bewaar deze code. Hiermee open je je verhaal op elk apparaat."],
+ anyone:["Anyone with this code can open your story.","Wer diesen Code hat, kann deine Geschichte öffnen.","Iedereen met deze code kan je verhaal openen."],
+ copy:["Copy code","Code kopieren","Kopieer code"],
+ copied:["Copied","Kopiert","Gekopieerd"],
+ begin:["Let's begin","Los geht's","We beginnen"],
+ sStory:["Story","Geschichte","Verhaal"], sCast:["Characters","Figuren","Personages"], sPics:["Pictures","Bilder","Plaatjes"], sBook:["Book","Buch","Boek"],
+ tell:["Tell me your story","Erzähl mir deine Geschichte","Vertel me je verhaal"],
+ title:["Story title","Titel der Geschichte","Titel van het verhaal"],
+ by:["Written by","Geschrieben von","Geschreven door"],
+ storyPh:["Write or paste your story here…","Schreib deine Geschichte hier hinein oder füge sie ein …","Schrijf of plak je verhaal hier…"],
+ upload:["Upload a file","Datei hochladen","Upload een bestand"],
+ aloud:["Tell it aloud","Geschichte erzählen","Vertel het hardop"],
+ listening:["I'm listening… Tap again to stop.","Ich höre zu … Nochmal tippen zum Beenden.","Ik luister… Tik nog eens om te stoppen."],
+ writing:["Writing it down…","Ich schreibe es auf …","Ik schrijf het op…"],
+ promise:["You are the author. You decide what stays.","Es ist deine Geschichte. Du entscheidest, was bleibt.","Het is jouw verhaal. Jij bepaalt wat blijft."],
+ look:["How should it look?","Wie soll es aussehen?","Hoe moet het eruitzien?"],
+ styleQ:["Illustration style","Zeichenstil","Tekenstijl"],
+ stAdv:["Adventure cartoon","Abenteuer-Cartoon","Avonturencartoon"], stWat:["Watercolour","Aquarell","Aquarel"], stPb:["Picture book","Bilderbuch","Prentenboek"], stPen:["Pencil drawing","Bleistiftzeichnung","Potloodtekening"], stOwn:["My own style","Mein eigener Stil","Mijn eigen stijl"],
+ feel:["How should the pictures feel?","Welche Stimmung sollen die Bilder haben?","Welke sfeer moeten de plaatjes hebben?"],
+ read:["Read my story","Geschichte lesen lassen","Lees mijn verhaal"],
+ reading:["Reading your story… this takes about half a minute.","Ich lese deine Geschichte … das dauert etwa eine halbe Minute.","Ik lees je verhaal… dat duurt ongeveer een halve minuut."],
+ meet:["Meet your characters","Das sind deine Figuren","Dit zijn je personages"],
+ foundAll:["Did I find everyone? You can change every description.","Habe ich alle gefunden? Du kannst jede Beschreibung ändern.","Heb ik iedereen gevonden? Je kunt elke beschrijving aanpassen."],
+ people:["Characters","Figuren","Personages"], places:["Places","Orte","Plekken"],
+ addSomeone:["Add someone","Figur hinzufügen","Voeg iemand toe"], addPlace:["Add a place","Ort hinzufügen","Voeg een plek toe"],
+ name:["Name","Name","Naam"], looksLike:["What do they look like?","Wie sieht die Figur aus?","Hoe ziet dit personage eruit?"],
+ addPhotos:["Add photos","Fotos hinzufügen","Foto's toevoegen"], addDrawing:["Add a drawing","Zeichnung hinzufügen","Tekening toevoegen"],
+ photosPrivate:["Only add photos you may use. Photos stay private and never appear in the book.","Verwende nur Fotos, die du benutzen darfst. Fotos bleiben privat und erscheinen nie im Buch.","Gebruik alleen foto's die je mag gebruiken. Foto's blijven privé en komen nooit in het boek."],
+ photosN:["photos","Fotos","foto's"], delPhotos:["Delete photos","Fotos löschen","Foto's wissen"],
+ save:["Save","Speichern","Opslaan"], remove:["Remove","Entfernen","Verwijderen"],
+ draw:["Draw","Zeichnen","Tekenen"], drawing:["Drawing… about a minute.","Ich zeichne … etwa eine Minute.","Ik teken… ongeveer een minuut."],
+ change:["Tell me what to change","Sag mir, was ich ändern soll","Vertel wat ik moet veranderen"],
+ orWrite:["Or write it here…","Oder schreib es hier …","Of schrijf het hier…"],
+ paintAgain:["Paint it again","Neu malen","Schilder opnieuw"],
+ perfect:["This is perfect","Genau so!","Precies goed!"], approved:["Approved","Passt","Goedgekeurd"],
+ undo:["Change again","Doch ändern","Toch aanpassen"],
+ versions:["Earlier versions — tap to use one","Frühere Versionen – antippen zum Nehmen","Eerdere versies – tik om er een te kiezen"],
+ together:["How do they look together?","Wie sehen sie zusammen aus?","Hoe zien ze er samen uit?"],
+ lineup:["Draw them side by side","Nebeneinander zeichnen","Naast elkaar tekenen"],
+ toPics:["On to the pictures","Weiter zu den Bildern","Verder naar de plaatjes"],
+ inPics:["Your story in pictures","Deine Geschichte in Bildern","Je verhaal in plaatjes"],
+ dividedA:["I've divided your story into","Ich habe deine Geschichte in","Ik heb je verhaal verdeeld in"],
+ dividedB:["scenes.","Szenen aufgeteilt.","scènes."],
+ picN:["Picture","Bild","Plaatje"], of:["of","von","van"],
+ split:["Split here","Hier teilen","Hier splitsen"], join:["Join with next","Mit nächster verbinden","Samenvoegen met volgende"],
+ drawFirst:["Draw the first picture","Erstes Bild zeichnen","Teken het eerste plaatje"],
+ drawRest:["Draw the remaining pictures","Restliche Bilder zeichnen","Teken de overige plaatjes"],
+ pause:["Pause","Pause","Pauze"],
+ keep:["Keep this picture","Bild behalten","Bewaar dit plaatje"],
+ editPic:["What to draw","Was gezeichnet wird","Wat er getekend wordt"],
+ myDrawing:["My drawing","Meine Zeichnung","Mijn tekening"], seeIll:["Illustration","Illustration","Illustratie"],
+ hereOr:["Just here or everywhere?","Nur hier oder überall?","Alleen hier of overal?"],
+ justHere:["Just this picture","Nur dieses Bild","Alleen dit plaatje"], everywhere:["Everywhere","Überall","Overal"],
+ heard:["I heard:","Ich habe verstanden:","Ik hoorde:"],
+ repaintN:["The character sheet is new. Repaint the pictures with this character?","Die Figur ist neu gezeichnet. Bilder mit dieser Figur neu malen?","Het personage is opnieuw getekend. De plaatjes met dit personage opnieuw schilderen?"],
+ yes:["Yes","Ja","Ja"], no:["Not now","Jetzt nicht","Nu niet"], cancel:["Cancel","Abbrechen","Annuleren"],
+ readBook:["Read my book","Mein Buch lesen","Lees mijn boek"],
+ ready:["Your book is ready!","Dein Buch ist fertig!","Je boek is klaar!"],
+ dedication:["Dedication","Widmung","Opdracht"],
+ dlPage:["Download as a web page","Als Webseite herunterladen","Download als webpagina"],
+ pdf:["Save as PDF / print","Als PDF speichern / drucken","Opslaan als PDF / afdrukken"],
+ askPublish:["Ask Michael to publish it","Michael um Veröffentlichung bitten","Vraag Michael om het te publiceren"],
+ film:["Make it a film","Einen Film daraus machen","Maak er een film van"],
+ imagine:["Imagine your story as a film","Stell dir deine Geschichte als Film vor","Stel je je verhaal voor als film"],
+ scenes:["Scenes","Szenen","Scènes"], length:["Estimated length","Geschätzte Länge","Geschatte speelduur"], cost:["Estimated cost","Geschätzte Kosten","Geschatte kosten"],
+ min:["min","Min.","min"],
+ msg:["A message for Michael","Nachricht an Michael","Een bericht voor Michael"],
+ adultMail:["Email of a parent or adult","E-Mail-Adresse eines Erwachsenen","E-mailadres van een volwassene"],
+ onlyRequest:["This is a request only. Nothing will be charged or generated.","Das ist nur eine Anfrage. Es entstehen keine Kosten und es wird noch kein Film erstellt.","Dit is alleen een aanvraag. Er worden geen kosten gemaakt en er wordt nog geen film gemaakt."],
+ send:["Send request","Anfrage senden","Verstuur aanvraag"], sent:["Michael has received your request.","Michael hat deine Anfrage erhalten.","Michael heeft je aanvraag ontvangen."],
+ later:["Maybe later","Vielleicht später","Misschien later"],
+ writtenBy:["Written and imagined by","Geschrieben und erdacht von","Geschreven en bedacht door"],
+ credit:["Illustrated with the help of AI in Somnia.","Illustriert mit Hilfe von KI in Somnia.","Geïllustreerd met hulp van AI in Somnia."],
+ sketchbook:["From my sketchbook","Aus meinem Skizzenbuch","Uit mijn schetsboek"],
+ err:["Something went wrong. Please try again.","Da ging etwas schief. Bitte noch einmal versuchen.","Er ging iets mis. Probeer het nog eens."],
+ limit:["That's enough drawing for today — Somnia rests until tomorrow.","Für heute ist genug gezeichnet – Somnia ruht bis morgen.","Genoeg getekend voor vandaag – Somnia rust tot morgen."],
+ tooShort:["The story is still a bit short.","Die Geschichte ist noch etwas kurz.","Het verhaal is nog wat kort."],
+ needTwo:["Approve at least two characters first.","Erst mindestens zwei Figuren freigeben.","Keur eerst minstens twee personages goed."],
+ saved:["Saved","Gespeichert","Opgeslagen"], code2:["Code","Code","Code"],
+ noMic:["The microphone is not available here.","Das Mikrofon ist hier nicht verfügbar.","De microfoon is hier niet beschikbaar."],
+};
+const LANGS = ["en", "de", "nl"];
+let L = store.get("somnia-lang", null) ?? (navigator.language || "en").slice(0, 2);
+if (!LANGS.includes(L)) L = "en";
+const t = (k) => (W[k] || [k])[LANGS.indexOf(L)] ?? W[k][0];
+
+// ---------- server
+let ACCESS = store.get("somnia-access", "");
+let P = null;              // current project
+let busy = {};             // id -> true while drawing
+async function api(action, body = {}, code = P?.code) {
+  const r = await fetch(API, { method: "POST", headers: { "content-type": "application/json", "x-access": ACCESS, ...(code ? { "x-project": code } : {}) },
+    body: JSON.stringify({ action, ...body }) });
+  let d = {}; try { d = await r.json(); } catch {}
+  if (!r.ok || d.error) { const e = new Error(d.error || "server"); e.detail = d.detail; throw e; }
+  return d;
+}
+function toast(msg) { const d = document.createElement("div"); d.className = "toast"; d.textContent = msg; document.body.append(d); setTimeout(() => d.remove(), 3200); }
+function fail(e) {
+  console.error(e, e?.detail);
+  if (e.message === "access") { ACCESS = ""; store.set("somnia-access", ""); go("#/"); return; }
+  toast(e.message === "limit" ? t("limit") : e.message === "too_short" ? t("tooShort") : e.message === "need_two" ? t("needTwo") : e.message === "no_project" ? t("noCode") : t("err"));
+}
+function remember(p) {
+  const shelf = store.get("somnia-shelf", []).filter((x) => x.code !== p.code);
+  const cover = (p.scenes.find((s) => s.id === p.cover_scene_id) ?? p.scenes.find((s) => s.image_url))?.image_url ?? p.characters.find((c) => c.image_url)?.image_url ?? "";
+  shelf.unshift({ code: p.code, title: p.title || p.code, cover });
+  store.set("somnia-shelf", shelf.slice(0, 12));
+}
+
+// ---------- files, images, voice
+async function fileToImg(file, max = 1600) {
+  const url = URL.createObjectURL(file);
+  const img = await new Promise((ok, no) => { const i = new Image(); i.onload = () => ok(i); i.onerror = no; i.src = url; });
+  const s = Math.min(1, max / Math.max(img.width, img.height));
+  const c = document.createElement("canvas"); c.width = Math.round(img.width * s); c.height = Math.round(img.height * s);
+  c.getContext("2d").drawImage(img, 0, 0, c.width, c.height); URL.revokeObjectURL(url);
+  return { mime: "image/jpeg", b64: c.toDataURL("image/jpeg", 0.88).split(",")[1] };
+}
+function pickFiles(accept, multiple = true) {
+  return new Promise((ok) => { const i = document.createElement("input"); i.type = "file"; i.accept = accept; i.multiple = multiple; i.onchange = () => ok([...i.files]); i.click(); });
+}
+let rec = null;
+async function toggleRecord(btn, onDone) {
+  if (rec) { rec.stop(); return; }
+  let stream; try { stream = await navigator.mediaDevices.getUserMedia({ audio: true }); } catch { toast(t("noMic")); return; }
+  const mime = ["audio/webm;codecs=opus", "audio/mp4", "audio/webm"].find((m) => window.MediaRecorder?.isTypeSupported?.(m)) || "";
+  const r = new MediaRecorder(stream, mime ? { mimeType: mime } : {}); const chunks = [];
+  r.ondataavailable = (e) => e.data.size && chunks.push(e.data);
+  r.onstop = async () => {
+    stream.getTracks().forEach((x) => x.stop()); btn.classList.remove("rec"); rec = null;
+    const blob = new Blob(chunks, { type: r.mimeType || "audio/webm" });
+    const b64 = await new Promise((ok) => { const fr = new FileReader(); fr.onload = () => ok(String(fr.result).split(",")[1]); fr.readAsDataURL(blob); });
+    onDone({ b64, mime: (r.mimeType || "audio/webm").split(";")[0] });
+  };
+  rec = r; r.start(); btn.classList.add("rec");
+}
+
+// ---------- routing
+const app = $("#app");
+function go(h) { if (location.hash === h) route(); else location.hash = h; }
+addEventListener("hashchange", route);
+function header(title, back) {
+  return `<div class="top">${back ? `<a class="icon" href="${back}" aria-label="Back">←</a>` : `<span class="sun" aria-hidden="true">🌻</span>`}
+  <div class="t">${esc(title)}</div>
+  <select class="lang" aria-label="Language" onchange="setLang(this.value)">${LANGS.map((l) => `<option value="${l}" ${l === L ? "selected" : ""}>${l.toUpperCase()}</option>`).join("")}</select></div>`;
+}
+function setLang(l) { L = l; store.set("somnia-lang", l); document.documentElement.lang = l; route(); }
+function steps(code, on) {
+  const p = P; const done = { story: !!p?.scenes.length, cast: p?.characters.some((c) => c.approved), pictures: p?.scenes.length && p.scenes.every((s) => s.image_url), book: false };
+  return `<nav class="steps">${[["story", "sStory"], ["cast", "sCast"], ["pictures", "sPics"], ["book", "sBook"]]
+    .map(([k, w]) => `<a href="#/p/${code}/${k}" class="${k === on ? "on" : ""} ${done[k] ? "done" : ""}">${t(w)}</a>`).join("")}</nav>`;
+}
+
+async function route() {
+  document.documentElement.lang = L;
+  const h = location.hash || "#/";
+  const m = h.match(/^#\/(p|ticket)\/([A-Z0-9-]+)(?:\/(\w+))?/i);
+  if (!ACCESS) return door();
+  if (!m) return shelf();
+  const code = m[2].toUpperCase();
+  try {
+    if (!P || P.code !== code) { app.innerHTML = header("Somnia") + `<p class="hint">…</p>`; P = await api("get", {}, code); remember(P); }
+  } catch (e) { P = null; fail(e); return shelf(); }
+  if (m[1] === "ticket") return ticket();
+  const view = m[3] || (P.scenes.length ? "pictures" : "story");
+  ({ story, cast, pictures, book, film }[view] ?? story)();
+  scrollTo(0, 0);
+}
+
+// ---------- front door
+function door() {
+  app.innerHTML = header("Somnia") + `<div class="door"><form id="f" class="center">
+    <div class="sun">🌻</div><h1>${t("welcome")}</h1><p class="hint">${t("tagline")}</p><p>${t("bring")}</p>
+    <label class="f" for="w" style="text-align:left">${t("access")}</label>
+    <input id="w" type="password" autocomplete="off" required>
+    <p class="hint" style="text-align:left">${t("accessHint")}</p>
+    <button class="btn main wide">${t("comeIn")}</button><p class="err" id="e" role="status"></p></form></div>`;
+  $("#f").onsubmit = async (ev) => {
+    ev.preventDefault(); ACCESS = $("#w").value.trim().toLowerCase();
+    try { await api("hello", {}, null); store.set("somnia-access", ACCESS); route(); }
+    catch { ACCESS = ""; $("#e").textContent = t("wrongWord"); }
+  };
+}
+
+// ---------- bookshelf
+function shelf() {
+  const list = store.get("somnia-shelf", []);
+  app.innerHTML = header("Somnia") + `<h1>${t("shelf")}</h1>
+  <div class="row" style="margin:16px 0"><button class="btn main" id="new">${t("newStory")}</button></div>
+  <form class="card" id="o"><label class="f" for="c" style="margin-top:0">${t("openStory")}</label>
+   <div class="row"><input id="c" type="text" placeholder="ABCD-12345" autocapitalize="characters" style="flex:2 1 180px"><button class="btn">${t("cont")}</button></div></form>
+  ${list.length ? `<h3>${t("recent")}</h3><div class="shelf">${list.map((b) => `<a class="book" href="#/p/${b.code}" style="${b.cover ? `background-image:url('${esc(b.cover)}')` : ""}"><span>${esc(b.title)}</span></a>`).join("")}</div>` : ""}`;
+  $("#new").onclick = async () => { try { const { code } = await api("new", { lang: L }, null); P = null; go(`#/ticket/${code}`); } catch (e) { fail(e); } };
+  $("#o").onsubmit = (e) => { e.preventDefault(); const c = $("#c").value.trim().toUpperCase(); if (c) { P = null; go(`#/p/${c}`); } };
+}
+
+// ---------- ticket
+function ticket() {
+  app.innerHTML = header(t("ticket"), "#/") + `<div class="ticket"><div class="sun">🌻</div><h2>${t("ticket")}</h2>
+   <div class="code">${P.code}</div><p>${t("keepCode")}</p><p class="hint">${t("anyone")}</p></div>
+   <div class="row"><button class="btn" id="cp">${t("copy")}</button><a class="btn main" href="#/p/${P.code}/story">${t("begin")}</a></div>`;
+  $("#cp").onclick = () => { navigator.clipboard?.writeText(P.code); toast(t("copied")); };
+}
+
+// ---------- 1 story + look
+function story() {
+  const sty = [["adventure", "stAdv"], ["watercolour", "stWat"], ["picturebook", "stPb"], ["pencil", "stPen"], ["own", "stOwn"]];
+  app.innerHTML = header(P.title || "Somnia", "#/") + steps(P.code, "story") + `
+  <h2>${t("tell")}</h2>
+  <label class="f" for="ti">${t("title")}</label><input id="ti" type="text" value="${esc(P.title)}">
+  <label class="f" for="au">${t("by")}</label><input id="au" type="text" value="${esc(P.author)}">
+  <label class="f" for="st">${t("sStory")}</label><textarea id="st" class="story" placeholder="${t("storyPh")}">${esc(P.story)}</textarea>
+  <div class="row" style="margin-top:10px"><button class="mic" id="mic" aria-label="${t("aloud")}">🎤</button><span class="hint" id="mh">${t("aloud")}</span>
+   <button class="btn quiet" id="up">${t("upload")}</button></div>
+  <p class="promise">${t("promise")}</p>
+  <h2 style="margin-top:28px">${t("look")}</h2>
+  <label class="f">${t("styleQ")}</label>
+  <div class="styles">${sty.map(([v, w]) => `<label><input type="radio" name="sty" value="${v}" ${P.style === v ? "checked" : ""}>${t(w)}</label>`).join("")}</div>
+  <label class="f" for="sn">${t("feel")}</label><input id="sn" type="text" value="${esc(P.style_note)}">
+  <div class="bar"><button class="btn main wide" id="go">${P.scenes.length ? t("cont") : t("read")}</button></div>`;
+  const val = () => ({ title: $("#ti").value, author: $("#au").value, story: $("#st").value, style: (document.querySelector("[name=sty]:checked") || {}).value || "adventure", style_note: $("#sn").value });
+  let tm; app.oninput = () => { clearTimeout(tm); tm = setTimeout(() => api("save", val()).then(() => Object.assign(P, val())).catch(() => {}), 800); };
+  app.onchange = app.oninput;
+  let dirty = false; $("#st").addEventListener("input", () => dirty = true);
+  $("#mic").onclick = () => { if (!rec) $("#mh").textContent = t("listening"); toggleRecord($("#mic"), async (audio) => {
+    $("#mh").textContent = t("writing");
+    try { const { text } = await api("transcribe", { audio, lang: L }, null); const st = $("#st"); st.value = (st.value.trim() + "\n\n" + text).trim(); dirty = true; app.oninput(); }
+    catch (e) { fail(e); } $("#mh").textContent = t("aloud");
+  }); };
+  $("#up").onclick = async () => { const [f] = await pickFiles(".txt,.md,text/plain", false); if (f) { $("#st").value = await f.text(); dirty = true; app.oninput(); } };
+  $("#go").onclick = async () => {
+    const b = $("#go"); b.disabled = true;
+    try {
+      await api("save", val()); Object.assign(P, val());
+      if (!P.scenes.length || dirty) { b.textContent = t("reading"); P = await api("read"); dirty = false; remember(P); }
+      go(`#/p/${P.code}/cast`);
+    } catch (e) { fail(e); b.disabled = false; b.textContent = t("read"); }
+  };
+}
+
+// ---------- 2 characters
+let selChar = null;
+function cast() {
+  const ch = P.characters; if (!ch.length) return go(`#/p/${P.code}/story`);
+  if (!ch.find((c) => c.id === selChar)) selChar = (ch.find((c) => !c.approved && c.kind === "character") ?? ch[0]).id;
+  const c = ch.find((x) => x.id === selChar);
+  const avatar = (x) => x.image_url ? `<img src="${esc(x.image_url)}" alt="">` : `<i>${x.kind === "place" ? "🏡" : "✏️"}</i>`;
+  const strip = (kind) => ch.filter((x) => x.kind === kind).map((x) => `<button class="${x.id === selChar ? "on" : ""} ${x.approved ? "ok" : ""}" data-sel="${x.id}">${avatar(x)}${esc(x.name)}</button>`).join("");
+  const approvedN = ch.filter((x) => x.kind === "character" && x.approved).length;
+  app.innerHTML = header(P.title, "#/") + steps(P.code, "cast") + `
+  <h2>${t("meet")}</h2><p class="hint">${t("foundAll")}</p>
+  <h3>${t("people")}</h3><div class="cast">${strip("character")}<button data-add="character"><i>＋</i>${t("addSomeone")}</button></div>
+  <h3>${t("places")}</h3><div class="cast">${strip("place")}<button data-add="place"><i>＋</i>${t("addPlace")}</button></div>
+  <div class="two"><div>
+   <div class="pic ${c.kind === "place" ? "" : "sheet"}" id="pv">${c.image_url ? `<img src="${esc(c.image_url)}" alt="${esc(c.name)}">` : `<div class="empty">${esc(c.name)}</div>`}${busy[c.id] ? `<div class="busy">${t("drawing")}</div>` : ""}</div>
+   ${c.versions.length > 1 ? `<p class="hint" style="margin:10px 0 0">${t("versions")}</p><div class="vers">${c.versions.map((v) => `<button class="${v.current ? "on" : ""}" data-v="${v.id}" title="${esc(v.wish || "")}"><img src="${esc(v.url)}" alt=""></button>`).join("")}</div>` : ""}
+  </div><div>
+   <h3 style="margin-top:12px">${esc(c.name)} ${c.approved ? `<span class="ok-badge">✓ ${t("approved")}</span>` : ""}</h3>
+   ${c.image_url ? `<div class="row" style="margin:10px 0"><button class="mic" id="mic" aria-label="${t("change")}">🎤</button><span>${t("change")}</span></div>
+     <div class="row"><input type="text" id="wish" placeholder="${t("orWrite")}" style="flex:3 1 180px"><button class="btn quiet" id="wgo">${t("paintAgain")}</button></div>
+     <div class="row" style="margin-top:10px">${c.approved ? `<button class="btn quiet" id="unok">${t("undo")}</button>` : `<button class="btn ok" id="ok">${t("perfect")}</button>`}</div>`
+     : `<button class="btn main wide" id="draw" ${busy[c.id] ? "disabled" : ""}>${t("draw")}</button>`}
+   <details class="card" style="margin-top:16px" ${c.image_url ? "" : "open"}><summary>${t("looksLike")}</summary>
+     <label class="f" for="nm">${t("name")}</label><input id="nm" type="text" value="${esc(c.name)}">
+     <label class="f" for="lk">${t("looksLike")}</label><textarea id="lk">${esc(c.look)}</textarea>
+     <div class="row" style="margin-top:10px"><button class="btn quiet" id="ph">${t("addPhotos")}</button><button class="btn quiet" id="dr">${t("addDrawing")}</button></div>
+     <p class="hint">${c.photos ? `${c.photos} ${t("photosN")} · <a href="#" id="delph">${t("delPhotos")}</a><br>` : ""}${t("photosPrivate")}</p>
+     ${c.drawings.length ? `<div class="vers">${c.drawings.map((u) => `<img src="${esc(u)}" alt="" style="width:84px;border-radius:6px">`).join("")}</div>` : ""}
+     <div class="row"><button class="btn" id="sv">${t("save")}</button><button class="btn quiet" id="rm">${t("remove")}</button></div>
+   </details>
+  </div></div>
+  ${approvedN >= 2 ? `<div class="card"><h3>${t("together")}</h3>${P.lineup_url ? `<div class="pic"><img src="${esc(P.lineup_url)}" alt=""></div>` : ""}<button class="btn quiet wide" id="lu" style="margin-top:10px">${t("lineup")}</button></div>` : ""}
+  <div class="bar"><a class="btn main wide" href="#/p/${P.code}/pictures">${t("toPics")}</a></div>`;
+
+  app.onclick = async (e) => {
+    const s = e.target.closest("[data-sel]"); if (s) { selChar = s.dataset.sel; return cast(); }
+    const a = e.target.closest("[data-add]"); if (a) {
+      const name = prompt(t("name")); if (!name) return;
+      try { P = await api("character_save", { name, kind: a.dataset.add, look: "" }); selChar = P.characters.find((x) => x.name === name)?.id; cast(); } catch (er) { fail(er); } return;
+    }
+    const v = e.target.closest("[data-v]"); if (v) { try { P = await api("pick", { version_id: v.dataset.v }); cast(); } catch (er) { fail(er); } }
+  };
+  const paint = async (fn) => { busy[c.id] = true; cast(); try { P = await fn(); } catch (er) { fail(er); } delete busy[c.id]; remember(P); if (location.hash.includes("/cast")) cast(); };
+  $("#draw") && ($("#draw").onclick = () => paint(() => api("character_paint", { id: c.id })));
+  $("#wgo") && ($("#wgo").onclick = () => { const w = $("#wish").value.trim(); if (w) paint(() => api("character_paint", { id: c.id, wish: w })); });
+  $("#mic") && ($("#mic").onclick = () => toggleRecord($("#mic"), (audio) => paint(async () => { const r = await api("feedback", { target: "character", id: c.id, audio }); if (r.heard) toast(`${t("heard")} “${r.heard}”`); return r.project ?? P; })));
+  $("#ok") && ($("#ok").onclick = async () => { try { P = await api("approve", { target: "character", id: c.id, value: true }); const next = P.characters.find((x) => !x.approved && x.kind === "character"); if (next) selChar = next.id; cast(); } catch (er) { fail(er); } });
+  $("#unok") && ($("#unok").onclick = async () => { try { P = await api("approve", { target: "character", id: c.id, value: false }); cast(); } catch (er) { fail(er); } });
+  $("#lu") && ($("#lu").onclick = async () => { const b = $("#lu"); b.disabled = true; b.textContent = t("drawing"); try { P = await api("lineup"); } catch (er) { fail(er); } cast(); });
+  const saveC = async (extra = {}) => { try { P = await api("character_save", { id: c.id, kind: c.kind, name: $("#nm").value, look: $("#lk").value, ...extra }); toast(t("saved")); cast(); } catch (er) { fail(er); } };
+  $("#sv").onclick = () => saveC();
+  $("#ph").onclick = async () => { const fs = await pickFiles("image/*"); if (fs.length) saveC({ photos: await Promise.all(fs.slice(0, 4).map((f) => fileToImg(f))) }); };
+  $("#dr").onclick = async () => { const fs = await pickFiles("image/*"); if (fs.length) saveC({ drawings: await Promise.all(fs.slice(0, 4).map((f) => fileToImg(f))) }); };
+  $("#delph") && ($("#delph").onclick = async (e) => { e.preventDefault(); try { P = await api("photos_delete", { id: c.id }); cast(); } catch (er) { fail(er); } });
+  $("#rm").onclick = async () => { if (!confirm(`${t("remove")}: ${c.name}?`)) return; try { P = await api("character_delete", { id: c.id }); selChar = null; cast(); } catch (er) { fail(er); } };
+}
+
+// ---------- 3 pictures
+let running = false;
+function pictures() {
+  const sc = P.scenes; if (!sc.length) return go(`#/p/${P.code}/story`);
+  const drawn = sc.filter((s) => s.image_url).length;
+  const scene = (s) => `<section class="scene" id="s-${s.id}">
+    <div class="n">${t("picN")} ${s.seq} ${t("of")} ${sc.length} · <b>${esc(s.title)}</b> ${s.approved ? `<span class="ok-badge">✓</span>` : ""}</div>
+    <div class="pic" data-pic="${s.id}">${s.image_url ? `<img src="${esc(s.image_url)}" alt="${esc(s.title)}" loading="lazy">` : `<div class="empty">${esc(s.picture.split("\n")[0])}</div>`}
+      ${s.drawing_url && s.image_url ? `<button class="pencil" data-flip="${s.id}">✏️ ${t("myDrawing")}</button>` : ""}
+      ${busy[s.id] ? `<div class="busy">${t("drawing")}</div>` : ""}</div>
+    ${s.versions.length > 1 ? `<div class="vers">${s.versions.map((v) => `<button class="${v.current ? "on" : ""}" data-v="${v.id}" title="${esc(v.wish || "")}"><img src="${esc(v.url)}" alt="" loading="lazy"></button>`).join("")}</div>` : ""}
+    <div class="storytext">${esc(s.text)}</div>
+    <div class="row noprint" style="margin-top:8px">
+     ${s.image_url ? `<button class="mic" data-mic="${s.id}" aria-label="${t("change")}">🎤</button>
+       ${s.approved ? "" : `<button class="btn ok" data-ok="${s.id}">${t("keep")}</button>`}` : `<button class="btn ${drawn ? "" : "main"}" data-draw="${s.id}" ${busy[s.id] ? "disabled" : ""}>${drawn ? t("draw") : t("drawFirst")}</button>`}
+     <button class="icon" data-more="${s.id}" aria-label="More">⋯</button></div>
+    <div class="desc" hidden id="m-${s.id}"><b>${t("editPic")}</b><textarea data-pd="${s.id}" style="margin-top:6px">${esc(s.picture)}</textarea>
+      <div class="row" style="margin-top:8px"><button class="btn quiet" data-savepd="${s.id}">${t("save")}</button><button class="btn quiet" data-redraw="${s.id}">${t("paintAgain")}</button>
+      <button class="btn quiet" data-join="${s.id}">${t("join")}</button><button class="btn quiet" data-adddr="${s.id}">${t("addDrawing")}</button></div></div>
+  </section>`;
+  app.innerHTML = header(P.title, "#/") + steps(P.code, "pictures") + `
+   <h2>${t("inPics")}</h2><p class="hint">${t("dividedA")} ${sc.length} ${t("dividedB")}</p>
+   <div class="progress"><i style="width:${Math.round(100 * drawn / sc.length)}%"></i></div>
+   ${sc.map(scene).join("")}
+   <div class="bar row" ${drawn ? "" : "hidden"}>${drawn && drawn < sc.length ? `<button class="btn ${running ? "" : "main"}" id="rest">${running ? t("pause") : t("drawRest")}</button>` : ""}
+    <a class="btn ${drawn === sc.length ? "main" : "quiet"}" href="#/p/${P.code}/book">${t("readBook")}</a></div>`;
+
+  const one = async (id, wish = "") => { busy[id] = true; refresh(); try { P = await api("scene_paint", { id, wish }); remember(P); } catch (e) { fail(e); if (e.message === "limit") running = false; } delete busy[id]; refresh(); };
+  app.onclick = async (e) => {
+    const g = (k) => e.target.closest(`[data-${k}]`)?.dataset[k];
+    let id;
+    if ((id = g("draw"))) return one(id);
+    if ((id = g("redraw"))) return one(id);
+    if ((id = g("ok"))) { try { P = await api("approve", { target: "scene", id, value: true }); refresh(); } catch (er) { fail(er); } return; }
+    if ((id = g("v"))) { try { P = await api("pick", { version_id: id }); refresh(); } catch (er) { fail(er); } return; }
+    if ((id = g("more"))) { $(`#m-${id}`).hidden = !$(`#m-${id}`).hidden; return; }
+    if ((id = g("savepd"))) { const s = P.scenes.find((x) => x.id === id); try { P = await api("scene_edit", { id, text: s.text, picture: $(`[data-pd="${id}"]`).value }); toast(t("saved")); } catch (er) { fail(er); } return; }
+    if ((id = g("join"))) { try { P = await api("scene_join", { id }); refresh(); } catch (er) { fail(er); } return; }
+    if ((id = g("adddr"))) { const [f] = await pickFiles("image/*", false); if (f) try { P = await api("scene_drawing", { id, drawing: await fileToImg(f) }); refresh(); } catch (er) { fail(er); } return; }
+    if ((id = g("flip"))) { const s = P.scenes.find((x) => x.id === id); const img = $(`[data-pic="${id}"] img`); const b = e.target.closest("button");
+      const toDr = !img.src.startsWith(s.drawing_url.split("?")[0]); img.src = toDr ? s.drawing_url : s.image_url; b.textContent = toDr ? `🖼️ ${t("seeIll")}` : `✏️ ${t("myDrawing")}`; return; }
+    if ((id = g("mic"))) {
+      const btn = e.target.closest("button");
+      return toggleRecord(btn, async (audio) => {
+        busy[id] = true; refresh();
+        try {
+          let r = await api("feedback", { target: "scene", id, audio });
+          if (r.heard) toast(`${t("heard")} “${r.heard}”`);
+          if (r.ask) { const where = await ask(t("hereOr"), [["here", t("justHere")], ["everywhere", t("everywhere")]]);
+            if (where) r = await api("feedback", { target: "scene", id, text: r.heard, scope: { scope: where, character: r.character, wish: r.heard } }); }
+          if (r.project) P = r.project;
+          if (r.everywhere && r.affected?.length && await ask(t("repaintN"), [["yes", t("yes")], ["", t("no")]]) === "yes") {
+            for (const a of r.affected) { busy[a] = true; } refresh();
+            for (const a of r.affected) { try { P = await api("scene_paint", { id: a }); } catch (er) { fail(er); break; } delete busy[a]; refresh(); }
+          }
+        } catch (er) { fail(er); }
+        Object.keys(busy).forEach((k) => delete busy[k]); refresh();
+      });
+    }
+  };
+  $("#rest") && ($("#rest").onclick = async () => {
+    if (running) { running = false; return refresh(); }
+    running = true; refresh();
+    const todo = () => P.scenes.filter((s) => !s.image_url && !busy[s.id]);
+    const worker = async () => { while (running) { const s = todo()[0]; if (!s) break; await one(s.id); } };
+    await Promise.all([worker(), worker()]); running = false; refresh();
+  });
+  function refresh() { if (location.hash.endsWith("/pictures")) { const y = scrollY; pictures(); scrollTo(0, y); } }
+}
+function ask(q, opts) {
+  const d = $("#dlg"); d.innerHTML = `<p style="font-family:Fraunces,serif;font-size:1.2rem">${esc(q)}</p><div class="row">${opts.map(([v, l]) => `<button class="btn ${v ? "main" : "quiet"}" value="${v}">${esc(l)}</button>`).join("")}</div>`;
+  return new Promise((ok) => { d.onclick = (e) => { const b = e.target.closest("button"); if (b) { d.close(); ok(b.value); } }; d.showModal(); });
+}
+
+// ---------- 4 book
+function bookHTML(forDownload = false, imgs = {}) {
+  const src = (u) => forDownload ? imgs[u] ?? "" : u;
+  const pages = P.scenes.filter((s) => s.image_url);
+  const cover = P.scenes.find((s) => s.id === P.cover_scene_id && s.image_url) ?? pages[0];
+  const drawings = P.characters.flatMap((c) => c.drawings).concat(P.scenes.map((s) => s.drawing_url)).filter(Boolean);
+  return `<article class="reader">
+   <div class="title">${cover ? `<div class="pic"><img src="${esc(src(cover.image_url))}" alt=""></div>` : ""}
+    <h1 style="margin-top:24px">${esc(P.title)}</h1><p>${t("writtenBy")}<br><b style="font-family:Fraunces,serif;font-size:1.3rem">${esc(P.author)}</b></p>
+    ${P.dedication ? `<p class="promise">${esc(P.dedication)}</p>` : ""}</div>
+   ${pages.map((s) => `<div class="page"><div class="pic"><img src="${esc(src(s.image_url))}" alt="${esc(s.title)}"></div><div class="storytext">${esc(s.text)}</div></div>`).join("")}
+   ${forDownload && drawings.length ? `<div class="page"><h2>${t("sketchbook")}</h2>${drawings.map((u) => `<div class="pic" style="margin:0 0 16px"><img src="${esc(src(u))}" alt=""></div>`).join("")}</div>` : ""}
+   <p class="hint center" style="margin:40px 0">${t("credit")}</p></article>`;
+}
+function book() {
+  const pages = P.scenes.filter((s) => s.image_url).length;
+  app.innerHTML = header(P.title, "#/") + steps(P.code, "book") + `
+   ${pages ? `<h2 class="noprint">${pages === P.scenes.length ? t("ready") : `${pages} / ${P.scenes.length}`}</h2>` : ""}
+   <div class="card noprint"><label class="f" for="de" style="margin-top:0">${t("dedication")}</label><input id="de" type="text" value="${esc(P.dedication)}">
+    <div class="row" style="margin-top:12px"><button class="btn" id="dl">${t("dlPage")}</button><button class="btn" id="pr">${t("pdf")}</button></div>
+    <div class="row" style="margin-top:10px"><button class="btn quiet" id="pub">${t("askPublish")}</button><a class="btn main" href="#/p/${P.code}/film">🎬 ${t("film")}</a></div></div>
+   ${bookHTML()}`;
+  $("#de").onchange = async () => { P.dedication = $("#de").value; try { await api("save", { dedication: P.dedication }); book(); } catch (e) { fail(e); } };
+  $("#pr").onclick = () => print();
+  $("#pub").onclick = async () => { const m = prompt(t("msg")) ?? ""; try { await api("publish_request", { message: m }); toast(t("sent")); } catch (e) { fail(e); } };
+  $("#dl").onclick = async () => {
+    const b = $("#dl"); b.disabled = true; b.textContent = "…";
+    const urls = [...new Set(bookHTML().match(/src="([^"]+)"/g).map((x) => x.slice(5, -1).replace(/&amp;/g, "&")))]
+      .concat(P.characters.flatMap((c) => c.drawings), P.scenes.map((s) => s.drawing_url)).filter(Boolean);
+    const imgs = {};
+    for (const u of urls) { try { const bl = await (await fetch(u)).blob(); imgs[esc(u)] = imgs[u] = await new Promise((ok) => { const fr = new FileReader(); fr.onload = () => ok(fr.result); fr.readAsDataURL(bl); }); } catch {} }
+    const css = [...document.styleSheets[0].cssRules].map((r) => r.cssText).filter((x) => !x.startsWith("@font-face")).join("\n");
+    const html = `<!doctype html><html lang="${L}"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>${esc(P.title)}</title><style>${css} body{font-family:Georgia,serif}.reader{padding:16px}</style></head><body>${bookHTML(true, imgs)}</body></html>`;
+    const a = document.createElement("a"); a.href = URL.createObjectURL(new Blob([html], { type: "text/html" }));
+    a.download = `${(P.title || "story").replace(/[^\p{L}\p{N} _-]/gu, "")}.html`; document.body.append(a); a.click(); a.remove();
+    b.disabled = false; b.textContent = t("dlPage");
+  };
+}
+
+// ---------- film request
+async function film() {
+  app.innerHTML = header(P.title, `#/p/${P.code}/book`) + `<h2>${t("imagine")}</h2><div class="card" id="est">…</div>
+   <label class="f" for="ms">${t("msg")}</label><textarea id="ms"></textarea>
+   <label class="f" for="em">${t("adultMail")}</label><input id="em" type="email" autocomplete="email">
+   <p class="hint">${t("onlyRequest")}</p>
+   <div class="row"><button class="btn main" id="sd">${t("send")}</button><a class="btn quiet" href="#/p/${P.code}/book">${t("later")}</a></div><p id="ok" class="ok-badge" role="status"></p>`;
+  try { const e = await api("film_estimate");
+    $("#est").innerHTML = `<p>${t("scenes")}: <b>${e.scenes}</b></p><p>${t("length")}: <b>${Math.max(1, Math.round(e.seconds / 60))} ${t("min")}</b></p><p style="margin:0">${t("cost")}: <b>€${e.eur_low}–${e.eur_high}</b></p>`;
+  } catch (er) { fail(er); }
+  $("#sd").onclick = async () => { const b = $("#sd"); b.disabled = true;
+    try { await api("film_request", { message: $("#ms").value, email: $("#em").value }); $("#ok").textContent = t("sent"); } catch (er) { fail(er); b.disabled = false; } };
+}
+
+route();
+</script>
+</body>
+</html>
