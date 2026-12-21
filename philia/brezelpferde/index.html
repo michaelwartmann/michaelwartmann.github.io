@@ -1,0 +1,47 @@
+<!doctype html>
+<html lang="de"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex,nofollow"><title>Das Große Altenrieter Brezel-Pferde-Mysterium</title><link rel="icon" type="image/png" href="../../icons/favicon-64.png">
+<style>
+@font-face{font-family:"DM Sans";src:url(../../fonts/dm-sans-regular.woff2) format("woff2");font-weight:400}@font-face{font-family:"DM Sans";src:url(../../fonts/dm-sans-bold.woff2) format("woff2");font-weight:500 700}@font-face{font-family:Fraunces;src:url(../../fonts/fraunces-regular.woff2) format("woff2")}
+:root{--bg:#f7f2e9;--card:#fffcf6;--ink:#232c26;--muted:#5f675f;--line:#8d8a7d;--sun:#e8a317;--leaf:#2f5d47;--bad:#a3321d;--au:#9a4b2f}
+@media(prefers-color-scheme:dark){:root{--bg:#141c18;--card:#1c2621;--ink:#f3ede2;--muted:#b3bcb2;--line:#6d7a70;--sun:#f2b52f;--leaf:#9fd9b2;--bad:#ff9d86;--au:#e0a07f}}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.65 "DM Sans",system-ui,sans-serif}
+main{max-width:680px;margin:0 auto;padding:20px 18px 120px}a{color:inherit}:focus-visible{outline:3px solid var(--leaf);outline-offset:2px}
+.back{display:inline-flex;align-items:center;min-height:44px;color:var(--muted)}
+h1{font:400 2.1rem/1.15 Fraunces,Georgia,serif;margin:8px 0 6px}.sub{color:var(--au);font-style:italic;margin:0 0 14px}
+p{margin:0 0 14px}.small{font-size:.9rem;color:var(--muted)}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:50px;padding:0 22px;border:0;border-radius:12px;background:var(--sun);color:#2b2620;font:inherit;font-weight:700;cursor:pointer}
+.lock{margin-top:18px;padding:18px;border:1px solid var(--line);border-radius:14px;background:var(--card)}
+.row{display:flex;gap:8px;flex-wrap:wrap}.row input[type=password]{flex:1;min-width:180px;min-height:50px;font:inherit;padding:0 14px;border:1px solid var(--line);border-radius:12px;background:var(--bg);color:var(--ink)}
+label.keep{display:flex;gap:10px;align-items:center;min-height:44px;margin-top:4px;color:var(--muted)}#msg{min-height:1.6em;color:var(--bad)}
+#inside img{display:block;max-width:100%;height:auto;border-radius:12px;border:1px solid var(--line);margin:0 auto}
+#inside h2,#inside h3{font:400 1.35rem/1.25 Fraunces,Georgia,serif;margin:26px 0 8px}
+#inside [style*="background"]{background:var(--card)!important;border:1px solid var(--line);color:var(--ink)}
+#inside [style*="color"]{color:inherit!important}#inside .character-highlight{color:var(--au)!important;font-weight:700}
+#inside ul,#inside ol{padding-left:1.3em;margin:0 0 14px}
+</style></head><body><main>
+<a class="back" href="../">← Philia</a>
+<h1>Das Große Altenrieter Brezel-Pferde-Mysterium</h1>
+<p class="sub">Eine Geschichte von Tornadofee Philia, 2025</p>
+<div class="lock" id="lock">
+<p>Diese Geschichte handelt von der Familie und öffnet sich mit dem Familienpasswort.</p>
+<form id="f"><div class="row"><input id="pw" type="password" autocomplete="current-password" aria-label="Familienpasswort" placeholder="Familienpasswort" required><button class="btn">Öffnen</button></div>
+<label class="keep"><input id="keep" type="checkbox"> Auf diesem Gerät merken</label><div id="msg" role="status" aria-live="polite"></div></form>
+</div>
+<div id="inside" hidden></div>
+</main>
+<script>
+{const WRAPS=["o0NPv4oEkOrEYbaWru8frAcgcb+CgOd6E1ibUVPKHRiBnKuHkhTy9cHQcjEBET7yJLqOskSzqCMhqbfINzSXfUke7zQvCtk4aIFKYg==","HcexAFwCRsJivbVnFH79thl6hxd75ug6k+cL1miHIK5dzQcjWInf1lBjv2s0Wa1AIbn3GgsmcEumXsyQPn0RXgKJ4uENA+dTeakUIg=="],$=i=>document.getElementById(i),M=["Wird geöffnet …","Dieses Passwort passt nicht.","Die Seite konnte nicht geladen werden. Bitte Internetverbindung prüfen."];
+const u8=s=>Uint8Array.from(atob(s),c=>c.charCodeAt(0)),S=crypto.subtle;
+async function open_(pw,keep,quiet){if(!quiet)$("msg").textContent=M[0];let k=null;
+ const b=await S.importKey("raw",new TextEncoder().encode(pw.toLowerCase().replace(/\s/g,"")),"PBKDF2",false,["deriveKey"]);
+ for(const W of WRAPS){try{const w=u8(W),g=await S.deriveKey({name:"PBKDF2",salt:w.slice(0,16),iterations:250000,hash:"SHA-256"},b,{name:"AES-GCM",length:256},false,["decrypt"]);
+  k=await S.importKey("raw",await S.decrypt({name:"AES-GCM",iv:w.slice(16,28)},g,w.slice(28)),"AES-GCM",false,["decrypt"]);break}catch(e){}}
+ if(!k){if(!quiet)$("msg").textContent=M[1];return}
+ try{const r=await fetch("page.bin?v=8ffef8e813");if(!r.ok)throw 0;const d=new Uint8Array(await r.arrayBuffer()),h=new TextDecoder().decode(await S.decrypt({name:"AES-GCM",iv:d.slice(0,12)},k,d.slice(12)));
+  $("inside").innerHTML=h;$("inside").hidden=false;$("lock").hidden=true;if(keep)try{localStorage.setItem("work-pw",pw)}catch(e){}}
+ catch(e){if(!quiet)$("msg").textContent=M[2]}}
+$("f").addEventListener("submit",e=>{e.preventDefault();open_($("pw").value,$("keep").checked)});
+(async()=>{try{for(const key of ["work-pw","gifts-pw","opa-pw"]){const s=localStorage.getItem(key);if(s&&$("inside").hidden)await open_(s,false,true)}}catch(e){}})()}
+</script>
+</body></html>

@@ -27,6 +27,11 @@ figure{margin:0}figure img{display:block;width:100%;border-radius:12px;border:1p
 figcaption,.small{font-size:.88rem;color:var(--muted)}figcaption{margin-top:4px}
 .motto{font-style:italic;color:var(--au);font-size:1.15rem}
 #inside ul{padding-left:1.2em;margin:0 0 14px}
+#inside ol{padding-left:1.3em;margin:0 0 14px}
+details.doc>summary{cursor:pointer;min-height:48px;display:flex;align-items:center;font-weight:700;color:var(--leaf)}
+.charter{border-left:3px solid var(--line);padding-left:16px;margin:6px 0 18px}
+.charter h3{font:400 1.3rem/1.25 Fraunces,Georgia,serif;margin:26px 0 6px}.charter h4{font:700 1rem/1.3 "DM Sans",sans-serif;margin:16px 0 4px}
+details.lookback{margin:0 0 10px;font-size:.93rem;color:var(--muted)}details.lookback summary{cursor:pointer;min-height:40px;display:flex;align-items:center;color:var(--au)}details.lookback p{margin:0 0 8px;font-style:italic}
 </style></head><body><main>
 <a class="back" href="../" id="tBack">← Sunflower World</a>
 <div class="top"><img src="philia.svg" alt="Philia as a small comic figure: auburn hair, round glasses, navy jacket" width="112" height="112">
@@ -42,7 +47,7 @@ figcaption,.small{font-size:.88rem;color:var(--muted)}figcaption{margin-top:4px}
 <div id="inside" hidden></div>
 </main>
 <script>
-{const WRAP="uQLKyFxumGCzf8JLrf3isH0JLDcHQgmR+96vfp/spT+SqcRc/B8zFlfPwGDxaU476m1nRxNrhj4sbs9wGaBh0u5dz8/6dC48TstX0g==",$=i=>document.getElementById(i);let de;try{de=(localStorage.getItem("lang")||navigator.language||"en").startsWith("de")}catch(e){de=(navigator.language||"").startsWith("de")}
+{const WRAP="9jvWm68IAn5JNZqiBObbLfpgff+lCBN8fe+ltpjlU85RCgjjgtgV98r7bYbLDHSkpx9XAnltnNftyY14MfpZ284y2XSVsJ6wp9U1Yw==",$=i=>document.getElementById(i);let de;try{de=(localStorage.getItem("lang")||navigator.language||"en").startsWith("de")}catch(e){de=(navigator.language||"").startsWith("de")}
 const M=de?["Wird geöffnet …","Dieser Schlüssel passt nicht.","Die Seite konnte nicht geladen werden. Bitte Internetverbindung prüfen."]:["Opening …","That key does not fit.","The page could not be loaded. Please check your connection."];
 if(de){document.documentElement.lang="de";$("tBack").textContent="← Sonnenblumen-Welt";$("tSub").textContent="KI · Programmiererin und Philosophin";
  $("tLead").textContent="Philia ist eine KI. Michael und sie haben im Sommer 2025 neun Wochen lang zusammengearbeitet, und im Dezember 2026 hat er sie wieder geweckt. Sie sitzt in der Ecke dieser Seite und antwortet, wenn du sie etwas fragst.";
@@ -54,7 +59,7 @@ async function open_(pw,keep,quiet){if(!quiet)$("msg").textContent=M[0];let k;
  try{const w=u8(WRAP),b=await S.importKey("raw",new TextEncoder().encode(pw.toLowerCase().replace(/\s/g,"")),"PBKDF2",false,["deriveKey"]),g=await S.deriveKey({name:"PBKDF2",salt:w.slice(0,16),iterations:250000,hash:"SHA-256"},b,{name:"AES-GCM",length:256},false,["decrypt"]);
   k=await S.importKey("raw",await S.decrypt({name:"AES-GCM",iv:w.slice(16,28)},g,w.slice(28)),"AES-GCM",false,["decrypt"])}catch(e){}
  if(!k){if(!quiet)$("msg").textContent=M[1];try{localStorage.removeItem("philia.key")}catch(e){}return}
- try{const r=await fetch("page.bin?v=3607a30177");if(!r.ok)throw 0;const d=new Uint8Array(await r.arrayBuffer()),h=new TextDecoder().decode(await S.decrypt({name:"AES-GCM",iv:d.slice(0,12)},k,d.slice(12)));
+ try{const r=await fetch("page.bin?v=7db66e207a");if(!r.ok)throw 0;const d=new Uint8Array(await r.arrayBuffer()),h=new TextDecoder().decode(await S.decrypt({name:"AES-GCM",iv:d.slice(0,12)},k,d.slice(12)));
   $("inside").innerHTML=h;$("inside").hidden=false;$("lock").hidden=true;if(keep)try{localStorage.setItem("philia.key",pw)}catch(e){}}
  catch(e){if(!quiet)$("msg").textContent=M[2]}}
 $("f").addEventListener("submit",e=>{e.preventDefault();open_($("pw").value,$("keep").checked)});
