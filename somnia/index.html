@@ -11,7 +11,8 @@
 @font-face{font-family:"DM Sans";src:url(../fonts/dm-sans-regular.woff2) format("woff2");font-weight:400}
 @font-face{font-family:"DM Sans";src:url(../fonts/dm-sans-bold.woff2) format("woff2");font-weight:500 700}
 @font-face{font-family:Fraunces;src:url(../fonts/fraunces-regular.woff2) format("woff2")}
-:root{--paper:#F5F0E6;--card:#FFFDF8;--ink:#22344F;--soft:#5a6578;--act:#9A4B2F;--ok:#426B50;--sun:#E9B949;--line:#DCD4C6;--bad:#a3321d}
+:root{color-scheme:light dark;--paper:#f7f2e9;--card:#fffcf6;--field:#fff;--ink:#232c26;--soft:#5f675f;--act:#2f5d47;--on:#fff;--ok:#2f5d47;--sun:#e8a317;--line:#ddd5c6;--bad:#a3321d;--veil:rgba(247,242,233,.78)}
+@media (prefers-color-scheme:dark){:root{--paper:#141c18;--card:#1c2621;--field:#16201b;--ink:#f3ede2;--soft:#b3bcb2;--act:#9fd9b2;--on:#141c18;--ok:#9fd9b2;--sun:#f2b52f;--line:#2f3b34;--bad:#ff9d86;--veil:rgba(20,28,24,.78)}}
 *{box-sizing:border-box}[hidden]{display:none!important}
 html{-webkit-text-size-adjust:100%}
 body{margin:0;background:var(--paper);color:var(--ink);font:17px/1.5 "DM Sans",system-ui,sans-serif;padding-bottom:env(safe-area-inset-bottom)}
@@ -29,8 +30,8 @@ button,input,textarea,select{font:inherit;color:inherit}
 .steps a{flex:1;min-width:76px;text-align:center;text-decoration:none;padding:8px 4px;border-bottom:3px solid var(--line);color:var(--soft);font-size:.92rem}
 .steps a.on{border-color:var(--act);color:var(--ink);font-weight:600}.steps a.done{border-color:var(--ok)}
 .btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:52px;padding:0 20px;border-radius:12px;border:1px solid var(--ink);background:var(--card);cursor:pointer;text-decoration:none;font-weight:500}
-.btn.main{background:var(--act);border-color:var(--act);color:#fff}
-.btn.ok{background:var(--ok);border-color:var(--ok);color:#fff}
+.btn.main{background:var(--act);border-color:var(--act);color:var(--on)}
+.btn.ok{background:var(--sun);border-color:var(--sun);color:#232c26}
 .btn.quiet{border-color:var(--line)}
 .btn.wide{width:100%}
 .btn:disabled{opacity:.5;cursor:default}
@@ -38,7 +39,7 @@ button,input,textarea,select{font:inherit;color:inherit}
 .row>.btn{flex:1 1 140px}
 .card{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:16px;margin:0 0 16px}
 label.f{display:block;font-weight:500;margin:14px 0 6px}
-input[type=text],input[type=email],input[type=password],textarea,select{width:100%;border:1px solid var(--line);border-radius:12px;background:#fff;padding:12px 14px;min-height:50px}
+input[type=text],input[type=email],input[type=password],textarea,select{width:100%;border:1px solid var(--line);border-radius:12px;background:var(--field);padding:12px 14px;min-height:50px}
 textarea{min-height:120px;resize:vertical}
 textarea.story{min-height:46vh;font:19px/1.65 Fraunces,Georgia,serif}
 .hint{color:var(--soft);font-size:.95rem}
@@ -48,41 +49,42 @@ textarea.story{min-height:46vh;font:19px/1.65 Fraunces,Georgia,serif}
 .door form{width:min(100%,380px)}
 .sun{font-size:2.4rem;line-height:1}
 .shelf{display:grid;grid-template-columns:repeat(auto-fill,minmax(140px,1fr));gap:14px;margin:12px 0 24px}
-.book{display:block;aspect-ratio:3/4;border-radius:6px 12px 12px 6px;border:1px solid var(--line);background:var(--card) center/cover;box-shadow:inset 6px 0 0 rgba(0,0,0,.06);position:relative;overflow:hidden;text-decoration:none;cursor:pointer;padding:0}
-.book span{position:absolute;inset:auto 0 0 0;background:linear-gradient(transparent,rgba(255,253,248,.95) 40%);padding:28px 10px 10px;font-family:Fraunces,serif;text-align:left}
+.book{display:block;color:var(--ink);aspect-ratio:3/4;border-radius:6px 12px 12px 6px;border:1px solid var(--line);background:var(--card) center/cover;box-shadow:inset 6px 0 0 rgba(0,0,0,.06);position:relative;overflow:hidden;text-decoration:none;cursor:pointer;padding:0}
+.book span{position:absolute;inset:auto 0 0 0;background:linear-gradient(transparent,var(--card) 40%);padding:28px 10px 10px;font-family:Fraunces,serif;text-align:left}
 .ticket{position:relative;background:var(--card);border:1px solid var(--line);border-radius:12px;padding:24px;text-align:center;margin:16px 0;overflow:hidden}
 .ticket:before,.ticket:after{content:"";position:absolute;top:50%;width:24px;height:24px;border-radius:50%;background:var(--paper);border:1px solid var(--line);transform:translateY(-50%)}
 .ticket:before{left:-13px}.ticket:after{right:-13px}
 .ticket .code{font:600 2rem/1.2 ui-monospace,Menlo,monospace;letter-spacing:.08em;margin:10px 0;user-select:all}
-.mic{width:64px;height:64px;border-radius:50%;border:0;background:var(--act);color:#fff;font-size:1.6rem;cursor:pointer;flex:none}
+.mic{width:64px;height:64px;border-radius:50%;border:0;background:var(--act);color:var(--on);font-size:1.6rem;cursor:pointer;flex:none}
 .mic.rec{background:var(--bad);animation:pulse 1.2s infinite}
-@keyframes pulse{50%{box-shadow:0 0 0 10px rgba(163,50,29,.15)}}
+@keyframes pulse{50%{box-shadow:0 0 0 10px rgba(163,50,29,.2)}}
 @media (prefers-reduced-motion:reduce){.mic.rec{animation:none}}
 .styles{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:10px}
-.styles label{display:flex;gap:8px;align-items:center;border:1px solid var(--line);border-radius:12px;padding:10px 12px;min-height:52px;background:#fff;cursor:pointer}
+.styles label{display:flex;gap:8px;align-items:center;border:1px solid var(--line);border-radius:12px;padding:10px 12px;min-height:52px;background:var(--field);cursor:pointer}
 .styles input{width:20px;height:20px;accent-color:var(--act)}
-.chip{display:inline-flex;align-items:center;gap:6px;border:1px solid var(--line);border-radius:999px;padding:4px 12px;font-size:.9rem;background:#fff;margin:0 6px 6px 0}
+.chip{display:inline-flex;align-items:center;gap:6px;border:1px solid var(--line);border-radius:999px;padding:4px 12px;font-size:.9rem;background:var(--field);margin:0 6px 6px 0}
 .cast{display:flex;align-items:flex-start;gap:10px;overflow-x:auto;padding:4px 0 12px}
 .cast button{flex:none;width:72px;border:0;background:none;cursor:pointer;padding:0;font-size:.8rem;color:var(--soft)}
 .cast img,.cast i{display:block;width:64px;height:64px;border-radius:50%;object-fit:contain;background:#fff;border:2px solid var(--line);margin:0 auto 4px;background:var(--card);font-style:normal;line-height:60px;font-size:1.6rem}
 .cast button.on img,.cast button.on i{border-color:var(--act)}
 .cast .ok img,.cast .ok i{box-shadow:0 0 0 3px var(--ok)}
-.pic{position:relative;border-radius:12px;overflow:hidden;background:#efe8da;border:1px solid var(--line)}
+.pic{position:relative;border-radius:12px;overflow:hidden;background:var(--card);border:1px solid var(--line)}
 .pic img{display:block;width:100%;height:auto}
 .pic .empty{aspect-ratio:16/9;display:grid;place-items:center;color:var(--soft);padding:20px;text-align:center}
 .pic.sheet .empty{aspect-ratio:3/2}
-.pic .pencil{position:absolute;top:8px;right:8px;min-height:40px;border:0;border-radius:999px;background:rgba(255,253,248,.92);padding:0 12px;cursor:pointer;font-size:.9rem}
-.busy{position:absolute;inset:0;display:grid;place-items:center;background:rgba(245,240,230,.75);font-family:Fraunces,serif}
+.pic .pencil{position:absolute;top:8px;right:8px;min-height:40px;border:0;border-radius:999px;background:rgba(255,252,246,.92);color:#232c26;padding:0 12px;cursor:pointer;font-size:.9rem}
+.busy{position:absolute;inset:0;display:grid;place-items:center;background:var(--veil);font-family:Fraunces,serif}
 .vers{display:flex;gap:8px;overflow-x:auto;margin:10px 0}
 .vers button{flex:none;border:2px solid var(--line);border-radius:8px;padding:0;background:none;cursor:pointer;width:84px}
 .vers button.on{border-color:var(--act)}
 .vers img{display:block;width:100%;border-radius:6px}
 .ok-badge{color:var(--ok);font-weight:600}
+.spent{color:var(--soft);font-size:.9rem;text-align:right;margin:-12px 0 12px}
 .storytext{font:19px/1.7 Fraunces,Georgia,serif;margin:14px 0 6px;white-space:pre-wrap}
 .scene{border-top:1px solid var(--line);padding:24px 0}
 .scene:first-child{border-top:0}
 .scene .n{color:var(--soft);font-size:.9rem;margin-bottom:6px}
-.desc{background:#fff;border:1px dashed var(--line);border-radius:12px;padding:10px 12px;color:var(--soft);font-size:.95rem;margin:8px 0}
+.desc{background:var(--field);border:1px dashed var(--line);border-radius:12px;padding:10px 12px;color:var(--soft);font-size:.95rem;margin:8px 0}
 .bar{position:sticky;bottom:0;background:linear-gradient(transparent,var(--paper) 30%);padding:18px 0 calc(10px + env(safe-area-inset-bottom));z-index:4}
 .progress{height:6px;background:var(--line);border-radius:3px;overflow:hidden;margin:8px 0}.progress i{display:block;height:100%;background:var(--ok);width:0}
 .reader{max-width:720px;margin:0 auto}
@@ -90,9 +92,9 @@ textarea.story{min-height:46vh;font:19px/1.65 Fraunces,Georgia,serif}
 .reader .title{text-align:center;padding:40px 0}
 .reader .title h1{font-size:2.4rem}
 .promise{color:var(--soft);font-style:italic;text-align:center;margin-top:16px}
-.toast{position:fixed;left:50%;bottom:24px;transform:translateX(-50%);background:var(--ink);color:#fff;padding:12px 18px;border-radius:12px;z-index:50;max-width:90vw}
+.toast{position:fixed;left:50%;bottom:24px;transform:translateX(-50%);background:var(--ink);color:var(--paper);padding:12px 18px;border-radius:12px;z-index:50;max-width:90vw}
 dialog{border:1px solid var(--line);border-radius:12px;background:var(--card);color:var(--ink);max-width:min(92vw,480px);padding:20px}
-dialog::backdrop{background:rgba(34,52,79,.35)}
+dialog::backdrop{background:rgba(20,28,24,.45)}
 .big img{max-width:100%}
 @media(min-width:900px){.two{display:grid;grid-template-columns:1.4fr 1fr;gap:24px;align-items:start}}
 @media print{.top,.steps,.bar,.noprint,.pencil{display:none!important}body{background:#fff}.reader .page{break-inside:avoid;page-break-inside:avoid}.wrap{padding:0}}
@@ -143,7 +145,10 @@ const W = {
  look:["How should it look?","Wie soll es aussehen?","Hoe moet het eruitzien?"],
  styleQ:["Illustration style","Zeichenstil","Tekenstijl"],
  stAdv:["Adventure cartoon","Abenteuer-Cartoon","Avonturencartoon"], stWat:["Watercolour","Aquarell","Aquarel"], stPb:["Picture book","Bilderbuch","Prentenboek"], stPen:["Pencil drawing","Bleistiftzeichnung","Potloodtekening"], stOwn:["My own style","Mein eigener Stil","Mijn eigen stijl"],
- feel:["How should the pictures feel?","Welche Stimmung sollen die Bilder haben?","Welke sfeer moeten de plaatjes hebben?"],
+ feel:["Describe your style in your own words","Beschreib deinen Stil mit eigenen Worten","Beschrijf je stijl in je eigen woorden"],
+ feelPh:["For example: like my favourite cartoon series, bright colours, big eyes…","Zum Beispiel: wie meine Lieblings-Zeichentrickserie, kräftige Farben, große Augen …","Bijvoorbeeld: zoals mijn favoriete tekenfilmserie, felle kleuren, grote ogen…"],
+ feelHint:["Somnia paints the look you describe, but always with your own characters.","Somnia malt den Look, den du beschreibst, aber immer mit deinen eigenen Figuren.","Somnia schildert de stijl die je beschrijft, maar altijd met je eigen personages."],
+ spent:["Pictures so far","Bilder bisher","Plaatjes tot nu toe"],
  read:["Read my story","Geschichte lesen lassen","Lees mijn verhaal"],
  reading:["Reading your story… this takes about half a minute.","Ich lese deine Geschichte … das dauert etwa eine halbe Minute.","Ik lees je verhaal… dat duurt ongeveer een halve minuut."],
  meet:["Meet your characters","Das sind deine Figuren","Dit zijn je personages"],
@@ -276,7 +281,8 @@ function setLang(l) { L = l; store.set("somnia-lang", l); document.documentEleme
 function steps(code, on) {
   const p = P; const done = { story: !!p?.scenes.length, cast: p?.characters.some((c) => c.approved), pictures: p?.scenes.length && p.scenes.every((s) => s.image_url), book: false };
   return `<nav class="steps">${[["story", "sStory"], ["cast", "sCast"], ["pictures", "sPics"], ["book", "sBook"]]
-    .map(([k, w]) => `<a href="#/p/${code}/${k}" class="${k === on ? "on" : ""} ${done[k] ? "done" : ""}">${t(w)}</a>`).join("")}</nav>`;
+    .map(([k, w]) => `<a href="#/p/${code}/${k}" class="${k === on ? "on" : ""} ${done[k] ? "done" : ""}">${t(w)}</a>`).join("")}</nav>
+    ${p?.spent_eur ? `<p class="spent">${t("spent")}: € ${p.spent_eur.toFixed(2).replace(".", L === "en" ? "." : ",")}</p>` : ""}`;
 }
 
 async function route() {
@@ -344,11 +350,11 @@ function story() {
   <h2 style="margin-top:28px">${t("look")}</h2>
   <label class="f">${t("styleQ")}</label>
   <div class="styles">${sty.map(([v, w]) => `<label><input type="radio" name="sty" value="${v}" ${P.style === v ? "checked" : ""}>${t(w)}</label>`).join("")}</div>
-  <label class="f" for="sn">${t("feel")}</label><input id="sn" type="text" value="${esc(P.style_note)}">
+  <div id="own" ${P.style === "own" ? "" : "hidden"}><label class="f" for="sn">${t("feel")}</label><input id="sn" type="text" value="${esc(P.style_note)}" placeholder="${t("feelPh")}"><p class="hint">${t("feelHint")}</p></div>
   <div class="bar"><button class="btn main wide" id="go">${P.scenes.length ? t("cont") : t("read")}</button></div>`;
   const val = () => ({ title: $("#ti").value, author: $("#au").value, story: $("#st").value, style: (document.querySelector("[name=sty]:checked") || {}).value || "adventure", style_note: $("#sn").value });
   let tm; app.oninput = () => { clearTimeout(tm); tm = setTimeout(() => api("save", val()).then(() => Object.assign(P, val())).catch(() => {}), 800); };
-  app.onchange = app.oninput;
+  app.onchange = (e) => { if (e.target.name === "sty") $("#own").hidden = e.target.value !== "own"; app.oninput(); };
   let dirty = false; $("#st").addEventListener("input", () => dirty = true);
   $("#mic").onclick = () => { if (!rec) $("#mh").textContent = t("listening"); toggleRecord($("#mic"), async (audio) => {
     $("#mh").textContent = t("writing");
