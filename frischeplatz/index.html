@@ -1,0 +1,111 @@
+<!doctype html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Frischeplatz</title>
+<meta name="description" content="Obst und Gemüse richtig lagern: antippen und sehen, wo es hingehört. Where fruit and vegetables keep best, in one picture.">
+<meta name="theme-color" content="#f7f2e9">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" type="image/png" href="icons/favicon-64.png">
+<link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
+<meta property="og:title" content="Frischeplatz">
+<meta property="og:image" content="https://xn--iqru82bwkw.xn--rhqv96g/frischeplatz/icons/icon-512.png">
+<style>
+@font-face{font-family:"DM Sans";src:url(../fonts/dm-sans-regular.woff2) format("woff2");font-weight:400;font-display:swap}
+@font-face{font-family:"DM Sans";src:url(../fonts/dm-sans-bold.woff2) format("woff2");font-weight:500 700;font-display:swap}
+@font-face{font-family:Fraunces;src:url(../fonts/fraunces-regular.woff2) format("woff2");font-weight:400;font-display:swap}
+:root{color-scheme:light dark;--bg:#f7f2e9;--card:#fffcf6;--ink:#232c26;--muted:#5f675f;--line:#ddd5c6;--sun:#e8a317;--leaf:#2f5d47;--no:#c8321f;
+  --title:Fraunces,"Noto Serif SC","Songti SC",Georgia,serif}
+@media (prefers-color-scheme:dark){:root{--bg:#141c18;--card:#1c2621;--ink:#f3ede2;--muted:#b3bcb2;--line:#2f3b34;--sun:#f2b52f;--leaf:#9fd9b2;--no:#ff7a66}}
+*{box-sizing:border-box;min-width:0}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.5 "DM Sans",system-ui,"PingFang SC","Noto Sans CJK SC","Microsoft YaHei",sans-serif;-webkit-font-smoothing:antialiased;overflow-x:clip}
+main{max-width:1000px;margin:0 auto;padding:0 max(16px,env(safe-area-inset-right)) 48px max(16px,env(safe-area-inset-left))}
+button,input{font:inherit;color:inherit}
+[hidden]{display:none!important}
+:focus-visible{outline:3px solid var(--leaf);outline-offset:2px}
+header{display:flex;align-items:center;gap:8px;min-height:64px;padding:8px 0}
+header a{display:grid;place-items:center;flex:none}header a img{width:40px;height:40px;border-radius:10px;display:block}
+h1{font:400 1.4rem/1.1 var(--title);margin:0;flex:1}
+.langs{display:flex;border:1px solid var(--line);border-radius:12px;overflow:hidden;background:var(--card);flex:none}
+.langs button{all:unset;cursor:pointer;min-width:38px;min-height:42px;display:grid;place-items:center;font-size:.85rem;font-weight:700;color:var(--muted)}
+.langs button[aria-pressed=true]{background:var(--sun);color:#2b2620}
+.langs button:focus-visible{outline:3px solid var(--leaf);outline-offset:-3px}
+.sq{flex:none;width:44px;height:44px;padding:0;display:grid;place-items:center;border:1px solid var(--line);border-radius:12px;background:var(--card);cursor:pointer}
+/* start: what do you have in your hand? */
+.ask{font:400 clamp(1.9rem,7vw,2.8rem)/1.08 var(--title);margin:14px 0 14px;text-wrap:balance}
+#q{width:100%;min-height:52px;padding:0 16px;border:1px solid var(--line);border-radius:14px;background:var(--card);font-size:17px}
+#q::placeholder{color:var(--muted);opacity:1}
+h2{font:400 1.5rem/1.15 var(--title);margin:26px 0 10px}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(82px,1fr));gap:8px;margin:0;padding:0;list-style:none}
+.grid a{display:grid;justify-items:center;gap:4px;height:100%;padding:10px 4px 8px;border-radius:16px;background:var(--card);border:1px solid var(--line);text-decoration:none;color:inherit;font-size:.88rem;line-height:1.2;text-align:center;-webkit-tap-highlight-color:transparent}
+.grid svg{width:58px;height:58px}
+.grid span{overflow-wrap:anywhere;hyphens:auto}
+#none{color:var(--muted)}
+.scene{display:block;width:100%;height:auto;border-radius:24px;background:#4a4038;touch-action:manipulation}
+.scene [data-z]{cursor:pointer}
+#over .scene{max-width:640px;margin:0 auto}
+/* one food: the picture first */
+#one{display:grid;gap:16px}
+#one .pic{position:relative;margin:0 -16px}
+#one .scene{border-radius:0 0 28px 28px;height:min(100vw,56vh);height:min(100vw,56svh)}
+#one .pic .sq{position:absolute;left:14px;top:14px;background:#fffcf6;color:#232c26;border-color:#0000;box-shadow:0 2px 10px #0004}
+.seg{display:flex;gap:4px;padding:4px;border-radius:14px;background:var(--card);border:1px solid var(--line)}
+.seg button{all:unset;cursor:pointer;flex:1;min-height:42px;display:grid;place-items:center;text-align:center;border-radius:10px;font-weight:700;font-size:.95rem;color:var(--muted)}
+.seg button[aria-pressed=true]{background:var(--sun);color:#2b2620}
+.seg button:focus-visible{outline:3px solid var(--leaf)}
+#nm{margin:0;color:var(--muted);font-weight:700}
+#pl{font:400 clamp(2rem,8.4vw,3rem)/1.05 var(--title);margin:0 0 8px;text-wrap:balance}
+#tip{margin:0;max-width:34em;font-size:1.08rem}
+.facts{display:flex;flex-wrap:wrap;gap:8px;margin:14px 0 0;padding:0;list-style:none}
+.facts li{padding:6px 14px;border-radius:999px;border:1px solid var(--line);background:var(--card);font-weight:700}
+#alt{margin:12px 0 0;color:var(--muted);font-size:.95rem;max-width:36em}
+.avoid h3{font-size:1rem;margin:4px 0 8px;font-weight:700}
+.avoid ul{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;margin:0;padding:0;list-style:none;max-width:420px}
+.avoid a{display:grid;justify-items:center;gap:2px;text-decoration:none;color:inherit;font-size:.84rem;line-height:1.2;text-align:center}
+.avoid svg{width:100%;max-width:92px;height:auto}
+footer{margin-top:36px;padding-top:14px;border-top:1px solid var(--line);color:var(--muted);font-size:.86rem}
+footer a{color:var(--ink)}
+.qrd{border:0;border-radius:24px;padding:20px;width:min(92vw,380px);background:#fffcf6;color:#232c26;text-align:center}
+.qrd::backdrop{background:#000a}.qrd h2{margin:0 0 12px}
+.qrd svg{display:block;width:100%;height:auto;border-radius:12px;background:#fff}
+.qrd div:last-child{display:flex;gap:8px;margin-top:14px}
+.qrd button{flex:1;min-height:48px;border-radius:12px;font-weight:700;border:1px solid #ddd5c6;background:none;cursor:pointer;color:#232c26}
+.qrd .go{background:#e8a317;border-color:#e8a317}
+@media (min-width:760px){.grid{grid-template-columns:repeat(auto-fill,minmax(104px,1fr))}.grid svg{width:72px;height:72px}
+  #one{grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);gap:16px 36px;align-items:start;padding-top:12px}#one .pic{margin:0;grid-row:span 3}#one .scene{border-radius:28px;height:min(74vh,560px)}}
+@media (prefers-reduced-motion:no-preference){.drop{animation:drop .5s .32s cubic-bezier(.3,1.5,.5,1) both}@keyframes drop{from{transform:translateY(-34px);opacity:0}}}
+</style>
+</head>
+<body>
+<main>
+<header>
+  <a href="../" aria-label="Sunflower World"><img src="../icons/icon-192.png" alt="" width="40" height="40"></a>
+  <h1>Frischeplatz</h1>
+  <button type="button" class="sq" id="qrB"><svg viewBox="0 0 24 24" width="24" height="24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"><rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/><path d="M14 14h3v3h-3zM20 14v.01M14 20v.01M17 20h4v-3"/></svg></button>
+  <div class="langs" role="group" aria-label="Language"><button type="button" data-l="0" lang="de">DE</button><button type="button" data-l="1" lang="en">EN</button><button type="button" data-l="2" lang="zh">中文</button></div>
+</header>
+<section id="home">
+  <p class="ask" data-t="ask"></p>
+  <input id="q" type="search" autocomplete="off" enterkeyhint="search">
+  <p id="none" hidden data-t="none"></p>
+  <div id="lists"></div>
+  <div id="over"><h2 data-t="all"></h2><svg class="scene" id="sAll" viewBox="0 0 400 400" role="img"></svg></div>
+</section>
+<article id="one" hidden aria-live="polite">
+  <div class="pic"><svg class="scene" id="sOne" viewBox="0 0 400 400" preserveAspectRatio="xMidYMid slice" role="img"></svg>
+    <button type="button" class="sq" id="back"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg></button></div>
+  <div class="seg" id="seg" role="group"></div>
+  <div><p id="nm"></p><h2 id="pl"></h2><p id="tip"></p><ul class="facts" id="facts"></ul><p id="alt"></p></div>
+  <div class="avoid" id="av"><h3 data-t="avoid"></h3><ul id="avl"></ul></div>
+</article>
+<footer><span data-t="src"></span> <a href="https://www.verbraucherzentrale.nrw/sites/default/files/2023-05/lagerungsabc_vznrw.pdf">Verbraucherzentrale NRW</a>, <a href="https://www.bmluk.gv.at/themen/abfall-und-kreislaufwirtschaft/abfallvermeidung/lebensmittel/tipps/obst_gemuese.html">BMLUK</a>, <a href="https://homeorchard.ucanr.edu/files/115275.pdf">UC Davis</a>. <span data-t="mould"></span></footer>
+</main>
+<dialog class="qrd" id="qrD" aria-labelledby="qrT"><h2 id="qrT">Frischeplatz</h2><div id="qrX"></div><div><button type="button" class="go" id="qrS" data-t="send"></button><button type="button" id="qrC" data-t="close"></button></div></dialog>
+<script src="food.js"></script>
+<script src="data.js"></script>
+<script src="scene.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
