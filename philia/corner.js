@@ -295,8 +295,10 @@ async function send(text){
  busy=false;sync()}
 
 async function remember(){
- if(!rem.checked||sinceNote<2||busy)return;const n=sinceNote;sinceNote=0;
- try{const d=await call({mode:'note',messages:chat.map(m=>({role:m.role,content:m.content})),note:LS('note')||''});if(d.note)LS('note',d.note)}catch(e){sinceNote=n}}
+ if(!rem.checked||sinceNote<1||busy)return;const n=sinceNote;sinceNote=0;
+ /* A phone is often shared. If the guest corrected a name, the note must follow the person talking now, not the first one who used the device. */
+ const fix={role:'user',content:'[For your note only: the note is about the person who talked in this conversation. If they corrected their name, or said that someone else used this device before, write the corrected name and drop the earlier one.]'};
+ try{const d=await call({mode:'note',messages:[...chat.map(m=>({role:m.role,content:m.content})),fix],note:LS('note')||''});if(d.note)LS('note',d.note)}catch(e){sinceNote=n}}
 
 /* ---- one round button: microphone when the field is empty, send when there is text, a square while listening ---- */
 const SR=window.SpeechRecognition||window.webkitSpeechRecognition;let rec=null,heard='',interim='',drop=false;
