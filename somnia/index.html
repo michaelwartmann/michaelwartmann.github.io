@@ -108,6 +108,7 @@ dialog::backdrop{background:rgba(20,28,24,.45)}
 .tour .tip .row .btn{min-height:44px;flex:0 1 auto}
 .tour .dots{color:var(--soft);font-size:.85rem;margin-right:auto}
 .logo{border-radius:8px;display:block}.logo.big{border-radius:24px;margin:8px auto 12px}
+.busy .bw{text-align:center;padding:12px;max-width:260px}.busy b{display:block;font-weight:400;font-size:1.15rem}.busy .sec{font-family:"DM Sans",sans-serif;font-size:1.6rem;display:block;margin:4px 0}.busy .pb{height:6px;border-radius:3px;background:var(--line);overflow:hidden;margin:6px 0}.busy .pb i{display:block;height:100%;width:0;background:var(--sun);transition:width 1s linear}.busy small{font-family:"DM Sans",sans-serif;font-size:.85rem;color:var(--soft)}
 @media print{.top,.steps,.bar,.noprint,.pencil{display:none!important}body{background:#fff}.reader .page{break-inside:avoid;page-break-inside:avoid}.wrap{padding:0}}
 </style>
 </head>
@@ -188,7 +189,7 @@ const W = {
  photosPrivate:["Only add photos you may use. Photos stay private and never appear in the book.","Verwende nur Fotos, die du benutzen darfst. Fotos bleiben privat und erscheinen nie im Buch.","Gebruik alleen foto's die je mag gebruiken. Foto's blijven privé en komen nooit in het boek."],
  photosN:["photos","Fotos","foto's"], delPhotos:["Delete photos","Fotos löschen","Foto's wissen"],
  save:["Save","Speichern","Opslaan"], remove:["Remove","Entfernen","Verwijderen"],
- draw:["Draw","Zeichnen","Tekenen"], drawing:["Drawing… about a minute.","Ich zeichne … etwa eine Minute.","Ik teken… ongeveer een minuut."],
+ draw:["Draw","Zeichnen","Tekenen"], drawing:["Somnia is painting…","Somnia malt …","Somnia schildert…"], wait:["Please wait, this takes about 30 seconds. No need to tap again.","Bitte warten, das dauert etwa 30 Sekunden. Nicht nochmal tippen.","Even wachten, dit duurt ongeveer 30 seconden. Niet nog een keer tikken."],
  change:["Tell me what to change","Sag mir, was ich ändern soll","Vertel wat ik moet veranderen"],
  orWrite:["Or write it here…","Oder schreib es hier …","Of schrijf het hier…"],
  paintAgain:["Paint it again","Neu malen","Schilder opnieuw"],
@@ -337,6 +338,15 @@ function tour(view, force = false) {
 }
 window.somniaTour = tour;
 
+
+// waiting is visible: a counter and a bar, so nobody taps again
+const busyBox = (since) => `<div class="busy" data-since="${since}"><div class="bw"><b>${t("drawing")}</b><span class="sec">0 s</span><div class="pb"><i></i></div><small>${t("wait")}</small></div></div>`;
+setInterval(() => document.querySelectorAll(".busy[data-since]").forEach((b) => {
+  const sec = Math.round((Date.now() - Number(b.dataset.since)) / 1000);
+  b.querySelector(".sec").textContent = `${sec} s`;
+  b.querySelector(".pb i").style.width = Math.min(95, sec / 30 * 90) + "%";
+}), 1000);
+
 // ---------- routing
 const app = $("#app");
 function go(h) { if (location.hash === h) route(); else location.hash = h; }
@@ -456,7 +466,7 @@ function cast() {
   <h3>${t("people")}</h3><div class="cast">${strip("character")}<button data-add="character"><i>＋</i>${t("addSomeone")}</button></div>
   <h3>${t("places")}</h3><div class="cast">${strip("place")}<button data-add="place"><i>＋</i>${t("addPlace")}</button></div>
   <div class="two"><div>
-   <div class="pic ${c.kind === "place" ? "" : "sheet"}" id="pv">${c.image_url ? `<img src="${esc(c.image_url)}" alt="${esc(c.name)}">` : `<div class="empty">${esc(c.name)}</div>`}${busy[c.id] ? `<div class="busy">${t("drawing")}</div>` : ""}</div>
+   <div class="pic ${c.kind === "place" ? "" : "sheet"}" id="pv">${c.image_url ? `<img src="${esc(c.image_url)}" alt="${esc(c.name)}">` : `<div class="empty">${esc(c.name)}</div>`}${busy[c.id] ? busyBox(busy[c.id]) : ""}</div>
    ${c.versions.length > 1 ? `<p class="hint" style="margin:10px 0 0">${t("versions")}</p><div class="vers">${c.versions.map((v) => `<button class="${v.current ? "on" : ""}" data-v="${v.id}" title="${esc(v.wish || "")}"><img src="${esc(v.url)}" alt=""></button>`).join("")}</div>` : ""}
   </div><div>
    <h3 style="margin-top:12px">${esc(c.name)} ${c.approved ? `<span class="ok-badge">✓ ${t("approved")}</span>` : ""}</h3>
@@ -484,7 +494,7 @@ function cast() {
     }
     const v = e.target.closest("[data-v]"); if (v) { try { P = await api("pick", { version_id: v.dataset.v }); cast(); } catch (er) { fail(er); } }
   };
-  const paint = async (fn) => { if (busy[c.id]) return; busy[c.id] = true; cast(); try { P = await fn(); } catch (er) { fail(er); } delete busy[c.id]; remember(P); if (location.hash.includes("/cast")) cast(); };
+  const paint = async (fn) => { if (busy[c.id]) return; busy[c.id] = Date.now(); cast(); try { P = await fn(); } catch (er) { fail(er); } delete busy[c.id]; remember(P); if (location.hash.includes("/cast")) cast(); };
   $("#draw") && ($("#draw").onclick = () => paint(() => api("character_paint", { id: c.id })));
   $("#wgo") && ($("#wgo").onclick = () => { const w = $("#wish").value.trim(); if (w) paint(() => api("character_paint", { id: c.id, wish: w })); });
   $("#mic") && ($("#mic").onclick = () => toggleRecord($("#mic"), (audio) => paint(async () => { const r = await api("feedback", { target: "character", id: c.id, audio }); if (r.heard) toast(`${t("heard")} “${r.heard}”`); return r.project ?? P; })));
@@ -508,7 +518,7 @@ function pictures() {
     <div class="n">${t("picN")} ${s.seq} ${t("of")} ${sc.length} · <b>${esc(s.title)}</b> ${s.approved ? `<span class="ok-badge">✓</span>` : ""}</div>
     <div class="pic" data-pic="${s.id}">${s.image_url ? `<img src="${esc(s.image_url)}" alt="${esc(s.title)}" loading="lazy">` : `<div class="empty">${esc(s.picture.split("\n")[0])}</div>`}
       ${s.drawing_url && s.image_url ? `<button class="pencil" data-flip="${s.id}">✏️ ${t("myDrawing")}</button>` : ""}
-      ${busy[s.id] ? `<div class="busy">${t("drawing")}</div>` : ""}</div>
+      ${busy[s.id] ? busyBox(busy[s.id]) : ""}</div>
     ${s.versions.length > 1 ? `<div class="vers">${s.versions.map((v) => `<button class="${v.current ? "on" : ""}" data-v="${v.id}" title="${esc(v.wish || "")}"><img src="${esc(v.url)}" alt="" loading="lazy"></button>`).join("")}</div>` : ""}
     <div class="storytext">${esc(s.text)}</div>
     <div class="row noprint" style="margin-top:8px">
@@ -526,7 +536,7 @@ function pictures() {
    <div class="bar row" ${drawn ? "" : "hidden"}>${drawn && drawn < sc.length ? `<button class="btn ${running ? "" : "main"}" id="rest">${running ? t("pause") : t("drawRest")}</button>` : ""}
     <a class="btn ${drawn === sc.length ? "main" : "quiet"}" href="#/p/${P.code}/book">${t("readBook")}</a></div>`;
 
-  const one = async (id, wish = "") => { if (busy[id]) return; busy[id] = true; refresh(); try { P = await api("scene_paint", { id, wish }); remember(P); } catch (e) { fail(e); if (e.message === "limit") running = false; } delete busy[id]; refresh(); };
+  const one = async (id, wish = "") => { if (busy[id]) return; busy[id] = Date.now(); refresh(); try { P = await api("scene_paint", { id, wish }); remember(P); } catch (e) { fail(e); if (e.message === "limit") running = false; } delete busy[id]; refresh(); };
   app.onclick = async (e) => {
     const g = (k) => e.target.closest(`[data-${k}]`)?.dataset[k];
     let id;
@@ -543,7 +553,7 @@ function pictures() {
     if ((id = g("mic"))) {
       const btn = e.target.closest("button");
       return toggleRecord(btn, async (audio) => {
-        busy[id] = true; refresh();
+        busy[id] = Date.now(); refresh();
         try {
           let r = await api("feedback", { target: "scene", id, audio });
           if (r.heard) toast(`${t("heard")} “${r.heard}”`);
@@ -551,7 +561,7 @@ function pictures() {
             if (where) r = await api("feedback", { target: "scene", id, text: r.heard, scope: { scope: where, character: r.character, wish: r.heard } }); }
           if (r.project) P = r.project;
           if (r.everywhere && r.affected?.length && await ask(t("repaintN"), [["yes", t("yes")], ["", t("no")]]) === "yes") {
-            for (const a of r.affected) { busy[a] = true; } refresh();
+            for (const a of r.affected) { busy[a] = Date.now(); } refresh();
             for (const a of r.affected) { try { P = await api("scene_paint", { id: a }); } catch (er) { fail(er); break; } delete busy[a]; refresh(); }
           }
         } catch (er) { fail(er); }
