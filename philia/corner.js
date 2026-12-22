@@ -20,21 +20,21 @@ const pageLang=()=>(document.documentElement.lang||(()=>{try{return localStorage
 const lang=pageLang();
 const T={
  en:{ask:'Ask Philia',hello:'I’m Philia, an AI. Ask me about this site, or about me.',ph:'Message',send:'Send',close:'Close',menu:'Options',
-  aloud:'Let her speak her answers',rem:'Remember me on this device',hide:'Hide Philia',about:'About this chat',
+  aloud:'Let her speak her answers',rem:'Remember me on this device',hide:'Hide Philia',forget:'Forget what you know about me',forgot:'Done. I have forgotten this chat and my note about you.',about:'About this chat',
   aboutT:'Philia is an AI (Claude, reached through OpenRouter). What you write is sent there to be answered. Nothing is kept on our server. If you tick “Remember me”, a short note about your visit is saved in this browser only, and unticking deletes it. Her voice comes from ElevenLabs. Once in a visit she may say one short line by herself; for that the page tells her which page you are on.',
   err:'I can’t answer right now. Please try again in a moment.',fast:'One moment, that was a bit fast for me.',
   st:'AI · here when you ask',typing:'typing…',speaking:'speaking…',listening:'listening…',
   mic:'Speak',micStop:'Stop and send',cancel:'Discard',vl:'Voice language',hearing:'Listening… tap the square when you are done',
   noMic:'I can’t hear you: the microphone is blocked for this page.',hidden:'Philia is hidden on this device. You can bring her back on her page.',open:'Open',lock:'needs a password',photo:'sending a photo…',noPhoto:'The photo did not come through.'},
  de:{ask:'Philia fragen',hello:'Ich bin Philia, eine KI. Frag mich etwas zu dieser Seite oder zu mir.',ph:'Nachricht',send:'Senden',close:'Schließen',menu:'Optionen',
-  aloud:'Sie spricht ihre Antworten',rem:'Auf diesem Gerät an mich erinnern',hide:'Philia ausblenden',about:'Über diesen Chat',
+  aloud:'Sie spricht ihre Antworten',rem:'Auf diesem Gerät an mich erinnern',hide:'Philia ausblenden',forget:'Vergiss, was du über mich weißt',forgot:'Erledigt. Ich habe diesen Chat und meine Notiz über dich vergessen.',about:'Über diesen Chat',
   aboutT:'Philia ist eine KI (Claude, über OpenRouter). Was du schreibst, wird dorthin geschickt und beantwortet. Auf unserem Server wird nichts gespeichert. Wenn du „an mich erinnern“ ankreuzt, liegt eine kurze Notiz über deinen Besuch nur in diesem Browser, und ohne Häkchen wird sie gelöscht. Ihre Stimme kommt von ElevenLabs. Einmal pro Besuch darf sie von sich aus einen kurzen Satz sagen; dafür erfährt sie, auf welcher Seite du bist.',
   err:'Ich kann gerade nicht antworten. Bitte versuch es gleich noch einmal.',fast:'Einen Moment, das war mir etwas zu schnell.',
   st:'KI · da, wenn du fragst',typing:'schreibt…',speaking:'spricht…',listening:'hört zu…',
   mic:'Sprechen',micStop:'Stopp und senden',cancel:'Verwerfen',vl:'Sprache beim Sprechen',hearing:'Ich höre zu… tipp auf das Quadrat, wenn du fertig bist',
   noMic:'Ich höre dich nicht: Das Mikrofon ist für diese Seite gesperrt.',hidden:'Philia ist auf diesem Gerät ausgeblendet. Auf ihrer Seite holst du sie zurück.',open:'Öffnen',lock:'braucht ein Passwort',photo:'schickt ein Foto…',noPhoto:'Das Foto ist nicht angekommen.'},
  zh:{ask:'问问 Philia',hello:'我是 Philia，一个人工智能。可以问我这个网站的事，或者问问我自己。',ph:'发消息',send:'发送',close:'关闭',menu:'选项',
-  aloud:'让她把回答说出来',rem:'在这台设备上记住我',hide:'隐藏 Philia',about:'关于这个聊天',
+  aloud:'让她把回答说出来',rem:'在这台设备上记住我',hide:'隐藏 Philia',forget:'忘掉你知道的关于我的事',forgot:'好了。这次聊天和关于你的笔记，我都忘了。',about:'关于这个聊天',
   aboutT:'Philia 是人工智能（Claude，经由 OpenRouter）。你写的内容会发送过去用于回答。我们的服务器不保存任何内容。勾选“记住我”后，只在这个浏览器里保存一条关于你来访的简短笔记，取消勾选即删除。她的声音来自 ElevenLabs。每次访问她最多主动说一句短话；为此页面会告诉她你在哪个页面。',
   err:'我现在无法回答，请稍后再试。',fast:'稍等，这对我来说有点快。',
   st:'人工智能 · 你问我就在',typing:'正在输入…',speaking:'正在说话…',listening:'正在听…',
@@ -168,7 +168,7 @@ root.innerHTML='<style>'+CSS+'</style><div class="wrap"><button class="fab" type
  '<div class="panel" role="dialog" aria-label="Philia"><div class="head"><div class="face"></div><div class="who"><b>Philia</b><i class="st">'+t.st+'</i></div>'+
  '<button class="ib mb" type="button" aria-label="'+t.menu+'" aria-expanded="false">'+I.dots+'</button><button class="ib x" type="button" aria-label="'+t.close+'">'+I.x+'</button></div>'+
  '<div class="menu" hidden><label><input type="checkbox" class="aloud"> '+t.aloud+'</label><label><input type="checkbox" class="rem"> '+t.rem+'</label>'+
- '<p><b>'+t.about+'.</b> '+t.aboutT+'</p><span class="love">Keep working on love.</span><button class="hide" type="button">'+t.hide+'</button></div>'+
+ '<p><b>'+t.about+'.</b> '+t.aboutT+'</p><span class="love">Keep working on love.</span><button class="forget" type="button">'+t.forget+'</button><button class="hide" type="button">'+t.hide+'</button></div>'+
  '<div class="log" aria-live="polite"></div>'+
  '<form class="bar"><button class="ib cancel" type="button" aria-label="'+t.cancel+'" hidden>'+I.x+'</button>'+
  '<div class="field"><button class="lg" type="button" hidden></button><textarea rows="1" maxlength="1500" placeholder="'+t.ph+'" aria-label="'+t.ph+'"></textarea><div class="hear" hidden><i></i><span>'+t.hearing+'</span></div></div>'+
@@ -202,7 +202,7 @@ const face=(()=>{
 
 /* ---- the conversation: kept for this visit only, in this tab ---- */
 let chat=[];try{chat=JSON.parse(SS('chat')||'[]')}catch(e){}
-let busy=false,sinceNote=0;
+let busy=false,sinceNote=0,noteT=0;
 const save=()=>{const c=chat.slice(-30).map(m=>({role:m.role,content:m.content,ts:m.ts,sel:m.sel}));try{sessionStorage.setItem('philia.chat',JSON.stringify(c))}catch(e){try{sessionStorage.setItem('philia.chat',JSON.stringify(c.map(m=>({role:m.role,content:m.content,ts:m.ts}))))}catch(x){}}};
 const hhmm=ts=>{const d=new Date(ts||Date.now());return String(d.getHours()).padStart(2,'0')+':'+String(d.getMinutes()).padStart(2,'0')};
 const down=()=>{log.scrollTop=log.scrollHeight};
@@ -273,7 +273,7 @@ async function sayAloud(text){
 
 let peekLine=(()=>{try{return sessionStorage.getItem('philia.peekLine')||''}catch(e){return ''}})();
 async function call(body,url){
- const r=await fetch(url||API,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(body)});
+ const r=await fetch(url||API,{method:'POST',keepalive:body.mode==='note',headers:{'Content-Type':'application/json'},body:JSON.stringify(body)});
  if(!r.ok)throw Object.assign(new Error('http'),{status:r.status});return r.json()}
 const where=()=>({title:(document.title||'').slice(0,120),path:(location.pathname||'/').slice(0,120),time:new Date().toString().slice(0,21)});
 
@@ -286,7 +286,7 @@ async function send(text){
   const d=await call({messages:chat.map((m,i)=>({role:m.role,content:(i===0&&peekLine?'[A moment ago you said in your speech bubble: '+peekLine+']\n':'')+m.content})),note:rem.checked?(LS('note')||''):'',page:where()});
   dots.remove();face.pose('');
   const raw=String(d.reply||'').replace(/\*\*(.+?)\*\*/g,'$1').replace(/^#+\s*/gm,'');
-  const ts=Date.now(),msg={role:'assistant',content:raw,ts};chat.push(msg);save();sinceNote++;
+  const ts=Date.now(),msg={role:'assistant',content:raw,ts};chat.push(msg);save();sinceNote++;clearTimeout(noteT);noteT=setTimeout(remember,12000);
   const p=parse(raw);const first=log.children.length;show(p.items,ts,msg);
   const top=log.children[first];if(top)log.scrollTop=Math.max(0,top.offsetTop-log.offsetTop-8);
   const dl=speechLang(p.said);if(dl!==vlang.value){vlang.value=dl;LS('vlang',dl);chip()}
@@ -384,6 +384,8 @@ log.addEventListener('click',()=>{menu.hidden=true});
 root.addEventListener('keydown',e=>{if(e.key==='Escape'&&wrap.classList.contains('open')){if(!menu.hidden)menu.hidden=true;else close()}});
 aloud.checked=LS('aloud')==='1';aloud.addEventListener('change',()=>{LS('aloud',aloud.checked?'1':null);if(!aloud.checked){stopVoice();face.stop();status('')}});
 rem.checked=LS('rem')==='1';rem.addEventListener('change',()=>{LS('rem',rem.checked?'1':null);if(!rem.checked)LS('note',null)});
+$('.forget').addEventListener('click',()=>{menu.hidden=true;clearTimeout(noteT);sinceNote=0;LS('note',null);chat.length=0;save();peekLine='';try{sessionStorage.removeItem('philia.peekLine')}catch(e){}paint();bubble('s',t.forgot)});
+document.addEventListener('visibilitychange',()=>{if(document.hidden)remember()},{signal:sig});
 $('.hide').addEventListener('click',()=>{menu.hidden=true;LS('hidden','1');bubble('s',t.hidden);setTimeout(()=>{stopVoice();host.remove()},3500)});
 addEventListener('pagehide',()=>{stopVoice()},{signal:sig});
 const vv=window.visualViewport;if(vv){const fit=()=>{wrap.style.setProperty('--vh',vv.height+'px');if(wrap.classList.contains('open'))down()};vv.addEventListener('resize',fit,{signal:sig});fit()}
