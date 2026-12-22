@@ -304,7 +304,7 @@ function fail(e) {
 function remember(p) {
   const shelf = store.get("somnia-shelf", []).filter((x) => x.code !== p.code);
   const cover = (p.scenes.find((s) => s.id === p.cover_scene_id) ?? p.scenes.find((s) => s.image_url))?.image_url ?? p.characters.find((c) => c.image_url)?.image_url ?? "";
-  shelf.unshift({ code: p.code, title: p.title || p.code, cover });
+  shelf.unshift({ code: p.code, title: p.title || p.code, cover, at: Date.now() });
   store.set("somnia-shelf", shelf.slice(0, 12));
 }
 
@@ -463,6 +463,19 @@ function door() {
 }
 
 // ---------- bookshelf
+// cover links expire after six hours: fetch fresh ones quietly, one story after the other, keeping the order
+let coversBusy = false;
+async function refreshCovers(list) {
+  if (coversBusy) return; coversBusy = true;
+  for (const b of list.filter((x) => !(Date.now() - (x.at ?? 0) < 5 * 3600e3))) {
+    try {
+      const p = await api("get", {}, b.code), cover = (p.scenes.find((s) => s.id === p.cover_scene_id) ?? p.scenes.find((s) => s.image_url))?.image_url ?? p.characters.find((c) => c.image_url)?.image_url ?? "";
+      store.set("somnia-shelf", store.get("somnia-shelf", []).map((x) => x.code === b.code ? { ...x, cover, at: Date.now() } : x));
+      const a = document.querySelector(`.book[href="#/p/${b.code}"]`); if (a && cover) a.style.backgroundImage = `url('${cover}')`;
+    } catch { /* the shelf works without covers too */ }
+  }
+  coversBusy = false;
+}
 function shelf() {
   const list = store.get("somnia-shelf", []);
   app.innerHTML = header("Somnia") + `<div class="says"><a href="hallo-${L}.mp4" target="_blank" rel="noopener" aria-label="${t("somMeet")}">${somFace("idea")}</a><p>${t("somShelf")}</p></div><h1>${t("shelf")}</h1>
@@ -470,6 +483,7 @@ function shelf() {
   <form class="card" id="o"><label class="f" for="c" style="margin-top:0">${t("openStory")}</label>
    <div class="row"><input id="c" type="text" placeholder="ABCD-12345" autocapitalize="characters" style="flex:2 1 180px"><button class="btn">${t("cont")}</button></div></form>
   ${list.length ? `<h3>${t("recent")}</h3><div class="shelf">${list.map((b) => `<a class="book" href="#/p/${b.code}" style="${b.cover ? `background-image:url('${esc(b.cover)}')` : ""}"><span>${esc(b.title)}</span></a>`).join("")}</div>` : ""}`;
+  refreshCovers(list);
   $("#new").onclick = async () => { try { const { code } = await api("new", { lang: L }, null); P = null; go(`#/ticket/${code}`); } catch (e) { fail(e); } };
   $("#o").onsubmit = (e) => { e.preventDefault(); const c = $("#c").value.trim().toUpperCase(); if (c) { P = null; go(`#/p/${c}`); } };
 }
