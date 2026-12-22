@@ -237,6 +237,7 @@ const W = {
  limit:["That's enough drawing for today — Somnia rests until tomorrow.","Für heute ist genug gezeichnet – Somnia ruht bis morgen.","Genoeg getekend voor vandaag – Somnia rust tot morgen."],
  tooShort:["The story is still a bit short.","Die Geschichte ist noch etwas kurz.","Het verhaal is nog wat kort."],
  needTwo:["Approve at least two characters first.","Erst mindestens zwei Figuren freigeben.","Keur eerst minstens twee personages goed."],
+ stopped:["Drawing has stopped because it failed twice. Please tell Michael.","Das Zeichnen wurde angehalten, weil es zweimal nicht geklappt hat. Bitte Michael Bescheid sagen.","Het tekenen is gestopt omdat het twee keer mislukte. Vertel het Michael."],
  saved:["Saved","Gespeichert","Opgeslagen"], code2:["Code","Code","Code"],
  noMic:["The microphone is not available here.","Das Mikrofon ist hier nicht verfügbar.","De microfoon is hier niet beschikbaar."],
 };
@@ -377,7 +378,7 @@ async function route() {
   if (m[1] === "ticket") return ticket();
   const view = m[3] || (P.scenes.length ? "pictures" : "story");
   CURVIEW = view; document.querySelector(".tour")?.remove();
-  ({ story, cast, pictures, book, film }[view] ?? story)();
+  ({ story, cast, pictures, book, film, bigfilm }[view] ?? story)();
   scrollTo(0, 0); setTimeout(() => tour(view), 600);
 }
 
@@ -536,7 +537,8 @@ function pictures() {
    <div class="bar row" ${drawn ? "" : "hidden"}>${drawn && drawn < sc.length ? `<button class="btn ${running ? "" : "main"}" id="rest">${running ? t("pause") : t("drawRest")}</button>` : ""}
     <a class="btn ${drawn === sc.length ? "main" : "quiet"}" href="#/p/${P.code}/book">${t("readBook")}</a></div>`;
 
-  const one = async (id, wish = "") => { if (busy[id]) return; busy[id] = Date.now(); refresh(); try { P = await api("scene_paint", { id, wish }); remember(P); } catch (e) { fail(e); if (e.message === "limit") running = false; } delete busy[id]; refresh(); };
+  let misses = 0; // two failures in a row and we stop, instead of trying for ever
+  const one = async (id, wish = "") => { if (busy[id]) return; busy[id] = Date.now(); refresh(); try { P = await api("scene_paint", { id, wish }); remember(P); misses = 0; } catch (e) { fail(e); if (/limit|credit/i.test(e.message + (e.detail ?? "")) || ++misses > 1) { if (running && e.message !== "limit") toast(t("stopped")); running = false; } } delete busy[id]; refresh(); };
   app.onclick = async (e) => {
     const g = (k) => e.target.closest(`[data-${k}]`)?.dataset[k];
     let id;
@@ -623,7 +625,7 @@ function book() {
 }
 
 // ---------- film request
-async function film() {
+async function bigfilm() {
   app.innerHTML = header(P.title, `#/p/${P.code}/book`) + `<h2>${t("imagine")}</h2><div class="card" id="est">…</div>
    <label class="f" for="ms">${t("msg")}</label><textarea id="ms"></textarea>
    <label class="f" for="em">${t("adultMail")}</label><input id="em" type="email" autocomplete="email">
@@ -636,7 +638,8 @@ async function film() {
     try { await api("film_request", { message: $("#ms").value, email: $("#em").value }); $("#ok").textContent = t("sent"); } catch (er) { fail(er); b.disabled = false; } };
 }
 
-route();
 </script>
+<script src="film.js?v=1"></script>
+<script>route();</script>
 </body>
 </html>
