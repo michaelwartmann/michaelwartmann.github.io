@@ -156,11 +156,11 @@ function filmPlayer(root, F, opt = {}) {
     const s = shots[i], im = imgs[s.pic]; if (!im) return; let u = (T - (s.t - XF / 2)) / (s.end - s.t + XF); u = Math.min(1, Math.max(0, u)); u = .75 * u + .25 * u * u * (3 - 2 * u);
     const w = s.from.w * Math.pow(s.to.w / s.from.w, u), cx = s.from.cx + (s.to.cx - s.from.cx) * u, cy = s.from.cy + (s.to.cy - s.from.cy) * u, x = Math.min(1 - w, Math.max(0, cx - w / 2)), y = Math.min(1 - w, Math.max(0, cy - w / 2));
     // pictures that are not exactly 16:9 are filled, never squeezed
-    const r = im.width / im.height, R = 16 / 9, fw = r > R ? im.height * R : im.width, fh = r > R ? im.height : im.width / R, ox = (im.width - fw) / 2, oy = (im.height - fh) / 2;
+    const r = im.width / im.height, R = 16 / 9, fw = .95 * (r > R ? im.height * R : im.width), fh = .95 * (r > R ? im.height : im.width / R), ox = (im.width - fw) / 2, oy = (im.height - fh) / 2; // 2.5 % off every side: ragged paper edges stay out of the film
     g.globalAlpha = alpha; g.drawImage(im, ox + x * fw, oy + y * fh, w * fw, w * fh, 0, 0, WW, HH);
     const it = s.its.find((q) => T >= q.start - .1 && T < q.start + q.len + .4); 
     if (it?.light) { const L = it.light, e = it.e[Math.max(0, Math.min(it.e.length - 1, Math.floor((T - it.start + it.a) * 25)))] || 0, k = Math.min(1, (T - it.start + .1) * 2) * Math.min(1, (it.start + it.len + .4 - T) * 2.5);
-      if (k > 0) { if (things.has(it.l.who)) { g.globalAlpha = alpha * k * (.2 + .8 * e); g.drawImage(litOf(s.pic, L), x * 960, y * 540, w * 960, w * 540, 0, 0, WW, HH); }
+      if (k > 0) { if (things.has(it.l.who)) { g.globalAlpha = alpha * k * (.2 + .8 * e); g.drawImage(litOf(s.pic, L), (.025 + .95 * x) * 960, (.025 + .95 * y) * 540, .95 * w * 960, .95 * w * 540, 0, 0, WW, HH); }
         else { const px = ((L[0] + L[2]) / 2 - x) / w * WW, py = ((L[1] + L[3]) / 2 - y) / w * HH, rad = Math.max(120, Math.max((L[2] - L[0]) * WW, (L[3] - L[1]) * HH) / w * .8), gr = g.createRadialGradient(px, py, 0, px, py, rad); gr.addColorStop(0, "rgba(255,196,110,.55)"); gr.addColorStop(1, "rgba(255,170,80,0)"); g.globalCompositeOperation = "soft-light"; g.globalAlpha = alpha * k * (.35 + .65 * e); g.fillStyle = gr; g.fillRect(0, 0, WW, HH); g.globalCompositeOperation = "source-over"; } } }
     g.globalAlpha = 1;
   }
