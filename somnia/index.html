@@ -484,7 +484,7 @@ function cast() {
     }
     const v = e.target.closest("[data-v]"); if (v) { try { P = await api("pick", { version_id: v.dataset.v }); cast(); } catch (er) { fail(er); } }
   };
-  const paint = async (fn) => { busy[c.id] = true; cast(); try { P = await fn(); } catch (er) { fail(er); } delete busy[c.id]; remember(P); if (location.hash.includes("/cast")) cast(); };
+  const paint = async (fn) => { if (busy[c.id]) return; busy[c.id] = true; cast(); try { P = await fn(); } catch (er) { fail(er); } delete busy[c.id]; remember(P); if (location.hash.includes("/cast")) cast(); };
   $("#draw") && ($("#draw").onclick = () => paint(() => api("character_paint", { id: c.id })));
   $("#wgo") && ($("#wgo").onclick = () => { const w = $("#wish").value.trim(); if (w) paint(() => api("character_paint", { id: c.id, wish: w })); });
   $("#mic") && ($("#mic").onclick = () => toggleRecord($("#mic"), (audio) => paint(async () => { const r = await api("feedback", { target: "character", id: c.id, audio }); if (r.heard) toast(`${t("heard")} “${r.heard}”`); return r.project ?? P; })));
@@ -516,7 +516,7 @@ function pictures() {
        ${s.approved ? "" : `<button class="btn ok" data-ok="${s.id}">${t("keep")}</button>`}` : `<button class="btn ${drawn ? "" : "main"}" data-draw="${s.id}" ${busy[s.id] ? "disabled" : ""}>${drawn ? t("draw") : t("drawFirst")}</button>`}
      <button class="icon" data-more="${s.id}" aria-label="More">⋯</button></div>
     <div class="desc" hidden id="m-${s.id}"><b>${t("editPic")}</b><textarea data-pd="${s.id}" style="margin-top:6px">${esc(s.picture)}</textarea>
-      <div class="row" style="margin-top:8px"><button class="btn quiet" data-savepd="${s.id}">${t("save")}</button><button class="btn quiet" data-redraw="${s.id}">${t("paintAgain")}</button>
+      <div class="row" style="margin-top:8px"><button class="btn quiet" data-savepd="${s.id}">${t("save")}</button><button class="btn quiet" data-redraw="${s.id}" ${busy[s.id] ? "disabled" : ""}>${t("paintAgain")}</button>
       <button class="btn quiet" data-join="${s.id}">${t("join")}</button><button class="btn quiet" data-adddr="${s.id}">${t("addDrawing")}</button></div></div>
   </section>`;
   app.innerHTML = header(P.title, "#/") + steps(P.code, "pictures") + `
@@ -526,7 +526,7 @@ function pictures() {
    <div class="bar row" ${drawn ? "" : "hidden"}>${drawn && drawn < sc.length ? `<button class="btn ${running ? "" : "main"}" id="rest">${running ? t("pause") : t("drawRest")}</button>` : ""}
     <a class="btn ${drawn === sc.length ? "main" : "quiet"}" href="#/p/${P.code}/book">${t("readBook")}</a></div>`;
 
-  const one = async (id, wish = "") => { busy[id] = true; refresh(); try { P = await api("scene_paint", { id, wish }); remember(P); } catch (e) { fail(e); if (e.message === "limit") running = false; } delete busy[id]; refresh(); };
+  const one = async (id, wish = "") => { if (busy[id]) return; busy[id] = true; refresh(); try { P = await api("scene_paint", { id, wish }); remember(P); } catch (e) { fail(e); if (e.message === "limit") running = false; } delete busy[id]; refresh(); };
   app.onclick = async (e) => {
     const g = (k) => e.target.closest(`[data-${k}]`)?.dataset[k];
     let id;
