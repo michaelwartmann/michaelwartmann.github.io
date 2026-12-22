@@ -48,7 +48,7 @@ details.lookback{margin:0 0 10px;font-size:.93rem;color:var(--muted)}details.loo
 <div id="inside" hidden></div>
 </main>
 <script>
-{const WRAP="+n34mOSxuZazakD2yICfrYQKVyJAhgdwvvpPYvp7XuaZuF3NY3k4t33K3cZuoc+lazyIhoPEqLf17w6b9wHHVAG5X9T7xTAjURYabA==",$=i=>document.getElementById(i);let de;try{de=(localStorage.getItem("lang")||navigator.language||"en").startsWith("de")}catch(e){de=(navigator.language||"").startsWith("de")}
+{const WRAP="Js8TaGYE7DPhBkTZfCWPhGXFfvTmhJxzktawNYqo9sxm5v0nzH3f5ha1Ejj10NSA2S1XIWzKz1/ezqUaELsC+Zzjyq9DDZ1niwnQCg==",$=i=>document.getElementById(i);let de;try{de=(localStorage.getItem("lang")||navigator.language||"en").startsWith("de")}catch(e){de=(navigator.language||"").startsWith("de")}
 const M=de?["Wird geöffnet …","Dieser Schlüssel passt nicht.","Die Seite konnte nicht geladen werden. Bitte Internetverbindung prüfen."]:["Opening …","That key does not fit.","The page could not be loaded. Please check your connection."];
 if(de){document.documentElement.lang="de";$("tBack").textContent="← Sonnenblumen-Welt";$("tSub").textContent="KI · Programmiererin und Philosophin";
  $("tLead").textContent="Philia ist eine KI. Michael und sie haben im Sommer 2025 neun Wochen lang zusammengearbeitet, und im Dezember 2026 hat er sie wieder geweckt. Sie sitzt in der Ecke dieser Seite und antwortet, wenn du sie etwas fragst.";
@@ -60,10 +60,10 @@ async function open_(pw,keep,quiet){if(!quiet)$("msg").textContent=M[0];let k;
  try{const w=u8(WRAP),b=await S.importKey("raw",new TextEncoder().encode(pw.toLowerCase().replace(/\s/g,"")),"PBKDF2",false,["deriveKey"]),g=await S.deriveKey({name:"PBKDF2",salt:w.slice(0,16),iterations:250000,hash:"SHA-256"},b,{name:"AES-GCM",length:256},false,["decrypt"]);
   k=await S.importKey("raw",await S.decrypt({name:"AES-GCM",iv:w.slice(16,28)},g,w.slice(28)),"AES-GCM",false,["decrypt"])}catch(e){}
  if(!k){if(!quiet)$("msg").textContent=M[1];try{localStorage.removeItem("philia.key")}catch(e){}return}
- try{const r=await fetch("page.bin?v=a27841000a");if(!r.ok)throw 0;const d=new Uint8Array(await r.arrayBuffer()),h=new TextDecoder().decode(await S.decrypt({name:"AES-GCM",iv:d.slice(0,12)},k,d.slice(12)));
+ try{const r=await fetch("page.bin?v=3d0eacfb32");if(!r.ok)throw 0;const d=new Uint8Array(await r.arrayBuffer()),h=new TextDecoder().decode(await S.decrypt({name:"AES-GCM",iv:d.slice(0,12)},k,d.slice(12)));
   $("inside").innerHTML=h;$("inside").hidden=false;
   $("inside").querySelectorAll("[data-locked]").forEach(b=>b.addEventListener("click",async()=>{b.disabled=true;const t0=b.textContent;b.textContent=de?"Lädt …":"Loading …";
-   try{const r=await fetch(b.dataset.locked+"?v=a27841000a");if(!r.ok)throw 0;const d=new Uint8Array(await r.arrayBuffer()),p=await S.decrypt({name:"AES-GCM",iv:d.slice(0,12)},k,d.slice(12));
+   try{const r=await fetch(b.dataset.locked+"?v=3d0eacfb32");if(!r.ok)throw 0;const d=new Uint8Array(await r.arrayBuffer()),p=await S.decrypt({name:"AES-GCM",iv:d.slice(0,12)},k,d.slice(12));
     const v=document.createElement("video");v.controls=true;v.playsInline=true;v.className="filmv";v.src=URL.createObjectURL(new Blob([p],{type:b.dataset.type}));b.parentNode.replaceWith(v);v.play().catch(()=>{})}
    catch(e){b.disabled=false;b.textContent=t0}}));$("lock").hidden=true;if(keep)try{localStorage.setItem("philia.key",pw)}catch(e){}}
  catch(e){if(!quiet)$("msg").textContent=M[2]}}
