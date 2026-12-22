@@ -158,7 +158,7 @@ const W = {
  tBook1:["Your finished book: keep it as a web page or a PDF.","Dein fertiges Buch: als Webseite oder PDF behalten.","Je boek is klaar: bewaar het als webpagina of PDF."],
  tBook2:["And if you dream of a film, ask Michael here. Nothing costs anything yet.","Und wenn du von einem Film träumst, frag hier Michael. Noch kostet nichts.","En droom je van een film? Vraag het Michael hier. Er kost nog niets."],
  somHello:["Quiet, please. I'm Somnia, and I make films out of stories. Have you brought one?","Ruhe bitte. Ich bin Somnia, und ich mache aus Geschichten Filme. Hast du eine mitgebracht?","Stilte graag. Ik ben Somnia en ik maak films van verhalen. Heb je er een bij je?"],
- meet:["▶ Meet Somnia (30 s)","▶ Das ist Somnia (30 Sek.)","▶ Dit is Somnia (30 sec.)"],
+ somMeet:["▶ Meet Somnia (30 s)","▶ Das ist Somnia (30 Sek.)","▶ Dit is Somnia (30 sec.)"],
  somShelf:["There you are! What are we filming tonight?","Da bist du ja! Was drehen wir heute Nacht?","Daar ben je! Wat gaan we vannacht filmen?"],
  som0:["Quiet, please. I'm drawing …","Ruhe bitte. Ich zeichne …","Stilte graag. Ik ben aan het tekenen …"],
  som1:["Oh! I've got an idea …","Oh! Ich hab eine Idee …","O! Ik heb een idee …"],
@@ -427,7 +427,7 @@ async function route() {
 // ---------- front door
 function door() {
   app.innerHTML = header("Somnia") + `<div class="door"><form id="f" class="center">
-    <video class="hello" src="hallo-${L}.mp4" poster="hallo.jpg" controls playsinline preload="none" aria-label="${t("meet")}"></video><h1>${t("welcome")}</h1><p style="font:400 1.2rem/1.4 Fraunces,Georgia,serif">${{en:"“",de:"„",nl:"“"}[L]}${t("somHello")}${{en:"”",de:"“",nl:"”"}[L]}</p><p><a href="how-it-works.mp4" target="_blank" rel="noopener">${t("howto")}</a></p>
+    <video class="hello" src="hallo-${L}.mp4" poster="hallo.jpg" controls playsinline preload="none" aria-label="${t("somMeet")}"></video><h1>${t("welcome")}</h1><p style="font:400 1.2rem/1.4 Fraunces,Georgia,serif">${{en:"“",de:"„",nl:"“"}[L]}${t("somHello")}${{en:"”",de:"“",nl:"”"}[L]}</p><p><a href="how-it-works.mp4" target="_blank" rel="noopener">${t("howto")}</a></p>
     <label class="f" for="w" style="text-align:left">${t("access")}</label>
     <input id="w" type="password" autocomplete="off" required>
     <p class="hint" style="text-align:left">${t("accessHint")}</p>
@@ -442,8 +442,8 @@ function door() {
 // ---------- bookshelf
 function shelf() {
   const list = store.get("somnia-shelf", []);
-  app.innerHTML = header("Somnia") + `<div class="says"><a href="hallo-${L}.mp4" target="_blank" rel="noopener" aria-label="${t("meet")}">${somFace("idea")}</a><p>${t("somShelf")}</p></div><h1>${t("shelf")}</h1>
-  <div class="row" style="margin:16px 0"><button class="btn main" id="new">${t("newStory")}</button></div><p style="margin:0 0 16px;display:flex;flex-wrap:wrap;gap:8px 24px"><a href="hallo-${L}.mp4" target="_blank" rel="noopener">${t("meet")}</a><a href="how-it-works.mp4" target="_blank" rel="noopener">${t("howto")}</a></p>
+  app.innerHTML = header("Somnia") + `<div class="says"><a href="hallo-${L}.mp4" target="_blank" rel="noopener" aria-label="${t("somMeet")}">${somFace("idea")}</a><p>${t("somShelf")}</p></div><h1>${t("shelf")}</h1>
+  <div class="row" style="margin:16px 0"><button class="btn main" id="new">${t("newStory")}</button></div><p style="margin:0 0 16px;display:flex;flex-wrap:wrap;gap:8px 24px"><a href="hallo-${L}.mp4" target="_blank" rel="noopener">${t("somMeet")}</a><a href="how-it-works.mp4" target="_blank" rel="noopener">${t("howto")}</a></p>
   <form class="card" id="o"><label class="f" for="c" style="margin-top:0">${t("openStory")}</label>
    <div class="row"><input id="c" type="text" placeholder="ABCD-12345" autocapitalize="characters" style="flex:2 1 180px"><button class="btn">${t("cont")}</button></div></form>
   ${list.length ? `<h3>${t("recent")}</h3><div class="shelf">${list.map((b) => `<a class="book" href="#/p/${b.code}" style="${b.cover ? `background-image:url('${esc(b.cover)}')` : ""}"><span>${esc(b.title)}</span></a>`).join("")}</div>` : ""}`;
