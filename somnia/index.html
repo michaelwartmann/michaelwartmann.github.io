@@ -110,6 +110,9 @@ dialog::backdrop{background:rgba(20,28,24,.45)}
 .logo{border-radius:8px;display:block}.logo.big{border-radius:24px;margin:8px auto 12px}
 .busy .bw{text-align:center;padding:12px;max-width:260px}.busy b{display:block;font-weight:400;font-size:1.15rem}.busy .sec{font-family:"DM Sans",sans-serif;font-size:1.6rem;display:block;margin:4px 0}.busy .pb{height:6px;border-radius:3px;background:var(--line);overflow:hidden;margin:6px 0}.busy .pb i{display:block;height:100%;width:0;background:var(--sun);transition:width 1s linear}.busy small{font-family:"DM Sans",sans-serif;font-size:.85rem;color:var(--soft)}
 @media print{.top,.steps,.bar,.noprint,.pencil{display:none!important}body{background:#fff}.reader .page{break-inside:avoid;page-break-inside:avoid}.wrap{padding:0}}
+.meetsom{position:fixed;inset:0;z-index:500;background:#0f1626;color:#faf3e6;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:18px;padding:18px;text-align:center;overflow:auto}
+.meetsom p{margin:0;font:400 1.35rem/1.35 Fraunces,Georgia,serif;max-width:24em}.meetsom video{width:min(100%,900px,120vh);aspect-ratio:16/9;border-radius:14px;background:#0f1626;display:block}
+.meetsom .row{justify-content:center}.meetsom .btn{min-width:170px}.meetsom .btn.quiet{color:#faf3e6;border-color:#faf3e666;background:none}.meetsom small{opacity:.75}
 /* Somnia, the little director, and Klappe, her moth */
 .som{position:relative;flex:none;width:92px;height:92px;border-radius:50%;background:radial-gradient(circle at 50% 60%,#ffe9b8,#f3c766 72%,#e0a93c)}
 .som img{position:absolute;left:50%;bottom:6px;width:86px;transform:translateX(-50%);border-radius:0;height:auto}
@@ -158,6 +161,9 @@ const W = {
  tBook1:["Your finished book: keep it as a web page or a PDF.","Dein fertiges Buch: als Webseite oder PDF behalten.","Je boek is klaar: bewaar het als webpagina of PDF."],
  tBook2:["And if you dream of a film, ask Michael here. Nothing costs anything yet.","Und wenn du von einem Film träumst, frag hier Michael. Noch kostet nichts.","En droom je van een film? Vraag het Michael hier. Er kost nog niets."],
  somHello:["Quiet, please. I'm Somnia, and I make films out of stories. Have you brought one?","Ruhe bitte. Ich bin Somnia, und ich mache aus Geschichten Filme. Hast du eine mitgebracht?","Stilte graag. Ik ben Somnia en ik maak films van verhalen. Heb je er een bij je?"],
+ somNew:["Psst! Somnia wants to say hello to you.","Psst! Somnia möchte dir Hallo sagen.","Psst! Somnia wil je gedag zeggen."],
+ somSafe:["All your pictures are still here.","Alle deine Bilder sind noch da.","Al je plaatjes zijn er nog."],
+ somWatch:["▶ Watch","▶ Anschauen","▶ Kijken"], somGo:["To my stories","Zu meinen Geschichten","Naar mijn verhalen"],
  somMeet:["▶ Meet Somnia (30 s)","▶ Das ist Somnia (30 Sek.)","▶ Dit is Somnia (30 sec.)"],
  somShelf:["There you are! What are we filming tonight?","Da bist du ja! Was drehen wir heute Nacht?","Daar ben je! Wat gaan we vannacht filmen?"],
  som0:["Quiet, please. I'm drawing …","Ruhe bitte. Ich zeichne …","Stilte graag. Ik ben aan het tekenen …"],
@@ -340,6 +346,7 @@ const TOURS = {
   book: [["#dl", "tBook1"], ["[href$='/film']", "tBook2"]],
 };
 function tour(view, force = false) {
+  if (document.querySelector(".meetsom")) return;
   const seen = store.get("somnia-tour", {});
   if ((!force && seen[view]) || !TOURS[view] || $(".tour")) return;
   const steps = TOURS[view].filter(([sel]) => document.querySelector(sel));
@@ -412,7 +419,7 @@ async function route() {
   const h = location.hash || "#/";
   const m = h.match(/^#\/(p|ticket)\/([A-Z0-9-]+)(?:\/(\w+))?/i);
   if (!ACCESS) return door();
-  if (!m) { CURVIEW = "shelf"; document.querySelector(".tour")?.remove(); shelf(); return setTimeout(() => tour("shelf"), 500); }
+  if (!m) { CURVIEW = "shelf"; document.querySelector(".tour")?.remove(); shelf(); meetSomnia(); return setTimeout(() => tour("shelf"), 500); }
   const code = m[2].toUpperCase();
   try {
     if (!P || P.code !== code) { app.innerHTML = header("Somnia") + `<p class="hint">…</p>`; P = await api("get", {}, code); remember(P); }
@@ -421,7 +428,22 @@ async function route() {
   const view = m[3] || (P.scenes.length ? "pictures" : "story");
   CURVIEW = view; document.querySelector(".tour")?.remove();
   ({ story, cast, pictures, book, film, bigfilm }[view] ?? story)();
-  scrollTo(0, 0); setTimeout(() => tour(view), 600);
+  scrollTo(0, 0); meetSomnia(); setTimeout(() => tour(view), 600);
+}
+
+// ---------- Somnia introduces herself once on every device, on top of whatever page is open. Nothing underneath is touched.
+function meetSomnia() {
+  if (store.get("somnia-met", false) || document.querySelector(".meetsom")) return;
+  document.querySelector(".tour")?.remove();
+  const d = document.createElement("div"); d.className = "meetsom"; d.setAttribute("role", "dialog"); d.setAttribute("aria-label", t("somMeet"));
+  d.innerHTML = `<p>${t("somNew")}</p><video src="hallo-${L}.mp4" poster="hallo.jpg" playsinline preload="metadata"></video>
+    <div class="row"><button class="btn ok" data-m="play">${t("somWatch")}</button><button class="btn quiet" data-m="go">${t("somGo")}</button></div><small>${t("somSafe")}</small>`;
+  document.body.append(d); const v = d.querySelector("video"), pl = d.querySelector("[data-m=play]");
+  pl.onclick = () => { v.controls = true; v.play().catch(() => {}); };
+  v.onplay = () => { store.set("somnia-met", true); pl.hidden = true; };
+  v.onended = () => { v.controls = false; v.load(); pl.hidden = false; };
+  d.querySelector("[data-m=go]").onclick = () => { store.set("somnia-met", true); v.pause(); d.remove(); setTimeout(() => tour(CURVIEW), 400); };
+  pl.focus();
 }
 
 // ---------- front door
@@ -432,6 +454,7 @@ function door() {
     <input id="w" type="password" autocomplete="off" required>
     <p class="hint" style="text-align:left">${t("accessHint")}</p>
     <button class="btn main wide">${t("comeIn")}</button><p class="err" id="e" role="status"></p></form></div>`;
+  document.querySelector("video.hello").onplay = () => store.set("somnia-met", true);
   $("#f").onsubmit = async (ev) => {
     ev.preventDefault(); ACCESS = $("#w").value.trim().toLowerCase();
     try { await api("hello", {}, null); store.set("somnia-access", ACCESS); route(); }
