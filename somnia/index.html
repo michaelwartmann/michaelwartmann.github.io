@@ -207,6 +207,11 @@ const W = {
  drawFirst:["Draw the first picture","Erstes Bild zeichnen","Teken het eerste plaatje"],
  drawRest:["Draw the remaining pictures","Restliche Bilder zeichnen","Teken de overige plaatjes"],
  pause:["Pause","Pause","Pauze"],
+ fresh:["Start this picture fresh","Dieses Bild ganz neu anfangen","Dit plaatje helemaal opnieuw beginnen"],
+ freshHint:["Corrections not helping? Start fresh: I read all your wishes again and draw it from nothing.","Korrekturen helfen nicht? Fang neu an: Ich lese alle deine Wünsche noch einmal und zeichne es von Grund auf.","Helpen verbeteringen niet? Begin opnieuw: ik lees al je wensen nog eens en teken het vanaf nul."],
+ keepAll:["All pictures are good","Alle Bilder sind gut","Alle plaatjes zijn goed"],
+ joinQ:["Join with the next picture? The next picture goes away, its text moves here.","Mit dem nächsten Bild verbinden? Das nächste Bild verschwindet, sein Text kommt hierher.","Samenvoegen met het volgende plaatje? Dat plaatje verdwijnt, de tekst komt hierbij."],
+ rereadQ:["The story changed, so I would divide it into new pictures. Pictures whose text changes are then missing. Go ahead?","Die Geschichte hat sich geändert, ich würde sie neu in Bilder teilen. Bilder, deren Text sich ändert, fehlen dann. Weitermachen?","Het verhaal is veranderd, dus ik verdeel het opnieuw in plaatjes. Plaatjes waarvan de tekst verandert, zijn dan weg. Doorgaan?"],
  keep:["Keep this picture","Bild behalten","Bewaar dit plaatje"],
  editPic:["What to draw","Was gezeichnet wird","Wat er getekend wordt"],
  myDrawing:["My drawing","Meine Zeichnung","Mijn tekening"], seeIll:["Illustration","Illustration","Illustratie"],
@@ -444,6 +449,7 @@ function story() {
   }); };
   $("#up").onclick = async () => { const [f] = await pickFiles(".txt,.md,text/plain", false); if (f) { $("#st").value = await f.text(); dirty = true; app.oninput(); } };
   $("#go").onclick = async () => {
+    if (dirty && P.scenes.some((s) => s.image_url) && !confirm(t("rereadQ"))) return;
     const b = $("#go"); b.disabled = true;
     try {
       await api("save", val()); Object.assign(P, val());
@@ -526,8 +532,10 @@ function pictures() {
      ${s.image_url ? `<button class="mic" data-mic="${s.id}" aria-label="${t("change")}">🎤</button>
        ${s.approved ? "" : `<button class="btn ok" data-ok="${s.id}">${t("keep")}</button>`}` : `<button class="btn ${drawn ? "" : "main"}" data-draw="${s.id}" ${busy[s.id] ? "disabled" : ""}>${drawn ? t("draw") : t("drawFirst")}</button>`}
      <button class="icon" data-more="${s.id}" aria-label="More">⋯</button></div>
+    ${s.image_url && s.versions.length > 2 && !s.approved ? `<div class="desc"><p style="margin:0 0 8px">${t("freshHint")}</p><button class="btn" data-fresh="${s.id}" ${busy[s.id] ? "disabled" : ""}>${t("fresh")}</button></div>` : ""}
     <div class="desc" hidden id="m-${s.id}"><b>${t("editPic")}</b><textarea data-pd="${s.id}" style="margin-top:6px">${esc(s.picture)}</textarea>
       <div class="row" style="margin-top:8px"><button class="btn quiet" data-savepd="${s.id}">${t("save")}</button><button class="btn quiet" data-redraw="${s.id}" ${busy[s.id] ? "disabled" : ""}>${t("paintAgain")}</button>
+      ${s.image_url ? `<button class="btn quiet" data-fresh="${s.id}" ${busy[s.id] ? "disabled" : ""}>${t("fresh")}</button>` : ""}
       <button class="btn quiet" data-join="${s.id}">${t("join")}</button><button class="btn quiet" data-adddr="${s.id}">${t("addDrawing")}</button></div></div>
   </section>`;
   app.innerHTML = header(P.title, "#/") + steps(P.code, "pictures") + `
@@ -535,20 +543,22 @@ function pictures() {
    <div class="progress"><i style="width:${Math.round(100 * drawn / sc.length)}%"></i></div>
    ${sc.map(scene).join("")}
    <div class="bar row" ${drawn ? "" : "hidden"}>${drawn && drawn < sc.length ? `<button class="btn ${running ? "" : "main"}" id="rest">${running ? t("pause") : t("drawRest")}</button>` : ""}
+    ${drawn === sc.length && sc.some((s) => !s.approved) ? `<button class="btn ok" id="all">${t("keepAll")}</button>` : ""}
     <a class="btn ${drawn === sc.length ? "main" : "quiet"}" href="#/p/${P.code}/book">${t("readBook")}</a></div>`;
 
   let misses = 0; // two failures in a row and we stop, instead of trying for ever
-  const one = async (id, wish = "") => { if (busy[id]) return; busy[id] = Date.now(); refresh(); try { P = await api("scene_paint", { id, wish }); remember(P); misses = 0; } catch (e) { fail(e); if (/limit|credit/i.test(e.message + (e.detail ?? "")) || ++misses > 1) { if (running && e.message !== "limit") toast(t("stopped")); running = false; } } delete busy[id]; refresh(); };
+  const one = async (id, wish = "", fresh = false) => { if (busy[id]) return; busy[id] = Date.now(); refresh(); try { P = await api("scene_paint", { id, wish, fresh }); remember(P); misses = 0; } catch (e) { fail(e); if (/limit|credit/i.test(e.message + (e.detail ?? "")) || ++misses > 1) { if (running && e.message !== "limit") toast(t("stopped")); running = false; } } delete busy[id]; refresh(); };
   app.onclick = async (e) => {
     const g = (k) => e.target.closest(`[data-${k}]`)?.dataset[k];
     let id;
     if ((id = g("draw"))) return one(id);
     if ((id = g("redraw"))) return one(id);
+    if ((id = g("fresh"))) return one(id, "", true);
     if ((id = g("ok"))) { try { P = await api("approve", { target: "scene", id, value: true }); refresh(); } catch (er) { fail(er); } return; }
     if ((id = g("v"))) { try { P = await api("pick", { version_id: id }); refresh(); } catch (er) { fail(er); } return; }
     if ((id = g("more"))) { $(`#m-${id}`).hidden = !$(`#m-${id}`).hidden; return; }
     if ((id = g("savepd"))) { const s = P.scenes.find((x) => x.id === id); try { P = await api("scene_edit", { id, text: s.text, picture: $(`[data-pd="${id}"]`).value }); toast(t("saved")); } catch (er) { fail(er); } return; }
-    if ((id = g("join"))) { try { P = await api("scene_join", { id }); refresh(); } catch (er) { fail(er); } return; }
+    if ((id = g("join"))) { if (!confirm(t("joinQ"))) return; try { P = await api("scene_join", { id }); refresh(); } catch (er) { fail(er); } return; }
     if ((id = g("adddr"))) { const [f] = await pickFiles("image/*", false); if (f) try { P = await api("scene_drawing", { id, drawing: await fileToImg(f) }); refresh(); } catch (er) { fail(er); } return; }
     if ((id = g("flip"))) { const s = P.scenes.find((x) => x.id === id); const img = $(`[data-pic="${id}"] img`); const b = e.target.closest("button");
       const toDr = !img.src.startsWith(s.drawing_url.split("?")[0]); img.src = toDr ? s.drawing_url : s.image_url; b.textContent = toDr ? `🖼️ ${t("seeIll")}` : `✏️ ${t("myDrawing")}`; return; }
@@ -571,6 +581,7 @@ function pictures() {
       });
     }
   };
+  $("#all") && ($("#all").onclick = async () => { try { P = await api("approve_all"); refresh(); } catch (er) { fail(er); } });
   $("#rest") && ($("#rest").onclick = async () => {
     if (running) { running = false; return refresh(); }
     running = true; refresh();
