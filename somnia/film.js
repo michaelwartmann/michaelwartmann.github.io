@@ -17,7 +17,7 @@ Object.assign(W, {
  fAgain:["Speak again","Neu sprechen","Opnieuw inspreken"], fRead:["Read it yourself","Selbst vorlesen","Zelf voorlezen"], fOwn:["your voice","deine Stimme","jouw stem"],
  fNew:["The story has changed. Start the film again?","Die Geschichte hat sich geändert. Film neu anfangen?","Het verhaal is veranderd. De film opnieuw beginnen?"], fRestart:["Start again","Neu anfangen","Opnieuw beginnen"],
  fRestartQ:["Start again? All voices, also your own recordings, are replaced.","Neu anfangen? Alle Stimmen, auch deine eigenen Aufnahmen, werden ersetzt.","Opnieuw beginnen? Alle stemmen, ook je eigen opnames, worden vervangen."],
- fDraw:["Draw your pictures first.","Zeichne zuerst deine Bilder.","Teken eerst je plaatjes."],
+ fDraw:["No pictures yet: you can already listen to the voices. The pictures join in later.","Noch keine Bilder: Du kannst die Stimmen schon anhören. Die Bilder kommen später dazu.","Nog geen plaatjes: je kunt de stemmen al beluisteren. De plaatjes komen er later bij."],
  fBig:["Rather a real animated film? Ask Michael","Lieber ein richtig animierter Film? Michael fragen","Liever een echte animatiefilm? Vraag het Michael"],
  fBy:["A story by","Eine Geschichte von","Een verhaal van"], fMade:["Made with Somnia","Gemacht mit Somnia","Gemaakt met Somnia"],
  fFemale:["female","weiblich","vrouwelijk"], fMale:["male","männlich","mannelijk"],
@@ -45,10 +45,10 @@ function filmView() {
   filmLeave();
   const box = $("#fv"); if (!box) return;
   const pics = P.scenes.filter((s) => s.image_url).length;
-  if (!pics) { box.innerHTML = `<p>${t("fDraw")}</p>`; return; }
+  const early = pics ? "" : `<p class="hint">${t("fDraw")}</p>`; // without pictures it is a radio play: listen first, draw later
   const chars = P.scenes.reduce((n, s) => n + s.text.length, 0), min = Math.max(1, Math.round(chars / 15 / 60)), eur = Math.max(0.05, min * 0.0135 * 0.93 + P.scenes.length * 0.01 + 0.08);
   if (!FILM || FILM.changed) {
-    box.innerHTML = `<div class="card">${FILM ? `<p>${t("fNew")}</p>` : ""}
+    box.innerHTML = `${early}<div class="card">${FILM ? `<p>${t("fNew")}</p>` : ""}
       <label style="display:flex;gap:10px;align-items:flex-start;margin-bottom:14px"><input type="checkbox" id="tags" style="width:22px;height:22px;flex:none;accent-color:var(--act)"><span>${t("fTags")}</span></label>
       <p class="hint">${t("fAbout")} ${min} ${t("min")}, ${t("fCost")} € ${eur.toFixed(2).replace(".", L === "en" ? "." : ",")}</p>
       <button class="btn main wide" id="mk">🎬 ${t("fMake")}</button><div id="pg"></div></div>`;
@@ -56,7 +56,7 @@ function filmView() {
   }
   const todo = spokenLines(FILM).filter((l) => !l.url).length + FILM.scenes.filter((s) => s.camera_old).length;
   const roles = Object.keys(FILM.voices).filter((r) => r === "Narrator" || FILM.lines.some((l) => l.who === r));
-  box.innerHTML = `${todo ? `<div class="card"><button class="btn main wide" id="mk">🎬 ${t("fGoOn")} (${todo})</button><div id="pg"></div></div>` : `<div id="stage"></div>`}
+  box.innerHTML = `${early}${todo ? `<div class="card"><button class="btn main wide" id="mk">🎬 ${t("fGoOn")} (${todo})</button><div id="pg"></div></div>` : `<div id="stage"></div>`}
     <h3 style="margin-top:28px">${t("fVoices")}</h3><div class="card">${roles.map((r) => `<label class="f" style="margin-top:6px">${esc(r === "Narrator" ? t("fNarr") : r)}</label>
       <select data-role="${esc(r)}">${Object.entries(FV).map(([v, d]) => `<option value="${v}" ${FILM.voices[r].voice === v ? "selected" : ""}>${v} · ${d[0] === "f" ? t("fFemale") : t("fMale")}, ${d.slice(2)}</option>`).join("")}</select>`).join("")}
       <label style="display:flex;gap:10px;align-items:flex-start;margin-top:16px"><input type="checkbox" id="tags" ${FILM.skip_tags ? "checked" : ""} style="width:22px;height:22px;flex:none;accent-color:var(--act)"><span>${t("fTags")}</span></label></div>
@@ -110,10 +110,11 @@ function filmPlayer(root, F, opt = {}) {
   const imgs = {}, lit = {}, things = new Set(F.things);
   const roleSeen = new Set();
 
-  function envelope(buf) { const d = buf.getChannelData(0), hop = Math.round(buf.sampleRate / 25), n = Math.ceil(d.length / hop), e = new Float32Array(n); let v = 0, a = buf.length, z = 0;
-    for (let i = 0; i < n; i++) { let s = 0; const end = Math.min(d.length, (i + 1) * hop); for (let j = i * hop; j < end; j++) s += d[j] * d[j]; const r = Math.sqrt(s / hop); if (r > .012) { a = Math.min(a, i * hop); z = end; }
+  function envelope(buf) { const d = buf.getChannelData(0), hop = Math.round(buf.sampleRate / 25), n = Math.ceil(d.length / hop), e = new Float32Array(n); let v = 0, a = buf.length, z = 0, pw = 0, pn = 0, pk = 0;
+    for (let i = 0; i < n; i++) { let s = 0; const end = Math.min(d.length, (i + 1) * hop); for (let j = i * hop; j < end; j++) s += d[j] * d[j]; const r = Math.sqrt(s / hop); if (r > .03) { pw += r * r; pn++; } if (r > .012) { a = Math.min(a, i * hop); z = end; }
       const x = Math.min(1, Math.max(0, (r - .015) / .12)); v += (x - v) * (x > v ? .35 : .1); e[i] = v; }
-    const sr = buf.sampleRate; return { e, a: a < z ? Math.max(0, a / sr - .06) : 0, z: a < z ? Math.min(buf.duration, z / sr + .15) : buf.duration }; }
+    for (const x of d) pk = Math.max(pk, Math.abs(x)); const gain = pn ? Math.min(3, .13 / Math.sqrt(pw / pn), .95 / pk) : 1; for (let i = 0; i < n; i++) e[i] = Math.min(1, e[i] * Math.max(1, gain));
+    const sr = buf.sampleRate; return { gain, e, a: a < z ? Math.max(0, a / sr - .06) : 0, z: a < z ? Math.min(buf.duration, z / sr + .15) : buf.duration }; }
   const openUp = (b) => { // any box -> 16:9 camera frame inside the picture, never closer than 1.8x
     let w = Math.min(1, Math.max(.56, b[2] - b[0], b[3] - b[1])), cx = (b[0] + b[2]) / 2, cy = (b[1] + b[3]) / 2; return { w, cx: Math.min(1 - w / 2, Math.max(w / 2, cx)), cy: Math.min(1 - w / 2, Math.max(w / 2, cy)) }; };
   const wider = (c, k) => { const w = Math.min(1, c.w * k); return { w, cx: Math.min(1 - w / 2, Math.max(w / 2, c.cx)), cy: Math.min(1 - w / 2, Math.max(w / 2, c.cy)) }; };
@@ -180,7 +181,7 @@ function filmPlayer(root, F, opt = {}) {
   function stopSound() { srcs.forEach((s) => { try { s.stop(); } catch {} s.disconnect(); }); srcs = []; }
   async function play(from = pos) { stopSound(); if (from >= END - .1) from = 0; await ctx.resume(); t0 = ctx.currentTime + .08 - from; playing = true;
     const add = (buf, when, off, dur, gain, loop) => { const s = ctx.createBufferSource(), v = ctx.createGain(); s.buffer = buf; s.loop = !!loop; v.gain.value = gain; s.connect(v).connect(out); loop ? s.start(when) : s.start(when, off, dur); srcs.push(s); return [s, v]; };
-    for (const it of items) { const late = Math.max(0, from - it.start); if (late < it.len) add(it.buf, t0 + it.start + late, it.a + late, it.len - late, 1); }
+    for (const it of items) { const late = Math.max(0, from - it.start); if (late < it.len) add(it.buf, t0 + it.start + late, it.a + late, it.len - late, it.gain); }
     const [s, v] = add(bed, t0 + from, 0, 0, .05, true); v.gain.setValueAtTime(.05, t0 + Math.max(from, END - 2.5)); v.gain.linearRampToValueAtTime(0, t0 + END); s.stop(t0 + END);
     el("play").textContent = `❚❚ ${t("fPause")}`; loop(); }
   function pause() { if (!playing) return; pos = now(); playing = false; stopSound(); ctx.suspend(); if (!dead) el("play").textContent = `▶ ${t("fPlay")}`; }
