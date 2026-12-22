@@ -82,7 +82,8 @@ function filmView() {
 async function makeFilm(fresh, skip = false) {
   if (making) return; making = true;
   const b = $("#mk"); b.disabled = true;
-  const pg = (word, a, n) => { const e = $("#pg"); if (e) e.innerHTML = `<p style="margin:12px 0 4px" role="status">${word}${n ? ` ${a} / ${n}` : ""}</p><div class="progress"><i style="width:${n ? Math.round(100 * a / n) : 8}%"></i></div>`; };
+  const pg = (word, a, n) => { const e = $("#pg"); if (!e) return; if (!e.firstChild) e.innerHTML = `<div class="says" style="margin-top:24px">${somFace("direct")}<p>${t("somCut")}</p></div><p style="margin:12px 0 4px" role="status"></p><div class="progress"><i></i></div>`;
+    e.querySelector("[role=status]").textContent = word + (n ? ` ${a} / ${n}` : ""); e.querySelector(".progress i").style.width = (n ? Math.round(100 * a / n) : 8) + "%"; };
   // several at once, one retry each, and never endlessly
   const all = async (items, k, fn, word) => { let i = 0, done = 0, bad = 0, err; pg(word, 0, items.length);
     await Promise.all(Array.from({ length: k }, async () => { while (i < items.length && bad < 3) { const x = items[i++]; for (let n = 0; n < 2; n++) { try { await fn(x); break; } catch (e) { err = e; if (e.message === "limit" || e.message === "access") { bad = 9; break; } if (n) bad++; } } pg(word, ++done, items.length); } }));

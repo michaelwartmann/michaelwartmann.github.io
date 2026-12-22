@@ -110,6 +110,22 @@ dialog::backdrop{background:rgba(20,28,24,.45)}
 .logo{border-radius:8px;display:block}.logo.big{border-radius:24px;margin:8px auto 12px}
 .busy .bw{text-align:center;padding:12px;max-width:260px}.busy b{display:block;font-weight:400;font-size:1.15rem}.busy .sec{font-family:"DM Sans",sans-serif;font-size:1.6rem;display:block;margin:4px 0}.busy .pb{height:6px;border-radius:3px;background:var(--line);overflow:hidden;margin:6px 0}.busy .pb i{display:block;height:100%;width:0;background:var(--sun);transition:width 1s linear}.busy small{font-family:"DM Sans",sans-serif;font-size:.85rem;color:var(--soft)}
 @media print{.top,.steps,.bar,.noprint,.pencil{display:none!important}body{background:#fff}.reader .page{break-inside:avoid;page-break-inside:avoid}.wrap{padding:0}}
+/* Somnia, the little director, and Klappe, her moth */
+.som{position:relative;flex:none;width:92px;height:92px;border-radius:50%;background:radial-gradient(circle at 50% 60%,#ffe9b8,#f3c766 72%,#e0a93c)}
+.som img{position:absolute;left:50%;bottom:6px;width:86px;transform:translateX(-50%);border-radius:0;height:auto}
+.som.direct img{width:106px;margin-left:8px}
+.klappe{position:absolute;right:-22px;top:-20px;width:54px;height:46px;overflow:visible;animation:hover 2.6s ease-in-out infinite}
+.klappe .up{transform-origin:22px 24px;animation:clap 2.6s cubic-bezier(.5,0,.8,.4) infinite}
+@keyframes clap{0%,55%{transform:rotate(-34deg)}64%{transform:rotate(0)}70%{transform:rotate(-9deg)}75%,82%{transform:rotate(0)}100%{transform:rotate(-34deg)}}
+@keyframes hover{0%,100%{transform:translateY(0)}50%{transform:translateY(-5px)}}
+.busy .bw{display:flex;align-items:center;gap:26px;max-width:min(94%,440px);text-align:left}
+.busy .bt{flex:1;min-width:0}.busy .sec{display:inline-block;font-size:1.1rem;margin:2px 0}
+.says{display:flex;align-items:center;gap:30px;margin:30px 0 18px}
+.says p{position:relative;margin:0;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:12px 16px;font:400 1.15rem/1.35 Fraunces,Georgia,serif}
+.says p:before{content:"";position:absolute;left:-8px;top:50%;width:14px;height:14px;background:var(--card);border:solid var(--line);border-width:0 0 1px 1px;transform:translateY(-50%) rotate(45deg)}
+.hello{display:block;width:100%;height:auto;aspect-ratio:16/9;object-fit:cover;border-radius:14px;margin:6px 0 18px}
+.door form{width:min(100%,460px)}
+@media (prefers-reduced-motion:reduce){.klappe,.klappe .up{animation:none}}
 </style>
 </head>
 <body>
@@ -141,6 +157,15 @@ const W = {
  tPics4:["When you like the first pictures, let Somnia draw all the rest.","Wenn dir die ersten Bilder gefallen, lass Somnia den Rest zeichnen.","Vind je de eerste plaatjes mooi? Laat Somnia de rest tekenen."],
  tBook1:["Your finished book: keep it as a web page or a PDF.","Dein fertiges Buch: als Webseite oder PDF behalten.","Je boek is klaar: bewaar het als webpagina of PDF."],
  tBook2:["And if you dream of a film, ask Michael here. Nothing costs anything yet.","Und wenn du von einem Film träumst, frag hier Michael. Noch kostet nichts.","En droom je van een film? Vraag het Michael hier. Er kost nog niets."],
+ somHello:["Quiet, please. I'm Somnia, and I make films out of stories. Have you brought one?","Ruhe bitte. Ich bin Somnia, und ich mache aus Geschichten Filme. Hast du eine mitgebracht?","Stilte graag. Ik ben Somnia en ik maak films van verhalen. Heb je er een bij je?"],
+ somShelf:["There you are! What are we filming tonight?","Da bist du ja! Was drehen wir heute Nacht?","Daar ben je! Wat gaan we vannacht filmen?"],
+ som0:["Quiet, please. I'm drawing …","Ruhe bitte. Ich zeichne …","Stilte graag. Ik ben aan het tekenen …"],
+ som1:["Oh! I've got an idea …","Oh! Ich hab eine Idee …","O! Ik heb een idee …"],
+ som2:["A little more light from the left!","Etwas mehr Licht von links!","Iets meer licht van links!"],
+ som3:["Has anyone seen my pencil?","Hat jemand meinen Bleistift gesehen?","Heeft iemand mijn potlood gezien?"],
+ som4:["Klappe, don't sit in the wet paint!","Klappe, setz dich nicht in die nasse Farbe!","Klappe, niet in de natte verf gaan zitten!"],
+ som5:["Almost. Nobody wake up now …","Gleich. Jetzt nur nicht aufwachen …","Bijna. Nu niet wakker worden …"],
+ somCut:["Everybody ready? Klappe!","Alle bereit? Klappe!","Iedereen klaar? Klappe!"],
  tagline:["Every story deserves pictures.","Jede Geschichte verdient Bilder.","Elk verhaal verdient plaatjes."],
  welcome:["Welcome to Somnia","Willkommen bei Somnia","Welkom bij Somnia"],
  bring:["Let's bring your story to life.","Lass uns deine Geschichte zum Leben erwecken.","Laten we je verhaal tot leven brengen."],
@@ -346,10 +371,21 @@ window.somniaTour = tour;
 
 
 // waiting is visible: a counter and a bar, so nobody taps again
-const busyBox = (since) => `<div class="busy" data-since="${since}"><div class="bw"><b>${t("drawing")}</b><span class="sec">0 s</span><div class="pb"><i></i></div><small>${t("wait")}</small></div></div>`;
+const KLAPPE = `<svg class="klappe" viewBox="0 0 54 46" aria-hidden="true"><g stroke="#3a2f28" stroke-width="1.3" stroke-linejoin="round">
+ <path d="M22 28q13-4 21 4q-7 9-20 4z" fill="#fbf1da"/><g><rect x="21" y="23" width="31" height="7" rx="1.5" fill="#fbf4e4"/><path d="M27 23h5l-4 7h-5zM37 23h5l-4 7h-5zM47 23h4l-4 7h-4z" fill="#2b2620" stroke="none"/></g>
+ <g class="up"><rect x="21" y="15.5" width="31" height="7" rx="1.5" fill="#fbf4e4"/><path d="M23 15.5h5l4 7h-5zM33 15.5h5l4 7h-5zM43 15.5h5l4 7h-5z" fill="#2b2620" stroke="none"/></g>
+ <ellipse cx="17" cy="33" rx="7" ry="9" fill="#f1ddb4"/><circle cx="14" cy="22" r="9.5" fill="#f8ebcd"/><path d="M10 13Q6 6 2 5M17 13Q18 6 22 3" fill="none"/></g>
+ <circle cx="10.5" cy="22" r="2.7" fill="#241d18"/><circle cx="18" cy="22" r="2.7" fill="#241d18"/><circle cx="11.3" cy="21.2" r=".8" fill="#fff"/><circle cx="18.8" cy="21.2" r=".8" fill="#fff"/></svg>`;
+const somFace = (mood, moth = true) => `<div class="som ${mood}"><img src="${mood}.webp" alt="">${moth ? KLAPPE : ""}</div>`;
+const SOM_MOODS = ["direct", "idea", "direct", "sleepy", "direct", "sleepy"];
+["direct", "idea", "sleepy"].forEach((m) => { new Image().src = m + ".webp"; }); // ready before the first wait
+const busyStep = (since) => Math.min(SOM_MOODS.length - 1, Math.floor((Date.now() - since) / 6000));
+const busyBox = (since) => `<div class="busy" data-since="${since}" data-step="${busyStep(since)}" role="status" aria-label="${t("drawing")}"><div class="bw">${somFace(SOM_MOODS[busyStep(since)])}<div class="bt"><b>${t("som" + busyStep(since))}</b><span class="sec">${Math.round((Date.now() - since) / 1000)} s</span><div class="pb"><i></i></div><small>${t("wait")}</small></div></div></div>`;
 setInterval(() => document.querySelectorAll(".busy[data-since]").forEach((b) => {
   const sec = Math.round((Date.now() - Number(b.dataset.since)) / 1000);
   b.querySelector(".sec").textContent = `${sec} s`;
+  const st = busyStep(Number(b.dataset.since));
+  if (st !== Number(b.dataset.step)) { b.dataset.step = st; b.querySelector("b").textContent = t("som" + st); const f = b.querySelector(".som"); f.className = "som " + SOM_MOODS[st]; f.querySelector("img").src = SOM_MOODS[st] + ".webp"; }
   b.querySelector(".pb i").style.width = Math.min(95, sec / 30 * 90) + "%";
 }), 1000);
 
@@ -390,7 +426,7 @@ async function route() {
 // ---------- front door
 function door() {
   app.innerHTML = header("Somnia") + `<div class="door"><form id="f" class="center">
-    <img class="logo big" src="icon.svg" alt="Somnia" width="96" height="96"><h1>${t("welcome")}</h1><p class="hint">${t("tagline")}</p><p>${t("bring")}</p><p><a href="how-it-works.mp4" target="_blank" rel="noopener">${t("howto")}</a></p>
+    <img class="hello" src="hello.webp" width="1200" height="675" alt="Somnia"><h1>${t("welcome")}</h1><p style="font:400 1.2rem/1.4 Fraunces,Georgia,serif">${{en:"“",de:"„",nl:"“"}[L]}${t("somHello")}${{en:"”",de:"“",nl:"”"}[L]}</p><p><a href="how-it-works.mp4" target="_blank" rel="noopener">${t("howto")}</a></p>
     <label class="f" for="w" style="text-align:left">${t("access")}</label>
     <input id="w" type="password" autocomplete="off" required>
     <p class="hint" style="text-align:left">${t("accessHint")}</p>
@@ -405,7 +441,7 @@ function door() {
 // ---------- bookshelf
 function shelf() {
   const list = store.get("somnia-shelf", []);
-  app.innerHTML = header("Somnia") + `<h1>${t("shelf")}</h1>
+  app.innerHTML = header("Somnia") + `<div class="says">${somFace("idea")}<p>${t("somShelf")}</p></div><h1>${t("shelf")}</h1>
   <div class="row" style="margin:16px 0"><button class="btn main" id="new">${t("newStory")}</button></div><p style="margin:0 0 16px"><a href="how-it-works.mp4" target="_blank" rel="noopener">${t("howto")}</a></p>
   <form class="card" id="o"><label class="f" for="c" style="margin-top:0">${t("openStory")}</label>
    <div class="row"><input id="c" type="text" placeholder="ABCD-12345" autocapitalize="characters" style="flex:2 1 180px"><button class="btn">${t("cont")}</button></div></form>
@@ -650,7 +686,7 @@ async function bigfilm() {
 }
 
 </script>
-<script src="film.js?v=3"></script>
+<script src="film.js?v=4"></script>
 <script>route();</script>
 </body>
 </html>
