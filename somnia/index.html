@@ -288,9 +288,12 @@ let ACCESS = store.get("somnia-access", "");
 let P = null;              // current project
 let CURVIEW = "shelf";
 let busy = {};             // id -> true while drawing
-async function api(action, body = {}, code = P?.code) {
-  const r = await fetch(API, { method: "POST", headers: { "content-type": "application/json", "x-access": ACCESS, ...(code ? { "x-project": code } : {}) },
-    body: JSON.stringify({ action, ...body }) });
+// actions without AI go to a faster function; if that one is ever unreachable, the main one answers them too
+const QUICK = new Set(["get", "approve", "approve_all", "pick"]);
+async function api(action, body = {}, code = P?.code, url = QUICK.has(action) ? API.replace(/somnia$/, "somnia-quick") : API) {
+  let r; try { r = await fetch(url, { method: "POST", headers: { "content-type": "application/json", "x-access": ACCESS, ...(code ? { "x-project": code } : {}) },
+    body: JSON.stringify({ action, ...body }) }); } catch (e) { if (url === API) throw e; }
+  if (url !== API && (!r || r.status >= 500)) return api(action, body, code, API);
   let d = {}; try { d = await r.json(); } catch {}
   if (!r.ok || d.error) { const e = new Error(d.error || "server"); e.detail = d.detail; throw e; }
   return d;
@@ -577,7 +580,7 @@ function cast() {
   };
   const paint = async (fn) => { if (busy[c.id]) return; busy[c.id] = Date.now(); cast(); try { P = await fn(); } catch (er) { fail(er); } delete busy[c.id]; remember(P); if (location.hash.includes("/cast")) cast(); };
   $("#draw") && ($("#draw").onclick = () => paint(() => api("character_paint", { id: c.id })));
-  $("#wgo") && ($("#wgo").onclick = () => { const w = $("#wish").value.trim(); if (w) paint(() => api("character_paint", { id: c.id, wish: w })); });
+  $("#wgo") && ($("#wgo").onclick = () => { const w = $("#wish").value.trim(); paint(() => api("character_paint", { id: c.id, wish: w })); });
   $("#mic") && ($("#mic").onclick = () => toggleRecord($("#mic"), (audio) => paint(async () => { const r = await api("feedback", { target: "character", id: c.id, audio }); if (r.heard) toast(`${t("heard")} “${r.heard}”`); return r.project ?? P; })));
   $("#ok") && ($("#ok").onclick = async () => { try { P = await api("approve", { target: "character", id: c.id, value: true }); const next = P.characters.find((x) => !x.approved && x.kind === "character"); if (next) selChar = next.id; cast(); } catch (er) { fail(er); } });
   $("#unok") && ($("#unok").onclick = async () => { try { P = await api("approve", { target: "character", id: c.id, value: false }); cast(); } catch (er) { fail(er); } });
