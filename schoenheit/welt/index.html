@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html lang="de"><head><meta charset="utf-8"><title>Schönheit am roten Faden</title>
+<meta name="description" content="Eine begehbare Welt zum Kapitel „Schönheit“ aus „Aletheia“ von Michael Wartmann.">
+<meta property="og:title" content="Schönheit am roten Faden">
+<meta property="og:description" content="Eine verlassene Stadt, die man betreten kann. Der rote Faden führt durch die Geschichte.">
+<meta property="og:image" content="https://xn--iqru82bwkw.xn--rhqv96g/schoenheit/welt/bild.jpg">
+<link rel="icon" href="../../icons/favicon-64.png">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<style>
+:root{color-scheme:light;--papier:#f3ead2;--tinte:#23201f;--faden:#d3222a}
+*{box-sizing:border-box}html,body{margin:0;height:100%;overflow:hidden;background:#d9cfb8;color:var(--tinte);font:17px/1.5 Alegreya,Georgia,serif;touch-action:none;user-select:none;-webkit-user-select:none}
+canvas{position:fixed;inset:0;width:100%;height:100%;display:block;outline:0}
+button{font:500 17px/1.2 Alegreya,Georgia,serif;color:var(--tinte);background:var(--papier);border:1.5px solid var(--tinte);border-radius:4px;min-height:46px;padding:9px 16px;cursor:pointer}
+button:focus-visible{outline:3px solid var(--faden);outline-offset:2px}button[aria-pressed=true]{background:var(--faden);border-color:var(--faden);color:#fff}button:disabled{cursor:default;opacity:.75}
+#start{position:fixed;inset:0;display:flex;align-items:flex-end;padding:clamp(20px,6vw,72px);padding-bottom:max(clamp(20px,6vw,64px),env(safe-area-inset-bottom));background:linear-gradient(to top,#f3ead2 0,#f3ead2e8 32%,#f3ead200 72%);transition:opacity 1.2s}
+#start.weg{opacity:0;pointer-events:none}h1{font:500 clamp(46px,11vw,104px)/.95 Alegreya,Georgia,serif;margin:0 0 .18em;letter-spacing:-.015em}
+#start p{margin:0 0 1em;max-width:34em}#los{background:var(--faden);border-color:var(--faden);color:#fff;font-size:20px;padding:12px 26px;min-width:210px}#start small{display:block;margin-top:14px;font-size:15px}
+#hud{position:fixed;left:0;right:0;bottom:0;padding:0 14px max(14px,env(safe-area-inset-bottom));display:flex;flex-direction:column;align-items:center;gap:12px;pointer-events:none;opacity:0;transition:opacity 1s}#hud.da{opacity:1}
+#hud .r{display:flex;flex-wrap:wrap;justify-content:center;gap:8px}#hud.da button{pointer-events:auto}
+#txt{margin:0;max-width:33em;text-align:center;font-size:clamp(18px,2.4vw,23px);line-height:1.35;color:#fffaf0;text-shadow:0 0 3px #1a1518,0 0 10px #1a1518,0 1px 18px #1a1518cc;min-height:2.7em;display:flex;align-items:flex-end}
+#wer{position:fixed;left:clamp(16px,5vw,60px);top:max(clamp(16px,5vw,52px),env(safe-area-inset-top));opacity:0;transition:opacity 1.1s;color:#fffaf0;text-shadow:0 0 12px #1a1518dd,0 0 3px #1a1518;pointer-events:none}#wer.da{opacity:1}
+#wer b{display:block;font:500 clamp(32px,6vw,58px)/1 Alegreya,Georgia,serif}#wer span{font-size:clamp(17px,2.2vw,21px);font-style:italic}
+#knauf{position:fixed;width:112px;height:112px;margin:-56px 0 0 -56px;border:2px solid #fffaf0bb;border-radius:50%;display:none;pointer-events:none}#knauf i{position:absolute;left:34px;top:34px;width:40px;height:40px;border-radius:50%;background:#fffaf0cc}
+@media(max-width:480px){#hud button{font-size:15px;padding:9px 11px}}
+#start a{display:inline-block;padding:10px 0;color:inherit}
+[hidden]{display:none!important}
+</style>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Alegreya:ital,wght@0,400;0,500;1,400&display=swap"></head><body>
+<canvas id="c" tabindex="0" aria-label="Begehbare Stadt Pripjat"></canvas>
+<div id="wer" aria-live="polite"><b></b><span></span></div>
+<div id="knauf"><i></i></div>
+<div id="hud"><p id="txt"></p><div class="r"><button id="folgen" aria-pressed="false">Dem Faden folgen</button><button id="oben" aria-pressed="false">Von oben</button><button id="nochmal" hidden>Noch einmal hören</button><button id="ton" aria-pressed="false">Ton aus</button></div></div>
+<div id="start"><div><h1>Schönheit</h1><p>Eine verlassene Stadt, die man betreten kann. Der rote Faden führt durch die Geschichte. Wer ihn verlässt, ist trotzdem noch da.</p>
+<button id="los" disabled>Lädt …</button><small id="wie"></small><small><a href="../">← Zur Geschichte und zum Film</a></small></div></div>
+<script type="module" src="welt.js"></script></body></html>
