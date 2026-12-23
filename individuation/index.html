@@ -28,6 +28,9 @@ video{display:block;width:100%;aspect-ratio:16/9;background:#000;border-radius:1
 .story p{font:400 1.18rem/1.7 Fraunces,Georgia,serif;max-width:34em;margin:0 auto 1.1em}
 figure{margin:40px 0 28px}
 figure img{display:block;width:100%;height:auto;border-radius:10px}
+.welt{display:grid;grid-template-columns:3fr 2fr;align-items:center;gap:0;margin-top:44px;border-radius:10px;overflow:hidden;background:#f1e6cc;color:#23201f;text-decoration:none}
+.welt img{display:block;width:100%;height:100%;object-fit:cover}.welt>span{padding:24px 28px}.welt b{display:block;font:400 clamp(1.7rem,4vw,2.3rem)/1.15 Fraunces,Georgia,serif;margin-bottom:.35em;text-decoration:underline;text-decoration-color:#a8392b;text-decoration-thickness:3px;text-underline-offset:.18em}
+.welt:focus-visible{outline:3px solid #a8392b;outline-offset:3px}@media(max-width:700px){.welt{grid-template-columns:1fr}.welt>span{padding:18px 20px 22px}}
 footer{max-width:40em;margin:44px auto 0;color:var(--muted);font-size:.95rem}
 @media(max-width:700px){figure{margin:30px -16px 22px}figure img{border-radius:0}}
 </style>
@@ -39,6 +42,7 @@ footer{max-width:40em;margin:44px auto 0;color:var(--muted);font-size:.95rem}
 <p class="lead" id="ld">Phileas hört Geräusche aus dem Keller seines alten Hauses. Mit Mayas Hilfe, einer Kerze und einer Wurst traut er sich hinunter und findet Edgar.</p>
 <video controls playsinline preload="metadata" poster="poster.jpg" src="film.mp4"></video>
 <p class="note" id="nt">Bilderfilm auf Deutsch, 8 Minuten. Darunter die Geschichte zum Lesen.</p>
+<a class="welt" href="welt/"><img src="welt/bild.webp" width="1344" height="756" loading="lazy" alt="Edgar, der Rottweiler, auf der Wiese im Abendlicht"><span><b id="w1">Edgars Haus betreten</b><span id="w2">Sei selbst Phileas: Geh in den Keller, gewinne Edgars Vertrauen und lauf mit ihm über die Wiese. In 3D, am Handy oder am Computer, mit den Stimmen aus dem Film.</span></span></a>
 <article class="story">
 <h2 id="h2">Die Geschichte zum Lesen</h2>
 <figure><img src="img/01.webp" width="1280" height="720" loading="lazy" alt="Das alte Haus in der Abenddämmerung"></figure>
@@ -102,7 +106,7 @@ footer{max-width:40em;margin:44px auto 0;color:var(--muted);font-size:.95rem}
 <script>
 let l=null;try{l=localStorage.getItem("lang")}catch(e){}
 l=l||(navigator.language||"de").slice(0,2);
-if(l!=="de"){const E={bk:"Video art",ld:"Phileas hears noises from the cellar of his old house. With Maya’s help, a candle and a sausage he dares to go down, and finds Edgar.",nt:"An illustrated film in German, 8 minutes. The story to read is below, also in German.",h2:"The story to read",f1:"Text: Michael Wartmann, the chapter “Individuation” from his book <i>Aletheia</i>.",f2:"Made with Claude · pictures with Somnia and Gemini · voices by Gemini",f3:"More video art"};
+if(l!=="de"){const E={bk:"Video art",ld:"Phileas hears noises from the cellar of his old house. With Maya’s help, a candle and a sausage he dares to go down, and finds Edgar.",nt:"An illustrated film in German, 8 minutes. The story to read is below, also in German.",w1:"Enter Edgar’s house",w2:"Be Phileas yourself: go down to the cellar, win Edgar’s trust and walk with him across the meadow. In 3D, on your phone or computer, with the voices from the film (in German).",h2:"The story to read",f1:"Text: Michael Wartmann, the chapter “Individuation” from his book <i>Aletheia</i>.",f2:"Made with Claude · pictures with Somnia and Gemini · voices by Gemini",f3:"More video art"};
 for(const k in E){const e=document.getElementById(k);e.innerHTML=E[k];e.lang="en"}}
 </script>
 </body>
