@@ -37,7 +37,8 @@ addEventListener("hashchange", filmLeave);
 async function film() {
   const code = P.code; app.onclick = null;
   app.innerHTML = header(P.title, `#/p/${code}/book`) + steps(code, "book") + `<h2>${t("fTitle")}</h2><p class="hint">${t("fIntro")}</p><div id="fv"><p class="hint">…</p></div>
-    <p style="margin-top:32px"><a href="#/p/${code}/bigfilm">${t("fBig")}</a></p>`;
+    <p style="margin-top:32px"><a class="btn" href="#/p/${code}/world">${t("wLink")}</a></p>
+    <p><a href="#/p/${code}/bigfilm">${t("fBig")}</a></p>`;
   try { const d = await filmApi("film"); FILM = d.film; FV = d.voices_list; } catch (e) { return fail(e); }
   if (P?.code === code && location.hash.endsWith("/film")) filmView();
 }

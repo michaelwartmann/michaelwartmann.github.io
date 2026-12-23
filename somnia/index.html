@@ -427,7 +427,7 @@ async function route() {
   if (m[1] === "ticket") return ticket();
   const view = m[3] || (P.scenes.length ? "pictures" : "story");
   CURVIEW = view; document.querySelector(".tour")?.remove();
-  ({ story, cast, pictures, book, film, bigfilm }[view] ?? story)();
+  ({ story, cast, pictures, book, film, bigfilm, world }[view] ?? story)();
   scrollTo(0, 0); meetSomnia(); setTimeout(() => tour(view), 600);
 }
 
@@ -690,7 +690,8 @@ function book() {
    ${pages ? `<h2 class="noprint">${pages === P.scenes.length ? t("ready") : `${pages} / ${P.scenes.length}`}</h2>` : ""}
    <div class="card noprint"><label class="f" for="de" style="margin-top:0">${t("dedication")}</label><input id="de" type="text" value="${esc(P.dedication)}">
     <div class="row" style="margin-top:12px"><button class="btn" id="dl">${t("dlPage")}</button><button class="btn" id="pr">${t("pdf")}</button></div>
-    <div class="row" style="margin-top:10px"><button class="btn quiet" id="pub">${t("askPublish")}</button><a class="btn main" href="#/p/${P.code}/film">🎬 ${t("film")}</a></div></div>
+    <div class="row" style="margin-top:10px"><button class="btn quiet" id="pub">${t("askPublish")}</button><a class="btn main" href="#/p/${P.code}/film">🎬 ${t("film")}</a></div>
+    <div class="row" style="margin-top:10px"><a class="btn" href="#/p/${P.code}/world">${t("wLink")}</a></div></div>
    ${bookHTML()}`;
   $("#de").onchange = async () => { P.dedication = $("#de").value; try { await api("save", { dedication: P.dedication }); book(); } catch (e) { fail(e); } };
   $("#pr").onclick = () => print();
@@ -724,7 +725,8 @@ async function bigfilm() {
 }
 
 </script>
-<script src="film.js?v=4"></script>
+<script src="film.js?v=5"></script>
+<script src="world.js?v=1"></script>
 <script>route();</script>
 </body>
 </html>
