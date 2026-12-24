@@ -1,0 +1,254 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8">
+<title>The square</title>
+<meta name="claude:search" content="A living picture of one small flow network seen from four sides at once: pushes and flows, at the points and around the loops. Tap a pipe to pinch it, change the push or shake it, and watch two numbers close in on the same answer. Four flat colour fields, with a short poem and the theory underneath. An interactive explainer and generative artwork about duality in networks.">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="icon" type="image/png" href="../icons/favicon-64.png">
+<meta name="description" content="A small living network, seen from four sides. Pinch a pipe, shake it, and watch it find its own answer.">
+<meta property="og:title" content="One network, seen from four sides">
+<meta property="og:description" content="Pinch a pipe, shake it, and watch it find its own answer.">
+<meta property="og:image" content="https://xn--iqru82bwkw.xn--rhqv96g/square/preview.jpg">
+<meta property="og:url" content="https://xn--iqru82bwkw.xn--rhqv96g/square/">
+<meta property="og:type" content="website">
+<meta name="twitter:card" content="summary_large_image">
+<style>
+@font-face{font-family:"DM Sans";src:url(../fonts/dm-sans-regular.woff2) format("woff2");font-weight:400;font-display:swap}
+@font-face{font-family:"DM Sans";src:url(../fonts/dm-sans-bold.woff2) format("woff2");font-weight:500 700;font-display:swap}
+@font-face{font-family:Fraunces;src:url(../fonts/fraunces-regular.woff2) format("woff2");font-weight:400 600;font-display:swap}
+.home{display:inline-flex;min-height:44px;align-items:center;color:inherit;font-weight:500;text-decoration:none}
+:root{color-scheme:light dark;--bg:light-dark(#fff,#15140f);--ink:light-dark(#1d1a12,#f6f0e0);--soft:light-dark(#5c5644,#b9b19b);--line:light-dark(#ddd6c2,#3a3628);--blue:#17466b;--red:#d9442b;--sand:#efe0bd;--sun:#f2b01e}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.55 "DM Sans",system-ui,sans-serif;overflow-x:clip}
+h1,h2{font-family:Fraunces,Georgia,serif;font-weight:600;line-height:1.08;margin:0;text-wrap:balance}
+h1{font-size:clamp(34px,6vw,52px)}h2{font-size:clamp(26px,4vw,36px)}p{margin:0;max-width:62ch}
+.w{max-width:1160px;margin:auto;padding:clamp(20px,4vw,52px) max(16px,4vw)}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style></head><body>
+<style>
+.top{display:grid;gap:22px 48px;align-items:center}
+.say{display:grid;gap:16px}
+.art{position:relative;width:min(100%,74vh,680px);min-width:min(100%,330px);aspect-ratio:1;justify-self:center}
+canvas{width:100%;height:100%;display:block;cursor:pointer;touch-action:manipulation}
+.ctl{display:flex;flex-wrap:wrap;gap:12px 20px;align-items:center}
+label{display:flex;gap:12px;align-items:center;font-weight:500}
+input{accent-color:var(--red);width:150px;height:44px}
+button{min-height:44px;padding:0 20px;border:0;border-radius:22px;background:var(--ink);color:var(--bg);font:500 16px "DM Sans",sans-serif;cursor:pointer}
+button:focus-visible,input:focus-visible,canvas:focus-visible{outline:3px solid var(--red);outline-offset:3px}
+.say small{color:var(--soft);font-size:15px}
+@media(min-width:900px){.top{grid-template-columns:minmax(0,5fr) minmax(0,7fr)}}
+@media(max-width:899px){.art{order:-1}}
+</style>
+<main>
+<section class="w top">
+ <div class="say">
+  <a class="home" href="../">← Sunflower World</a>
+  <h1>One network, seen from four sides</h1>
+  <p>Water runs from the left to the right. Across, you see what pushes or what flows. Down, you see it at the points or around the loops.</p>
+  <p>The two sides never talk to each other. Still, they always settle on the same answer: one comes down to it, the other climbs up.</p>
+  <div class="ctl"><label for="push">Push <input id="push" type="range" min="2" max="10" step="0.1" value="6"></label><button id="shake" type="button">Shake it</button><button id="open" type="button">Open all pipes</button></div>
+  <small>Tap any pipe to pinch it. Tap again to open it.</small>
+ </div>
+ <div class="art"><canvas id="c" role="img" aria-label="Four coloured fields showing the same network: pressures at the points, flows between the points, pressure drops along the pipes, and flows circling the loops. In the middle, two numbers approach each other."></canvas></div>
+</section>
+
+<style>
+.pipe{display:grid;gap:28px 56px;align-items:center}
+.pipe svg{width:100%;height:auto;display:block;max-width:560px}
+.pipe text{font:500 17px "DM Sans",sans-serif;fill:var(--ink)}
+.two{display:grid;gap:14px;margin:0;padding:0;list-style:none}
+.two li{padding-left:34px;position:relative;max-width:58ch}
+.two li::before{content:"";position:absolute;left:0;top:4px;width:20px;height:20px;background:var(--k)}
+.two b{font:400 21px/1.2 Fraunces,Georgia,serif}
+.kind{display:flex;flex-wrap:wrap;gap:10px;margin:0;padding:0;border:0}
+.kind button{background:none;color:var(--ink);box-shadow:inset 0 0 0 1.5px var(--line)}
+.kind button[aria-pressed=true]{background:var(--ink);color:var(--bg);box-shadow:none}
+.why{display:grid;gap:12px;grid-column:1/-1;border-top:1px solid var(--line);padding-top:28px}
+@media(min-width:900px){.pipe{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}.why{grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:12px 56px}}
+</style>
+<section class="w pipe">
+ <div class="say">
+  <h2>One pipe, two ways to count</h2>
+  <p>Open a tap slowly and add up as you go. You can count drop by drop, or push by push.</p>
+  <ul class="two">
+   <li style="--k:#d9442b"><b>Content</b><br>Raise the flow drop by drop, and add up the push that each drop needs. It is what the flow costs.</li>
+   <li style="--k:#17466b"><b>Cocontent</b><br>Raise the push step by step, and add up the flow that each step brings. It is what the push earns.</li>
+  </ul>
+  <p>Together they fill the whole rectangle, push times flow. That is the power the pipe turns into heat.</p>
+ </div>
+ <div class="say">
+  <svg viewBox="0 0 520 400" role="img" aria-labelledby="pnote"><path id="pco" fill="#17466b"/><path id="pct" fill="#d9442b"/><path id="pcv" fill="none" stroke="var(--ink)" stroke-width="3"/><path d="M50 20V350H505" fill="none" stroke="var(--soft)" stroke-width="1.5"/><circle id="pdot" r="8" fill="#f2b01e" stroke="var(--ink)" stroke-width="2.5"/><text x="505" y="380" text-anchor="end">push</text><text x="58" y="26">flow</text></svg>
+  <div class="kind" role="group" aria-label="Kind of pipe"><button type="button" data-p="1" aria-pressed="false">Straight pipe</button><button type="button" data-p="0.5" aria-pressed="true">Rough pipe</button><button type="button" data-p="3" aria-pressed="false">Valve that gives way</button></div>
+  <label for="ppush">Push <input id="ppush" type="range" min="0.15" max="1" step="0.01" value="0.8"></label>
+  <p id="pnote" aria-live="polite"></p>
+ </div>
+ <div class="why"><h2>Why a network follows the cocontent</h2><div class="say">
+  <p>Stand at one junction. If more water arrives than leaves, the pressure there goes up. If less arrives, it goes down. That is all a junction ever knows.</p>
+  <p>Now add up the cocontent of all pipes and call it a hill. Its slope at your junction is exactly the water left over there. So every junction rolls down the same hill without seeing it, and at the bottom nothing is left over anywhere.</p>
+  <p>It works for trade too. Let push be the price and flow the goods. For a seller, content is then what the goods cost to make, cocontent is what the seller gains, and the rectangle is the money that changes hands.</p>
+ </div></div>
+</section>
+
+<style>
+.poem{background:var(--sun);color:#1d1a12}
+.poem .w{display:grid;gap:26px 60px}
+.poem blockquote{margin:0;font:400 clamp(18px,2vw,23px)/1.5 Fraunces,Georgia,serif}
+.poem cite{font:500 15px "DM Sans",sans-serif;font-style:normal;align-self:end}
+@media(min-width:820px){.poem .w{grid-template-columns:1fr 1fr}.poem cite{grid-column:1/-1}}
+</style>
+<section class="poem"><div class="w">
+<blockquote>The objective functions, I gladly disclosed,<br>are Legendre transforms of one another.<br>As content and cocontent functions exposed,<br>holding their dual “twin-hands” like brother and brother.</blockquote>
+<blockquote>Does it apply in all generality?<br>Is this the final finality?<br>It certainly misses some practicality,<br>but surely mirrors a bit of reality.</blockquote>
+<cite>From “Process Network Optimality”, a poem for Erik. Michael Wartmann, Pittsburgh, 2010</cite>
+</div></section>
+
+<style>
+.now{display:grid;gap:30px}
+.now ol{margin:0;padding:0;list-style:none;display:grid;gap:0}
+.now li{display:grid;gap:4px 40px;padding:20px 0;border-top:1px solid var(--line)}
+.now b{font:600 22px/1.2 Fraunces,Georgia,serif}
+.now s{color:var(--soft);text-decoration-thickness:1px}
+.now i{font-family:Fraunces,Georgia,serif;font-size:19px}
+@media(min-width:820px){.now li{grid-template-columns:minmax(0,4fr) minmax(0,7fr)}}
+</style>
+<section class="w now">
+<h2>What the square says, sixteen years later</h2>
+<ol>
+<li><b>Where it rests</b><div><p>A network settles where its cocontent is smallest. <s>Where it wastes least</s> is true only in special cases, such as when every pipe is linear.</p><i>min G*(Aᵀw + b)</i></div></li>
+<li><b>How it gets there</b><div><p>Always downhill, but the size of each tank shapes the hill. Machine learning calls this mirror descent.</p><i>C dw/dt = −∇P(w)</i></div></li>
+<li><b>Why that way</b><div><p>No other way of flowing would cost less. This was an unproven conjecture in 2010. The cost of the whole journey is exactly the energy that was stored at the start.</p><i>G(F) + G*(W) ≥ W·F, and nature picks the equals sign</i></div></li>
+<li><b>How to steer it</b><div><p>Give each tank a controller, and its wish replaces the network’s own. If the tank is too full, let more out: the sign was wrong in 2010.</p><i>out = in + K (level − goal)</i></div></li>
+</ol>
+</section>
+
+<style>
+.learn{background:var(--blue);color:#fff}
+.learn .w{display:grid;gap:26px}
+.bars{display:grid;gap:14px;max-width:860px}
+.bars div{display:grid;grid-template-columns:minmax(0,11em) minmax(0,1fr);gap:14px;align-items:center}
+.bars span{display:flex;align-items:center;gap:10px;font-weight:700;font-variant-numeric:tabular-nums}
+.bars span::before{content:"";height:26px;width:calc(var(--v)*82%);background:var(--c);border-radius:0 5px 5px 0}
+.learn h3{font:400 24px/1.2 Fraunces,Georgia,serif;margin:14px 0 -10px}
+.learn small{font-size:15px;color:#cfe0ee;max-width:70ch}
+.learn a{color:#ffd36b}
+</style>
+<section class="learn"><div class="w">
+<h2>The network is already a neural net</h2>
+<p>A junction adds up what arrives, like a neuron. A pipe bends the signal with its own curve, like an activation. Settling is how it thinks. Making pipes wider or narrower is how it could learn.</p>
+<h3>Knowing the pipes beats having more data</h3>
+<p>Two computer models learned to predict eight tanks from noisy measurements. One knew which pipe goes where. The other had to work out everything itself. Shorter bars are better.</p>
+<div class="bars">
+<div>Knows the pipes, 2 recordings<span style="--v:.195;--c:#f2b01e">0.015</span></div>
+<div>Knows nothing, 2 recordings<span style="--v:1;--c:#f08a72">0.077</span></div>
+<div>Knows nothing, 32 recordings<span style="--v:.247;--c:#f08a72">0.019</span></div>
+</div>
+<small>Average prediction error over three random starts, in a simulation with a correct pipe layout and every tank measured. The idea began in <a href="https://arxiv.org/abs/2508.04799">Wartmann and Ydstie, arXiv 2508.04799</a>.</small>
+</div></section>
+</main>
+<script>
+{
+// ---- the network: T1, nine points, T2. Flow law: push = r*(F + q*F^3)
+const q=.12, P=[[.07,.5]], N=9;
+for(let c=0;c<3;c++)for(let r=0;r<3;r++)P.push([.28+c*.22,.2+r*.3]);
+P.push([.93,.5]);
+const id=(c,r)=>1+c*3+r, E=[];
+for(let r=0;r<3;r++)E.push([0,id(0,r)]);
+for(let c=0;c<2;c++)for(let r=0;r<3;r++)E.push([id(c,r),id(c+1,r)]);
+for(let r=0;r<3;r++)E.push([id(2,r),10]);
+for(let c=0;c<3;c++)for(let r=0;r<2;r++)E.push([id(c,r),id(c,r+1)]);
+const m=E.length, at=(a,b)=>{for(let j=0;j<m;j++){if(E[j][0]==a&&E[j][1]==b)return[j,1];if(E[j][0]==b&&E[j][1]==a)return[j,-1]}};
+const walk=n=>n.slice(0,-1).map((a,i)=>at(a,n[i+1]));
+const faces=[];
+for(let r=0;r<2;r++)faces.push([0,id(0,r),id(0,r+1),0]);
+for(let c=0;c<2;c++)for(let r=0;r<2;r++)faces.push([id(c,r),id(c+1,r),id(c+1,r+1),id(c,r+1),id(c,r)]);
+for(let r=0;r<2;r++)faces.push([id(2,r),10,id(2,r+1),id(2,r)]);
+const loops=[...faces.map(walk),walk([0,id(0,1),id(1,1),id(2,1),10])], L=loops.length;
+const base=E.map((e,j)=>[1,1.5,.8,1.2,.7,1.4,.9,1.1,1.6,1,.8,1.3,1.4,.9,1.1,1.7,.8,1.2][j]), shut=E.map(()=>false);
+let push=6, w=Array(11).fill(0), f=Array(L).fill(0);
+const res=j=>base[j]*(shut[j]?40:1);
+const flow=(W,j)=>{const y=W/res(j);let x=y/(1+q*y*y*.4);for(let i=0;i<9;i++)x-=(x+q*x**3-y)/(1+3*q*x*x);return x};
+const G=(F,j)=>res(j)*(F*F/2+q*F**4/4);
+const drops=()=>E.map(([a,b])=>w[a]-w[b]);
+const fromLoops=()=>{const F=Array(m).fill(0);loops.forEach((l,k)=>l.forEach(([j,s])=>F[j]+=s*f[k]));return F};
+function step(h){
+ w[0]=push;w[10]=0;
+ const W=drops(),d=Array(11).fill(0);
+ E.forEach(([a,b],j)=>{const F=flow(W[j],j);d[a]-=F;d[b]+=F});
+ for(let i=1;i<=N;i++)w[i]+=h*d[i];
+ const F=fromLoops();
+ loops.forEach((l,k)=>{let g=k==L-1?push:0,z=0;l.forEach(([j,s])=>{g-=s*res(j)*(F[j]+q*F[j]**3);z+=res(j)*(1+3*q*F[j]**2)});f[k]+=.35*g/z*Math.min(1,h*18)});
+}
+const above=()=>drops().reduce((s,W,j)=>{const F=flow(W,j);return s+F*W-G(F,j)},0);
+const below=()=>push*f[L-1]-fromLoops().reduce((s,F,j)=>s+G(F,j),0);
+const settle=n=>{for(let i=0;i<n;i++)step(.05)};
+function shake(){for(let i=1;i<=N;i++)w[i]=Math.random()*push;for(let k=0;k<L;k++)f[k]=(Math.random()-.5)*push*.5}
+settle(900);
+
+// ---- drawing
+const cv=document.getElementById('c'),x=cv.getContext('2d');let S=600,H=300,D=1;
+const size=()=>{D=Math.min(2,devicePixelRatio||1);S=cv.clientWidth;H=S/2;cv.width=cv.height=Math.round(S*D)};
+const pos=(i,X,Y)=>[X+P[i][0]*H,Y+H*.1+P[i][1]*H*.86];
+const still=matchMedia('(prefers-reduced-motion:reduce)').matches;
+const phase=Array(m).fill(0),spin=Array(L).fill(0);
+const font=(z,b)=>x.font=`${b||500} ${z}px "DM Sans",sans-serif`;
+function pinch(j,X,Y,c){if(!shut[j])return;const[a,b]=E[j].map(i=>pos(i,X,Y)),t=Math.atan2(b[1]-a[1],b[0]-a[0]),s=H*.028;x.save();x.translate((a[0]+b[0])/2,(a[1]+b[1])/2);x.rotate(t);x.strokeStyle=c;x.lineWidth=H*.014;x.lineCap='round';x.beginPath();x.moveTo(-s*.45,-s);x.lineTo(-s*.45,s);x.moveTo(s*.45,-s);x.lineTo(s*.45,s);x.stroke();x.restore()}
+function field(X,Y,bg,ink,title){x.fillStyle=bg;x.fillRect(X,Y,H+1,H+1);x.fillStyle=ink;font(Math.max(13,H*.047));x.textAlign=X?'right':'left';x.textBaseline='middle';x.fillText(title,X?X+H-H*.05:X+H*.05,Y?Y+H-H*.055:Y+H*.06)}
+function line(a,b,c,l){x.strokeStyle=c;x.lineWidth=l;x.lineCap='round';x.beginPath();x.moveTo(...a);x.lineTo(...b);x.stroke()}
+function draw(dt){
+ x.setTransform(D,0,0,D,0,0);const W=drops(),F=fromLoops(),u=H*.004;
+ // pressures at the points
+ field(0,0,'#17466b','#fff','Push at the points');
+ E.forEach(([a,b],j)=>{line(pos(a,0,0),pos(b,0,0),'#5f8db3',u*1.2);pinch(j,0,0,'#fff')});
+ P.forEach((p,i)=>{const c=pos(i,0,0),R=H*(.016+.068*Math.max(0,w[i])/10);x.fillStyle='#ffd36b';x.beginPath();x.arc(...c,R,0,7);x.fill();if(R>H*.035){x.strokeStyle='#17466b';x.lineWidth=u;for(let r=R*.7;r>H*.012;r-=H*.014){x.beginPath();x.arc(...c,r,0,7);x.stroke()}}});
+ // flows between the points
+ field(H,0,'#d9442b','#fff','Flow at the points');
+ E.forEach(([a,b],j)=>{const A=pos(a,H,0),B=pos(b,H,0),g=Math.abs(F[j]);line(A,B,'#a92d18',H*(.008+.017*Math.min(3,g)));
+  phase[j]+=dt*F[j]*.55;const len=Math.hypot(B[0]-A[0],B[1]-A[1]),n=Math.max(2,Math.round(len/(H*.07)));x.fillStyle='#fff';
+  if(g>.03)for(let k=0;k<n;k++){let t=((k/n+phase[j]/ (len/H*3))%1+1)%1;x.beginPath();x.arc(A[0]+(B[0]-A[0])*t,A[1]+(B[1]-A[1])*t,H*(.0045+.005*Math.min(2.5,g)),0,7);x.fill()}
+  pinch(j,H,0,'#fff')});
+ P.forEach((p,i)=>{x.fillStyle='#7e1d0c';x.beginPath();x.arc(...pos(i,H,0),H*.014,0,7);x.fill()});
+ // pressure drops as wedges
+ field(0,H,'#efe0bd','#1d1a12','Push around loops');
+ E.forEach(([a,b],j)=>{let A=pos(a,0,H),B=pos(b,0,H);if(W[j]<0)[A,B]=[B,A];const d=Math.hypot(B[0]-A[0],B[1]-A[1]),t=H*(.004+.052*Math.min(1,Math.abs(W[j])/5)),nx=-(B[1]-A[1])/d*t,ny=(B[0]-A[0])/d*t;x.fillStyle='#17466b';x.beginPath();x.moveTo(A[0]+nx,A[1]+ny);x.lineTo(...B);x.lineTo(A[0]-nx,A[1]-ny);x.closePath();x.fill();pinch(j,0,H,'#d9442b')});
+ P.forEach((p,i)=>{x.fillStyle='#1d1a12';x.beginPath();x.arc(...pos(i,0,H),H*.013,0,7);x.fill()});
+ // loop flows as swirls
+ field(H,H,'#f2b01e','#1d1a12','Flow around loops');
+ E.forEach(([a,b],j)=>{line(pos(a,H,H),pos(b,H,H),'#c98a08',u*1.2)});
+ const mid=[0,id(0,1),id(1,1),id(2,1),10].map(i=>pos(i,H,H)),rv=Math.abs(f[L-1]);
+ x.strokeStyle='#d9442b';x.lineJoin='round';x.lineCap='round';x.lineWidth=H*(.008+.012*Math.min(4,rv));x.beginPath();mid.forEach((p,i)=>i?x.lineTo(...p):x.moveTo(...p));x.stroke();
+ spin[L-1]+=dt*f[L-1]*.12;x.fillStyle='#fff';for(let k=0;k<12;k++){const t=((k/12+spin[L-1])%1+1)%1;x.beginPath();x.arc(mid[0][0]+(mid[4][0]-mid[0][0])*t,mid[0][1],H*.008,0,7);x.fill()}
+ faces.forEach((n,k)=>{const c=n.slice(0,-1).map(i=>pos(i,H,H)),cx=c.reduce((s,p)=>s+p[0],0)/c.length,cy=c.reduce((s,p)=>s+p[1],0)/c.length,g=Math.abs(f[k]),R=H*(.022+.05*Math.min(1,g/1.6)),sg=Math.sign(f[k]);
+  spin[k]+=dt*f[k]*1.6;x.strokeStyle='#17466b';x.lineWidth=H*(.006+.01*Math.min(1,g));for(let a=0;a<3;a++){const t=spin[k]+a*2.094;x.beginPath();x.arc(cx,cy,R,t,t+1.45*sg,sg<0);x.stroke()}
+  });
+ E.forEach((e,j)=>pinch(j,H,H,'#1d1a12'));
+ // the meeting point
+ const up=above(),lo=below(),same=Math.abs(up-lo)<.02*Math.max(1,up)*.25,R=H*.2;
+ x.fillStyle='#fff';x.beginPath();x.arc(H,H,R,0,7);x.fill();x.fillStyle='#1d1a12';x.textBaseline='middle';
+ if(same){x.textAlign='center';x.font=`600 ${R*.5}px Fraunces,Georgia,serif`;x.fillText(((up+lo)/2).toFixed(1),H,H-R*.1);font(Math.max(12,R*.2));x.fillText('both agree',H,H+R*.38)}
+ else{x.textAlign='center';x.font=`600 ${R*.34}px Fraunces,Georgia,serif`;x.fillStyle='#17466b';x.fillText(up.toFixed(1),H-R*.45,H-R*.06);x.fillStyle='#d9442b';x.fillText(lo>-99?lo.toFixed(1):'low',H+R*.45,H-R*.06);x.fillStyle='#1d1a12';font(Math.max(12,R*.19));x.fillText('closing in',H,H+R*.42);line([H,H-R*.3],[H,H+R*.2],'#cfc6ae',1)}
+}
+let last=0;
+function frame(t){const dt=Math.min(.05,(t-last)/1000||0);last=t;for(let i=0;i<4;i++)step(dt*.28);draw(dt);requestAnimationFrame(frame)}
+const calm=()=>{if(still){settle(900);draw(0)}};
+const ro=new ResizeObserver(()=>{size();draw(0)});ro.observe(cv);size();
+cv.addEventListener('click',e=>{const b=cv.getBoundingClientRect(),X=(e.clientX-b.left)%H,Y=(e.clientY-b.top)%H;let best=1e9,j=0;
+ E.forEach(([a,c],k)=>{const A=pos(a,0,0),B=pos(c,0,0),t=Math.max(0,Math.min(1,((X-A[0])*(B[0]-A[0])+(Y-A[1])*(B[1]-A[1]))/((B[0]-A[0])**2+(B[1]-A[1])**2))),d=Math.hypot(X-A[0]-t*(B[0]-A[0]),Y-A[1]-t*(B[1]-A[1]));if(d<best)best=d,j=k});
+ if(best<H*.09){shut[j]=!shut[j];calm()}});
+document.getElementById('push').addEventListener('input',e=>{push=+e.target.value;calm()});
+document.getElementById('shake').addEventListener('click',()=>{shake();still?draw(0):0});
+document.getElementById('open').addEventListener('click',()=>{shut.fill(false);calm()});
+// ---- one pipe
+let pw=.5;const $=i=>document.getElementById(i),names={1:'In a straight pipe both halves are equal.',.5:'In a rough pipe the push gets the bigger share.',3:'Here the flow takes the bigger share.'};
+function pipe(){const W=+$('ppush').value,X=v=>50+v*440,Y=v=>350-v*310,c=[];for(let i=0;i<=60;i++){const v=W*(i/60)**2;c.push(X(v).toFixed(1)+' '+Y(v**pw).toFixed(1))}
+ const F=W**pw,all=[];for(let i=0;i<=80;i++){const v=(i/80)**2;all.push(X(v).toFixed(1)+' '+Y(v**pw).toFixed(1))}
+ $('pco').setAttribute('d','M'+c.join('L')+'L'+X(W)+' 350L50 350Z');$('pct').setAttribute('d','M'+c.join('L')+'L50 '+Y(F)+'Z');$('pcv').setAttribute('d','M'+all.join('L'));
+ $('pdot').setAttribute('cx',X(W));$('pdot').setAttribute('cy',Y(F));const co=Math.round(100/(1+pw));
+ $('pnote').textContent=names[pw]+' Cocontent '+co+'%, content '+(100-co)+'%.'+(pw==1?' So least cocontent and least heat look like the same rule. Bend the pipe and they part.':'')}
+document.querySelectorAll('[data-p]').forEach(b=>b.onclick=()=>{pw=+b.dataset.p;document.querySelectorAll('[data-p]').forEach(o=>o.setAttribute('aria-pressed',o==b));pipe()});
+$('ppush').addEventListener('input',pipe);pipe();
+window.__sq={above,below,settle,shake,shut,drops,fromLoops,flow,E};
+if(still)draw(0);else requestAnimationFrame(frame);
+if(document.fonts)document.fonts.ready.then(()=>draw(0));
+}
+</script>
+</body></html>
