@@ -92,6 +92,7 @@ const glow=c=>new THREE.ShaderMaterial({uniforms:{c:{value:new THREE.Color(c)},o
   vertexShader:'varying float f;void main(){vec4 q=vec4(position,1.),n=vec4(normal,0.);\n#ifdef USE_INSTANCING\nq=instanceMatrix*q;n=instanceMatrix*n;\n#endif\nvec4 v=modelViewMatrix*q;f=max(0.,dot(normalize((modelViewMatrix*n).xyz),normalize(-v.xyz)));gl_Position=projectionMatrix*v;}',
   fragmentShader:'uniform vec3 c;uniform float o;varying float f;void main(){float a=pow(f,3.)*o;gl_FragColor=vec4(mix(c,vec3(1.),pow(f,12.)*.7),a);}'});
 const NS=phone?50:90,iF=inst(new THREE.SphereGeometry(1,10,8),M,glow(0xffd27a)),iH=inst(new THREE.SphereGeometry(1,8,6),NS,glow(0x8db4ff));iF.renderOrder=iH.renderOrder=6;
+const NV=16,iV=inst(new THREE.SphereGeometry(1,14,10),M+NV,glow(0xdcebff));iV.material.uniforms.o.value=.2;iV.renderOrder=6;
 const at=(x,r,c)=>{const j=Math.max(0,Math.min(NZ-1.001,(x+3)/6*NZ-.5)),i=Math.max(0,Math.min(NR-1.001,r*NR-.5)),j0=j|0,i0=i|0,a=j-j0,b=i-i0,o=cur*SZ,v=(p,q)=>raw[o+(p*NZ+q)*3+c]/255;
   return(v(i0,j0)*(1-a)+v(i0,j0+1)*a)*(1-b)+(v(i0+1,j0)*(1-a)+v(i0+1,j0+1)*a)*b};
 const Hat=(x,r)=>10**(at(x,r,1)*4.6-6);
@@ -109,10 +110,11 @@ function molecules(dt){
     let g=Math.min(1,(p.x+3)*4,(3-p.x)*4)*MS;if(ride&&p.z>ride.z-.15)g*=Math.max(0,Math.min(1,Math.hypot(p.x-ride.x,p.y-ride.y)*5-1.9));put(iC,i,p.x,p.y,p.z,p.b?0:g,p.q);
     const s=p.b?g*Math.min(1,p.age*5):0,e=Math.min(p.age*.12,.1);put(iO,i,p.x,p.y,p.z,s,p.q);
     put(iW,i*2,p.x+.04,p.y+e,p.z+e,s,p.q);put(iW,i*2+1,p.x-.05,p.y-e,p.z+e*.6,s,p.q);
-    put(iF,i,p.x,p.y,p.z,p.b&&p.age<.45?(.45-p.age)*.42:0)}
+    put(iF,i,p.x,p.y,p.z,p.b&&p.age<.45?(.45-p.age)*.42:0);
+    put(iV,i,p.x+.03,p.y+Math.min(p.age,3)*.05,p.z,p.b&&p.age<3&&s>MS*.6?.17*Math.sin(Math.min(1,p.age/3)*3.1416):0)}
   for(let i=0;i<NS;i++){const p=rads[i];p.l-=dt*1.6;if(p.l<=0){const r=Math.sqrt(rnd())*.95,a=rnd()*6.283;p.x=rnd()*6-3;p.y=r*Math.sin(a);p.z=r*Math.cos(a);p.l=rnd()<Hat(p.x,r)/.02?1:0}
     p.x+=dt*.5;p.y+=(rnd()-.5)*dt*3;p.z+=(rnd()-.5)*dt*3;put(iH,i,p.x,p.y,p.z,p.l>0?.04*Math.sin(p.l*3.14):0)}
-  for(const m of[iC,iO,iW,iF,iH])m.instanceMatrix.needsUpdate=true}
+  for(const m of[iC,iO,iW,iF,iH,iV])m.instanceMatrix.needsUpdate=true}
 
 /* ---------- you ---------- */
 const you=new THREE.Group(),face=new THREE.Group();tube.add(you);you.add(face);you.visible=false;
@@ -134,39 +136,57 @@ const mate=(geo,x,y,s)=>{const g=new THREE.Group(),m=new THREE.Mesh(geo,molM());
   const c=new THREE.Mesh(new THREE.TorusGeometry(.12,.024,8,16,Math.PI),mouthM);c.position.set(0,-.08,.5);c.rotation.z=Math.PI;g.add(c);return g};
 const hi=(a)=>merge(a);mate(hi([[.5,0,0,0,'#6d7284',24],[.46,.78,0,0,OO,24],[.46,-.78,0,0,OO,24]]),0,.95,1.05);
 const w2=()=>hi([[.5,0,0,0,'#ee6a5c',24],[.3,.46,.4,0,HH,20],[.3,-.46,.4,0,HH,20]]);mate(w2(),-1.15,-.65,.95);mate(w2(),1.15,-.65,.95);
+/* oxygen, the Saunameister */
+const boss=new THREE.Group(),bb=new THREE.Group();tube.add(boss);boss.add(bb);boss.visible=false;
+ball(.86,OO,0,0,0,bb);ball(.86,OO,1.12,-.16,-.42,bb);
+for(const e of[-1,1]){const b=ball(.2,'#ffffff',e*.3,.2,.75,bb);ball(.1,'#17131a',0,0,.135,b);const w=ball(.13,'#2b1a16',e*.13,-.15,.84,bb,14);w.scale.set(1.45,.62,.5);w.rotation.z=-e*.35}
+{const m=new THREE.Mesh(new THREE.TorusGeometry(.13,.03,8,18,Math.PI),mouthM);m.position.set(0,-.27,.82);m.rotation.z=Math.PI;bb.add(m);
+ const h=new THREE.Mesh(new THREE.TorusGeometry(.8,.075,10,40),new THREE.MeshStandardMaterial({color:0xf4f1ea,roughness:.95}));h.position.y=.42;h.rotation.x=Math.PI/2-.12;h.scale.set(.93,.93,1.5);bb.add(h)}
+const towel=new THREE.Mesh(new THREE.PlaneGeometry(1.7,1.15,16,8),new THREE.MeshStandardMaterial({color:0xfaf6ee,roughness:1,side:2,envMapIntensity:.35})),tw=new THREE.Group(),tP=towel.geometry.attributes.position,t0=tP.array.slice();
+towel.position.x=-.95;tw.add(towel);tw.position.set(-.35,.95,.5);bb.add(tw);
+function meister(dt,y,wave){boss.visible=!(y.b&&y.how!=='out');y.wv=(y.wv||0)+(wave-(y.wv||0))*Math.min(1,dt*4);y.wp=(y.wp||0)+dt*(2.2+7*y.wv);
+  const P=y.wp,k=y.wv,tx=y.x+(portrait()?.56:.82),ty=Math.max(-.35,Math.min(.4,y.y*.5+.12)),e=y.t<.1?1:Math.min(1,dt*3);
+  boss.position.x+=(tx-boss.position.x)*(y.t<.1?1:Math.min(1,dt*6));boss.position.y+=(ty+.03*Math.sin(P*.5)-boss.position.y)*e;boss.position.z+=(Math.min(.3,y.z*.5)-boss.position.z)*e;
+  boss.scale.setScalar(.15);bb.rotation.set(0,-.35,.07*Math.sin(P*.5));tw.rotation.z=-.25+(.12+.62*k)*Math.sin(P);
+  for(let i=0;i<tP.count;i++){const x=t0[i*3],u=.85-x;tP.setZ(i,(.05+.17*k)*u*Math.sin(u*3.2-P*1.5)+.04*Math.sin(t0[i*3+1]*5));tP.setY(i,t0[i*3+1]+(.03+.1*k)*u*Math.sin(u*2.2-P*1.5+1))}tP.needsUpdate=true;towel.geometry.computeVertexNormals()}
 const boom=new THREE.Mesh(new THREE.SphereGeometry(1,24,18),glow(0xffb54d));boom.renderOrder=7;you.add(boom);
 
 /* ---------- ride ---------- */
 let ride=null;const line=$('#line'),nums=$('#nums'),go=$('#go'),YS=.2;
 const talk=(t,hold=2.6)=>{if(ride.lock>ride.t)return;if(line.textContent!==t)line.textContent=t;ride.lock=ride.t+hold};
 function start(){
-  ride={t:0,x:-3.25,y:.12,z:.12,vy:0,vz:0,th:.35+rnd()*.35,hits:0,ms:0,b:0,lock:0,said:{},real:0};line.textContent='';
+  ride={t:0,x:-3.25,y:.12,z:.12,vy:0,vz:0,th:.5+rnd()*.42,hits:0,ms:0,b:0,lock:0,said:{},real:0};line.textContent='';
   stage.classList.add('riding');go.textContent='Leave the sauna';you.visible=true;face.visible=true;after.visible=false;boom.scale.setScalar(0);
   talk(`The door closes. It is ${sel.t-273} °C in here.`,3)}
-function stop(){ride=null;stage.classList.remove('riding');go.textContent='Be a methane molecule';you.visible=false}
+function stop(){ride=null;boss.visible=false;for(let i=0;i<NV;i++)put(iV,M+i,0,0,0,0);stage.classList.remove('riding');go.textContent='Be a methane molecule';you.visible=false}
 go.onclick=()=>{if(ride&&ride.over)start();else if(ride)stop();else{start();stage.scrollIntoView({behavior:calm?'auto':'smooth',block:'start'})}};
 function riding(dt){const y=ride,s=y.said;y.t+=dt;
   if(!y.b){
-    const hit=wander(y,dt,.76,2.5),r=Math.min(.97,Math.hypot(y.y,y.z)/.8),near=Math.max(Hat(Math.min(2.9,y.x+.4),r),Hat(y.x,r)),v=.3*(.4+.6*(1-r*r))*(near>2e-3?.42:1),px=y.x;y.x+=v*dt;
-    const e=at(y.x,r,0),h=Hat(y.x,r),X=y.x>-3?at(y.x,r,2):0,T=sel.t+e*1100,mm=Math.max(0,(y.x+3)/6*S.L[sel.d]);
+    const hit=wander(y,dt,.76,2.5),r=Math.min(.97,Math.hypot(y.y,y.z)/.8),near=Math.max(Hat(Math.min(2.9,y.x+.4),r),Hat(y.x,r)),v=.3*(.4+.6*(1-r*r))*(near>2e-3?(y.X>.12?.3:.42):y.X>.12?.55:1),px=y.x;y.x+=v*dt;
+    const e=at(y.x,r,0),h=Hat(y.x,r),X=y.x>-3?at(y.x,Math.min(r,.5),2):0,T=sel.t+e*1100,mm=Math.max(0,(y.x+3)/6*S.L[sel.d]);y.X=X;y.near=near;
     if(y.x>-3)y.real+=(y.x-px)/6*S.L[sel.d]/(9*Math.max(.06,1-r*r)*T/sel.t); // ms, since mm / (m/s)
     if(hit&&y.t-(y.lh||-1)>.7){y.lh=y.t;y.hits++;if(!s.wall&&y.x>-2.8){s.wall=1;talk(sel.p?'You touched the platinum. That is the hot bench.':'You bumped into the wall. This one ignores you.')}}
-    if(near>2e-3&&!s.h&&y.x>-2.9){s.h=1;y.lock=0;talk('Aufguss! Here come the hydrogen radicals.',2.4)}
-    else if(sel.p&&X>.12&&near<1e-3&&!s.m){s.m=1;talk('Your neighbours are vanishing at the wall. No flame, no noise.')}
-    else if(!s.q&&y.t>3.2){s.q=1;talk('Nobody talks. The flow is fastest in the middle.')}
+    if(near>2e-3&&!s.h&&y.x>-2.9){s.h=1;y.lock=0;talk('Aufguss! The Saunameister waves the hydrogen radicals at you.',2.4)}
+    else if(X>.2&&!s.m&&(near>2e-3||sel.p&&y.x>-2.3)){s.m=1;s.mt=y.t;if(near>2e-3)y.lock=Math.min(y.lock,y.t+.9);s.ml=1}
+    if(s.ml&&y.lock<=y.t){s.ml=0;talk(near>2e-3?'Your colleagues have turned into steam. What an infusion!':'Your colleagues burn on the platinum and come back as steam. Lovely.',3)}
+    if(!s.q&&!s.h&&y.t>3.1){s.q=1;talk('The oxygen with the towel is the Saunameister.')}
     else if(!s.q2&&!s.h&&y.t>7.5){s.q2=1;talk(sel.p?'The wall keeps staring at you.':'Still quiet. The radicals are only just being born.')}
-    nums.textContent=`${Math.round(T-273)} °C   ${mm<.1?Math.round(mm*1000)+' µm':mm.toFixed(2)+' mm'} into the tube   ${(y.real*1000).toFixed(0)} µs in the sauna`;
+    nums.textContent=`${Math.round(T-273)} °C   ${mm<.1?Math.round(mm*1000)+' µm':mm.toFixed(2)+' mm'} into the tube   ${(y.real*1000).toFixed(0)} µs in the sauna   ${X>.03?`about ${Math.max(1,Math.round(19*X))} % steam`:'no steam yet'}`;
     y.heat=Math.min(1,.25+y.t*.05+e*.9);
-    if(X>y.th||y.x>2.75){y.b=1;y.bt=y.t;y.lock=0;y.how=y.x>2.75&&X<=y.th?'out':near>2e-3?'fire':'wall';
-      talk(y.how==='out'?'You walked out in one piece. This tube is too cold for a flame.':y.how==='fire'?'And that was you. One CO₂ and two waters, very relaxed.':sel.p?'The platinum got you before any flame could. One CO₂, two waters.':'You burned quietly. One CO₂ and two waters.',99);
+    const bench=hit&&sel.p&&near<2e-3&&y.x>-1.6&&y.t-(s.mt||99)>2.6&&rnd()<.5;
+    if(X>y.th||bench||y.x>2.75){y.b=1;y.bt=y.t;y.lock=0;y.how=y.x>2.75&&X<=y.th&&!bench?'out':near>2e-3?'fire':'wall';
+      talk(y.how==='out'?X>.25?'You walked out in one piece, nicely steamed.':'You walked out in one piece. Too calm in here for an infusion.':y.how==='fire'?'And that was you. One CO₂ and two waters, very relaxed.':sel.p?'You sat on the hot bench too long. One CO₂, two waters, no flame.':'You burned quietly. One CO₂ and two waters.',99);
       nums.textContent+=`   ${y.hits} wall hit${y.hits===1?'':'s'}`}
   }else{const a=y.t-y.bt;y.x=Math.min(2.8,y.x+dt*.1);y.y*=1-dt;y.z*=1-dt;
     if(y.how!=='out'){face.visible=a<.12;after.visible=a>.1;after.scale.setScalar(Math.min(1.15,a*2.6)*(1+.12*Math.sin(Math.min(a,2)*6)*Math.exp(-a*2)));after.children.forEach((g,i)=>{g.rotation.z=Math.sin(y.t*1.3+i*2)*.12;g.position.y+=Math.sin(y.t*1.7+i)*.0012});boom.scale.setScalar(a<.7?1+a*5:0);boom.material.uniforms.o.value=Math.max(0,1-a*1.4)}
+    if(a>3.2&&y.how!=='out'&&!s.end){s.end=1;y.lock=0;talk('Your two waters are now the infusion for everybody else.',99)}
     if(a>1.6&&!y.over){y.over=1;go.textContent='Once more'}}
+  meister(dt,y,y.b?.35:y.near>2e-3||y.X>.15?1:.12);
+  const stm=y.b?(y.how==='out'?y.X:.9):Math.min(1,(y.X||0)*1.3);for(let i=0;i<NV;i++){const u=(y.t*.33+i/NV)%1,a=i*2.4;put(iV,M+i,y.x+Math.sin(a)*(.16+.12*u),y.y-.16+u*.5,y.z+Math.cos(a)*.16,stm>.1?(.05+.1*u)*Math.sin(u*3.1416)*stm*1.25:0)}
   you.position.set(y.x,y.y,y.z);you.scale.setScalar(YS);
-  const q=y.heat||.3,sc=!!(Hat(y.x,.3)>1e-3||q>.75);smile.visible=!sc;gasp.visible=sc;gasp.scale.setScalar(1+.25*Math.sin(y.t*18));
+  const q=y.heat||.3,joy=(y.X||0)>.15,sc=!joy&&!!(Hat(y.x,.3)>1e-3||q>.75);smile.visible=!sc;gasp.visible=sc;gasp.scale.setScalar(1+.25*Math.sin(y.t*18));
   bodyC.material.color.setRGB(.15+.5*q,.17-.03*q,.23-.14*q);cheeks.forEach(c=>c.material.opacity=q);
-  eyes.forEach(e=>e.scale.set(1,(y.t%3.1<.12)?.12:sc?1.22:1,1));face.hat.position.y=.6+(sc?.1*Math.abs(Math.sin(y.t*12)):0);
+  eyes.forEach(e=>e.scale.set(1,joy?.14:(y.t%3.1<.12)?.12:sc?1.22:1,1));face.hat.position.y=.6+(sc?.1*Math.abs(Math.sin(y.t*12)):0);
   face.rotation.z=Math.sin(y.t*1.6)*.1;drops.forEach((d,i)=>{const u=(y.t*.55+d.o)%1,a=(i-3)*.36;d.position.set(Math.sin(a)*(1.02+u*.1),.55-u*1.3,Math.cos(a)*1.02);d.scale.setScalar(q>.35?Math.sin(u*3.14):0)})}
 
 /* ---------- view ---------- */
@@ -179,7 +199,7 @@ function view(dt,snap){
   if(!ride&&!drag&&!calm&&!touched)yaw+=dt*.05*Math.cos(performance.now()/9000);
   const cy=Math.abs(Math.cos(yaw)),sy=Math.abs(Math.sin(yaw)),hw=3*cy+1.15*sy,hh=1.25+.9*Math.abs(Math.sin(pitch))*sy;
   const fit=Math.max(hw/(tn*cam.aspect*.93),hh/(tn*free*.95))+3*sy*.75;
-  const g=ride?{yaw:.12+Math.sin(ride.t*.25)*.12,pitch:.26,x:ride.x+(ride.b?0:.18),y:ride.y*.6,z:ride.z*.6,d:portrait()?3.9:3.1}:{yaw,pitch,x:0,y:0,z:0,d:fit};
+  const g=ride?{yaw:.12+Math.sin(ride.t*.25)*.12,pitch:.26,x:ride.x+(ride.b&&ride.how!=='out'?0:portrait()?.24:.3),y:ride.y*.6,z:ride.z*.6,d:portrait()?4.8:3.1}:{yaw,pitch,x:0,y:0,z:0,d:fit};
   for(const k in g)C[k]+=(g[k]-C[k])*(k==='x'&&ride?(snap?1:1-Math.exp(-dt*7)):e);
   tube.rotation.set(C.pitch,C.yaw,0,'XYZ');tube.updateMatrixWorld();
   const t=new THREE.Vector3(C.x,C.y,C.z).applyMatrix4(tube.matrixWorld);cam.position.set(t.x,t.y,t.z+C.d);cam.lookAt(t);
@@ -210,9 +230,9 @@ $('#temp').oninput=e=>{sel.t=+e.target.value;show()};
 U.rad.to=0;show();size();wait.remove();
 
 const metal=new THREE.Color(0x8e929e),clay=new THREE.Color(0x4a3029);let mt=1;
-function step(dt,snap){U.tm.value+=dt;U.m.value=snap?1:Math.min(1,U.m.value+dt*2.2);U.rad.value+=(U.rad.to-U.rad.value)*(snap?1:Math.min(1,dt*5));
+function step(dt,snap,quiet){U.tm.value+=dt;U.m.value=snap?1:Math.min(1,U.m.value+dt*2.2);U.rad.value+=(U.rad.to-U.rad.value)*(snap?1:Math.min(1,dt*5));
   mt+=(sel.p-mt)*(snap?1:Math.min(1,dt*5));wallM.color.copy(clay).lerp(metal,mt);wallM.metalness=mt;wallM.roughness=.85-.53*mt;wallM.emissiveIntensity=.004+.03*(sel.t-1400)/600;
-  if(ride)riding(dt);molecules(calm&&!ride?0:dt);view(dt,snap);R.render(scene,cam)}
+  if(ride)riding(dt);molecules(calm&&!ride?0:dt);view(dt,snap);if(!quiet)R.render(scene,cam)}
 let last=0,on=true;new IntersectionObserver(e=>on=e[0].isIntersecting).observe(stage);
 const loop=t=>{requestAnimationFrame(loop);const dt=Math.min(.05,(t-last)/1000);last=t;if(on&&!document.hidden)step(dt)};
 if(test)window.sauna={step,sel,show,start,stop,get ride(){return ride},U};else requestAnimationFrame(loop);

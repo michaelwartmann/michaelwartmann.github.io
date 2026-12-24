@@ -82,20 +82,39 @@ button{font:inherit;color:inherit;cursor:pointer}
 .how p{font-size:15px;color:var(--soft);margin:0 0 .8em}
 @media(max-width:760px){.story{grid-template-columns:minmax(0,1fr)}}
 </style>
+<style>
+.cast{padding-bottom:0}
+.cast h2{font-size:clamp(30px,4.4vw,48px);margin-bottom:26px}
+.cast dl{margin:0;display:grid;grid-template-columns:minmax(0,.42fr) minmax(0,1fr);border-top:2px solid var(--ink)}
+.cast dt,.cast dd{margin:0;padding:15px 0;border-bottom:1px solid var(--line)}
+.cast dt{font:500 clamp(20px,2.3vw,26px)/1.2 Fraunces,Georgia,serif;padding-right:16px}
+.cast dd p{margin:0;max-width:58ch}
+.cast dd b{display:block}
+</style>
+<section class="band cast"><div class="in">
+  <h2>Who is who in this sauna</h2>
+  <dl>
+    <dt>Methane</dt><dd><b>The guest</b><p>Comes in with a felt hat, leaves as steam.</p></dd>
+    <dt>Oxygen</dt><dd><b>The Saunameister</b><p>When a hydrogen radical meets an oxygen, two new radicals come out. So oxygen really does whip up the heat. Every guest that burns takes two oxygens along.</p></dd>
+    <dt>Water</dt><dd><b>The infusion</b><p>Each burned methane turns into two waters. Whoever has not burned yet sits in the steam of their colleagues, up to about 19% of the gas.</p></dd>
+    <dt>Platinum</dt><dd><b>The hot bench</b><p>Burns you quietly, and swallows the radicals before the Aufguss gets going.</p></dd>
+    <dt>Carbon dioxide</dt><dd><b>The guest who has had enough</b><p>One per methane. Heads straight for the exit.</p></dd>
+  </dl>
+</div></section>
 <section class="band"><div class="in story">
   <h2>One tube, twenty-one years</h2>
   <div>
     <p>In 2005 I was in Pittsburgh and asked what happens to methane in a very small, very hot platinum tube. In a wide tube it explodes. In a narrow one it should not, because the radicals that carry the explosion bump into the wall first.</p>
     <p>I was not the first in line. Götz Veser had shown that a small platinum reactor can tame a hydrogen explosion. Sudipta Chattopadhyay then mapped where exactly that works, in her dissertation with him. That took three and a half years. I took their question and swapped hydrogen for methane, which brings many more reactions.</p>
     <p>My own trick was small and lazy. Each simulation ran for minutes, and then somebody had to start the next one. So I wrote a script that did it: next width, next temperature, next pressure. The other PhD students' Pentiums stood around unused at night, so at night they were mine. When a run crashed, I nursed it through by hand. Half a year later I had a thesis.</p>
-    <p>On Christmas Eve 2026 I gave that thesis to Claude. It wrote its own solver, ran about 790 simulations on two processor cores, and got most of my curves back. It also told me where I was wrong. That took 71 minutes, with the paper.</p>
+    <p>On Christmas Eve 2026 I gave that thesis to Claude. It wrote its own solver, ran about 790 simulations on two processor cores, and got most of my curves back. That took 71 minutes, with the paper.</p>
     <p>It is tempting to put those three numbers in a row and laugh, and I did. But the machine started from my finished thesis, and I started from theirs. Whoever goes first pays for the question. Everyone after that gets it cheaper.</p>
   </div>
   <aside class="how">
     <h3>What you are looking at</h3>
     <p>The orange glow is how much hotter the gas is than the wall. The blue is hydrogen radicals. The flame is not painted by hand: 104 simulations sit behind the buttons.</p>
-    <p>The tube always fills the screen, whatever its real size, and its length is squeezed or stretched to fit. The molecules are drawn hugely too large, and the air is left out. The face is artistic licence.</p>
-    <p>The ride follows the computed temperature, radicals and burning. The wandering from side to side is random, and slowed down so you can enjoy it.</p>
+    <p>The tube always fills the screen, whatever its real size, and its length is squeezed or stretched to fit. The molecules are drawn hugely too large, and of all the air only one oxygen is shown. The faces, the hat and the towel are artistic licence.</p>
+    <p>The ride follows the computed temperature, radicals and burning. The steam is worked out from how much methane has burned. The wandering from side to side is random, and slowed down so you can enjoy it.</p>
     <p>Gas mixture: methane and air in exact proportion, 1 bar. The model ignores diffusion along the tube, which matters below about half a millimetre.</p>
   </aside>
 </div></section>
@@ -127,8 +146,8 @@ footer p{max-width:70ch;margin:0 auto 8px 0}
 <section class="band"><div class="in found">
   <h2>What the second look found</h2>
   <div><h3>It repeats</h3><p>43 transition temperatures, the points where the gas wakes up, came back within 5% of the 2005 values.</p></div>
-  <div><h3>One caption was wrong</h3><p>Figure 30 of the thesis says 750 µm and 1650 K. Its curves belong to 1.0 mm and 1750 K. I had never noticed.</p></div>
-  <div><h3>You need less than we thought</h3><p>Platinum should not go much beyond 1600 K. At that temperature, a tube just under one millimetre already keeps the gas calm at 1 bar. No micro-magic needed.</p></div>
+  <div><h3>A millimetre is enough</h3><p>Platinum should not go much beyond 1600 K. At that temperature, a tube just under one millimetre already keeps the gas calm at 1 bar.</p></div>
+  <div><h3>The air stays clean</h3><p>Even at 2200 K, a 150 µm tube makes only about 1 ppm of nitric oxide over 20 mm. Left alone, the gas would head for about 1,700 ppm.</p></div>
 </div></section>
 <footer><p>Thesis: M. Wartmann, High-Temperature Methane Oxidation in Catalytic Micro-Channels, University of Pittsburgh and Universität Stuttgart, 2005. Hydrogen work: S. Chattopadhyay, dissertation, University of Pittsburgh, 2004.</p><p>Simulations, 3D scene and first draft of the text: Claude. All results here are calculations, not measurements.</p><p><a href="../">向日葵.世界 · Sunflower World</a></p></footer>
 
