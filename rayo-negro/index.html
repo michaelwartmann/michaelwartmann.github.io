@@ -98,6 +98,29 @@ figure{margin:0}figcaption{font-size:15px;color:var(--soft);margin-top:8px}
 </div></section>
 
 <style>
+.strip{background:var(--lamp);color:#1c1204;padding:clamp(36px,5vw,64px) 0}
+.strip h2{padding:0 max(5vw,18px,calc(50vw - 560px))}.strip>p{padding:0 max(5vw,18px,calc(50vw - 560px));margin:.6em 0 0}
+.reel{display:flex;gap:16px;overflow-x:auto;scroll-snap-type:x mandatory;scroll-padding:0 max(5vw,18px,calc(50vw - 560px));padding:24px max(5vw,18px,calc(50vw - 560px)) 12px}
+.reel figure{flex:0 0 min(78vw,440px);scroll-snap-align:start}.reel img{width:100%;height:auto;aspect-ratio:4/3;display:block;background:#12363e}
+.reel figcaption{color:#1c1204;font-size:16px;line-height:1.35}
+.step{display:flex;gap:10px;padding:0 max(5vw,18px,calc(50vw - 560px))}.step button{min-height:44px;border:0;background:#1c1204;color:#fff;padding:0 18px}
+</style>
+<section class="strip">
+  <h2>One winter in seven pictures</h2>
+  <p>The one in the red hat is me. Everyone else is made up.</p>
+  <div class="reel" id="reel" tabindex="0" aria-label="Seven drawings, scroll sideways">
+    <figure><img src="comic/kart.svg" width="480" height="360" loading="lazy" alt="Two people in helmets climb into a go-kart"><figcaption>October. Someone had the idea to race go-karts.</figcaption></figure>
+    <figure><img src="comic/podium.svg" width="480" height="360" loading="lazy" alt="Eight people with medals on a podium"><figcaption>Everybody got a medal.</figcaption></figure>
+    <figure><img src="comic/dorm.svg" width="480" height="360" loading="lazy" alt="Seven friends in a small dorm room"><figcaption>November. How many people fit into one dorm room?</figcaption></figure>
+    <figure><img src="comic/shirts.svg" width="480" height="360" loading="lazy" alt="Four friends from behind in signed T-shirts"><figcaption>January, in the cellar. We signed each other's T-shirts.</figcaption></figure>
+    <figure><img src="comic/snow.svg" width="480" height="360" loading="lazy" alt="A snowball fight at night"><figcaption>The same night it snowed.</figcaption></figure>
+    <figure><img src="comic/cheer.svg" width="480" height="360" loading="lazy" alt="Four friends with their arms in the air"><figcaption>February. No reason needed.</figcaption></figure>
+    <figure><img src="comic/cake.svg" width="480" height="360" loading="lazy" alt="Colleagues eat cake in an office"><figcaption>The last day. Cake at the office.</figcaption></figure>
+  </div>
+  <div class="step"><button id="rp">Previous</button><button id="rn">Next</button></div>
+</section>
+
+<style>
 .play{background:var(--petrol);color:#eef6f4}
 .play p{max-width:62ch;color:#cfe0dd;margin:.7em 0 0}
 .rig{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.02fr);gap:26px clamp(24px,4vw,60px);margin-top:30px;align-items:start}
@@ -176,6 +199,7 @@ twice('lane',[0,1,2,3,4,5].map(i=>`<rect x="${i*200+30}" y="668" width="96" heig
 /* invented people: no faces */
 $('crowd').innerHTML=[[60,'#31708a','#e8b48e','#3a2417',1],[104,'#d2213a','#7a4a2c','#17110d',0],[292,'#ffb84d','#f0c7a4','#b4562a',1],[330,'#5b8f6b','#a86f47','#17110d',0],[208,'#eef0ea','#c98f64','#2a1b12',1]].map(([x,c,s,h,up])=>`<g transform="translate(${x} ${x==208?126:150})"><path d="M-22 128V52q0-24 22-24t22 24v76z" fill="${c}"/><path d="M${up?18:-18} 46q${up?22:-16} ${up?-10:16} ${up?20:-4} ${up?-40:30}" fill="none" stroke="${c}" stroke-width="12" stroke-linecap="round"/><circle cx="0" cy="10" r="17" fill="${s}"/><path d="M-18 8Q-18-14 0-13T18 8Q8-2-18 8" fill="${h}"/>${up?`<rect x="32" y="-10" width="11" height="17" fill="#fff"/>`:''}</g>`).join('');
 
+const rl=$('reel'),go=d=>rl.scrollBy({left:d*(rl.firstElementChild.offsetWidth+16),behavior:still?'auto':'smooth'});$('rp').onclick=()=>go(-1);$('rn').onclick=()=>go(1);rl.onkeydown=e=>{if(e.key=='ArrowRight'){e.preventDefault();go(1)}if(e.key=='ArrowLeft'){e.preventDefault();go(-1)}};
 $('bars').innerHTML=[['Heat, compared with the first set point',58,'42% less'],['Methyl acetate feed',82,'18% less'],['Hours with an impure product, out of 324: with the controller',50/3.24,'50 h'],['The same cheap set point without the controller',214/3.24,'214 h'],['The expensive first set point',46/3.24,'46 h']].map(([t,w,v])=>`<li><span>${t}<b>${v}</b></span><i style="width:${w}%"></i></li>`).join('');
 
 /* the column */
