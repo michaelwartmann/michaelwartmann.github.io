@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8">
+<title>How order grows</title>
+<meta name="claude:search" content="A living drawing of how structure appears when ordered energy flows through a network: fast flow, slow growth of the pipes, and the equations beside it. Turn the sun off and it fades. About self-organization, entropy, dissipation, cocontent, veins and what life adds.">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="icon" type="image/png" href="../icons/favicon-64.png">
+<meta name="description" content="Energy pours into an even web of thin pipes. Watch channels appear, and see what happens when the sun goes out.">
+<meta property="og:title" content="How order grows">
+<meta property="og:description" content="Energy pours into an even web of thin pipes. Watch channels appear, then turn the sun off.">
+<meta property="og:image" content="https://xn--iqru82bwkw.xn--rhqv96g/order/preview.jpg">
+<meta property="og:url" content="https://xn--iqru82bwkw.xn--rhqv96g/order/">
+<meta property="og:type" content="website">
+<meta name="twitter:card" content="summary_large_image">
+<style>
+@font-face{font-family:"DM Sans";src:url(../fonts/dm-sans-regular.woff2) format("woff2");font-weight:400;font-display:swap}
+@font-face{font-family:"DM Sans";src:url(../fonts/dm-sans-bold.woff2) format("woff2");font-weight:500 700;font-display:swap}
+@font-face{font-family:Fraunces;src:url(../fonts/fraunces-regular.woff2) format("woff2");font-display:swap}
+.home{display:inline-flex;min-height:44px;align-items:center;color:inherit;font-weight:500;text-decoration:none}
+:root{color-scheme:light dark;--bg:light-dark(#fff,#15140f);--ink:light-dark(#1d1a12,#f6f0e0);--soft:light-dark(#5c5644,#b9b19b);--line:light-dark(#ddd6c2,#3a3628)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.55 "DM Sans",system-ui,sans-serif;overflow-x:clip}
+h1,h2{font-family:Fraunces,Georgia,serif;font-weight:400;line-height:1.1;margin:0;text-wrap:balance}h1{font-size:clamp(36px,5.6vw,56px)}h2{font-size:clamp(24px,3vw,31px)}p{margin:0;max-width:60ch}a{color:inherit}
+.w{max-width:1160px;margin:auto;padding:clamp(20px,3.4vw,42px) max(16px,4vw)}
+.head{display:grid;gap:12px;margin-bottom:24px}.hero,.duo{display:grid;gap:26px 44px;align-items:start}
+canvas{display:block;width:100%;aspect-ratio:1;border-radius:4px}
+.now{font:400 clamp(22px,3vw,28px)/1.25 Fraunces,Georgia,serif;min-height:2.5em;margin-top:14px}
+.num{display:flex;flex-wrap:wrap;gap:2px 22px;font-variant-numeric:tabular-nums;color:var(--soft)}.num b{color:var(--ink)}
+.row{display:flex;flex-wrap:wrap;gap:10px;margin-top:14px}
+button{min-height:44px;padding:0 20px;border:0;border-radius:22px;background:var(--ink);color:var(--bg);font:500 16px "DM Sans",sans-serif;cursor:pointer}
+button.q{background:none;color:var(--ink);box-shadow:inset 0 0 0 1.5px var(--line)}:focus-visible{outline:3px solid #d9442b;outline-offset:3px}
+.eqs{display:grid;gap:24px}.eqs p{margin-top:6px}
+.eq{font:400 clamp(20px,2.4vw,25px)/1.4 Fraunces,Georgia,serif;margin-top:6px;overflow-x:auto}.eq sub{font-size:.65em}
+.duo p+p,.duo h2+p,.duo .eq+p,.duo .num+p{margin-top:8px}
+.say{background:#f2b01e;color:#1d1a12}.say blockquote{margin:0;font:400 clamp(22px,3vw,31px)/1.38 Fraunces,Georgia,serif;max-width:34ch}.say cite{display:block;margin-top:12px;font:500 15px "DM Sans",sans-serif}
+small{color:var(--soft);font-size:15px;display:block;max-width:72ch}
+@media(min-width:820px){.hero,.duo{grid-template-columns:1fr 1fr}}
+</style></head><body><main>
+<section class="w">
+ <div class="head"><a class="home" href="../">← Sunflower World</a><h1>How order grows</h1><p>Energy pours in at the centre and wants out at the seven points. At first there is only an even web of thin pipes. Nobody gives it a plan.</p></div>
+ <div class="hero">
+  <div><canvas id="b" role="img" aria-label="An even web of thin pipes, driven from the centre, turns into a few thick branching channels. Dots show the flow."></canvas>
+   <p class="now" id="now"></p>
+   <div class="num"><span>Pipes alive <b id="n"></b></span><span>Energy burned <b id="burn"></b></span><span>Upkeep <b id="up"></b></span></div>
+   <div class="row"><button id="sun" type="button">Turn the sun off</button><button id="again" class="q" type="button">Start over</button></div></div>
+  <div class="eqs">
+   <div><h2>1. Ordered energy comes in</h2><div class="eq">σ = Q / T<sub>out</sub> − Q / T<sub>in</sub> &gt; 0</div><p>Sunlight arrives hot and leaves as weak warmth. The energy is the same, but it carries about twenty times more entropy on the way out. That difference is what can build something.</p></div>
+   <div><h2>2. Fast: the flow settles</h2><div class="eq">F = K·W, &nbsp;cocontent → smallest</div><p>W is the push across a pipe, K is how open it is, F is what flows. This half comes from <a href="../square/">my PhD thesis</a>. The moving dots show it.</p></div>
+   <div><h2>3. Slow: the pipes change</h2><div class="eq">dK/dt = K·W² − c·√K</div><p>A pipe grows by the friction burned in it and shrinks by what it costs to keep. Each pipe only feels itself.</p></div>
+   <div><h2>4. Small differences grow</h2><div class="eq">r₁ − r₂ = c·(1/√K₂ − 1/√K₁)</div><p>Take two pipes under the same push, with growth rates r. The wider one always grows faster. So an even web cannot stay even. This is where the pattern comes from.</p></div>
+  </div>
+ </div>
+</section>
+<section class="say"><div class="w"><blockquote>Why this complexity arises, out of these very simple mechanisms that govern thermodynamics and time.</blockquote><cite>My question, Christmas night 2026</cite></div></section>
+<section class="w duo">
+ <div><h2>Turn the sun off</h2><p>The channels fade, because nothing pays their upkeep. The order was never a thing that sat there. It was held up by what flows through it.</p><p>Turn it back on early and it recovers. A little later, only some branches return. Wait until it is all gone and nothing returns, although the sun is the same as before. In this toy, structure needs a little structure to start from.</p></div>
+ <div><h2>The part and the whole</h2><div class="eq">d/dt (burned − 2c·Σ√K) = Σ K·r² ≥ 0</div><p>While every pipe follows its own small rule, this one number for the whole network can only rise, as long as the sun shines. That is the link between the local and the global that I was looking for.</p></div>
+ <div><canvas id="a" role="img" aria-label="The same web with a fixed flow also turns into a branching tree."></canvas></div>
+ <div><h2>Same rule, with a heart</h2><p>Here the amount of flow is fixed, as if a heart pumped it. The rule for each pipe is the same.</p><div class="num" style="margin-top:8px"><span>Burned at the start <b id="a0"></b></span><span>Now <b id="a1"></b></span></div><p>It burns less and less, while the sun network burns more and more. So “nature saves” and “life burns all it can” can both be right. It depends on whether a flow or a push comes from outside.</p></div>
+ <div><h2>What this shows</h2><p>Order can appear by itself, pick its own shape, and stay only as long as energy flows through. No plan is needed, only a steady push, a rule that rewards use, and time.</p></div>
+ <div><h2>What life adds</h2><p>This web cannot copy itself, and it cannot pass on what worked. It also never makes a pipe where there was none. Life does all three. How that first began is still open, and this page does not explain it.</p></div>
+</section>
+<section class="w"><small>A simulation with 127 joints and 342 simple pipes. The sun and the seven points let through only so much, otherwise the pipes would grow without end. A point can be given up. Growth rules like this are <a href="https://ar5iv.labs.arxiv.org/html/2407.04120">known for blood vessels</a> and have been compared with <a href="https://pubmed.ncbi.nlm.nih.gov/20093467/">slime mold and the Tokyo railway</a>. Linking them to cocontent is the step from my thesis. Whether that link is new has not been checked. Made with Claude.</small></section>
+</main>
+<script>
+{
+const R=6,P=[],ix={},E=[],c=.02,W0=3,$=i=>document.getElementById(i);
+for(let a=-2*R;a<=2*R;a++)for(let b=-2*R;b<=2*R;b++){const x=a+b/2,y=b*Math.sqrt(3)/2;if(x*x+y*y<=R*R+.1){ix[a+','+b]=P.length;P.push([x,y])}}
+for(const k in ix){const[a,b]=k.split(',').map(Number);for(const[u,v]of[[1,0],[0,1],[-1,1]]){const j=ix[(a+u)+','+(b+v)];if(j!==undefined)E.push([ix[k],j])}}
+const N=P.length,M=E.length,src=ix['0,0'],food=[...Array(7)].map((_,i)=>{const t=.3+i*2*Math.PI/7,X=5.4*Math.cos(t),Y=5.4*Math.sin(t);let b=0,d=1e9;P.forEach((p,j)=>{const q=(p[0]-X)**2+(p[1]-Y)**2;if(q<d){d=q;b=j}});return b});
+const L=new Float64Array(N*N),w=new Float64Array(N);let on=true;
+function solve(K,push){if(push&&!on){w.fill(0);return}L.fill(0);w.fill(0);for(let j=0;j<M;j++){const[a,b]=E[j],k=K[j];L[a*N+a]+=k;L[b*N+b]+=k;L[a*N+b]-=k;L[b*N+a]-=k}
+ if(push){L[src*N+src]+=1;w[src]=W0;for(const f of food)L[f*N+f]+=1}else{for(let i=0;i<N;i++)L[i*N+i]+=1e-9;w[src]=1;for(const f of food)w[f]-=1/7}
+ for(let j=0;j<N;j++){let d=L[j*N+j];for(let k=0;k<j;k++)d-=L[j*N+k]**2;d=Math.sqrt(Math.max(d,1e-14));L[j*N+j]=d;for(let i=j+1;i<N;i++){let s=L[i*N+j];for(let k=0;k<j;k++)s-=L[i*N+k]*L[j*N+k];L[i*N+j]=s/d}}
+ for(let i=0;i<N;i++){let s=w[i];for(let k=0;k<i;k++)s-=L[i*N+k]*w[k];w[i]=s/L[i*N+i]}
+ for(let i=N-1;i>=0;i--){let s=w[i];for(let k=i+1;k<N;k++)s-=L[k*N+i]*w[k];w[i]=s/L[i*N+i]}}
+const net=push=>({push,K:new Float64Array(M),F:new Float64Array(M),ph:Float64Array.from({length:M},Math.random),n:0,first:0,burn:0,up:0,alive:M,move:1});
+const sun=net(1),heart=net(0);
+function step(o){solve(o.K,o.push);let B=0,U=0,mv=0,al=0;for(let j=0;j<M;j++){const W=w[E[j][0]]-w[E[j][1]],k=o.K[j];o.F[j]=k*W;B+=k*W*W;U+=2*c*Math.sqrt(k);if(k>1e-3)al++;const r=W*W-c/Math.sqrt(k);if(k>1e-6)mv=Math.max(mv,Math.abs(r));o.K[j]=Math.max(1e-7,k*Math.exp(Math.max(-.08,Math.min(.08,4*r))))}
+ o.burn=o.push?(on?W0*(W0-w[src]):0):B;o.up=U;o.alive=al;o.move=mv;if(!o.n)o.first=o.burn;o.n++}
+const skin={b:['#17466b','#ffd36b','#fff','#17466b'],a:['#d9442b','#fff','#ffd36b','#d9442b']};
+const still=matchMedia('(prefers-reduced-motion:reduce)').matches;
+function draw(id,o){const v=$(id),x=v.getContext('2d'),D=Math.min(2,devicePixelRatio||1),S=v.clientWidth,q=Math.round(S*D);if(v.width!=q)v.width=v.height=q;x.setTransform(D,0,0,D,0,0);const[bg,fg,dot,fl]=skin[id],u=S/(2*R+1.9),X=i=>S/2+P[i][0]*u,Y=i=>S/2+P[i][1]*u;
+ x.fillStyle=bg;x.fillRect(0,0,S,S);x.lineCap='round';x.strokeStyle=fg;const dots=[];
+ for(let j=0;j<M;j++){const r=Math.pow(o.K[j],.25);if(r<.06)continue;const[a,b]=E[j],lw=Math.max(.6,r*u*.42);x.globalAlpha=Math.min(1,(r-.05)*2.6);x.lineWidth=lw;x.beginPath();x.moveTo(X(a),Y(a));x.lineTo(X(b),Y(b));x.stroke();
+  const f=o.F[j];if(!still&&Math.abs(f)>.004&&lw>3){o.ph[j]=(o.ph[j]+Math.sign(f)*Math.min(.045,.012+Math.abs(f)*.03)+1)%1;dots.push([X(a)+(X(b)-X(a))*o.ph[j],Y(a)+(Y(b)-Y(a))*o.ph[j],Math.max(1,lw*.24)])}}
+ x.globalAlpha=1;x.fillStyle=fl;for(const d of dots){x.beginPath();x.arc(d[0],d[1],d[2],0,7);x.fill()}
+ x.strokeStyle='#1d1a12';x.lineWidth=2;for(const f of[src,...food]){x.fillStyle=o.push&&!on&&f==src?bg:dot;x.strokeStyle=o.push&&!on&&f==src?'#fff':'#1d1a12';x.beginPath();x.arc(X(f),Y(f),u*(f==src?.62:.36),0,7);x.fill();x.stroke()}}
+function say(){const a=sun.alive;return !on?(a>0?'No sun. The channels are fading.':'Everything has faded.'):a==0?'The sun is back, but there is nothing left to grow from.':sun.n<12?'An even web. Energy leaks through everywhere.':a>150?'Small differences are growing.':sun.move>.02||a>60?'A few channels win. The rest fade.':'It holds, as long as the sun shines.'}
+let last='';
+function text(){const t=say();if(t!=last)$('now').textContent=last=t;$('n').textContent=sun.alive;$('burn').textContent=sun.burn.toFixed(1);$('up').textContent=sun.up.toFixed(1);$('a0').textContent=heart.first.toFixed(2);$('a1').textContent=heart.burn.toFixed(2)}
+function reset(){on=true;$('sun').textContent='Turn the sun off';const k=Float64Array.from({length:M},()=>.25+.1*Math.random());for(const o of[sun,heart]){o.K.set(k);o.n=0;step(o)}}
+reset();let fr=0,seen={a:0,b:0};
+const io=new IntersectionObserver(l=>l.forEach(e=>seen[e.target.id]=e.isIntersecting));io.observe($('a'));io.observe($('b'));
+function frame(){fr++;if(seen.b){if(sun.n<20?fr%4==0:sun.n<140?fr%2==0:true)if(sun.move>.001)step(sun);if(!still||fr%30==1)draw('b',sun)}if(seen.a){if(heart.n<900&&heart.move>.0005)step(heart);if(!still||fr%30==1)draw('a',heart)}if(fr%4==1)text();requestAnimationFrame(frame)}
+$('sun').onclick=()=>{on=!on;$('sun').textContent=on?'Turn the sun off':'Turn the sun on';sun.move=1};
+$('again').onclick=reset;
+window.__s=sun;window.__h=heart;requestAnimationFrame(frame);
+}
+</script></body></html>
