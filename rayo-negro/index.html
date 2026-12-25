@@ -82,7 +82,7 @@ figure{margin:0}figcaption{font-size:15px;color:var(--soft);margin-top:8px}
     <p>In the mornings I cycled straight into the plant. My bike was black with red on it, and I had put a label on the frame: El Rayo Negro, the Black Lightning. I was insanely fast on it, or at least I remember it that way.</p>
     <p>At work I ran a small glass column for a European research project. The idea was to put a chemical reaction, two separations and a dividing wall into a single column. On paper that saves energy and steel. In practice you change one thing and everything else moves.</p>
     <p>The reactive part never got going while I was there, so I ran plain distillation. I would change a set point, and after about four hours the column looked steady. It wasn't. I kept telling my supervisor: look, it is still drifting. After a while I could guess where it was heading. I had a controller running in my head, but I couldn't write it down.</p>
-    <p>On Christmas Eve 2026 I told Claude about it. By noon we had a virtual column with the reaction working, a controller that runs it, and a model that warns you before it tips over.</p>
+    <p>On Christmas Eve 2026 I told Claude about it. By noon we had a virtual column with the reaction working, a controller that runs it, and a model that sees it tip over before it does.</p>
   </div>
   <figure>
     <svg class="cellar" viewBox="0 0 440 340" role="img" aria-label="Drawing of a party in a cellar with pipes; nobody has a face">
@@ -166,18 +166,47 @@ figure{margin:0}figcaption{font-size:15px;color:var(--soft);margin-top:8px}
 </div></section>
 
 <style>
-.three{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:28px clamp(20px,3vw,44px)}.three h2{grid-column:1/-1}.three h3{font-size:21px;line-height:1.2;margin:0 0 8px}.three p{margin:0}
+.learn{background:var(--petrol);color:#eef6f4}.learn p{max-width:62ch;color:#cfe0dd;margin:.7em 0 0}
+.loop{list-style:none;margin:28px 0 0;padding:0;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:4px}
+.loop li{background:#1d4a54;padding:16px 16px 18px;position:relative;line-height:1.4;font-size:16px}.loop b{display:block;font-size:20px;margin-bottom:4px}
+.lab{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:26px clamp(24px,4vw,60px);margin-top:34px}
+.lab h3{font-size:19px;line-height:1.25;margin:0 0 8px}.lab svg{width:100%;height:320px;display:block;background:var(--deep)}
+.lab text{font:15px "DM Sans",sans-serif;fill:#cfe0dd}
+.know{margin-top:30px;background:var(--deep);padding:18px 18px 20px}.know output{display:block;font-size:clamp(24px,3.4vw,36px);font-weight:700;line-height:1.1}
+#st{width:100%;height:44px;accent-color:var(--lamp);margin:6px 0 0}.know p{margin:4px 0 0;min-height:3.2em}
+.acc{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}.acc button{min-height:44px;border:0;background:#1d4a54;padding:6px 14px;text-align:left;line-height:1.2}.acc button[aria-pressed=true]{background:var(--lamp);color:#1c1204;font-weight:700}
+@media(max-width:820px){.loop{grid-template-columns:repeat(2,minmax(0,1fr))}.lab{grid-template-columns:minmax(0,1fr)}.lab svg{height:290px}}
+</style>
+<section class="band learn"><div class="in">
+  <h2>Watch it learn</h2>
+  <p>The model starts with what a textbook knows: every molecule that enters must leave or react, and how four liquids boil. What a textbook doesn't know is this particular column. That is packed into 12 numbers, such as how well the packing separates, how active the catalyst is and how the vapour splits at the wall. They are hard to measure directly, so the model has to learn them.</p>
+  <ul class="loop">
+    <li><b>Predict</b>Run the model over the hours that have been recorded.</li>
+    <li><b>Compare</b>Hold it against the readings, one set every half hour.</li>
+    <li><b>Adjust</b>Move the 12 numbers a little, so that the misses get smaller. Moving far from the textbook costs extra.</li>
+    <li><b>Test</b>Try it on days and accidents it has never seen. Only this counts.</li>
+  </ul>
+  <div class="know"><label for="st">How much of the column has it seen?</label><output id="so" for="st">nothing yet</output><input type="range" id="st" min="0" max="6" value="0"><p id="sm" aria-live="polite">Loading…</p></div>
+  <div class="lab">
+    <div><h3 id="ah">An accident it has never seen</h3><svg id="ch1" role="img" aria-label="Purity of both products over 30 hours, real column and model"></svg><div class="acc" id="acc"></div></div>
+    <div><h3>How far off is it on eight normal days?</h3><svg id="ch2" role="img" aria-label="Error in the butyl acetate impurity against hours of data, for two kinds of model"></svg><p>Error in the butyl acetate impurity, on days neither model has seen. The straight-line model knows no chemistry. After four days it was worse than after two, probably because it had seen too few situations.</p></div>
+  </div>
+</div></section>
+
+<style>
+.three{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:34px clamp(24px,5vw,70px)}.three h2{grid-column:1/-1}.three h3{font-size:22px;line-height:1.2;margin:0 0 8px}.three p{margin:0;max-width:58ch}
 @media(max-width:820px){.three{grid-template-columns:minmax(0,1fr)}}
 footer{background:var(--deep);color:#b9cfcc;padding:28px max(5vw,18px) 42px;font-size:15px}footer p{max-width:76ch;margin:0 0 10px}footer a{color:#fff}
 </style>
 <section class="band"><div class="in three">
-  <h2>The watchman</h2>
-  <div><h3>It sees the collapse coming</h3><p>With all controls off, we made ten small changes. Seven of them ruined a product. A model that knows the layout of the column and its balances caught all seven.</p></div>
-  <div><h3>The usual model saw none</h3><p>A plain linear model is the better one on normal days, so it steers. But it expected all ten changes to end well.</p></div>
-  <div><h3>It isn't perfect</h3><p>The watchman raised one false alarm, and its timing was off by 1 to 11 hours. It should warn the person at the column, not replace them.</p></div>
+  <h2>So how good is it?</h2>
+  <div><h3>It saw the cliff before it learned anything</h3><p>We made ten small changes with all controls off, and seven of them ruined a product. The untaught textbook model already saw all seven coming, without a false alarm. The cliff is in the physics. The usual straight-line model, with ten days of data, saw none.</p></div>
+  <div><h3>Learning makes it precise, not wise</h3><p>With ten days of data it is much closer on purities, and its warnings are typically 3 hours off instead of 6. But a little data can hurt: after two days it caught only five of the seven. After ten days it still gives one false alarm. And when you take 3% less off the top, it sees the butyl acetate go but not the methanol crash that follows.</p></div>
+  <div><h3>It notices when the column changes</h3><p>We secretly shifted the vapour split by 0.019. After three days the model had found 0.022, from ordinary readings alone. When we secretly weakened the catalyst by 20%, it found only about half of that.</p></div>
+  <div><h3>What is still missing</h3><p>The controller that saves the energy doesn't learn yet. It uses a fixed straight-line model, because that one was better on normal days. The learning model only watches. Letting it steer, safely, is the next step. And a real column would be a harder test than a simulated one.</p></div>
 </div></section>
 <footer>
-  <p>Everything here is calculated, nothing was measured. The column is a model built from published data; its size follows the laboratory column described in the 2006 INSERT paper. Number of stages, hold-ups and vapour split are assumptions, and the reaction rates were measured at much lower temperatures than the column runs at.</p>
+  <p>Everything here is calculated, nothing was measured. The column is a model built from published data; its size follows the laboratory column described in the 2006 INSERT paper. Number of stages, hold-ups and vapour split are assumptions, and the reaction rates were measured at much lower temperatures than the column runs at. The number of stages in the learning model was set after a first look at the training data, so its textbook start is not completely blind.</p>
   <p>Sources: Sander et al., Methyl acetate hydrolysis in a reactive divided wall column, 2006. Steinigeweg and Gmehling, Transesterification processes by combination of reactive distillation and pervaporation, 2002. This page is private work and not connected to BASF.</p>
   <p>Simulation, drawings and first draft of the text: Claude, with Michael Wartmann.</p>
   <p><a href="../">向日葵.世界 · Sunflower World</a></p>
@@ -247,6 +276,35 @@ $('pick').onclick=e=>{const k=e.target.dataset.k;if(!k)return;key=k;for(const b 
 $('auto').onchange=()=>{t=0;run=0;show();start()};
 new ResizeObserver(draw).observe(cv);
 fetch('col.json').then(r=>r.json()).then(d=>{for(const k in d){const s=atob(d[k].x);d[k].x=Uint8Array.from(s,c=>c.charCodeAt(0))}D=d;show()}).catch(()=>{$('msg').textContent='The column data did not load. Please reload the page.'});
+/* watch it learn */
+{
+let L=null,ak='dm';const AC={dm:'3% less off the top',dp:'3% more off the top',sp:'Liquid split 0.31 to 0.32',fp:'5% more butanol arrives'},SN=['nothing yet','6 hours','12 hours','1 day','2 days','4 days','10 days'],SX=['0','6 h','12 h','1 d','2 d','4 d','10 d'];
+$('acc').innerHTML=Object.entries(AC).map(([k,l])=>`<button data-a="${k}" aria-pressed="${k==ak}">${l}</button>`).join('');
+const line=(q,X,Y)=>'M'+q.map((v,i)=>X(i).toFixed(1)+' '+Y(v).toFixed(1)).join('L');
+const bad=q=>{const i=q.findIndex(v=>v[0]<q[0][0]-1||v[1]<q[0][1]-1);return i<0?null:i/2};
+function paint(){
+  if(!L)return;const n=+$('st').value,m=L.model[ak][n],r=L.real[ak];$('so').textContent=SN[n];
+  const f=v=>v>=10?Math.round(v):v.toFixed(1),tr=bad(r),tm=bad(m);
+  $('sm').textContent=(n?`On normal days its butyl acetate impurity is off by a factor of ${f(L.phys[n])}.`:`Textbook guesses only: its butyl acetate impurity is off by a factor of ${f(L.phys[0])}.`)+' In this accident '+(tr===null?(tm===null?'nothing happens, and the model agrees.':'nothing happens, but the model expects trouble. A false alarm.'):(tm===null?'a product goes bad, and the model misses it.':`the first product starts to go bad after ${tr} h. The model says ${tm} h.`));
+  let W=$('ch1').clientWidth,H=$('ch1').clientHeight,l=44,b=36,t=34,X=i=>l+i/60*(W-l-14),Y=v=>t+(100-v)/100*(H-t-b),o='';
+  for(const v of[0,25,50,75,100])o+=`<path d="M${l} ${Y(v)}H${W-14}" stroke="#ffffff22"/><text x="${l-8}" y="${Y(v)+5}" text-anchor="end">${v}</text>`;
+  for(const h of[0,10,20,30])o+=`<text x="${X(h*2)}" y="${H-10}" text-anchor="${h==30?'end':'middle'}">${h}${h==30?' hours':''}</text>`;
+  [['#46beff',0],['#c79bff',1]].forEach(([c,i])=>{o+=`<path d="${line(r.map(v=>v[i]),X,Y)}" fill="none" stroke="${c}" stroke-width="4"/><path d="${line(m.map(v=>v[i]),X,Y)}" fill="none" stroke="${c}" stroke-width="3" stroke-dasharray="3 7" stroke-linecap="round"/>`});
+  o+=`<text x="${l}" y="20">purity, %</text><g transform="translate(${l+8} ${H-b-50})"><path d="M0 0h26" stroke="#eef6f4" stroke-width="4"/><text x="34" y="5">column</text><path d="M0 22h26" stroke="#eef6f4" stroke-width="3" stroke-dasharray="3 7" stroke-linecap="round"/><text x="34" y="27">model</text></g><text x="${W-14}" y="20" text-anchor="end"><tspan style="fill:#46beff;font-weight:700">methanol</tspan>  <tspan style="fill:#c79bff;font-weight:700">butyl acetate</tspan></text>`;
+  $('ch1').innerHTML=o;
+  W=$('ch2').clientWidth;H=$('ch2').clientHeight;X=i=>l+18+i/6*(W-l-46);Y=v=>t+(1-Math.log10(v)/Math.log10(130))*(H-t-b);o='';
+  for(const v of[1,3,10,30,100])o+=`<path d="M${l} ${Y(v)}H${W-14}" stroke="#ffffff22"/><text x="${l-8}" y="${Y(v)+5}" text-anchor="end">${v}×</text>`;
+  SX.forEach((x,i)=>o+=`<text x="${X(i)}" y="${H-10}" text-anchor="middle"${i==n?' style="fill:#ffb84d;font-weight:700"':''}>${x}</text>`);
+  o+=`<path d="M${X(n)} ${t}V${H-b}" stroke="#ffb84d" stroke-width="2" stroke-opacity=".6"/>`;
+  o+=`<path d="M${L.lin.slice(1).map((v,i)=>X(i+1)+' '+Y(v)).join('L')}" fill="none" stroke="#ff8b98" stroke-width="3" stroke-dasharray="8 6"/><path d="${line(L.phys,X,Y)}" fill="none" stroke="#ffb84d" stroke-width="4"/>`;
+  L.lin.forEach((v,i)=>{if(v)o+=`<rect x="${X(i)-5}" y="${Y(v)-5}" width="10" height="10" fill="#ff8b98"/>`});L.phys.forEach((v,i)=>o+=`<circle cx="${X(i)}" cy="${Y(v)}" r="${i==n?9:5.5}" fill="#ffb84d"/>`);
+  o+=`<text x="${l}" y="20">times too high or too low</text><text x="${X(2)}" y="${Y(L.phys[2])+30}" text-anchor="middle" style="fill:#ffb84d;font-weight:700">knows physics</text><text x="${X(3.1)}" y="${Y(L.lin[3])-24}" text-anchor="middle" style="fill:#ff8b98;font-weight:700">straight lines</text>`;
+  $('ch2').innerHTML=o;$('ch1').setAttribute('aria-label',$('sm').textContent);
+}
+$('st').oninput=paint;$('acc').onclick=e=>{const k=e.target.dataset.a;if(!k)return;ak=k;for(const q of $('acc').children)q.setAttribute('aria-pressed',q.dataset.a==k);paint()};
+const lro=new ResizeObserver(paint);lro.observe($('ch1'));lro.observe($('ch2'));
+fetch('learn.json').then(r=>r.json()).then(d=>{L=d;paint()}).catch(()=>{$('sm').textContent='The learning data did not load. Please reload the page.'});
+}
 }
 </script>
 </body>
