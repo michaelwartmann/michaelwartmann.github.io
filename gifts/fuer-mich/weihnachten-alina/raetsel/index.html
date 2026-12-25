@@ -18,7 +18,7 @@ label{display:flex;gap:10px;align-items:center;min-height:44px;margin-top:6px;co
 <input id="pw" type="password" autocomplete="current-password" aria-label="Passwort" required><label><input id="keep" type="checkbox"> <span data-en="Remember on this device">Auf diesem Gerät merken</span></label>
 <button id="go" data-en="Open">Öffnen</button><div id="msg" role="status" aria-live="polite"></div></form></div>
 <script>
-const WRAPS=["YcOYoUrBFV9ZVIw1YXZPsCXe5gOTtX3uc72mG8bVbUF+rUIsjTRcWHFWf8ljCYbkri31QFUyJ1Ni0ZsZ79+8AAetdXe4igPlSyOi7A==", "m+U/grTfpLlqPHAwv7MuzBa6LYh59whn5MRe35/GyFidTXb+shIoK3M4ieNjBKQxrhEY/ZDCzIA4D8TKYTe/Tl6ShuRted2vWuf3pA=="],V="?v=0a4c17c5ce",$=i=>document.getElementById(i),S=crypto.subtle,u8=s=>Uint8Array.from(atob(s),c=>c.charCodeAt(0));
+const WRAPS=["YcOYoUrBFV9ZVIw1YXZPsCXe5gOTtX3uc72mG8bVbUF+rUIsjTRcWHFWf8ljCYbkri31QFUyJ1Ni0ZsZ79+8AAetdXe4igPlSyOi7A==", "m+U/grTfpLlqPHAwv7MuzBa6LYh59whn5MRe35/GyFidTXb+shIoK3M4ieNjBKQxrhEY/ZDCzIA4D8TKYTe/Tl6ShuRted2vWuf3pA=="],V="?v=3bc62a07bb",$=i=>document.getElementById(i),S=crypto.subtle,u8=s=>Uint8Array.from(atob(s),c=>c.charCodeAt(0));
 let de;try{de=(localStorage.getItem("lang")||navigator.language||"de").startsWith("de")}catch(e){de=(navigator.language||"de").startsWith("de")}
 const tr=()=>{if(!de){document.documentElement.lang="en";document.querySelectorAll("[data-en]").forEach(n=>n.textContent=n.dataset.en);$("pw").setAttribute("aria-label","Password")}};tr();
 const M=de?["Wird geöffnet …","Das Passwort stimmt nicht.","Das konnte nicht geladen werden. Bitte Internetverbindung prüfen."]:["Opening …","That password is not right.","This could not be loaded. Please check your connection."];
