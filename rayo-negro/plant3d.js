@@ -35,7 +35,7 @@ const fm=(w,d)=>{const t=fl.clone();t.needsUpdate=true;t.repeat.set(w/1.8,d/1.8)
 const X0=-2.5,X1=4.1,Z0=-1.25,Z1=1.45,mx=(X0+X1)/2,W=X1-X0,D=Z1-Z0,mz=(Z0+Z1)/2;
 add(sc,B(W,.12,D),fm(W,D),mx,-.06,mz);for(const y of LV){const h=y===F3?2.75:F2-SL;add(sc,B(W,h,.08),wm(W,h),mx,y+h/2,Z0-.04);add(sc,B(.08,h,D),wm(D,h),X0-.04,y+h/2,mz)}
 {const hx=.46,m=[std(0xb9b5a8,0,.9),std(0xb9b5a8,0,.9),fm(1,1),std(0xcfcdc2,0,.9),std(0xb9b5a8,0,.9),std(0xb9b5a8,0,.9)],sl=(x0,x1,z0,z1,t)=>{const q=m.slice();q[2]=fm(x1-x0,z1-z0);add(sc,B(x1-x0,SL,z1-z0),q,(x0+x1)/2,t-SL/2,(z0+z1)/2)};
- for(const t of[F2,F3]){sl(X0,-hx,Z0,Z1,t);sl(hx,2.33,Z0,Z1,t);sl(-hx,hx,Z0,-.42,t)}sl(2.33,X1,Z0,-.45,F2);sl(2.33,3.22,Z0,Z1,F3);sl(3.22,X1,Z0,-.75,F3);
+ for(const t of[F2,F3]){sl(X0,-hx,Z0,Z1,t);sl(hx,2.33,Z0,Z1,t);sl(-hx,hx,Z0,-.42,t)}sl(2.33,X1,Z0,-.45,F2);sl(2.33,3.22,Z0,Z1,F3);sl(3.22,X1,Z0,-.75,F3);sl(3.22,X1,1.1,Z1,F3);
  for(const s of[-1,1])for(const t of[F2,F3])add(sc,B(.03,.05,1.8),M.yellow,s*hx,t+.02,.5)}
 /* fluorescent lights */
 for(const [y,z] of[[F2-SL-.05,.55],[F3-SL-.05,.55],[F3+2.6,.1]])for(const x of[-1.35,1.45]){add(sc,B(1.15,.05,.16),M.white,x,y,z,{s:0});add(sc,C(.018,1.1,10),M.lamp,x,y-.04,z,{r:[0,0,Math.PI/2],s:0})}
@@ -121,8 +121,12 @@ drum(1.55,F3,.5,'Top product','200 L');{const g=new T.Group();g.position.set(.95
 {const g=new T.Group();g.position.set(1.92,0,.7);g.rotation.y=-.6;sc.add(g);const d=drum(0,0,0,'Methyl acetate','full, 190 kg');sc.remove(d);d.position.set(0,.1,0);d.rotation.y=.5;g.add(d);
  for(const s of[-1,1]){add(g,C(.02,1.35,12),M.yellow,s*.2,.72,-.36,{r:[-.12,0,0]});add(g,C(.11,.05,24),M.black,s*.3,.11,-.28,{r:[0,0,Math.PI/2]});add(g,C(.05,.03,16),M.dull,s*.33,.11,-.28,{r:[0,0,Math.PI/2]})}
  for(const y of[.35,.85,1.3])add(g,C(.014,.42,10),M.yellow,0,y,-.32-(y-.7)*.12,{r:[0,0,Math.PI/2]});add(g,B(.5,.02,.5),M.yellow,0,.085,-.05)}
-/* stairs */
-for(const [x,y0,z0,run] of[[2.78,0,1.45,-.2],[3.66,F2,-.5,.139]]){const n=14,rise=F2/n;for(let i=0;i<n;i++)add(sc,B(.78,.03,.24),M.dull,x,y0+(i+1)*rise-.015,z0+(i+.5)*run);for(const e of[-.41,.41])add(sc,B(.03,.2,Math.hypot(F2,n*run)),M.yellow,x+e,y0+F2/2-.06,z0+n*run/2,{r:[-Math.sign(run)*Math.atan2(F2,n*Math.abs(run)),0,0]})}
+/* stairs and railings */
+const rod=(a,b,r=.02)=>{const u=new T.Vector3(...a),v=new T.Vector3(...b),d=v.clone().sub(u),h=add(sc,C(r,d.length(),10),M.yellow);h.position.copy(u).add(v).multiplyScalar(.5);h.quaternion.setFromUnitVectors(new T.Vector3(0,1,0),d.normalize())};
+const rail=(x0,y0,z0,x1,y1,z1,n)=>{for(const h of[.5,1])rod([x0,y0+h,z0],[x1,y1+h,z1],h===1?.021:.014);for(let i=0;i<=n;i++){const f=i/n,x=x0+(x1-x0)*f,y=y0+(y1-y0)*f,z=z0+(z1-z0)*f;rod([x,y,z],[x,y+1,z],.016)}};
+for(const [x,y0,z0,run] of[[2.78,0,1.45,-.1357],[3.66,F2,-.75,.1321]]){const n=14,rise=F2/n;for(let i=0;i<n;i++)add(sc,B(.78,.03,.2),M.dull,x,y0+(i+1)*rise-.015,z0+(i+.5)*run);for(const e of[-.41,.41]){add(sc,B(.03,.2,Math.hypot(F2,n*run)),M.yellow,x+e,y0+F2/2-.06,z0+n*run/2,{r:[-Math.sign(run)*Math.atan2(F2,n*Math.abs(run)),0,0]});rail(x+e,y0+rise,z0+.5*run,x+e,y0+F2,z0+(n-.5)*run,4)}}
+rail(2.33,F2,-.45,2.33,F2,Z1-.03,2);rail(3.22,F3,-.75,3.22,F3,1.06,2);rail(3.22,F3,-.75,X1-.03,F3,-.75,1);
+for(const t of[F2,F3])for(const e of[-.5,.5])rail(e,t,.02,e,t,Z1-.03,2);
 /* computer: the real trend of this run */
 const scr=document.createElement('canvas');scr.width=320;scr.height=240;const st=new T.CanvasTexture(scr);st.encoding=T.sRGBEncoding;
 {const g=new T.Group();g.position.set(-1.72,F3,.25);g.rotation.y=.42;sc.add(g);add(g,B(.62,.03,.5),M.wood,0,.74,0);for(const x of[-.28,.28])for(const z of[-.22,.22])add(g,B(.03,.73,.03),M.dark,x,.37,z);add(g,B(.4,.34,.34),std(0xd6d0bd,0,.6),0,.95,-.06);add(g,B(.24,.05,.2),std(0xc4beab,0,.6),0,.775,-.05);add(g,new T.PlaneGeometry(.32,.24),new T.MeshBasicMaterial({map:st}),0,.96,.112,{s:0});add(g,B(.4,.02,.14),std(0xcfc9b6,0,.6),0,.765,.17);add(g,C(.035,.09,20),M.red,.25,.8,.12);add(g,B(.2,.006,.27),M.white,-.23,.758,.1,{r:[0,.3,0]});
