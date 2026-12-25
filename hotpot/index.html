@@ -1,0 +1,145 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Yin-yang Christmas hotpot</title>
+<meta name="description" content="Ein Rezept als bewegtes Bilderbuch: Hotpot zwischen Ost und West, mit Spätzle am Ende. A recipe as an animated step-by-step book.">
+<meta name="theme-color" content="#f7f2e9">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" type="image/png" href="icons/favicon-64.png">
+<link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
+<meta property="og:title" content="Yin-yang Christmas hotpot · 阴阳圣诞火锅">
+<meta property="og:image" content="https://xn--iqru82bwkw.xn--rhqv96g/hotpot/icons/icon-512.png">
+<style>
+@font-face{font-family:"DM Sans";src:url(../fonts/dm-sans-regular.woff2) format("woff2");font-weight:400;font-display:swap}
+@font-face{font-family:"DM Sans";src:url(../fonts/dm-sans-bold.woff2) format("woff2");font-weight:500 700;font-display:swap}
+@font-face{font-family:Fraunces;src:url(../fonts/fraunces-regular.woff2) format("woff2");font-weight:400;font-display:swap}
+:root{color-scheme:light dark;--bg:#f7f2e9;--card:#fffcf6;--ink:#232c26;--muted:#5f675f;--line:#ddd5c6;--sun:#e8a317;--leaf:#2f5d47;--no:#c8321f;
+  --title:Fraunces,"Noto Serif SC","Songti SC",Georgia,serif}
+@media (prefers-color-scheme:dark){:root{--bg:#141c18;--card:#1c2621;--ink:#f3ede2;--muted:#b3bcb2;--line:#2f3b34;--sun:#f2b52f;--leaf:#9fd9b2;--no:#ff7a66}}
+*{box-sizing:border-box;min-width:0}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.5 "DM Sans",system-ui,"PingFang SC","Noto Sans CJK SC","Microsoft YaHei",sans-serif;-webkit-font-smoothing:antialiased;overflow-x:clip}
+main{max-width:1000px;margin:0 auto;padding:0 max(16px,env(safe-area-inset-right)) 48px max(16px,env(safe-area-inset-left))}
+button,input{font:inherit;color:inherit}
+[hidden]{display:none!important}
+:focus-visible{outline:3px solid var(--leaf);outline-offset:2px}
+header{display:flex;align-items:center;gap:8px;min-height:64px;padding:8px 0}
+header a{display:grid;place-items:center;flex:none}header a img{width:40px;height:40px;border-radius:10px;display:block}
+h1{font:400 1.4rem/1.1 var(--title);margin:0;flex:1}
+.langs{display:flex;border:1px solid var(--line);border-radius:12px;overflow:hidden;background:var(--card);flex:none}
+.langs button{all:unset;cursor:pointer;min-width:38px;min-height:42px;display:grid;place-items:center;font-size:.85rem;font-weight:700;color:var(--muted)}
+.langs button[aria-pressed=true]{background:var(--sun);color:#2b2620}
+.langs button:focus-visible{outline:3px solid var(--leaf);outline-offset:-3px}
+.sq{flex:none;width:44px;height:44px;padding:0;display:grid;place-items:center;border:1px solid var(--line);border-radius:12px;background:var(--card);cursor:pointer}
+/* start: what do you have in your hand? */
+.ask{font:400 clamp(1.9rem,7vw,2.8rem)/1.08 var(--title);margin:14px 0 14px;text-wrap:balance}
+.fine{margin:6px 2px 0;color:var(--muted);font-size:.84rem;line-height:1.4}
+.mv{display:grid;gap:8px;margin:0;padding:0;list-style:none}.mv a{display:grid;grid-template-columns:84px minmax(0,1fr) 20px;align-items:center;gap:12px;padding:10px 14px 10px 10px;border-radius:16px;background:var(--card);border:1px solid var(--line);text-decoration:none;color:inherit}
+.mv a>svg:first-child{width:84px;height:78px}.mv b{display:block;font:400 1.25rem/1.15 var(--title)}.mv span{color:var(--muted);font-size:.95rem;line-height:1.35;display:block}
+.soft{min-height:48px;padding:6px 16px;border-radius:12px;border:1px solid var(--line);background:var(--card);font-weight:700;cursor:pointer}.soft.yes{background:var(--sun);border-color:var(--sun);color:#2b2620}
+h2{font:400 1.5rem/1.15 var(--title);margin:26px 0 10px}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(82px,1fr));gap:8px;margin:0;padding:0;list-style:none}
+.grid a{display:grid;justify-items:center;gap:4px;height:100%;padding:10px 4px 8px;border-radius:16px;background:var(--card);border:1px solid var(--line);text-decoration:none;color:inherit;font-size:.88rem;line-height:1.2;text-align:center;-webkit-tap-highlight-color:transparent}
+.grid svg{width:58px;height:58px}
+.grid span{overflow-wrap:anywhere;hyphens:auto}
+.scene{display:block;width:100%;height:auto;border-radius:24px;background:#4a4038;touch-action:manipulation}
+/* one food: the picture first */
+#one{display:grid;gap:16px}
+#one .pic{position:relative;margin:0 -16px}
+#one .scene{border-radius:0 0 28px 28px;aspect-ratio:11/10;max-height:58svh}
+#one .pic .sq{position:absolute;left:14px;top:14px;background:#fffcf6;color:#232c26;border-color:#0000;box-shadow:0 2px 10px #0004}
+.seg{display:flex;gap:4px;padding:4px;border-radius:14px;background:var(--card);border:1px solid var(--line)}
+.seg button{all:unset;cursor:pointer;flex:1;min-height:42px;display:grid;place-items:center;text-align:center;border-radius:10px;font-weight:700;font-size:.95rem;color:var(--muted)}
+.seg button[aria-pressed=true]{background:var(--sun);color:#2b2620}
+.seg button:focus-visible{outline:3px solid var(--leaf)}
+#pl{font:400 clamp(2rem,8.4vw,3rem)/1.05 var(--title);margin:0 0 8px;text-wrap:balance}
+.facts{display:flex;flex-wrap:wrap;gap:8px;margin:14px 0 0;padding:0;list-style:none}
+.facts li{padding:6px 14px;border-radius:999px;border:1px solid var(--line);background:var(--card);font-weight:700}
+footer{margin-top:36px;padding-top:14px;border-top:1px solid var(--line);color:var(--muted);font-size:.86rem}
+footer a{color:var(--ink)}
+.qrd{border:0;border-radius:24px;padding:20px;width:min(92vw,380px);background:#fffcf6;color:#232c26;text-align:center}
+.qrd::backdrop{background:#000a}.qrd h2{margin:0 0 12px}
+.qrd svg{display:block;width:100%;height:auto;border-radius:12px;background:#fff}
+.qrd div:last-child{display:flex;gap:8px;margin-top:14px}
+.qrd button{flex:1;min-height:48px;border-radius:12px;font-weight:700;border:1px solid #ddd5c6;background:none;cursor:pointer;color:#232c26}
+.qrd .go{background:#e8a317;border-color:#e8a317}
+
+/* the book */
+.sub{margin:0 0 4px;color:var(--muted);font-size:1.05rem}.cn{margin:0;font-weight:700;color:var(--muted)}.cn b{color:var(--ink);font-size:1.25rem;margin-right:8px}
+.go{all:unset;box-sizing:border-box;cursor:pointer;display:flex;align-items:center;justify-content:center;gap:10px;min-height:54px;padding:6px 20px;border-radius:14px;background:var(--sun);color:#2b2620;font-weight:700;text-align:center;line-height:1.2}
+.go:focus-visible{outline:3px solid var(--leaf);outline-offset:2px}.row{display:flex;gap:8px;margin:16px 0}.row>*{flex:1}.soft{text-align:center;min-height:54px;border-radius:14px}
+#hero .cn{margin-top:12px}#hero .scene{border-radius:24px;aspect-ratio:11/10;background:#b98d4b}
+#one .pic .r{left:auto;right:14px}
+.bar{display:flex;gap:3px;margin:0}.bar a{flex:1;height:28px;display:grid;align-items:center}.bar a::before{content:"";height:6px;border-radius:3px;background:var(--line)}.bar a.on::before{background:var(--sun)}.bar a[aria-current]::before{height:12px;border-radius:6px}
+#one h2{font:400 clamp(1.9rem,7.6vw,2.8rem)/1.06 var(--title);margin:4px 0 8px;text-wrap:balance}#tx{margin:0;max-width:34em;font-size:1.08rem}
+#tip{margin:12px 0 0;color:var(--muted);font-size:.95rem;max-width:36em}
+.tag{display:inline-flex;align-items:center;gap:6px;font-size:.9rem;font-weight:700;margin-bottom:6px}.tag i{width:14px;height:14px;border-radius:50%}
+.grid svg{width:54px;height:54px}.grid .c{display:grid;align-content:start;justify-items:center;gap:2px;height:100%;padding:10px 4px 8px;border-radius:16px;background:var(--card);border:1px solid var(--line);font-size:.86rem;line-height:1.2;text-align:center}
+.grid .c b{font-size:1rem}.grid .c small{color:var(--muted);font-size:.8rem;line-height:1.25}
+button.c{cursor:pointer;width:100%}button.c[aria-pressed=true]{border-color:var(--sun);box-shadow:0 0 0 2px var(--sun)}
+.tm{display:flex;flex-wrap:wrap;gap:8px;margin:14px 0 0}.tm button,#run button{all:unset;box-sizing:border-box;cursor:pointer;min-height:46px;padding:6px 16px;border-radius:999px;border:1px solid var(--line);background:var(--card);font-weight:700;display:inline-flex;align-items:center;gap:8px}
+.tm button:focus-visible,#run button:focus-visible{outline:3px solid var(--leaf);outline-offset:2px}
+#run{position:fixed;z-index:5;left:0;right:0;top:0;display:flex;flex-wrap:wrap;gap:6px;justify-content:center;padding:max(8px,env(safe-area-inset-top)) 60px 0;pointer-events:none}#run button{pointer-events:auto;background:#232c26;color:#fff8ea;border:0;min-height:44px;font-variant-numeric:tabular-nums;box-shadow:0 2px 12px #0005}#run .due{background:var(--no);color:#fff}
+.list{list-style:none;margin:0;padding:0}.list label{display:grid;grid-template-columns:26px 44px minmax(0,1fr) auto;align-items:center;gap:10px;min-height:56px;padding:4px 0;border-bottom:1px solid var(--line);cursor:pointer}.list input{width:24px;height:24px;accent-color:#2f5d47;margin:0}.list svg{width:44px;height:44px}.list small{display:block;color:var(--muted);line-height:1.3}.list b{white-space:nowrap}.list input:checked~*{opacity:.45}
+.nav{position:sticky;bottom:0;z-index:4;display:flex;gap:8px;margin:20px -16px 0;padding:10px 16px max(10px,env(safe-area-inset-bottom));background:var(--bg);border-top:1px solid var(--line)}.nav .soft{flex:0 0 96px;display:grid;place-items:center;text-decoration:none;color:inherit}.nav .go{flex:1;text-decoration:none}
+.idx{counter-reset:n;display:grid;gap:0;margin:0;padding:0;list-style:none}.idx a{display:grid;grid-template-columns:34px minmax(0,1fr) auto;gap:10px;align-items:center;min-height:54px;padding:6px 0;border-bottom:1px solid var(--line);color:inherit;text-decoration:none}.idx a::before{counter-increment:n;content:counter(n);display:grid;place-items:center;width:32px;height:32px;border-radius:50%;background:var(--card);border:1px solid var(--line);font-weight:700;font-size:.9rem}.idx a.r::before{background:#b3271b;color:#fff;border-color:#b3271b}.idx a.g::before{background:#f0c456;color:#2b2620;border-color:#f0c456}.idx a.b::before{background:linear-gradient(90deg,#b3271b 50%,#f0c456 50%);color:#fff;text-shadow:0 0 3px #000,0 0 3px #000;border:0}.idx span{color:var(--muted);font-size:.92rem;text-align:right}
+@media (min-width:760px){#hero{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);gap:36px;align-items:center;padding-top:12px}.grid{grid-template-columns:repeat(auto-fill,minmax(104px,1fr))}
+  #one{grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);gap:16px 36px;align-items:start;padding-top:12px}#one .pic{margin:0;position:sticky;top:12px;grid-row:span 2}#one .scene{border-radius:28px;max-height:none}.bar{grid-column:1/-1;order:-1}.nav{margin:20px 0 0}}
+/* motion */
+.scene g,.scene rect,.scene circle{transform-box:view-box}
+.stream,.jug,.steam,.bub{opacity:0}
+@media (prefers-reduced-motion:no-preference){
+.fall{animation:fall .7s cubic-bezier(.4,0,.6,1.25) both}@keyframes fall{0%{transform:translateY(-190px);opacity:0}25%{opacity:1}}
+.pop{animation:pop .5s cubic-bezier(.3,1.6,.5,1) both}@keyframes pop{0%{transform:scale(0);opacity:0}}
+.come{animation:come .6s ease-out both}@keyframes come{0%{transform:translateY(-80px);opacity:0}}
+.tint{animation:tint 1.8s ease-in both}@keyframes tint{0%{opacity:0}}
+.rise{transform-box:fill-box!important;transform-origin:50% 100%;animation:rise 2s linear both}@keyframes rise{0%{transform:scaleY(0)}}
+.melt{animation:melt 1.4s ease-in both}@keyframes melt{100%{opacity:0}}
+.jug{animation:jug 2s linear both}@keyframes jug{0%{transform:translate(50px,-30px);opacity:0}20%,82%{transform:none;opacity:1}100%{transform:translate(50px,-30px);opacity:0}}
+.stream{transform-box:fill-box!important;transform-origin:50% 0;animation:stream 2s linear both}@keyframes stream{0%{transform:scaleY(0);opacity:1}12%{transform:none}88%{opacity:1;transform:none}100%{opacity:0}}
+.bub{animation:bub 2.2s ease-in infinite both}@keyframes bub{0%{opacity:0}20%{opacity:.6}90%{opacity:.6}100%{opacity:0;transform:translateY(var(--h))}}
+.steam{animation:steam 3.6s ease-out infinite both}@keyframes steam{0%{opacity:0;transform:translateY(14px)}35%{opacity:.9}100%{opacity:0;transform:translateY(-26px)}}
+.m-stir{animation:stir 1.5s ease-in-out infinite alternate}@keyframes stir{0%{transform:translateX(-24px) rotate(-7deg)}100%{transform:translateX(24px) rotate(7deg)}}
+.m-chop{animation:chop .5s ease-in-out infinite alternate}@keyframes chop{0%{transform:translateY(-26px) rotate(5deg)}100%{transform:translateY(8px)}}
+.m-buzz{animation:buzz .14s linear infinite alternate}@keyframes buzz{0%{transform:translate(-1.6px,1px)}100%{transform:translate(1.6px,-1px)}}
+.m-sip{animation:sip 2.6s ease-in-out infinite alternate}@keyframes sip{0%,30%{transform:none}100%{transform:translateY(-56px)}}
+.m-scrape{animation:scrape 1s ease-in infinite}@keyframes scrape{0%{transform:translateX(34px)}70%{transform:translateX(-14px)}100%{transform:translate(34px,-16px)}}
+.m-lift{animation:lift 2.4s ease-in-out infinite alternate}@keyframes lift{0%,20%{transform:translateY(16px)}100%{transform:translateY(-22px)}}
+.hold *{animation-play-state:paused!important}}
+</style>
+</head>
+<body>
+<div id="run" aria-live="polite"></div>
+<main>
+<header>
+  <a href="../" aria-label="Sunflower World"><img src="../icons/icon-192.png" alt="" width="40" height="40"></a>
+  <h1>Hotpot</h1>
+  <button type="button" class="sq" id="qrB"><svg viewBox="0 0 24 24" width="24" height="24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"><rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/><path d="M14 14h3v3h-3zM20 14v.01M14 20v.01M17 20h4v-3"/></svg></button>
+  <div class="langs" role="group" aria-label="Language"><button type="button" data-l="0" lang="de">DE</button><button type="button" data-l="1" lang="en">EN</button><button type="button" data-l="2" lang="zh">中文</button></div>
+</header>
+<section id="home">
+  <div id="hero"><svg class="scene" id="sHome" viewBox="0 0 400 400" role="img"></svg>
+  <div><p class="cn" id="hCn"></p><p class="ask" id="hT" style="margin:4px 0 10px"></p><p class="sub" id="hP"></p><ul class="facts" id="hF"></ul>
+  <div class="row"><a class="go" id="start" style="text-decoration:none"></a><button type="button" class="soft" id="film"></button></div>
+  <div class="seg" id="seg" role="group"></div></div></div>
+  <h2 data-t="steps"></h2><ol class="idx" id="idx"></ol>
+</section>
+<article id="one" hidden>
+  <nav class="bar" id="bar"></nav>
+  <div class="pic"><svg class="scene" id="sOne" viewBox="0 0 400 400" role="img"></svg>
+    <button type="button" class="sq" id="back"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 5l14 14M19 5L5 19"/></svg></button>
+    <button type="button" class="sq r" id="again"></button></div>
+  <div><div id="half"></div><p class="cn" id="cn"></p><h2 id="ti" tabindex="-1" style="outline:0"></h2><p id="tx"></p><div class="tm" id="tm"></div><p id="tip"></p><div id="body"></div>
+  <div class="nav"><a class="soft" id="prev"></a><a class="go" id="next"></a></div></div>
+</article>
+<footer><span data-t="foot"></span></footer>
+</main>
+<dialog class="qrd" id="qrD" aria-labelledby="qrT"><h2 id="qrT">Hotpot</h2><div id="qrX"></div><div><button type="button" class="go" id="qrS" data-t="send"></button><button type="button" id="qrC" data-t="close"></button></div></dialog>
+<script src="art.js"></script>
+<script src="recipe.js"></script>
+<script src="scene.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
