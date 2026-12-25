@@ -26,7 +26,7 @@ const M={
 const add=(p,g,m,x=0,y=0,z=0,o={})=>{const h=new T.Mesh(g,m);h.position.set(x,y,z);if(o.r)h.rotation.set(...o.r);h.castShadow=o.s!==0&&m!==M.glass&&m!==M.pane;h.receiveShadow=o.c!==0;p.add(h);return h};
 const B=(w,h,d)=>new T.BoxGeometry(w,h,d),C=(r,h,n=32,r2=r,o=false,a=0,b=Math.PI*2)=>new T.CylinderGeometry(r2,r,h,n,1,o,a,b);
 const pipe=(pts,r,m,p=sc,n=40)=>add(p,new T.TubeGeometry(new T.CatmullRomCurve3(pts.map(q=>new T.Vector3(...q)),false,'catmullrom',.12),n,r,8),m);
-const label=(lines,w,h,bg='#f4f3ec',fg='#111')=>new T.MeshStandardMaterial({map:tex(512,Math.round(512*h/w),(g,W,H)=>{g.fillStyle=bg;g.fillRect(0,0,W,H);g.strokeStyle=fg;g.lineWidth=8;g.strokeRect(12,12,W-24,H-24);g.fillStyle=fg;g.textAlign='center';lines.forEach((l,i)=>{let s=H/(lines.length+1.1);g.font=`700 ${s}px "DM Sans",sans-serif`;while(g.measureText(l).width>W-60)g.font=`700 ${s*=.94}px "DM Sans",sans-serif`;g.fillText(l,W/2,H*(i+1)/(lines.length+.55)+s*.05)})}),roughness:.6});
+const loc=s=>(window.T3&&T3[s])||s;const label=(ls,w,h,bg='#f4f3ec',fg='#111')=>{const lines=ls.map(loc);return new T.MeshStandardMaterial({map:tex(512,Math.round(512*h/w),(g,W,H)=>{g.fillStyle=bg;g.fillRect(0,0,W,H);g.strokeStyle=fg;g.lineWidth=8;g.strokeRect(12,12,W-24,H-24);g.fillStyle=fg;g.textAlign='center';lines.forEach((l,i)=>{let s=H/(lines.length+1.1);g.font=`700 ${s}px "DM Sans",sans-serif`;while(g.measureText(l).width>W-60)g.font=`700 ${s*=.94}px "DM Sans",sans-serif`;g.fillText(l,W/2,H*(i+1)/(lines.length+.55)+s*.05)})}),roughness:.6})};
 
 /* ---------- three floors, cut open like a doll's house ---------- */
 const F2=2.95,F3=5.9,SL=.24,LV=[0,F2,F3];
@@ -177,7 +177,7 @@ function frame(){requestAnimationFrame(frame);if(!vis||test)return;const t=now()
  if(dirty)render()}
 function jack(){if(Math.abs(open-openT)<=.002)open=openT;jk.forEach((f,i)=>{f.position.set((i%2?.0:.0),0,open*.32);f.visible=open<.97;f.scale.setScalar(1);f.traverse(m=>{})});drops.visible=open>.5;R.shadowMap.needsUpdate=true}
 function render(){dirty=false;const near=c[3]<1.0;det.visible=open>.3;stage.forEach(s=>s.mesh.visible=!(s.det&&open>.3));place();R.render(sc,cam)}
-function size(){const w=cv.clientWidth,h=cv.clientHeight;if(!w||!h)return;R.setPixelRatio(Math.min(2,devicePixelRatio||1));R.setSize(w,h,false);cam.aspect=w/h;dirty=true;if(test)render()}
+function size(){const w=cv.clientWidth,h=cv.clientHeight;if(!w||!h)return;R.setPixelRatio(Math.min(2,devicePixelRatio||1));R.setSize(w,h,false);cam.aspect=w/h;if(name==='all'&&!goal)c[0]=cam.aspect>1.45?-1.9:V.all[0];dirty=true;if(test)render()}
 new ResizeObserver(size).observe(cv);new IntersectionObserver(e=>{vis=e[0].isIntersecting;dirty=true}).observe(cv);
 /* one finger sideways turns, up and down still scrolls the page; two fingers zoom and move */
 const P=new Map();let pd=0,pm=null;const px=()=>c[3]/cv.clientHeight*1.0;
@@ -195,7 +195,7 @@ return{
  set(colour,y,h,running,hist){run=running;for(let i=0;i<73;i++)col3(stage[i].m,colour(i));col3(sump,colour(73));col3(detM.film[0],colour(19));col3(detM.film[1],colour(38));
   const g=scr.getContext('2d');g.fillStyle='#07191d';g.fillRect(0,0,320,240);g.strokeStyle='#ffffff22';g.lineWidth=1;for(let i=0;i<5;i++){g.beginPath();g.moveTo(16,40+i*42);g.lineTo(304,40+i*42);g.stroke()}
   [['#46beff',0],['#c79bff',1]].forEach(([c,k])=>{g.strokeStyle=c;g.lineWidth=5;g.beginPath();hist.forEach((v,i)=>g.lineTo(16+i/60*288,40+(100-v[k])*1.68));g.stroke()});g.font='700 22px "DM Sans",sans-serif';g.fillStyle='#46beff';g.fillText('MeOH '+y[0].toFixed(1),14,26);g.fillStyle='#c79bff';g.fillText('BuAc '+y[1].toFixed(1),170,26);st.needsUpdate=true;dirty=true;if(test)render()},
- view(n){name=n;goal=V[n].slice();if(n==='inside'||n==='wall')openT=1;if(test||calm){c=goal;goal=null;open=openT;jack();render()}dirty=true;return openT},
+ view(n){name=n;goal=V[n].slice();if(n==='all'&&cam.aspect>1.45)goal[0]=-1.9;if(n==='inside'||n==='wall')openT=1;if(test||calm){c=goal;goal=null;open=openT;jack();render()}dirty=true;return openT},
  jackets(o){openT=o?1:0;if(test){open=openT;jack();render()}dirty=true},isOpen:()=>openT>.5,
  zoom(f){goal=(goal||c).slice();goal[3]*=f;goal[4]*=f;goal[3]=Math.min(11,Math.max(.09,goal[3]));goal[4]=Math.min(6,Math.max(.07,goal[4]));dirty=true},
  grab(){if(test)render();return R.info.render}
