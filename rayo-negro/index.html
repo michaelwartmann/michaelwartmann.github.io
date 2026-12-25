@@ -206,6 +206,19 @@ figure{margin:0}figcaption{font-size:15px;color:var(--soft);margin-top:8px}
 </div></section>
 
 <style>
+.steer p{max-width:62ch;margin:.7em 0 0}.steer svg{width:100%;height:430px;display:block;background:var(--deep);margin-top:26px}.steer text{font:15px "DM Sans",sans-serif;fill:#cfe0dd}
+.duel{list-style:none;margin:26px 0 0;padding:0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:22px}.duel b{display:block;font-size:clamp(34px,5vw,58px);line-height:1;font-variant-numeric:tabular-nums}.duel span{display:block;margin-top:6px;line-height:1.35}
+@media(max-width:820px){.duel{grid-template-columns:minmax(0,1fr);gap:16px}.steer svg{height:400px}}
+</style>
+<section class="band steer"><div class="in">
+  <h2>Now let it steer</h2>
+  <p>Six days in which everything goes slowly wrong: the catalyst dies by a quarter, methanol gets into the feed, the vapour shifts, the feed drops. Nobody tells the controllers. How many hours is a product below 99.5%?</p>
+  <ul class="duel"><li><b>53 h</b><span>The fixed controller. Once methanol is in the feed, it adds more and more heat until it hits its limit.</span></li><li><b>22 h</b><span>The same controller with one extra line: never use more than 70% heat.</span></li><li><b>14 h</b><span>The learning controller. Nobody gave it that line. It noticed that heat hurts the butyl acetate later on, more than the fixed one thinks.</span></li></ul>
+  <svg id="ch3" role="img" aria-label="Butyl acetate purity and heat over six days for three controllers"></svg>
+  <p id="s3">The learning controller watches what its own moves do, and slowly changes how much it believes in each of them. When it isn't sure, it falls back on what the fixed one knows. It isn't always right: checked against the changed column, three of its six beliefs about its own moves were good or at least pointed the right way, and three were wrong, one of them with too much confidence. Its worst dip was also a little deeper.</p>
+</div></section>
+
+<style>
 .three{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:34px clamp(24px,5vw,70px)}.three h2{grid-column:1/-1}.three h3{font-size:22px;line-height:1.2;margin:0 0 8px}.three p{margin:0;max-width:58ch}
 @media(max-width:820px){.three{grid-template-columns:minmax(0,1fr)}}
 footer{background:var(--deep);color:#b9cfcc;padding:28px max(5vw,18px) 42px;font-size:15px}footer p{max-width:76ch;margin:0 0 10px}footer a{color:#fff}
@@ -215,7 +228,7 @@ footer{background:var(--deep);color:#b9cfcc;padding:28px max(5vw,18px) 42px;font
   <div><h3>It saw the cliff before it learned anything</h3><p>We made ten small changes with all controls off, and seven of them ruined a product. The untaught textbook model already saw all seven coming, without a false alarm. The cliff is in the physics. The usual straight-line model, with ten days of data, saw none.</p></div>
   <div><h3>Learning makes it precise, not wise</h3><p>With ten days of data it is much closer on purities, and its warnings are typically 3 hours off instead of 6. But a little data can hurt: after two days it caught only five of the seven. After ten days it still gives one false alarm. And when you take 3% less off the top, it sees the butyl acetate go but not the methanol crash that follows.</p></div>
   <div><h3>It notices when the column changes</h3><p>We secretly shifted the vapour split by 0.019. After three days the model had found 0.022, from ordinary readings alone. When we secretly weakened the catalyst by 20%, it found only about half of that.</p></div>
-  <div><h3>What is still missing</h3><p>The controller that saves the energy doesn't learn yet. It uses a fixed straight-line model, because that one was better on normal days. The learning model only watches. Letting it steer, safely, is the next step. And a real column would be a harder test than a simulated one.</p></div>
+  <div><h3>Does it steer better?</h3><p>When many things change, yes. But most of that gain also comes from one simple heat limit, which we only thought of after seeing the learning controller. On single upsets it had about as many bad hours as the fixed one, with 8% less heat. We also let it make small test moves to learn faster. They helped a little on single upsets and did harm on quiet days. And a real column would be a harder test than a simulated one.</p></div>
 </div></section>
 <footer>
   <p>Everything here is calculated, nothing was measured. The column is a model built from published data; its size follows the laboratory column described in the 2006 INSERT paper. Number of stages, hold-ups and vapour split are assumptions, and the reaction rates were measured at much lower temperatures than the column runs at. The number of stages in the learning model was set after a first look at the training data, so its textbook start is not completely blind.</p>
@@ -322,6 +335,20 @@ function paint(){
   o+=`<text x="${l}" y="20">times too high or too low</text><text x="${X(2)}" y="${Y(L.phys[2])+30}" text-anchor="middle" style="fill:#ffb84d;font-weight:700">knows physics</text><text x="${X(3.1)}" y="${Y(L.lin[3])-24}" text-anchor="middle" style="fill:#ff8b98;font-weight:700">straight lines</text>`;
   $('ch2').innerHTML=o;$('ch1').setAttribute('aria-label',$('sm').textContent);
 }
+let Q=null;const CC={fixed:'#ff8b98',cap:'#46beff',learn:'#ffb84d'},CN={fixed:'fixed',cap:'heat limit',learn:'learning'},EV=[[6,'catalyst fades'],[48,'methanol in feed'],[96,'vapour shifts'],[120,'less feed']];
+function steer(){
+  if(!Q)return;const e=$('ch3'),W=e.clientWidth,H=e.clientHeight,l=46,r=W-14,X=h=>l+h/144*(r-l),A=[62,H*.52],B2=[H*.63,H-36],ya=v=>A[0]+(100-Math.max(96,v))/4*(A[1]-A[0]),yb=v=>B2[1]-(v-50)/65*(B2[1]-B2[0]);let o='';
+  o+=`<rect x="${l}" y="${ya(99.5)}" width="${r-l}" height="${A[1]-ya(99.5)}" fill="#ff8b98" opacity=".1"/>`;
+  for(const v of[96,98,99.5,100])o+=`<path d="M${l} ${ya(v)}H${r}" stroke="#ffffff22"/>`+(v==99.5?'':`<text x="${l-6}" y="${ya(v)+5}" text-anchor="end">${v}</text>`);
+  for(const v of[60,80,100])o+=`<path d="M${l} ${yb(v)}H${r}" stroke="#ffffff22"/><text x="${l-6}" y="${yb(v)+5}" text-anchor="end">${v}</text>`;
+  EV.forEach(([h,t],i)=>o+=`<path d="M${X(h)} ${A[0]-6}V${B2[1]}" stroke="#ffffff55" stroke-dasharray="2 5"/>`+(W>700?`<text x="${X(h)+5}" y="${A[0]-10}">${t}</text>`:`<text x="${X(h)}" y="${A[0]-10}" text-anchor="middle" style="font-weight:700">${'ABCD'[i]}</text>`));
+  for(let d=0;d<=6;d++)o+=`<text x="${X(d*24)}" y="${H-12}" text-anchor="${d==6?'end':'middle'}">${d==6?'day 6':d}</text>`;
+  for(const k of['fixed','cap','learn'])o+=[['b',ya],['q',yb]].map(([z,y])=>`<path d="M${Q.runs[k][z].map((v,i)=>X(i).toFixed(1)+' '+y(v).toFixed(1)).join('L')}" fill="none" stroke="${CC[k]}" stroke-width="${k=='learn'?4:2.5}"${k=='cap'?' stroke-dasharray="7 5"':''}/>`).join('');
+  let x=l;for(const k of['fixed','cap','learn']){o+=`<path d="M${x} 17h22" stroke="${CC[k]}" stroke-width="4"${k=='cap'?' stroke-dasharray="7 5"':''}/><text x="${x+28}" y="22">${CN[k]}</text>`;x+=36+CN[k].length*8.4}
+  o+=`<text x="${l+4}" y="${A[1]-8}">butyl acetate, %</text><text x="${r-4}" y="${ya(97)}" text-anchor="end">too dirty</text><text x="${l+4}" y="${B2[0]-8}">heat, % of the first set point</text>`;
+  e.innerHTML=o;if(W<=700)$('s3').dataset.k||($('s3').dataset.k=1,$('s3').insertAdjacentText('beforebegin',''),$('s3').textContent='A: catalyst fades. B: methanol in the feed. C: vapour shifts. D: less feed. '+$('s3').textContent);
+}
+const sro=new ResizeObserver(steer);sro.observe($('ch3'));fetch('steer.json').then(r=>r.json()).then(d=>{Q=d;steer()});
 $('st').oninput=paint;$('acc').onclick=e=>{const k=e.target.dataset.a;if(!k)return;ak=k;for(const q of $('acc').children)q.setAttribute('aria-pressed',q.dataset.a==k);paint()};
 const lro=new ResizeObserver(paint);lro.observe($('ch1'));lro.observe($('ch2'));
 fetch('learn.json').then(r=>r.json()).then(d=>{L=d;paint()}).catch(()=>{$('sm').textContent='The learning data did not load. Please reload the page.'});
