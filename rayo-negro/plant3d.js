@@ -49,30 +49,32 @@ hood(0,F2-SL-.02);hood(F2,F2-SL-.02);hood(F3,2.45);
 add(sc,B(.5,.12,.005),label(['Abzug 7','Frontschieber geschlossen halten'],.5,.12,'#ffd54a'),-.8,F2-SL-.33,-.03);
 
 /* ---------- the column ---------- */
-const CX=0,CZ=-.62,RC=.05,RI=.098,col=new T.Group();col.position.set(CX,0,CZ);sc.add(col);
-const Y={reb:[.5,.78],str:[.92,2.2],dwc:[2.3,5.45],rec:[5.55,6.95],con:[7.07,7.47]};
+const CX=0,CZ=-.62,RC=.05,RI=.098,RS=.04,XS=.068,RB=.085,col=new T.Group();col.position.set(CX,0,CZ);sc.add(col);
+const Y={reb:[.5,.78],str:[.92,2.14],dwc:[2.44,5.33],rec:[5.63,6.95],con:[7.07,7.47]};
 const stage=[],pk=tex(256,256,(g,w)=>{g.fillStyle='#777';g.fillRect(0,0,w,w);g.lineWidth=9;for(let i=-w;i<w*2;i+=32){g.strokeStyle='#eee';g.beginPath();g.moveTo(i,0);g.lineTo(i+w,w);g.stroke();g.strokeStyle='#222';g.beginPath();g.moveTo(i+16,0);g.lineTo(i+16+w,w);g.stroke()}},3,1,false);
-const DET=[4.325,4.581];
+const DET=[4.2979,4.5328];
 function seg(i,y0,y1,side){const h=y1-y0,m=std(0x888888,.25,.42,{bumpMap:pk,bumpScale:.004,emissiveIntensity:.32});let g;
- if(!side)g=C(RC,h,40);else g=C(RC-.001,h,24,RC-.001,false,side<0?Math.PI:0,Math.PI);const q=add(col,g,m,side*.0012,(y0+y1)/2,0,{s:0});stage[i]={m,mesh:q,y:(y0+y1)/2,side};return q}
+ if(!side)g=C(RC,h,40);else g=C(RS,h,32);const q=add(col,g,m,side*XS,(y0+y1)/2,0,{s:0});stage[i]={m,mesh:q,y:(y0+y1)/2,side};return q}
 {let h=(Y.rec[1]-Y.rec[0])/15;for(let i=0;i<15;i++)seg(i,Y.rec[1]-(i+1)*h,Y.rec[1]-i*h,0);
  h=(Y.dwc[1]-Y.dwc[0])/14;for(let i=0;i<14;i++)seg(15+i,Y.dwc[1]-(i+1)*h,Y.dwc[1]-i*h,-1);h=(Y.dwc[1]-Y.dwc[0])/29;for(let i=0;i<29;i++)seg(29+i,Y.dwc[1]-(i+1)*h,Y.dwc[1]-i*h,1);
  h=(Y.str[1]-Y.str[0])/15;for(let i=0;i<15;i++)seg(58+i,Y.str[1]-(i+1)*h,Y.str[1]-i*h,0)}
-add(col,B(.0024,Y.dwc[1]-Y.dwc[0]+.02,.1),M.steel,0,(Y.dwc[0]+Y.dwc[1])/2,0,{s:0});
 /* a window into the reaction zone: real Katapak-type layers instead of plain cylinders */
 const det=new T.Group();col.add(det);const detM={wet:std(0xffb84d,.1,.25,{transparent:true,opacity:.2,depthWrite:false,emissiveIntensity:.12}),sheet:std(0xb9c0c4,.9,.35,{side:2}),mesh:null,bead:std(0xb5712e,0,.55)};
 {const y0=DET[0],y1=DET[1],H=y1-y0,ym=(y0+y1)/2;
  detM.mesh=std(0xd4dadd,.85,.4,{transparent:true,alphaTest:.4,side:2,alphaMap:tex(128,128,(g,w)=>{g.fillStyle='#000';g.fillRect(0,0,w,w);g.strokeStyle='#fff';g.lineWidth=5;for(let i=0;i<=w;i+=16){g.beginPath();g.moveTo(i,0);g.lineTo(i,w);g.moveTo(0,i);g.lineTo(w,i);g.stroke()}},6,26,false)});
- const lay=[[-.0405,'b'],[-.031,'s'],[-.0215,'b'],[-.012,'s'],[-.004,'s']],bt=.0062,V=[];
- const corr=(x,sg,a=.0032)=>{const g=new T.PlaneGeometry(1,H,46,110),p=g.attributes.position,zw=Math.sqrt(Math.max(0,.0485**2-x*x));for(let i=0;i<p.count;i++){const z=p.getX(i)*2*zw*.985,y=p.getY(i),f=((y+sg*z)/.0125%1+1)%1;p.setXYZ(i,x+a*(Math.abs(f-.5)*4-1),y,z)}g.computeVertexNormals();add(det,g,detM.sheet,0,ym,0,{s:0})};
- lay.forEach(([x,t],n)=>{const zw=Math.sqrt(.0485**2-x*x)*.97;if(t==='s')corr(x,n%2?1:-1);else{add(det,B(bt+.0012,H*.985,2*zw),detM.mesh,x,ym,0,{s:0});const s=.0026;for(let y=y0+.004;y<y1-.004;y+=s)for(let a=0;a<3;a++){V.push([x-bt/2+s/2+a*s*.82+rnd(-.0002,.0002),y,zw-s*.6+rnd(-.0004,.0002)]);}for(const sx of[-1])for(let y=y0+.004;y<y1-.004;y+=s)for(let z=zw-s*1.6;z>-zw*.1;z-=s)V.push([x+sx*(bt/2-s/2),y+rnd(-.0004,.0004),z])}});
- const I=new T.InstancedMesh(new T.IcosahedronGeometry(.0013,1),detM.bead,V.length),mt=new T.Matrix4();V.forEach((v,i)=>{mt.setPosition(...v);I.setMatrixAt(i,mt);I.setColorAt(i,new T.Color().setHSL(.075+rnd(-.012,.012),.62,.42+rnd(-.09,.09)))});det.add(I);
- for(const x of[.006,.0145,.023,.0315,.04])corr(x,Math.round(x*1000)%2?1:-1);
- detM.film=[-1,1].map(s=>{const m=detM.wet.clone();add(det,C(.0492,H,24,.0492,true,s<0?Math.PI:0,Math.PI),m,0,ym,0,{s:0});return m});}
+ const dl=new T.Group(),dr=new T.Group(),RD=.0388,lay=[[-.0295,'b'],[-.02,'s'],[-.0105,'b'],[-.001,'s'],[.0085,'b'],[.018,'s'],[.0275,'b']],bt=.0062,V=[];
+ dl.position.x=-XS;dr.position.x=XS;det.add(dl,dr);const corr=(q,x,sg,a=.0032)=>{const g=new T.PlaneGeometry(1,H,46,110),p=g.attributes.position,zw=Math.sqrt(Math.max(0,RD*RD-x*x));for(let i=0;i<p.count;i++){const z=p.getX(i)*2*zw*.985,y=p.getY(i),f=((y+sg*z)/.0125%1+1)%1;p.setXYZ(i,x+a*(Math.abs(f-.5)*4-1),y,z)}g.computeVertexNormals();add(q,g,detM.sheet,0,ym,0,{s:0})};
+ lay.forEach(([x,t],n)=>{const zw=Math.sqrt(RD*RD-x*x)*.97;if(t==='s')corr(dl,x,n%2?1:-1);else{add(dl,B(bt+.0012,H*.985,2*zw),detM.mesh,x,ym,0,{s:0});const s=.0026;for(let y=y0+.004;y<y1-.004;y+=s)for(let a=0;a<3;a++){V.push([x-bt/2+s/2+a*s*.82+rnd(-.0002,.0002),y,zw-s*.6+rnd(-.0004,.0002)]);}for(const sx of[-1])for(let y=y0+.004;y<y1-.004;y+=s)for(let z=zw-s*1.6;z>-zw*.1;z-=s)V.push([x+sx*(bt/2-s/2),y+rnd(-.0004,.0004),z])}});
+ const I=new T.InstancedMesh(new T.OctahedronGeometry(.0014,1),detM.bead,V.length),mt=new T.Matrix4();V.forEach((v,i)=>{mt.setPosition(...v);I.setMatrixAt(i,mt);I.setColorAt(i,new T.Color().setHSL(.075+rnd(-.012,.012),.62,.42+rnd(-.09,.09)))});dl.add(I);
+ [-.032,-.0235,-.015,-.0065,.002,.0105,.019,.0275,.034].forEach((x,i)=>corr(dr,x,i%2?1:-1));
+ detM.film=[-1,1].map(s=>{const m=detM.wet.clone();add(det,C(.0394,H,32,.0394,true),m,s*XS,ym,0,{s:0});return m});}
 stage.forEach(s=>{if(s.side&&s.y>DET[0]-.0&&s.y<DET[1]+.0){s.det=1}});
 /* glass shell, flanges with bolts */
-for(const k of['str','dwc','rec'])add(col,C(.0535,Y[k][1]-Y[k][0]+.02,48,.0535,true),M.glass,0,(Y[k][0]+Y[k][1])/2,0);
-const bolt=C(.004,.05,6);for(const y of[.86,2.25,5.5,7.01,3.9])for(const e of[-.011,.011]){add(col,C(.088,.014,40),M.steel,0,y+e,0);if(e>0)for(let i=0;i<8;i++){const a=i*Math.PI/4+.2;add(col,bolt,M.dull,.076*Math.cos(a),y,.076*Math.sin(a))}}
+for(const k of['str','rec'])add(col,C(.0535,Y[k][1]-Y[k][0]+.02,48,.0535,true),M.glass,0,(Y[k][0]+Y[k][1])/2,0);for(const x of[-XS,XS])add(col,C(.043,Y.dwc[1]-Y.dwc[0]+.02,40,.043,true),M.glass,x,(Y.dwc[0]+Y.dwc[1])/2,0);
+const bolt=C(.004,.05,6),flange=(x,y,f)=>{for(const e of[-.009,.009]){add(col,C(f,.012,40),M.steel,x,y+e,0);if(e>0)for(let i=0;i<8;i++){const a=i*Math.PI/4+.2;add(col,bolt,M.dull,x+f*.86*Math.cos(a),y,f*.86*Math.sin(a))}}};
+for(const y of[.86,2.17,5.6,7.01])flange(0,y,.084);for(const x of[-XS,XS])for(const y of[2.41,3.885,5.36])flange(x,y,.062);
+/* the glass forks that make two columns behave like one with a wall */
+const fork=std(0xe9f3f2,0,.08,{transparent:true,opacity:.5,envMapIntensity:1.6});for(const x of[-1,1]){pipe([[0,2.2,0],[x*.012,2.25,0],[x*(XS-.008),2.33,0],[x*XS,2.395,0]],.024,fork,col,24);pipe([[0,5.57,0],[x*.012,5.52,0],[x*(XS-.008),5.44,0],[x*XS,5.375,0]],.024,fork,col,24)}
 /* boiler: glass flask in a silver heating mantle */
 add(col,new T.SphereGeometry(.135,40,24),M.glass,0,.64,0);const sump=std(0xb278f0,0,.15,{transparent:true,opacity:.8,emissiveIntensity:.25});add(col,new T.SphereGeometry(.128,40,24,0,6.3,1.35,1.8),sump,0,.64,0,{s:0});add(col,C(.05,.09,32,.05,true),M.glass,0,.81,0);
 add(col,new T.SphereGeometry(.165,40,20,0,6.3,1.62,1.2),M.foil,0,.64,0);add(col,C(.12,.06,32),M.dull,0,.48,0);add(col,B(.42,.03,.42),M.alu,0,.43,0);for(const x of[-.18,.18])for(const z of[-.18,.18])add(col,B(.03,.42,.03),M.alu,x,.21,z);
@@ -84,12 +86,19 @@ const jk=[];const jacket=(y0,y1,r=RI)=>{const h=y1-y0,g=new T.Group(),mk=(a,b)=>
  for(const s of[-1,1]){const n=Math.max(2,Math.round(h/.33));for(let i=0;i<n;i++){const y=-h/2+h*(i+.5)/n;add(s<0?g:f,C(r+.002,.022,28,r+.002,true,s<0?Math.PI/2:-Math.PI/2,Math.PI),M.tape,0,y,0)}}
  const ring=new T.RingGeometry(.058,r*.99,28,1,0,Math.PI);for(const e of[-1,1])add(g,ring,M.wool,0,e*h/2*.995,0,{r:[Math.PI/2*e,0,e>0?0:Math.PI]}).material=M.woolD||(M.woolD=std(0xd8c98f,0,1,{side:2}));
  g.position.y=(y0+y1)/2;col.add(g);jk.push(f)};
-jacket(.9,2.225);jacket(2.275,3.87);jacket(3.93,5.475);jacket(5.525,6.98);
+jacket(.9,2.135);jacket(5.64,6.98);
+/* one shared jacket around the two middle columns */
+const arc=(r,front)=>{const p=[],z=front?1:-1;for(let i=0;i<=16;i++){const a=i/16*Math.PI/2;p.push([XS+r*Math.cos(a),z*r*Math.sin(a)])}for(let i=1;i<6;i++)p.push([XS-2*XS*i/6,z*r]);for(let i=16;i>=0;i--){const a=i/16*Math.PI/2;p.push([-XS-r*Math.cos(a),z*r*Math.sin(a)])}return p};
+const sheet=(p,h)=>{const g=new T.BufferGeometry(),v=[],u=[],x=[];let l=0;p.forEach(([a,b],i)=>{if(i)l+=Math.hypot(a-p[i-1][0],b-p[i-1][1]);v.push(a,-h/2,b,a,h/2,b);u.push(l*1.7,0,l*1.7,h);if(i){const k=2*i;x.push(k-2,k-1,k,k,k-1,k+1)}});g.setAttribute('position',new T.Float32BufferAttribute(v,3));g.setAttribute('uv',new T.Float32BufferAttribute(u,2));g.setIndex(x);g.computeVertexNormals();return g};
+for(const [y0,y1] of[[2.46,3.84],[3.93,5.31]]){const h=y1-y0,g=new T.Group(),f=new T.Group();g.position.y=(y0+y1)/2;g.add(f);col.add(g);add(g,sheet(arc(RB,0),h),M.foil);add(f,sheet(arc(RB,1),h),M.foil);
+ for(let i=0;i<4;i++)for(const [q,fr] of[[g,0],[f,1]])add(q,sheet(arc(RB+.002,fr),.022),M.tape,0,-h/2+h*(i+.5)/4,0);
+ for(const e of[-1,1])for(const [q,fr] of[[g,0],[f,1]]){const sh=new T.Shape(arc(RB-.002,fr).map(([a,b])=>new T.Vector2(a,b)));for(const x of[-XS,XS]);add(q,new T.ShapeGeometry(sh),M.woolD,0,e*h/2*.997,0,{r:[Math.PI/2,0,0],s:0})}
+ jk.push(f)}
 
 /* ---------- thermocouples and cables ---------- */
 const cc=[0xd97a1f,0x3f8f5a,0xd97a1f,0x9aa2a6,0x2c5fa8].map(c=>std(c,0,.6));
 add(sc,B(.09,7.2,.03),M.alu,.62,3.85,-1.12);
-for(let i=0;i<34;i++){const y=1+i*.177;if(LV.some(f=>f&&Math.abs(y-f+SL/2)<.2))continue;const a=.35+rnd(.9),x=RI*Math.sin(a),z=CZ+RI*Math.cos(a);add(sc,C(.004,.05,8),M.steel,x*1.2,y,CZ+(z-CZ)*1.2,{r:[Math.PI/2*.9,0,-a]});
+for(let i=0;i<34;i++){const y=1+i*.177;if(LV.some(f=>f&&Math.abs(y-f+SL/2)<.2))continue;const a=.35+rnd(.9),mid=y>2.44&&y<5.33;if((y>2.12&&y<2.48)||(y>5.29&&y<5.66)||(y>3.82&&y<3.95))continue;const R0=mid?RB:RI,x=(mid?XS*.8:0)+R0*Math.sin(a),z=CZ+R0*Math.cos(a);add(sc,C(.004,.05,8),M.steel,x*1.2,y,CZ+(z-CZ)*1.2,{r:[Math.PI/2*.9,0,-a]});
  const yb=y-rnd(.05,.62);pipe([[x*1.45,y,CZ+(z-CZ)*1.45],[x*1.45+rnd(.05,.13),y-rnd(.02,.12),CZ+rnd(.08,.24)],[rnd(.28,.45),yb-rnd(.1),CZ-rnd(.2)],[.57+rnd(.08),yb+.08,-1.09],[.59+rnd(.06),yb-.5,-1.09]],.0032,cc[i%5],sc,28)}
 /* side draw, feeds, products */
 const tube=(p,r=.006)=>pipe(p,r,M.steel,sc,60),ys=Y.dwc[1]-9.5*(Y.dwc[1]-Y.dwc[0])/29,yb1=Y.dwc[1]-1.5*(Y.dwc[1]-Y.dwc[0])/14,ya1=Y.dwc[1]-11.5*(Y.dwc[1]-Y.dwc[0])/14;
@@ -136,10 +145,10 @@ sc.add(new T.HemisphereLight(0xf2fbf8,0x5b5344,.34));const sun=new T.Directional
 
 /* ---------- drops running down ---------- */
 const ND=90,drops=new T.InstancedMesh(new T.SphereGeometry(.0024,8,6),std(0xffffff,0,.1,{emissive:0x88aaaa,emissiveIntensity:.5}),ND),dp=[];for(let i=0;i<ND;i++){const a=rnd(-1.35,1.35);dp.push([rnd(),a,rnd(.14,.3)])}drops.visible=false;col.add(drops);const mt=new T.Matrix4();
-const movedrops=t=>{for(let i=0;i<ND;i++){const f=(dp[i][0]+t*dp[i][2]/3.9)%1,y=Y.rec[1]-f*(Y.rec[1]-Y.str[0]);mt.makeScale(1,2.6,1);mt.setPosition(.0515*Math.sin(dp[i][1]),y,.0515*Math.cos(dp[i][1]));drops.setMatrixAt(i,mt)}drops.instanceMatrix.needsUpdate=true};
+const movedrops=t=>{for(let i=0;i<ND;i++){const f=(dp[i][0]+t*dp[i][2]/3.9)%1,y=Y.rec[1]-f*(Y.rec[1]-Y.str[0]);mt.makeScale(1,2.6,1);const m=y>Y.dwc[0]&&y<Y.dwc[1],gap=(y<=Y.dwc[0]&&y>Y.str[1])||(y>=Y.dwc[1]&&y<Y.rec[0]),q=m?.0415:gap?0:.0515;mt.setPosition((m?(i%2?XS:-XS):0)+q*Math.sin(dp[i][1]),y,q*Math.cos(dp[i][1]));drops.setMatrixAt(i,mt)}drops.instanceMatrix.needsUpdate=true};
 
 /* ---------- camera ---------- */
-const V={me:[.36,.98,.3,2.05,1.1,-.12,.06],desk:[-1.7,6.84,.3,.62,.7,.36,.14],all:[.45,4.25,0,9.2,3.4,-.16,.05],down:[.1,1.1,.1,2.6,3,-.3,.13],mid:[.2,4.2,0,2.7,2.7,-.24,.09],up:[-.1,7.05,0,2.7,3.5,.16,.11],wall:[0,4.62,CZ,1.0,.5,-.16,.04],inside:[-.006,4.45,CZ,.2,.16,-.42,.1],boiler:[-.02,.74,CZ,.9,.6,-.07,.13]};
+const V={me:[.36,.98,.3,2.05,1.1,-.12,.06],desk:[-1.7,6.84,.3,.62,.7,.36,.14],all:[.45,4.25,0,9.2,3.4,-.16,.05],down:[.1,1.1,.1,2.6,3,-.3,.13],mid:[.2,4.2,0,2.7,2.7,-.24,.09],up:[-.1,7.05,0,2.7,3.5,.16,.11],wall:[0,3.88,CZ,3.6,1.3,-.16,.03],inside:[-.04,4.415,CZ,.21,.26,-.32,.1],boiler:[-.02,.74,CZ,.9,.6,-.07,.13]};
 let c=V.all.slice(),goal=null,name='all',open=0,openT=0,run=false,dirty=true,vis=true,last=0;const now=()=>performance.now();
 function place(){const a=cam.aspect,k=2*Math.tan(cam.fov*Math.PI/360),d=Math.max(c[3]/k,c[4]/(k*a)),cp=Math.cos(c[6]);cam.position.set(c[0]+d*Math.sin(c[5])*cp,c[1]+d*Math.sin(c[6]),c[2]+d*Math.cos(c[5])*cp);cam.near=Math.max(.01,d*.05);cam.far=d+14;cam.lookAt(c[0],c[1],c[2]);cam.updateProjectionMatrix()}
 const lim=()=>{c[3]=Math.min(11,Math.max(.09,c[3]));c[4]=Math.min(6,Math.max(.07,c[4]));c[5]=Math.min(1.25,Math.max(-1.15,c[5]));c[6]=Math.min(1,Math.max(-.12,c[6]));c[1]=Math.min(8.2,Math.max(.2,c[1]))};
