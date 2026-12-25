@@ -200,11 +200,11 @@ figure{margin:0}figcaption{font-size:15px;color:var(--soft);margin-top:8px}
     <li><b>Predict</b>Run the model over the hours that have been recorded.</li>
     <li><b>Compare</b>Hold it against the readings, one set every half hour.</li>
     <li><b>Adjust</b>Move the 12 numbers a little, so that the misses get smaller. Moving far from the textbook costs extra.</li>
-    <li><b>Test</b>Try it on days and accidents it has never seen. Only this counts.</li>
+    <li><b>Test</b>Try it on days and step tests it has never seen. Only this counts.</li>
   </ul>
   <div class="know"><label for="st">How much of the column has it seen?</label><output id="so" for="st">nothing yet</output><input type="range" id="st" min="0" max="6" value="0"><p id="sm" aria-live="polite">Loading…</p></div>
   <div class="lab">
-    <div><h3 id="ah">An accident it has never seen</h3><svg id="ch1" role="img" aria-label="Purity of both products over 30 hours, real column and model"></svg><p>Pick an accident. The solid lines are the virtual column, the dotted ones are what the model expects.</p><div class="acc" id="acc"></div></div>
+    <div><h3 id="ah">A step test it has never seen</h3><svg id="ch1" role="img" aria-label="Purity of both products over 30 hours, real column and model"></svg><p>A step test means: change one thing suddenly, leave everything else alone, and watch what happens. Pick one. The solid lines are the virtual column, the dotted ones are what the model expects.</p><div class="acc" id="acc"></div></div>
     <div><h3>How far off is it on eight normal days?</h3><svg id="ch2" role="img" aria-label="Error in the butyl acetate impurity against hours of data, for two kinds of model"></svg><p>Error in the butyl acetate impurity, on days neither model has seen. The straight-line model knows no chemistry. After four days it was worse than after two, probably because it had seen too few situations.</p></div>
   </div>
 </div></section>
@@ -323,7 +323,7 @@ const bad=q=>{const i=q.findIndex(v=>v[0]<q[0][0]-1||v[1]<q[0][1]-1);return i<0?
 function paint(){
   if(!L)return;const n=+$('st').value,m=L.model[ak][n],r=L.real[ak];$('so').textContent=SN[n];
   const f=v=>v>=10?Math.round(v):v.toFixed(1),tr=bad(r),tm=bad(m);
-  $('sm').textContent=(n?`On normal days its butyl acetate impurity is off by a factor of ${f(L.phys[n])}.`:`Textbook guesses only: its butyl acetate impurity is off by a factor of ${f(L.phys[0])}.`)+' In this accident '+(tr===null?(tm===null?'nothing happens, and the model agrees.':'nothing happens, but the model expects trouble. A false alarm.'):(tm===null?'a product goes bad, and the model misses it.':`the first product starts to go bad after ${tr} h. The model says ${tm} h.`));
+  $('sm').textContent=(n?`On normal days its butyl acetate impurity is off by a factor of ${f(L.phys[n])}.`:`Textbook guesses only: its butyl acetate impurity is off by a factor of ${f(L.phys[0])}.`)+' In this step test '+(tr===null?(tm===null?'nothing happens, and the model agrees.':'nothing happens, but the model expects trouble. A false alarm.'):(tm===null?'a product goes bad, and the model misses it.':`the first product starts to go bad after ${tr} h. The model says ${tm} h.`));
   let W=$('ch1').clientWidth,H=$('ch1').clientHeight,l=44,b=36,t=34,X=i=>l+i/60*(W-l-14),Y=v=>t+(100-v)/100*(H-t-b),o='';
   for(const v of[0,25,50,75,100])o+=`<path d="M${l} ${Y(v)}H${W-14}" stroke="#ffffff22"/><text x="${l-8}" y="${Y(v)+5}" text-anchor="end">${v}</text>`;
   for(const h of[0,10,20,30])o+=`<text x="${X(h*2)}" y="${H-10}" text-anchor="${h==30?'end':'middle'}">${h}${h==30?' hours':''}</text>`;
