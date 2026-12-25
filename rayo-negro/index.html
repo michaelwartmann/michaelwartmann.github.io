@@ -205,7 +205,7 @@ figure{margin:0}figcaption{font-size:15px;color:var(--soft);margin-top:8px}
   <div class="know"><label for="st">How much of the column has it seen?</label><output id="so" for="st">nothing yet</output><input type="range" id="st" min="0" max="6" value="0"><p id="sm" aria-live="polite">Loading…</p></div>
   <div class="lab">
     <div><h3 id="ah">A step test it has never seen</h3><svg id="ch1" role="img" aria-label="Purity of both products over 30 hours, real column and model"></svg><p>A step test means: change one thing suddenly, leave everything else alone, and watch what happens. In the first three you change a setting yourself. The last one is a disturbance: it comes from outside. Pick one. The solid lines are the virtual column, the dotted ones are what the model expects.</p><div class="acc" id="acc"></div></div>
-    <div><h3>How far off is it on eight normal days?</h3><svg id="ch2" role="img" aria-label="Error in the butyl acetate impurity against hours of data, for two kinds of model"></svg><p>Error in the butyl acetate impurity, on days neither model has seen. The straight-line model knows no chemistry. After four days it was worse than after two, probably because it had seen too few situations.</p></div>
+    <div><h3>How far off is it on eight normal days?</h3><svg id="ch2" role="img" aria-label="Error in the butyl acetate impurity against hours of data, for two kinds of model"></svg><p>Two models get the same data and learn from it. Then both have to predict eight normal days that they have never seen. The chart shows how far off they are on the butyl acetate impurity, so lower is better: 10× means ten times too high or too low. The yellow one starts with physics and chemistry. The red one knows none of that and only looks for patterns in the data. After four days the red one was worse than after two, probably because it had seen too few situations.</p></div>
   </div>
 </div></section>
 
@@ -336,7 +336,7 @@ function paint(){
   o+=`<path d="M${X(n)} ${t}V${H-b}" stroke="#ffb84d" stroke-width="2" stroke-opacity=".6"/>`;
   o+=`<path d="M${L.lin.slice(1).map((v,i)=>X(i+1)+' '+Y(v)).join('L')}" fill="none" stroke="#ff8b98" stroke-width="3" stroke-dasharray="8 6"/><path d="${line(L.phys,X,Y)}" fill="none" stroke="#ffb84d" stroke-width="4"/>`;
   L.lin.forEach((v,i)=>{if(v)o+=`<rect x="${X(i)-5}" y="${Y(v)-5}" width="10" height="10" fill="#ff8b98"/>`});L.phys.forEach((v,i)=>o+=`<circle cx="${X(i)}" cy="${Y(v)}" r="${i==n?9:5.5}" fill="#ffb84d"/>`);
-  o+=`<text x="${l}" y="20">times too high or too low</text><text x="${X(2)}" y="${Y(L.phys[2])+30}" text-anchor="middle" style="fill:#ffb84d;font-weight:700">knows physics</text><text x="${X(3.1)}" y="${Y(L.lin[3])-24}" text-anchor="middle" style="fill:#ff8b98;font-weight:700">straight lines</text>`;
+  o+=`<text x="${l}" y="20">times too high or too low</text><text x="${X(2)}" y="${Y(L.phys[2])+30}" text-anchor="middle" style="fill:#ffb84d;font-weight:700">knows physics</text><text x="${X(3.1)}" y="${Y(L.lin[3])-24}" text-anchor="middle" style="fill:#ff8b98;font-weight:700">data only</text>`;
   $('ch2').innerHTML=o;$('ch1').setAttribute('aria-label',$('sm').textContent);
 }
 let Q=null;const CC={fixed:'#ff8b98',cap:'#46beff',learn:'#ffb84d'},CN={fixed:'fixed',cap:'heat limit',learn:'learning'},EV=[[6,'catalyst fades'],[48,'methanol in feed'],[96,'vapour shifts'],[120,'less feed']];
