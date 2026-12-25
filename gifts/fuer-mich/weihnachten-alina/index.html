@@ -1,0 +1,54 @@
+<!doctype html>
+<html lang="de"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex,nofollow"><title>Weihnachtspuzzle von Alina</title><meta name="theme-color" content="#f3e6cf"><link rel="icon" type="image/png" href="../../../icons/favicon-64.png">
+<style>
+@font-face{font-family:"DM Sans";src:url(../../../fonts/dm-sans-regular.woff2) format("woff2");font-weight:400}@font-face{font-family:"DM Sans";src:url(../../../fonts/dm-sans-bold.woff2) format("woff2");font-weight:500 700}@font-face{font-family:Fraunces;src:url(../../../fonts/fraunces-regular.woff2) format("woff2")}
+:root{color-scheme:light;--paper:#f3e6cf;--ink:#22242c;--soft:#5d5648;--line:#8f7b55;--red:#b5331f;--gold:#e9ad3f}
+*{box-sizing:border-box}[hidden]{display:none!important}
+body{margin:0;background:var(--paper);color:var(--ink);font:17px/1.55 "DM Sans",system-ui,sans-serif}
+a{color:inherit}button,input{font:inherit}:focus-visible{outline:3px solid #2f6f8f;outline-offset:3px}
+#lock{min-height:100svh;display:grid;place-items:center}form{width:min(100%,380px);padding:24px}
+h1,h2{font-family:Fraunces,Georgia,serif;font-weight:400;text-wrap:balance}h1{font-size:2.1rem;line-height:1.15;margin:0 0 8px}form p{color:var(--soft);margin:0 0 20px}
+input[type=password]{width:100%;min-height:50px;padding:0 14px;border:1px solid var(--line);border-radius:12px;background:#fffdf8;color:var(--ink)}
+label{display:flex;gap:10px;align-items:center;min-height:44px;margin-top:6px;color:var(--soft)}
+#go{width:100%;min-height:50px;margin:8px 0 0;font-weight:700;border:0;border-radius:12px;background:var(--gold);color:var(--ink);cursor:pointer}
+#msg{min-height:1.6em;margin-top:12px;color:var(--red)}
+main{max-width:860px;margin:0 auto;padding:12px 16px 72px}.top a{min-height:44px;display:inline-flex;align-items:center}
+header{margin:16px 0 24px}.kick{margin:0 0 6px;color:var(--red);font-weight:700}header h1{font-size:clamp(2.2rem,7vw,3.6rem);line-height:1.05}.lead{font-size:1.15rem;color:var(--soft);max-width:36em;margin:10px 0 0}
+p{max-width:38em}img{display:block;width:100%;height:auto;border-radius:8px;background:#e2d2b4}figure{margin:0}figcaption{color:var(--soft);margin-top:10px;font-size:.95rem}
+.flip img{transition:transform .7s ease}.flip.up img{transform:rotate(180deg)}@media (prefers-reduced-motion:reduce){.flip img{transition:none}}
+#turn{min-height:44px;padding:0 16px;border:1.5px solid var(--ink);border-radius:999px;background:none;color:var(--ink);font-weight:700;cursor:pointer;margin:0 8px 6px 0}
+h2{font-size:1.9rem;line-height:1.15;margin:56px 0 10px}section{display:grid;grid-template-columns:92px 1fr;gap:0 18px;margin:26px 0 38px}section p{margin:3px 0 14px}.time{font:400 1.55rem/1.3 Fraunces,Georgia,serif;color:var(--red);white-space:nowrap}
+.cmp{position:relative;border-radius:8px;overflow:hidden;--c:50%;touch-action:pan-y;cursor:ew-resize}.cmp img{border-radius:0;user-select:none;-webkit-user-drag:none}.cmp .top{position:absolute;inset:0;clip-path:inset(0 calc(100% - var(--c)) 0 0)}.cmp i{position:absolute;top:0;bottom:0;left:var(--c);width:3px;margin-left:-1.5px;background:#fff;box-shadow:0 0 6px #0008}
+#rg{width:100%;min-height:44px;accent-color:var(--red);margin-top:4px}
+.btns{display:flex;flex-wrap:wrap;gap:12px;margin:18px 0}.btn{display:inline-flex;align-items:center;min-height:50px;padding:0 22px;border-radius:12px;background:var(--red);color:#fff;font-weight:700;text-decoration:none;border:2px solid var(--red)}.btn.two{background:none;color:var(--ink);border-color:var(--ink)}
+.small{font-size:.95rem;color:var(--soft)}.end{font:400 2rem/1.2 Fraunces,Georgia,serif;margin:48px 0 0}
+@media(max-width:560px){section{grid-template-columns:1fr}}
+</style></head><body>
+<div id="lock"><form id="f"><h1 data-en="Christmas puzzle from Alina">Weihnachtspuzzle von Alina</h1><p data-en="A Christmas memory. Please enter the family password.">Eine Weihnachtserinnerung. Bitte das Familienpasswort eingeben.</p>
+<input id="pw" type="password" autocomplete="current-password" aria-label="Passwort" required><label><input id="keep" type="checkbox"> <span data-en="Remember on this device">Auf diesem Gerät merken</span></label>
+<button id="go" data-en="Open">Öffnen</button><div id="msg" role="status" aria-live="polite"></div></form></div>
+<main id="mem" hidden><div class="top"><a href="../../" data-en="← Back">← Zurück</a></div><div id="read"></div></main>
+<script>
+const WRAPS=["YcOYoUrBFV9ZVIw1YXZPsCXe5gOTtX3uc72mG8bVbUF+rUIsjTRcWHFWf8ljCYbkri31QFUyJ1Ni0ZsZ79+8AAetdXe4igPlSyOi7A==", "m+U/grTfpLlqPHAwv7MuzBa6LYh59whn5MRe35/GyFidTXb+shIoK3M4ieNjBKQxrhEY/ZDCzIA4D8TKYTe/Tl6ShuRted2vWuf3pA=="],V="?v=0a4c17c5ce",$=i=>document.getElementById(i),S=crypto.subtle,u8=s=>Uint8Array.from(atob(s),c=>c.charCodeAt(0));
+let de;try{de=(localStorage.getItem("lang")||navigator.language||"de").startsWith("de")}catch(e){de=(navigator.language||"de").startsWith("de")}
+const tr=()=>{if(!de){document.documentElement.lang="en";document.querySelectorAll("[data-en]").forEach(n=>n.textContent=n.dataset.en);$("pw").setAttribute("aria-label","Password")}};tr();
+const M=de?["Wird geöffnet …","Das Passwort stimmt nicht.","Das konnte nicht geladen werden. Bitte Internetverbindung prüfen."]:["Opening …","That password is not right.","This could not be loaded. Please check your connection."];
+let K,H="";const get=async f=>{const r=await fetch(f+V);if(!r.ok)throw 0;const d=new Uint8Array(await r.arrayBuffer());return S.decrypt({name:"AES-GCM",iv:d.slice(0,12)},K,d.slice(12))};
+async function open_(pw,keep,quiet,raw){$("msg").textContent=M[0];
+ try{let r=null;if(raw)r=u8(raw.replace(/-/g,"+").replace(/_/g,"/"));else{const b=await S.importKey("raw",new TextEncoder().encode(pw.toLowerCase().replace(/\s/g,"")),"PBKDF2",false,["deriveKey"]);
+  for(const W of WRAPS){try{const w=u8(W),g=await S.deriveKey({name:"PBKDF2",salt:w.slice(0,16),iterations:250000,hash:"SHA-256"},b,{name:"AES-GCM",length:256},false,["decrypt"]);r=await S.decrypt({name:"AES-GCM",iv:w.slice(16,28)},g,w.slice(28));break}catch(e){}}}
+  if(!r)throw 0;H="#k="+btoa(String.fromCharCode(...new Uint8Array(r))).replace(/\+/g,"-").replace(/\//g,"_").replace(/=/g,"");K=await S.importKey("raw",r,"AES-GCM",false,["decrypt"])}catch(e){$("msg").textContent=quiet?"":M[1];return}
+ let html;try{html=new TextDecoder().decode(await get("page.bin"))}catch(e){$("msg").textContent=M[2];return}
+ if(keep)try{localStorage.setItem("gifts-pw",pw)}catch(e){}
+ $("read").innerHTML=html;tr();if(!de){document.title="Christmas puzzle from Alina";$("rg").setAttribute("aria-label","Compare the real photo and the cheat")}$("lock").hidden=true;$("mem").hidden=false;
+ document.querySelectorAll("[data-go]").forEach(a=>a.href=a.dataset.go+H);
+ $("turn").onclick=e=>e.target.closest("figure").classList.toggle("up");
+ const c=$("cmp"),rg=$("rg"),set=v=>{rg.value=v;c.style.setProperty("--c",v+"%")};rg.oninput=()=>set(rg.value);
+ const mv=e=>{const b=c.getBoundingClientRect();set(Math.max(0,Math.min(100,(e.clientX-b.left)/b.width*100)))};c.onpointerdown=e=>{c.setPointerCapture(e.pointerId);mv(e)};c.onpointermove=e=>{if(c.hasPointerCapture(e.pointerId))mv(e)};
+ const got={},pic=p=>got[p]||(got[p]=get(p+".bin").then(b=>URL.createObjectURL(new Blob([b],{type:"image/webp"}))));
+ const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){io.unobserve(e.target);pic(e.target.dataset.p).then(u=>e.target.src=u).catch(()=>{e.target.alt+=" ("+M[2]+")"})}}),{rootMargin:"900px"});
+ document.querySelectorAll("#read img").forEach(i=>io.observe(i))}
+$("f").onsubmit=e=>{e.preventDefault();open_($("pw").value,$("keep").checked)};
+const L=location.hash.match(/^#k=([\w-]{43})/);if(L)open_("",false,false,L[1]);else try{const s=localStorage.getItem("gifts-pw");if(s)open_(s,false,true)}catch(e){}
+</script></body></html>
