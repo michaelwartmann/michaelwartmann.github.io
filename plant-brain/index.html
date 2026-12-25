@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8">
+<title>A brain for a plant</title>
+<meta name="claude:search" content="An interactive picture of six water tanks with a small nervous system on top that has the same wiring as the pipes. Send a storm, let it practise, and compare it with a net that has to find out everything itself. A learning control simulation about safe trial and error.">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="icon" type="image/png" href="../icons/favicon-64.png">
+<meta name="description" content="Six tanks, a storm, and a small brain with the same shape as the plant. Let it practise.">
+<meta property="og:title" content="A brain for a plant">
+<meta property="og:description" content="Six tanks, a storm, and a small brain with the same shape as the plant. Let it practise.">
+<meta property="og:image" content="https://xn--iqru82bwkw.xn--rhqv96g/plant-brain/preview.jpg">
+<meta property="og:url" content="https://xn--iqru82bwkw.xn--rhqv96g/plant-brain/">
+<meta property="og:type" content="website">
+<meta name="twitter:card" content="summary_large_image">
+<style>
+@font-face{font-family:"DM Sans";src:url(../fonts/dm-sans-regular.woff2) format("woff2");font-weight:400;font-display:swap}
+@font-face{font-family:"DM Sans";src:url(../fonts/dm-sans-bold.woff2) format("woff2");font-weight:500 700;font-display:swap}
+@font-face{font-family:Fraunces;src:url(../fonts/fraunces-regular.woff2) format("woff2");font-weight:400;font-display:swap}
+.nav{display:flex;flex-wrap:wrap;gap:0 24px}.nav a{display:inline-flex;min-height:44px;align-items:center;color:inherit;font-weight:500;text-decoration:none}
+:root{color-scheme:light dark;--bg:light-dark(#fff,#15140f);--ink:light-dark(#1d1a12,#f6f0e0);--soft:light-dark(#5c5644,#b9b19b);--line:light-dark(#ddd6c2,#3a3628)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.55 "DM Sans",system-ui,sans-serif;overflow-x:clip}
+h1,h2{font-family:Fraunces,Georgia,serif;font-weight:400;line-height:1.1;margin:0;text-wrap:balance}h1{font-size:clamp(34px,5.4vw,50px)}h2{font-size:clamp(25px,3.6vw,34px)}p{margin:0;max-width:62ch}
+.w{max-width:1120px;margin:auto;padding:clamp(20px,3.6vw,44px) max(16px,4vw)}
+canvas{display:block;width:100%;height:auto;aspect-ratio:var(--a);border-radius:4px}
+.head{display:grid;gap:14px;margin-bottom:22px}
+.row{display:flex;flex-wrap:wrap;gap:10px;margin-top:16px;align-items:center}
+button{min-height:44px;padding:0 20px;border:0;border-radius:22px;background:var(--ink);color:var(--bg);font:500 16px "DM Sans",sans-serif;cursor:pointer}
+button.q{background:none;color:var(--ink);box-shadow:inset 0 0 0 1.5px var(--line)}button.q[aria-pressed=true]{box-shadow:inset 0 0 0 2.5px #d9442b}
+button:disabled{opacity:.5;cursor:default}:focus-visible{outline:3px solid #d9442b;outline-offset:3px}
+.score{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px 24px;margin:22px 0 0;padding:16px 0 0;border-top:1px solid var(--line)}
+.score dt{color:var(--soft);font-size:15px;line-height:1.3}.score dd{margin:0;font:400 clamp(24px,4vw,34px)/1.2 Fraunces,Georgia,serif;font-variant-numeric:tabular-nums}
+.parts{display:grid;gap:26px 48px}.parts p{margin-top:6px}@media(min-width:820px){.parts{grid-template-columns:1fr 1fr}}
+</style></head><body><main>
+<section class="w">
+ <nav class="nav"><a href="../">← Sunflower World</a><a href="../square/">The square behind it</a></nav>
+ <div class="head"><h1>A brain with the shape of the plant</h1><p>Six tanks catch the rain and pump it on to the river. The brain above has one neuron for each tank and one nerve for each pipe. Its job: no tank overflows, and the river gets a steady flow.</p></div>
+ <canvas id="c" role="img" aria-label="Six tanks joined by pumped pipes, with a neuron above each tank joined in the same pattern. Below, the flow to the river over time."></canvas>
+ <div class="row"><button id="go" type="button">Let it practise</button><button id="storm" class="q" type="button">Send a storm</button><button id="new" class="q" type="button">Start over</button></div>
+ <div class="row" role="group" aria-label="Which brain"><button class="q" type="button" data-b="s" aria-pressed="true">Shaped like the plant</button><button class="q" type="button" data-b="b" aria-pressed="false">Knows nothing</button></div>
+ <dl class="score"><div><dt>Practice runs, two days each</dt><dd id="n">0</dd></div><div><dt>Swing in the river flow</dt><dd id="sw"></dd></div><div><dt>Rain spilled</dt><dd id="sp"></dd></div></dl>
+</section>
+<section class="w parts">
+ <div><h2>What a neuron knows</h2><p>Only how full its own tank is. It turns that into a feeling: gentle in the middle, strong near empty and near full. It can learn any curve, as long as more water always raises the feeling.</p></div>
+ <div><h2>What a pump knows</h2><p>Only the two feelings at its ends. The fuller the first tank feels next to the second, the harder it pumps. That makes a feeling a push, and the brain a pipe network of its own.</p></div>
+ <div><h2>Why it may play</h2><p>The least-cocontent rule then holds for brain and plant together. With steady rain that the pumps can carry, the levels settle whatever it learns. This does not promise that a tank never overflows. That still needs limits.</p></div>
+ <div><h2>What this is not yet</h2><p>A toy plant in a simulation, with perfect level meters and pumps that obey at once. Real plants have delays, broken sensors and chemistry. On a real one, the practice happens in a simulator first.</p></div>
+</section>
+</main>
+<script>
+{
+const E=[[0,2],[1,2],[1,3],[2,4],[3,4],[3,5],[4,5],[5,6]],n=6,m=8,C=12,T=288,FM=[.5,.4,.4,.8,.5,.5,1,1.4],FB=[.12,.06,.06,.18,.07,.07,.25,.32],RA=[0,1,3],H=12;
+const sig=x=>1/(1+Math.exp(-Math.max(-30,Math.min(30,x)))),U=(a,b)=>a+Math.random()*(b-a),N=()=>Math.sqrt(-2*Math.log(1-Math.random()))*Math.cos(6.2832*Math.random()),I=(a,b)=>Math.floor(U(a,b));
+function rain(seedless){const d=Array.from({length:T},()=>new Float64Array(n)),ph=U(0,6.283),r=new Float64Array(T),b=[.12*U(.8,1.2),.12*U(.8,1.2),.08*U(.8,1.2)];for(let k=I(1,3);k--;){const s=I(20,T-60),L=I(8,30),q=U(.8,2.2);for(let t=s;t<s+L;t++)r[t]+=q}
+ for(let t=0;t<T;t++)RA.forEach((i,j)=>d[t][i]=b[j]*(1+.5*Math.sin(t*6.283/144+ph)+r[t]));return d}
+const th=new Float64Array(7);
+function feel(x,i,h){return x[i]+Math.exp(x[n+i])*(h-.5)+5*Math.exp(x[2*n+i])*Math.max(h-.8,0)-5*Math.exp(x[3*n+i])*Math.max(.2-h,0)}
+const S=(x,h,F)=>{for(let i=0;i<n;i++)th[i]=feel(x,i,h[i]);th[6]=0;for(let j=0;j<m;j++)F[j]=FM[j]*sig(Math.exp(x[4*n+j])*(th[E[j][0]]-th[E[j][1]])+x[4*n+m+j])};
+const a=new Float64Array(H),B=(x,h,F)=>{for(let k=0;k<H;k++){let s=x[n*H+k];for(let i=0;i<n;i++)s+=2*(h[i]-.5)*x[i*H+k];a[k]=Math.tanh(s)}const o=n*H+H,q=o+H*m;for(let j=0;j<m;j++){let s=x[q+j];for(let k=0;k<H;k++)s+=a[k]*x[o+k*m+j];F[j]=FM[j]*sig(s)}};
+function move(h,F,d){const need=new Float64Array(n);let spill=0,dry=0;for(let j=0;j<m;j++)need[E[j][0]]+=F[j];const s=need.map((v,i)=>Math.min(1,(h[i]*C+d[i])/Math.max(v,1e-9))),g=h.map((v,i)=>v+d[i]/C);
+ for(let j=0;j<m;j++){const[p,q]=E[j],G=F[j]*s[p];dry+=F[j]-G;F[j]=G;g[p]-=G/C;if(q<n)g[q]+=G/C}for(let i=0;i<n;i++){if(g[i]>1){spill+=(g[i]-1)*C;g[i]=1}h[i]=Math.max(0,g[i])}return[spill,dry]}
+function run(ctl,x,d){const h=new Float64Array(n).fill(.5),F=new Float64Array(m),P=new Float64Array(m),out=[];let sp=0,dr=0,mo=0,tot=0;for(let t=0;t<T;t++){ctl(x,h,F);if(t)for(let j=0;j<m;j++)mo+=(F[j]-P[j])**2;P.set(F);const r=move(h,F,d[t]);sp+=r[0];dr+=r[1];out.push(F[7]);for(const v of d[t])tot+=v}
+ const u=tot/T,sw=Math.sqrt(out.reduce((s,v)=>s+(v-u)**2,0)/T)/u;return[sw+20*sp/tot+2*dr/tot+2*mo/T,sw,sp/tot]}
+const exam=Array.from({length:24},rain);
+function born(k){let x;if(k=='s'){x=new Float64Array(4*n+2*m);[1.5,1.8,1.2,1.2,.8,.4].forEach((v,i)=>{x[i]=v;x[n+i]=.7});for(let j=0;j<m;j++)x[4*n+m+j]=-1.2}
+ else{x=Float64Array.from({length:n*H+H+H*m+m},()=>.3*N());FB.forEach((f,j)=>x[x.length-m+j]=Math.log(f/FM[j]/(1-f/FM[j])))}return{k,ctl:k=='s'?S:B,x,M:new Float64Array(x.length),V:new Float64Array(x.length),g:0}}
+function practise(b){const L=b.x.length,g=new Float64Array(L),s=.12;for(const d0 of [0])for(let p=0,d=[rain(),rain()];p<8;p++){const e=Float64Array.from({length:L},N),y=b.x.map((v,i)=>v+s*e[i]),z=b.x.map((v,i)=>v-s*e[i]);let D=0;for(const r of d)D+=(run(b.ctl,y,r)[0]-run(b.ctl,z,r)[0])/2;for(let i=0;i<L;i++)g[i]+=D*e[i]/(16*s)}
+ b.g++;const lr=.08/Math.sqrt(1+b.g/60);for(let i=0;i<L;i++){b.M[i]=.9*b.M[i]+.1*g[i];b.V[i]=.99*b.V[i]+.01*g[i]*g[i];b.x[i]-=lr*b.M[i]/(1-.9**b.g)/(Math.sqrt(b.V[i]/(1-.99**b.g))+1e-8)}}
+const $=i=>document.getElementById(i);let br={s:born('s'),b:born('b')},cur='s',busy=0;
+function mark(){const b=br[cur];let a=0,c=0;for(const d of exam){const r=run(b.ctl,b.x,d);a+=r[1];c+=r[2]}$('n').textContent=b.g*32;$('sw').textContent=(100*a/24).toFixed(0)+'%';const v=100*c/24;$('sp').textContent=(v&&v<.1?'<0.1':v.toFixed(1))+'%'}
+// ---- scene
+const cv=$('c'),x=cv.getContext('2d');let W=900,HH=600,D=1,sm=false;
+const PX=[[.1,.3],[.1,.78],[.33,.22],[.33,.8],[.57,.42],[.8,.6],[.97,.6]];
+const size=()=>{sm=cv.parentElement.clientWidth<620;cv.style.setProperty('--a',sm?'36/50':'16/10');D=Math.min(2,devicePixelRatio||1);W=cv.clientWidth;HH=cv.clientHeight;cv.width=W*D;cv.height=HH*D};
+const plant=i=>[PX[i][0]*W,HH*(.4+PX[i][1]*.4)],mind=i=>[PX[i][0]*W,HH*(.035+PX[i][1]*.36)];
+const h=new Float64Array(n).fill(.5),F=new Float64Array(m),ph=new Float64Array(m);let tick=0,storm=0,hist=[],rn=new Float64Array(n),wet=0,over=new Float64Array(n);
+const still=matchMedia('(prefers-reduced-motion:reduce)').matches;
+function live(){const b=br[cur];tick++;if(storm>0)storm--;const r=storm>0?1.7:0;RA.forEach((i,j)=>rn[i]=[.12,.12,.08][j]*(1+.4*Math.sin(tick*6.283/144)+r));b.ctl(b.x,h,F);const o=h.slice();move(h,F,rn);for(let i=0;i<n;i++)over[i]=h[i]>=.9999?1:over[i]*.8;hist.push([F[7],rn[0]+rn[1]+rn[3]]);if(hist.length>220)hist.shift()}
+const mood=v=>{const t=Math.max(0,Math.min(1,v));return`rgb(${[[255,211,107],[217,68,43]].reduce((p,q)=>p.map((u,i)=>Math.round(u+(q[i]-u)*t)))})`};
+function draw(dt){x.setTransform(D,0,0,D,0,0);const fs=sm?13:15,hs=HH*.42,u=W/900,r=Math.max(9,W*.02),tw=Math.max(34,W*.085),thh=HH*.105;x.textBaseline='middle';
+ x.fillStyle='#17466b';x.fillRect(0,0,W,hs);x.fillStyle='#efe0bd';x.fillRect(0,hs,W,HH*.84-hs);x.fillStyle='#d9442b';x.fillRect(0,HH*.84,W,HH*.16);
+ x.font=`500 ${fs}px "DM Sans",sans-serif`;x.textAlign='left';x.fillStyle='#fff';x.fillText('Brain',12,16);x.fillStyle='#1d1a12';x.fillText('Plant',12,HH*.84-15);
+ const b=br[cur],worry=i=>Math.abs(h[i]-.5)*2;
+ x.lineCap='round';
+ if(cur=='s'){for(let i=0;i<n;i++){const p=mind(i),q=plant(i);x.strokeStyle='#ffffff40';x.lineWidth=1.2;x.setLineDash([2,6]);x.beginPath();x.moveTo(p[0],p[1]);x.lineTo(q[0],q[1]-thh);x.stroke();x.setLineDash([])}
+  E.forEach(([p,q],j)=>{const A=mind(p),Z=mind(q);x.strokeStyle='#ffd36b';x.globalAlpha=.25+.75*Math.min(1,F[j]/FM[j]*1.6);x.lineWidth=1.5+5*F[j]/FM[j];x.beginPath();x.moveTo(...A);x.lineTo(...Z);x.stroke();x.globalAlpha=1});
+  for(let i=0;i<n;i++){const p=mind(i),v=worry(i);x.fillStyle=mood(h[i]);x.beginPath();x.arc(p[0],p[1],r*(1+.45*v),0,7);x.fill()}}
+ else{const L=[[],[],[]];for(let i=0;i<n;i++)L[0].push([W*.2,hs*(.14+.75*i/(n-1))]);for(let k=0;k<H;k++)L[1].push([W*.5,hs*(.08+.87*k/(H-1))]);for(let j=0;j<m;j++)L[2].push([W*.8,hs*(.1+.83*j/(m-1))]);
+  x.strokeStyle='#ffffff2e';x.lineWidth=1;x.beginPath();for(let l=0;l<2;l++)L[l].forEach(p=>L[l+1].forEach(q=>{x.moveTo(...p);x.lineTo(...q)}));x.stroke();L.forEach((l,z)=>l.forEach((p,i)=>{x.fillStyle=z==0?mood(h[i]):z==1?'#fff':mood(F[i]/FM[i]);x.beginPath();x.arc(...p,r*(z==1?.35:.6),0,7);x.fill()}))}
+ E.forEach(([p,q],j)=>{const A=plant(p),Z=plant(q),g=F[j];const len=Math.hypot(Z[0]-A[0],Z[1]-A[1]);x.strokeStyle='#17466b';x.lineWidth=Math.max(5,8*u);x.beginPath();x.moveTo(...A);x.lineTo(...Z);x.stroke();ph[j]=(ph[j]+dt*g*160/len)%1;const k=Math.max(2,Math.round(len/26));x.fillStyle='#fff';if(g>.01)for(let i=0;i<k;i++){const t=(i/k+ph[j])%1;x.beginPath();x.arc(A[0]+(Z[0]-A[0])*t,A[1]+(Z[1]-A[1])*t,1.2+2.2*Math.min(1,g*2),0,7);x.fill()}});
+ for(let i=0;i<n;i++){const[p,q]=plant(i),X=p-tw/2,Y=q-thh/2;x.fillStyle='#fff';x.fillRect(X,Y,tw,thh);x.fillStyle='#2f7fb8';x.fillRect(X,Y+thh*(1-h[i]),tw,thh*h[i]);x.strokeStyle='#1d1a12';x.lineWidth=2;x.beginPath();x.moveTo(X,Y);x.lineTo(X,Y+thh);x.lineTo(X+tw,Y+thh);x.lineTo(X+tw,Y);x.stroke();
+  if(over[i]>.05){x.globalAlpha=Math.min(1,over[i]);x.fillStyle='#d9442b';x.beginPath();x.arc(X-3,Y+4,5,0,7);x.arc(X+tw+3,Y+4,5,0,7);x.fill();x.globalAlpha=1}
+  if(RA.includes(i)){wet+=dt;const k=storm>0?9:2;x.strokeStyle='#2f7fb8';x.lineWidth=2;for(let z=0;z<k;z++){const f=((wet*.5+z*.37)%1),lx=X+tw*(z+.5)/k,ly=Y-26+f*22;x.beginPath();x.moveTo(lx,ly);x.lineTo(lx-2,ly+6);x.stroke()}}}
+ const y0=HH*.985,sc=HH*.115/1.3;x.fillStyle='#fff';x.fillText('To the river',12,HH*.84+14);x.lineJoin='round';
+ for(const[z,c,l]of[[1,'#ffffff66',1.5],[0,'#fff',3]]){x.strokeStyle=c;x.lineWidth=l;x.beginPath();hist.forEach((v,i)=>{const X=i/220*W,Y=y0-Math.min(1.2,v[z])*sc;i?x.lineTo(X,Y):x.moveTo(X,Y)});x.stroke()}
+ if(!sm){x.textAlign='right';x.fillStyle='#ffd9d0';x.fillText('thin line: rain',W-12,HH*.84+14)}}
+let last=0,acc=0;
+function frame(t){const dt=Math.min(.05,(t-last)/1000||0);last=t;acc+=dt*16;while(acc>1){live();acc--}
+ if(busy>0){const s=performance.now();do{practise(br[cur]);busy--}while(busy>0&&performance.now()-s<14);if(br[cur].g%5==0||!busy)mark();if(!busy){$('go').disabled=false;$('go').textContent='Practise more'}}
+ draw(still?0:dt);requestAnimationFrame(frame)}
+$('go').onclick=()=>{busy=60;$('go').disabled=true;$('go').textContent='Practising'};
+$('storm').onclick=()=>{storm=26};
+$('new').onclick=()=>{br[cur]=born(cur);h.fill(.5);busy=0;$('go').disabled=false;$('go').textContent='Let it practise';mark()};
+document.querySelectorAll('[data-b]').forEach(e=>e.onclick=()=>{cur=e.dataset.b;busy=0;$('go').disabled=false;$('go').textContent=br[cur].g?'Practise more':'Let it practise';h.fill(.5);document.querySelectorAll('[data-b]').forEach(o=>o.setAttribute('aria-pressed',o==e));mark()});
+new ResizeObserver(()=>{size();draw(0)}).observe(cv);size();for(let i=0;i<150;i++)live();storm=26;mark();requestAnimationFrame(frame);
+}
+</script></body></html>
