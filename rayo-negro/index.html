@@ -170,6 +170,21 @@ figure{margin:0}figcaption{font-size:15px;color:var(--soft);margin-top:8px}
 </div></section>
 
 <style>
+.sq{display:grid;grid-template-columns:minmax(0,560px) minmax(0,1fr);gap:26px clamp(24px,4vw,60px);align-items:start;margin-top:26px}.sq svg{width:100%;aspect-ratio:1;display:block;background:var(--deep)}.sq svg text{font:15px "DM Sans",sans-serif;fill:#cfe0dd}
+.sq .know{margin-top:0}#sv{width:100%;height:44px;accent-color:var(--lamp)}.sq .acc{margin:0 0 14px}.mix{list-style:none;margin:10px 0 0;padding:0}.mix li{display:grid;grid-template-columns:8.2em 1fr 3.2em;gap:10px;align-items:center;font-size:16px;line-height:1.7}.mix i{height:10px;display:block}.mix b{text-align:right;font-variant-numeric:tabular-nums}
+@media(max-width:820px){.sq{grid-template-columns:minmax(0,1fr)}}
+</style>
+<section class="band learn" id="square"><div class="in">
+  <h2>The column in a square</h2>
+  <p>Engineers like to draw a distillation as a path on a map. With four liquids and a reaction that map gets crowded, unless you use a trick by Michael Doherty and his students: don't count the molecules, count the parts that the reaction only swaps around. Then two numbers are enough. To the right there is more acetate, upwards there is more butyl. Every corner is one pure liquid. The textbook examples often came out as triangles. This one is a square, because two liquids go in and two others come out.</p>
+  <div class="sq"><svg id="ch4" viewBox="0 0 560 560" role="img" aria-label="Square map with a pure liquid at each corner, thin boiling curves and the path of the column from the top to the boiler"></svg>
+    <div><div class="acc" id="sb"><button data-p="cat" aria-pressed="true">Down past the catalyst</button><button data-p="side" aria-pressed="false">Down past the side draw</button></div>
+      <div class="know"><label for="sv">Walk down the column</label><output id="sn" for="sv">The top</output><input type="range" id="sv" min="0" max="45" value="0"><ul class="mix" id="mx"></ul></div>
+      <p>The thick line is the virtual column, one dot per stage, white where the catalyst is. The thin lines show where a mixture goes if you just boil it and the reaction always has time to finish. They all begin at the same point on the lower edge, where methyl acetate and methanol boil together as one. The top of the column ends up right next to it, and that is why the top product never gets pure.</p></div></div>
+</div></section>
+
+
+<style>
 .res{background:light-dark(#c91f37,#8f1628);color:#fff}
 .res ul{list-style:none;padding:0;margin:30px 0 0;display:grid;gap:18px;max-width:900px}
 .res li span{display:flex;justify-content:space-between;gap:12px;font-size:17px}.res li b{font-variant-numeric:tabular-nums}
@@ -339,6 +354,21 @@ function paint(){
   o+=`<text x="${l}" y="20">times too high or too low</text><text x="${X(2)}" y="${Y(L.phys[2])+30}" text-anchor="middle" style="fill:#ffb84d;font-weight:700">knows physics</text><text x="${X(3.1)}" y="${Y(L.lin[3])-24}" text-anchor="middle" style="fill:#ff8b98;font-weight:700">data only</text>`;
   $('ch2').innerHTML=o;$('ch1').setAttribute('aria-label',$('sm').textContent);
 }
+let MP=null,pk='cat';const MC=['#ffc53d','#ff6b7d','#c79bff','#46beff'],MN=['Methyl acetate','Butanol','Butyl acetate','Methanol'];
+function square(){
+  if(!MP)return;const q=MP[pk],n=Math.min(+$('sv').value,q.length-1),X=a=>62+a*436,Y=b=>498-b*436,at=r=>[X((r[0]+r[2])/100),Y((r[1]+r[2])/100)],ln=a=>'M'+a.map(v=>v[0].toFixed(1)+' '+v[1].toFixed(1)).join('L');let o='<path d="M62 62H498V498H62Z" fill="none" stroke="#ffffff55"/>';
+  for(const c of MP.curves){const z=c.map(v=>[X(v[0]),Y(v[1])]);o+=`<path d="${ln(z)}" fill="none" stroke="#9fc4c0" stroke-opacity=".42" stroke-width="1.5"/>`;const m=z[24],w=z[26],g=Math.atan2(w[1]-m[1],w[0]-m[0])*180/Math.PI;o+=`<path d="M-5 -4L4 0L-5 4" transform="translate(${m[0].toFixed(1)} ${m[1].toFixed(1)}) rotate(${g.toFixed(0)})" fill="none" stroke="#9fc4c0" stroke-opacity=".8" stroke-width="1.6"/>`}
+  const ot=MP[pk=='cat'?'side':'cat'];o+=`<path d="${ln(ot.map(at))}" fill="none" stroke="#ffb84d" stroke-opacity=".35" stroke-width="3" stroke-dasharray="3 7" stroke-linecap="round"/><path d="${ln(q.map(at))}" fill="none" stroke="#ffb84d" stroke-width="4" stroke-linejoin="round"/>`;
+  q.forEach((r,i)=>{const [x,y]=at(r),c=pk=='cat'&&i>17&&i<28;o+=`<circle cx="${x.toFixed(1)}" cy="${y.toFixed(1)}" r="${c?6:3.5}" fill="${c?'#ffffff':'#ffb84d'}"/>`});
+  o+=`<circle cx="${X(.65)}" cy="498" r="6" fill="none" stroke="#fff" stroke-width="2"/>`;
+  const sm=$('ch4').clientWidth<450,f1=sm?25:18,f2=sm?21:15;[[62,526,0,'start',3],[498,526,0,'end',0],[62,sm?28:34,0,'start',1],[498,sm?28:34,0,'end',2]].forEach(([x,y,_,a,k])=>o+=`<text x="${x}" y="${y}" text-anchor="${a}" style="fill:${MC[k]};font-weight:700;font-size:${f1}px">${MN[k]}</text><text x="${x}" y="${y+f2+3}" text-anchor="${a}" style="font-size:${f2}px">boils at ${[57,118,126,65][k]} °C</text>`);
+  o+=`<text x="280" y="550" text-anchor="middle" style="font-size:${f2}px">${sm?'acetate →':'more acetate →'}</text><text transform="translate(44 280) rotate(-90)" text-anchor="middle" style="font-size:${f2}px">more butyl →</text>`;
+  const r=q[n],[x,y]=at(r),L1=q.length-1,mid=pk=='cat'?14:29;o+=`<circle cx="${x}" cy="${y}" r="13" fill="#ffb84d" stroke="#0b252b" stroke-width="4"/>`;$('ch4').innerHTML=o;
+  $('sn').textContent=(n==0?'The top':n<16?'Upper column':n<16+mid?(pk=='cat'?(n>17&&n<28?'In the catalyst':'Catalyst side of the wall'):(n==25?'At the side draw':'Side draw side of the wall')):n<L1?'Lower column':'The boiler')+`, ${Math.round(r[4])} °C`;
+  $('mx').innerHTML=MN.map((l,i)=>`<li><span>${l}</span><i style="width:${Math.max(.5,r[i])}%;background:${MC[i]}"></i><b>${r[i]<.5&&r[i]>.05?'<1':Math.round(r[i])}%</b></li>`).join('');
+}
+$('sv').oninput=square;$('sb').onclick=e=>{const k=e.target.dataset.p;if(!k||!MP)return;const f=+$('sv').value/(MP[pk].length-1);pk=k;for(const b of $('sb').children)b.setAttribute('aria-pressed',b.dataset.p==k);$('sv').max=MP[k].length-1;$('sv').value=Math.round(f*(MP[k].length-1));square()};
+fetch('map.json').then(r=>r.json()).then(d=>{MP=d;square();new ResizeObserver(square).observe($('ch4'))});
 let Q=null;const CC={fixed:'#ff8b98',cap:'#46beff',learn:'#ffb84d'},CN={fixed:'fixed',cap:'heat limit',learn:'learning'},EV=[[6,'catalyst fades'],[48,'methanol in feed'],[96,'vapour shifts'],[120,'less feed']];
 function steer(){
   if(!Q)return;const e=$('ch3'),W=e.clientWidth,H=e.clientHeight,l=46,r=W-14,X=h=>l+h/144*(r-l),A=[62,H*.52],B2=[H*.63,H-36],ya=v=>A[0]+(100-Math.max(96,v))/4*(A[1]-A[0]),yb=v=>B2[1]-(v-50)/65*(B2[1]-B2[0]);let o='';
