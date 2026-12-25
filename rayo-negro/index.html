@@ -215,7 +215,7 @@ figure{margin:0}figcaption{font-size:15px;color:var(--soft);margin-top:8px}
   <p>Six days in which everything goes slowly wrong: the catalyst dies by a quarter, methanol gets into the feed, the vapour shifts, the feed drops. Nobody tells the controllers. How many hours is a product below 99.5%?</p>
   <ul class="duel"><li><b>53 h</b><span>The fixed controller. Once methanol is in the feed, it adds more and more heat until it hits its limit.</span></li><li><b>22 h</b><span>The same controller with one extra line: never use more than 70% heat.</span></li><li><b>14 h</b><span>The learning controller. Nobody gave it that line. It noticed that heat hurts the butyl acetate later on, more than the fixed one thinks.</span></li></ul>
   <svg id="ch3" role="img" aria-label="Butyl acetate purity and heat over six days for three controllers"></svg>
-  <p id="s3">The learning controller watches what its own moves do, and slowly changes how much it believes in each of them. When it isn't sure, it falls back on what the fixed one knows. It isn't always right: checked against the changed column, three of its six beliefs about its own moves were good or at least pointed the right way, and three were wrong, one of them with too much confidence. Its worst dip was also a little deeper.</p>
+  <p id="s3">The learning controller watches what its own moves do, and slowly changes how much it believes in each of them. When it isn't sure, it falls back on what the fixed one knows. It isn't always right: checked against the changed column, three of its six beliefs about its own moves were good or at least pointed the right way, and three were wrong. It was also too sure of itself. Its worst dip was also a little deeper.</p>
 </div></section>
 
 <style>
