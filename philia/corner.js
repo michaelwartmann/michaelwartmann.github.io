@@ -9,7 +9,7 @@ const ac=new AbortController(),sig=ac.signal;
 /* For testing on a device that already knows her: adding ?philia=reset to the address makes her forget this device once. */
 try{if(new URLSearchParams(location.search).get('philia')==='reset'&&!window.__philiaReset){window.__philiaReset=1;[localStorage,sessionStorage].forEach(st=>Object.keys(st).filter(k=>k.indexOf('philia.')===0).forEach(k=>st.removeItem(k)))}}catch(e){}
 const ME=document.currentScript,OFF=Math.max(0,Math.min(200,+(ME&&ME.dataset.bottom||0)||0));
-const API=window.PHILIA_API||'https://keledi-proxy.vercel.app/api/philia';
+const API=window.PHILIA_API||'https://ai.xn--iqru82bwkw.xn--rhqv96g/api/philia';
 const SITE='https://xn--iqru82bwkw.xn--rhqv96g/';
 const LS=(k,v)=>{try{if(v===undefined)return localStorage.getItem('philia.'+k);if(v===null)localStorage.removeItem('philia.'+k);else localStorage.setItem('philia.'+k,v)}catch(e){return null}};
 const SS=(k,v)=>{try{if(v===undefined)return sessionStorage.getItem('philia.'+k);sessionStorage.setItem('philia.'+k,v)}catch(e){return null}};

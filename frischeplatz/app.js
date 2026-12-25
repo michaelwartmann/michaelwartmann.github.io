@@ -182,7 +182,7 @@ async function send(file) {
     for (let n = 0; n < 3 && !(r && r.ok); n++) {
       if (n) await new Promise(ok => setTimeout(ok, 1200 * n));
       const stop = new AbortController(), timer = setTimeout(() => stop.abort(), 40000);
-      try { r = await fetch("https://keledi-proxy.vercel.app/api/fridge", { method: "POST", signal: stop.signal, headers: { "Content-Type": "application/json" }, body: JSON.stringify({ image: photo, lang: ["de", "en", "zh"][L] }) }); why = "s" + r.status; if (r.status === 429) break; }
+      try { r = await fetch("https://ai.xn--iqru82bwkw.xn--rhqv96g/api/fridge", { method: "POST", signal: stop.signal, headers: { "Content-Type": "application/json" }, body: JSON.stringify({ image: photo, lang: ["de", "en", "zh"][L] }) }); why = "s" + r.status; if (r.status === 429) break; }
       catch (e) { why = "net"; } finally { clearTimeout(timer); }
     }
     if (!r || !r.ok) throw 0;

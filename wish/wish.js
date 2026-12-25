@@ -1,6 +1,6 @@
 /* Wish for an app: Philia asks a few questions and writes the wish down; the guest checks it and sends it to Michael.
    Her words come from keledi-proxy /api/wish-chat, her voice from /api/philia-voice, the finished wish goes to /api/wish. */
-const $ = i => document.getElementById(i), API = "https://keledi-proxy.vercel.app/api/";
+const $ = i => document.getElementById(i), API = "https://ai.xn--iqru82bwkw.xn--rhqv96g/api/";
 const I = { mic: '<rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5 11a7 7 0 0 0 14 0M12 18v3"/>', send: '<path d="M5 12h13M12 5l7 7-7 7"/>', stop: '<rect x="7" y="7" width="10" height="10" rx="1.5" fill="currentColor"/>', on: '<path d="M4 9.5v5h3.5L12 19V5L7.500 9.500zM15.500 9a4 4 0 0 1 0 6M18 6.500a8 8 0 0 1 0 11"/>', off: '<path d="M4 9.500v5h3.500L12 19V5L7.500 9.500zM16 9.500l5 5M21 9.500l-5 5"/>' };
 const icon = k => `<svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${I[k]}</svg>`;
 const T = {
