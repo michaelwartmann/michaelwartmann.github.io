@@ -33,17 +33,46 @@ button:disabled{opacity:.5;cursor:default}:focus-visible{outline:3px solid #d944
 </style></head><body><main>
 <section class="w">
  <nav class="nav"><a href="../">← Sunflower World</a><a href="../square/">The square behind it</a></nav>
- <div class="head"><h1>A brain with the shape of the plant</h1><p>Six tanks catch the rain and pump it on to the river. The brain above has one neuron for each tank and one nerve for each pipe. Its job: no tank overflows, and the river gets a steady flow.</p></div>
- <canvas id="c" role="img" aria-label="Six tanks joined by pumped pipes, with a neuron above each tank joined in the same pattern. Below, the flow to the river over time."></canvas>
+ <div class="head"><h1>A brain with the shape of the plant</h1><p>Six tanks catch the rain and pass it on to the river. The brain can only do one thing: open and close the eight valves. It has one neuron for each tank and one nerve for each valve. Its job: no tank overflows, and the river gets a steady flow.</p></div>
+ <canvas id="c" role="img" aria-label="Six tanks joined by pipes with valves that show how far they are open. Above each tank sits its neuron with its learned curve, joined in the same pattern. Below, the flow to the river over time."></canvas>
  <div class="row"><button id="go" type="button">Let it practise</button><button id="storm" class="q" type="button">Send a storm</button><button id="new" class="q" type="button">Start over</button></div>
  <div class="row" role="group" aria-label="Which brain"><button class="q" type="button" data-b="s" aria-pressed="true">Shaped like the plant</button><button class="q" type="button" data-b="b" aria-pressed="false">Knows nothing</button></div>
  <dl class="score"><div><dt>Practice runs, two days each</dt><dd id="n">0</dd></div><div><dt>Swing in the river flow</dt><dd id="sw"></dd></div><div><dt>Rain spilled</dt><dd id="sp"></dd></div></dl>
 </section>
+<style>
+.math{display:grid;gap:18px}
+.eq{font:400 clamp(18px,2.3vw,23px)/1.5 Fraunces,Georgia,serif;max-width:none}
+.eq b{font-weight:400;color:light-dark(#b8331c,#ff9a83)}
+.tabs{display:grid;gap:34px 48px}
+table{border-collapse:collapse;width:100%;font-variant-numeric:tabular-nums}
+caption{text-align:left;padding-bottom:8px}
+th{font-weight:500;color:var(--soft);font-size:15px;text-align:left;padding:4px 6px 4px 0;vertical-align:bottom}
+td{padding:7px 6px 7px 0;border-top:1px solid var(--line);font-size:16px;line-height:1.25;vertical-align:top}
+td svg{display:block;width:100%;max-width:76px;height:18px;margin-top:3px;overflow:visible}
+td path{fill:none;stroke:#d9442b;stroke-width:1.6;vector-effect:non-scaling-stroke}
+td line{stroke:var(--line);vector-effect:non-scaling-stroke}
+@media(min-width:940px){.tabs{grid-template-columns:7fr 6fr}}
+@media(max-width:480px){td{font-size:15px;padding-right:4px}th{padding-right:4px}}
+</style>
+<section class="w math">
+ <h2>The whole brain, number by number</h2>
+ <div id="ms" class="math">
+  <p>These are all 40 numbers it can learn, next to the tank or valve they belong to. The small line shows how each one has moved since the start.</p>
+  <div class="tabs">
+   <table><caption><span class="eq">feeling = <b>b</b> + <b>g</b> (level − 0.5) + <b>p</b> (level above 0.8) − <b>q</b> (level below 0.2)</span></caption><thead><tr><th>Tank</th><th>Level</th><th>b</th><th>g</th><th>p</th><th>q</th><th>Feeling</th></tr></thead><tbody id="tt"></tbody></table>
+   <table><caption><span class="eq">opening = S( <b>k</b> (feeling before − feeling after) + <b>c</b> )</span></caption><thead><tr><th>Valve</th><th>k</th><th>c</th><th>Open</th><th>Flow</th></tr></thead><tbody id="tv"></tbody></table>
+  </div>
+  <p>S is the soft switch 1 / (1 + e<sup>−x</sup>), which keeps every valve between shut and fully open. The river feels 0. Flow = opening × the most the valve can pass.</p>
+  <p class="eq">12 × change in level = rain + flow in − flow out</p>
+  <p>That last line is the plant itself. The brain cannot change it.</p>
+ </div>
+ <p id="mb" hidden>This one has 188 numbers, 168 of them drawn above as lines (yellow is plus, red is minus, thick is strong) and 20 hidden in the dots. None of them belongs to a tank or a valve, so there is no table to show.</p>
+</section>
 <section class="w parts">
  <div><h2>What a neuron knows</h2><p>Only how full its own tank is. It turns that into a feeling: gentle in the middle, strong near empty and near full. It can learn any curve, as long as more water always raises the feeling.</p></div>
- <div><h2>What a pump knows</h2><p>Only the two feelings at its ends. The fuller the first tank feels next to the second, the harder it pumps. That makes a feeling a push, and the brain a pipe network of its own.</p></div>
- <div><h2>Why it may play</h2><p>The least-cocontent rule then holds for brain and plant together. With steady rain that the pumps can carry, the levels settle whatever it learns. This does not promise that a tank never overflows. That still needs limits.</p></div>
- <div><h2>What this is not yet</h2><p>A toy plant in a simulation, with perfect level meters and pumps that obey at once. Real plants have delays, broken sensors and chemistry. On a real one, the practice happens in a simulator first.</p></div>
+ <div><h2>What a valve knows</h2><p>Only the two feelings at its ends. The fuller the first tank feels next to the second, the wider it opens. That makes a feeling a push, and the brain a pipe network of its own.</p></div>
+ <div><h2>Why it may play</h2><p>The least-cocontent rule then holds for brain and plant together. With steady rain that the valves can pass, the levels settle whatever it learns. This does not promise that a tank never overflows. That still needs limits.</p></div>
+ <div><h2>What this is not yet</h2><p>A toy plant in a simulation, with perfect level meters and valves that obey at once. A pump behind each tank keeps the pressure constant, so the flow depends on the valve alone. Real plants have delays, broken sensors and chemistry. On a real one, the practice happens in a simulator first.</p></div>
 </section>
 </main>
 <script>
@@ -69,38 +98,59 @@ const $=i=>document.getElementById(i);let br={s:born('s'),b:born('b')},cur='s',b
 function mark(){const b=br[cur];let a=0,c=0;for(const d of exam){const r=run(b.ctl,b.x,d);a+=r[1];c+=r[2]}$('n').textContent=b.g*32;$('sw').textContent=(100*a/24).toFixed(0)+'%';const v=100*c/24;$('sp').textContent=(v&&v<.1?'<0.1':v.toFixed(1))+'%'}
 // ---- scene
 const cv=$('c'),x=cv.getContext('2d');let W=900,HH=600,D=1,sm=false;
-const PX=[[.1,.3],[.1,.78],[.33,.22],[.33,.8],[.57,.42],[.8,.6],[.97,.6]];
-const size=()=>{sm=cv.parentElement.clientWidth<620;cv.style.setProperty('--a',sm?'36/50':'16/10');D=Math.min(2,devicePixelRatio||1);W=cv.clientWidth;HH=cv.clientHeight;cv.width=W*D;cv.height=HH*D};
-const plant=i=>[PX[i][0]*W,HH*(.4+PX[i][1]*.4)],mind=i=>[PX[i][0]*W,HH*(.035+PX[i][1]*.36)];
+const PX=[[.11,.3],[.11,.8],[.35,.17],[.35,.83],[.59,.4],[.82,.6],[.985,.6]];
+const size=()=>{sm=cv.parentElement.clientWidth<620;cv.style.setProperty('--a',sm?'36/64':'16/13');D=Math.min(2,devicePixelRatio||1);W=cv.clientWidth;HH=cv.clientHeight;cv.width=W*D;cv.height=HH*D};
+const B0=.47,B1=.88,plant=i=>[PX[i][0]*W,HH*(B0+(.13+PX[i][1]*.76)*(B1-B0))],mind=i=>[PX[i][0]*W,HH*B0*(.1+PX[i][1]*.86)];
 const h=new Float64Array(n).fill(.5),F=new Float64Array(m),ph=new Float64Array(m);let tick=0,storm=0,hist=[],rn=new Float64Array(n),wet=0,over=new Float64Array(n);
+const lv=new Float64Array(n),start={s:br.s.x.slice(),b:br.b.x.slice()},trail={s:[br.s.x.slice()],b:[]};
 const still=matchMedia('(prefers-reduced-motion:reduce)').matches;
-function live(){const b=br[cur];tick++;if(storm>0)storm--;const r=storm>0?1.7:0;RA.forEach((i,j)=>rn[i]=[.12,.12,.08][j]*(1+.4*Math.sin(tick*6.283/144)+r));b.ctl(b.x,h,F);const o=h.slice();move(h,F,rn);for(let i=0;i<n;i++)over[i]=h[i]>=.9999?1:over[i]*.8;hist.push([F[7],rn[0]+rn[1]+rn[3]]);if(hist.length>220)hist.shift()}
+function live(){const b=br[cur];tick++;if(storm>0)storm--;const r=storm>0?1.7:0;RA.forEach((i,j)=>rn[i]=[.12,.12,.08][j]*(1+.4*Math.sin(tick*6.283/144)+r));b.ctl(b.x,h,F);const o=h.slice();move(h,F,rn);for(let i=0;i<n;i++)over[i]=h[i]>=.9999?1:over[i]*.8;hist.push([F[7],rn[0]+rn[1]+rn[3]]);if(hist.length>220)hist.shift();for(let i=0;i<n;i++)lv[i]=feel(b.x,i,o[i])}
 const mood=v=>{const t=Math.max(0,Math.min(1,v));return`rgb(${[[255,211,107],[217,68,43]].reduce((p,q)=>p.map((u,i)=>Math.round(u+(q[i]-u)*t)))})`};
-function draw(dt){x.setTransform(D,0,0,D,0,0);const fs=sm?13:15,hs=HH*.42,u=W/900,r=Math.max(9,W*.02),tw=Math.max(34,W*.085),thh=HH*.105;x.textBaseline='middle';
- x.fillStyle='#17466b';x.fillRect(0,0,W,hs);x.fillStyle='#efe0bd';x.fillRect(0,hs,W,HH*.84-hs);x.fillStyle='#d9442b';x.fillRect(0,HH*.84,W,HH*.16);
- x.font=`500 ${fs}px "DM Sans",sans-serif`;x.textAlign='left';x.fillStyle='#fff';x.fillText('Brain',12,16);x.fillStyle='#1d1a12';x.fillText('Plant',12,HH*.84-15);
- const b=br[cur],worry=i=>Math.abs(h[i]-.5)*2;
- x.lineCap='round';
- if(cur=='s'){for(let i=0;i<n;i++){const p=mind(i),q=plant(i);x.strokeStyle='#ffffff40';x.lineWidth=1.2;x.setLineDash([2,6]);x.beginPath();x.moveTo(p[0],p[1]);x.lineTo(q[0],q[1]-thh);x.stroke();x.setLineDash([])}
-  E.forEach(([p,q],j)=>{const A=mind(p),Z=mind(q);x.strokeStyle='#ffd36b';x.globalAlpha=.25+.75*Math.min(1,F[j]/FM[j]*1.6);x.lineWidth=1.5+5*F[j]/FM[j];x.beginPath();x.moveTo(...A);x.lineTo(...Z);x.stroke();x.globalAlpha=1});
-  for(let i=0;i<n;i++){const p=mind(i),v=worry(i);x.fillStyle=mood(h[i]);x.beginPath();x.arc(p[0],p[1],r*(1+.45*v),0,7);x.fill()}}
- else{const L=[[],[],[]];for(let i=0;i<n;i++)L[0].push([W*.2,hs*(.14+.75*i/(n-1))]);for(let k=0;k<H;k++)L[1].push([W*.5,hs*(.08+.87*k/(H-1))]);for(let j=0;j<m;j++)L[2].push([W*.8,hs*(.1+.83*j/(m-1))]);
-  x.strokeStyle='#ffffff2e';x.lineWidth=1;x.beginPath();for(let l=0;l<2;l++)L[l].forEach(p=>L[l+1].forEach(q=>{x.moveTo(...p);x.lineTo(...q)}));x.stroke();L.forEach((l,z)=>l.forEach((p,i)=>{x.fillStyle=z==0?mood(h[i]):z==1?'#fff':mood(F[i]/FM[i]);x.beginPath();x.arc(...p,r*(z==1?.35:.6),0,7);x.fill()}))}
- E.forEach(([p,q],j)=>{const A=plant(p),Z=plant(q),g=F[j];const len=Math.hypot(Z[0]-A[0],Z[1]-A[1]);x.strokeStyle='#17466b';x.lineWidth=Math.max(5,8*u);x.beginPath();x.moveTo(...A);x.lineTo(...Z);x.stroke();ph[j]=(ph[j]+dt*g*160/len)%1;const k=Math.max(2,Math.round(len/26));x.fillStyle='#fff';if(g>.01)for(let i=0;i<k;i++){const t=(i/k+ph[j])%1;x.beginPath();x.arc(A[0]+(Z[0]-A[0])*t,A[1]+(Z[1]-A[1])*t,1.2+2.2*Math.min(1,g*2),0,7);x.fill()}});
- for(let i=0;i<n;i++){const[p,q]=plant(i),X=p-tw/2,Y=q-thh/2;x.fillStyle='#fff';x.fillRect(X,Y,tw,thh);x.fillStyle='#2f7fb8';x.fillRect(X,Y+thh*(1-h[i]),tw,thh*h[i]);x.strokeStyle='#1d1a12';x.lineWidth=2;x.beginPath();x.moveTo(X,Y);x.lineTo(X,Y+thh);x.lineTo(X+tw,Y+thh);x.lineTo(X+tw,Y);x.stroke();
+const label=(t,X,Y,bg,fg)=>{const w=x.measureText(t).width+8,z=sm?16:20;x.fillStyle=bg;x.fillRect(X-w/2,Y-z/2,w,z);x.fillStyle=fg;x.textAlign='center';x.fillText(t,X,Y+1)};
+function draw(dt){x.setTransform(D,0,0,D,0,0);const fs=sm?13:15,hs=HH*B0,pe=HH*B1,tw=Math.max(40,W*.085),thh=HH*.075,r=Math.max(9,W*.016);x.textBaseline='middle';
+ x.fillStyle='#17466b';x.fillRect(0,0,W,hs);x.fillStyle='#efe0bd';x.fillRect(0,hs,W,pe-hs);x.fillStyle='#d9442b';x.fillRect(0,pe,W,HH-pe);
+ x.font=`500 ${fs}px "DM Sans",sans-serif`;x.textAlign='left';x.fillStyle='#fff';x.fillText('Brain',12,16);x.fillStyle='#1d1a12';x.fillText('Plant',12,pe-14);
+ const b=br[cur],X0=b.x;x.lineCap='round';
+ if(cur=='s'){const cw=sm?W*.205:W*.15,ch=HH*(sm?.105:.115);
+  for(let i=0;i<n;i++){const p=mind(i),q=plant(i);x.strokeStyle='#ffffff50';x.lineWidth=1.2;x.setLineDash([2,6]);x.beginPath();x.moveTo(p[0],p[1]);x.lineTo(q[0],Math.min(q[1]-thh/2,hs));x.stroke();x.setLineDash([])}
+  E.forEach(([p,q],j)=>{const A=mind(p),Z=mind(q);x.strokeStyle='#ffd36b';x.globalAlpha=.25+.75*F[j]/FM[j];x.lineWidth=1.5+7*F[j]/FM[j];x.beginPath();x.moveTo(...A);x.lineTo(...Z);x.stroke();x.globalAlpha=1});
+  let lo=0,hi=0;const cs=[];for(let i=0;i<n;i++){cs.push([start.s,X0].map(P=>Array.from({length:21},(_,k)=>{const v=feel(P,i,k/20);lo=Math.min(lo,v);hi=Math.max(hi,v);return v})))}
+  for(let i=0;i<n;i++){const p=mind(i),L=p[0]-cw/2,T=p[1]-ch/2,pad=7,hd=sm?16:20,X=v=>L+pad+v*(cw-2*pad),Y=v=>T+ch-pad-(v-lo)/(hi-lo)*(ch-2*pad-hd);
+   x.fillStyle='#fff';x.fillRect(L,T,cw,ch);x.fillStyle='#1d1a12';x.textAlign='left';x.fillText((sm?'':'Tank ')+(i+1),L+pad,T+hd/2+3);x.textAlign='right';x.fillText((sm?'':'feels ')+lv[i].toFixed(1),L+cw-pad,T+hd/2+3);
+   cs[i].forEach((c,z)=>{x.strokeStyle=z?'#d9442b':'#b9c4cc';x.lineWidth=z?2.5:2;x.beginPath();c.forEach((v,k)=>k?x.lineTo(X(k/20),Y(v)):x.moveTo(X(0),Y(v)));x.stroke()});
+   x.fillStyle='#f2b01e';x.strokeStyle='#1d1a12';x.lineWidth=1.5;x.beginPath();x.arc(X(h[i]),Y(feel(X0,i,h[i])),sm?4:5.5,0,7);x.fill();x.stroke()}
+  if(!sm)E.forEach(([p,q],j)=>{const A=mind(p),Z=mind(q),X=q==6?W*.945:(A[0]+Z[0])/2,Y=(A[1]+Z[1])/2-(q==6?28:0);label('k '+Math.exp(X0[4*n+j]).toFixed(1),X,Y-10,'#17466b','#ffd36b');label('c '+X0[4*n+m+j].toFixed(1),X,Y+10,'#17466b','#ffd36b')})}
+ else{const L=[[],[],[]],o=n*H+H,q=o+H*m;for(let i=0;i<n;i++)L[0].push([W*.2,hs*(.14+.75*i/(n-1))]);for(let k=0;k<H;k++)L[1].push([W*.5,hs*(.08+.87*k/(H-1))]);for(let j=0;j<m;j++)L[2].push([W*.8,hs*(.1+.83*j/(m-1))]);
+  const ln=(p,z,w)=>{x.strokeStyle=w>0?'#ffd36b':'#ff7a60';x.globalAlpha=Math.min(.95,.12+Math.abs(w)*.6);x.lineWidth=.6+Math.min(5,Math.abs(w)*2.4);x.beginPath();x.moveTo(...p);x.lineTo(...z);x.stroke()};
+  L[0].forEach((p,i)=>L[1].forEach((z,k)=>ln(p,z,X0[i*H+k])));L[1].forEach((p,k)=>L[2].forEach((z,j)=>ln(p,z,X0[o+k*m+j])));x.globalAlpha=1;
+  L.forEach((l,z)=>l.forEach((p,i)=>{x.fillStyle=z==0?mood(h[i]):z==1?'#fff':mood(F[i]/FM[i]);x.beginPath();x.arc(...p,r*(z==1?.45:.7),0,7);x.fill();if(!sm&&z!=1){x.fillStyle='#fff';x.textAlign=z?'left':'right';x.fillText(z?'valve '+nm(i):'tank '+(i+1),p[0]+(z?18:-18),p[1])}}))}
+ E.forEach(([p,q],j)=>{const A=plant(p),Z=plant(q),g=F[j];const len=Math.hypot(Z[0]-A[0],Z[1]-A[1]);x.strokeStyle='#17466b';x.lineWidth=Math.max(5,W*.008);x.beginPath();x.moveTo(...A);x.lineTo(...Z);x.stroke();ph[j]=(ph[j]+dt*g*160/len)%1;const k=Math.max(2,Math.round(len/26));x.fillStyle='#fff';if(g>.01)for(let i=0;i<k;i++){const t=(i/k+ph[j])%1;x.beginPath();x.arc(A[0]+(Z[0]-A[0])*t,A[1]+(Z[1]-A[1])*t,1.2+2.2*Math.min(1,g*2),0,7);x.fill()}});
+ for(let i=0;i<n;i++){const[p,q]=plant(i),X=p-tw/2,Y=q-thh/2;x.fillStyle='#fff';x.fillRect(X,Y,tw,thh);x.fillStyle='#8cc0e6';x.fillRect(X,Y+thh*(1-h[i]),tw,thh*h[i]);x.strokeStyle='#1d1a12';x.lineWidth=2;x.beginPath();x.moveTo(X,Y);x.lineTo(X,Y+thh);x.lineTo(X+tw,Y+thh);x.lineTo(X+tw,Y);x.stroke();x.fillStyle='#1d1a12';x.textAlign='center';x.fillText((sm?'':'Tank ')+(i+1),p,Y+thh-12);
   if(over[i]>.05){x.globalAlpha=Math.min(1,over[i]);x.fillStyle='#d9442b';x.beginPath();x.arc(X-3,Y+4,5,0,7);x.arc(X+tw+3,Y+4,5,0,7);x.fill();x.globalAlpha=1}
-  if(RA.includes(i)){wet+=dt;const k=storm>0?9:2;x.strokeStyle='#2f7fb8';x.lineWidth=2;for(let z=0;z<k;z++){const f=((wet*.5+z*.37)%1),lx=X+tw*(z+.5)/k,ly=Y-26+f*22;x.beginPath();x.moveTo(lx,ly);x.lineTo(lx-2,ly+6);x.stroke()}}}
- const y0=HH*.985,sc=HH*.115/1.3;x.fillStyle='#fff';x.fillText('To the river',12,HH*.84+14);x.lineJoin='round';
+  if(RA.includes(i)){wet+=dt;const k=storm>0?9:2;x.strokeStyle='#2f7fb8';x.lineWidth=2;for(let z=0;z<k;z++){const f=((wet*.5+z*.37)%1),lx=X+tw*(z+.5)/k,ly=Y-24+f*20;x.beginPath();x.moveTo(lx,ly);x.lineTo(lx-2,ly+6);x.stroke()}}}
+ // valves: two triangles, filled by the opening, with the opening in per cent
+ E.forEach(([p,q],j)=>{const A=plant(p),Z=plant(q),t=q==6?.62:.52,X=A[0]+(Z[0]-A[0])*t,Y=A[1]+(Z[1]-A[1])*t,u=F[j]/FM[j],z=sm?9:15,an=Math.atan2(Z[1]-A[1],Z[0]-A[0]);x.save();x.translate(X,Y);x.rotate(an);
+  const tie=k=>{x.beginPath();x.moveTo(-z,-z*.75*k);x.lineTo(0,0);x.lineTo(-z,z*.75*k);x.closePath();x.moveTo(z,-z*.75*k);x.lineTo(0,0);x.lineTo(z,z*.75*k);x.closePath()};tie(1);x.fillStyle='#fff';x.fill();tie(u);x.fillStyle='#d9442b';x.fill();tie(1);x.strokeStyle='#1d1a12';x.lineWidth=1.8;x.lineJoin='round';x.stroke();x.restore();
+  label(Math.round(100*u)+'%',X,Y+(sm?18:29)*(p==0||p==2||p==4||q==6?-1:1),'#efe0bd','#1d1a12')});
+ const y0=HH*.988,sc=HH*.085/1.3;x.fillStyle='#fff';x.textAlign='left';x.fillText('To the river',12,pe+14);x.lineJoin='round';
  for(const[z,c,l]of[[1,'#ffffff66',1.5],[0,'#fff',3]]){x.strokeStyle=c;x.lineWidth=l;x.beginPath();hist.forEach((v,i)=>{const X=i/220*W,Y=y0-Math.min(1.2,v[z])*sc;i?x.lineTo(X,Y):x.moveTo(X,Y)});x.stroke()}
- if(!sm){x.textAlign='right';x.fillStyle='#ffd9d0';x.fillText('thin line: rain',W-12,HH*.84+14)}}
-let last=0,acc=0;
+ if(!sm){x.textAlign='right';x.fillStyle='#ffd9d0';x.fillText('thin line: rain',W-12,pe+14)}}
+const nm=j=>(E[j][0]+1)+'→'+(E[j][1]==6?'river':E[j][1]+1),val=(P,k)=>k<n?P[k]:k<2*n?Math.exp(P[k]):k<4*n?5*Math.exp(P[k]):k<4*n+m?Math.exp(P[k]):P[k];
+const cell=k=>`<td><span id="v${k}"></span><svg viewBox="0 0 60 18" preserveAspectRatio="none" aria-hidden="true"><line x1="0" x2="60" y1="9" y2="9"/><path id="t${k}"/></svg></td>`;
+$('tt').innerHTML=Array.from({length:n},(_,i)=>`<tr><td>${i+1}</td><td id="l${i}"></td>${[0,1,2,3].map(z=>cell(z*n+i)).join('')}<td id="f${i}"></td></tr>`).join('');
+$('tv').innerHTML=E.map((e,j)=>`<tr><td>${nm(j)}</td>${cell(4*n+j)}${cell(4*n+m+j)}<td id="o${j}"></td><td id="w${j}"></td></tr>`).join('');
+function params(){const T=trail.s,P=br.s.x,e=Math.max(1,T.length-1);for(let k=0;k<4*n+2*m;k++){$('v'+k).textContent=val(P,k).toFixed(val(P,k)>=10?0:1).replace('-','−');$('t'+k).setAttribute('d','M'+T.map((q,i)=>(60*i/e).toFixed(1)+' '+(9-Math.max(-1,Math.min(1,(q[k]-T[0][k])/.9))*8).toFixed(1)).join('L')+(T.length<2?'L60 9':''))}}
+function nowRow(){for(let i=0;i<n;i++){$('l'+i).textContent=h[i].toFixed(2);$('f'+i).textContent=lv[i].toFixed(1).replace('-','−')}for(let j=0;j<m;j++){$('o'+j).textContent=Math.round(100*F[j]/FM[j])+'%';$('w'+j).textContent=F[j].toFixed(2)}}
+function view(){$('ms').hidden=cur!='s';$('mb').hidden=cur=='s'}
+let last=0,acc=0,beat=0,due=0;
 function frame(t){const dt=Math.min(.05,(t-last)/1000||0);last=t;acc+=dt*16;while(acc>1){live();acc--}
- if(busy>0){const s=performance.now();do{practise(br[cur]);busy--}while(busy>0&&performance.now()-s<14);if(br[cur].g%5==0||!busy)mark();if(!busy){$('go').disabled=false;$('go').textContent='Practise more'}}
+ due+=dt;if(busy>0&&due>.07){due=0;practise(br[cur]);busy--;if(cur=='s'){trail.s.push(br.s.x.slice());if(trail.s.length>160)trail.s=trail.s.filter((_,i)=>i%2==0||i==trail.s.length-1);params()}if(br[cur].g%5==0||!busy)mark();if(!busy){$('go').disabled=false;$('go').textContent='Practise more'}}
+ beat+=dt;if(beat>.25&&cur=='s'){beat=0;nowRow()}
  draw(still?0:dt);requestAnimationFrame(frame)}
 $('go').onclick=()=>{busy=60;$('go').disabled=true;$('go').textContent='Practising'};
 $('storm').onclick=()=>{storm=26};
-$('new').onclick=()=>{br[cur]=born(cur);h.fill(.5);busy=0;$('go').disabled=false;$('go').textContent='Let it practise';mark()};
-document.querySelectorAll('[data-b]').forEach(e=>e.onclick=()=>{cur=e.dataset.b;busy=0;$('go').disabled=false;$('go').textContent=br[cur].g?'Practise more':'Let it practise';h.fill(.5);document.querySelectorAll('[data-b]').forEach(o=>o.setAttribute('aria-pressed',o==e));mark()});
-new ResizeObserver(()=>{size();draw(0)}).observe(cv);size();for(let i=0;i<150;i++)live();storm=26;mark();requestAnimationFrame(frame);
+$('new').onclick=()=>{br[cur]=born(cur);if(cur=='s'){trail.s=[br.s.x.slice()];params()}h.fill(.5);busy=0;$('go').disabled=false;$('go').textContent='Let it practise';mark()};
+document.querySelectorAll('[data-b]').forEach(e=>e.onclick=()=>{cur=e.dataset.b;busy=0;$('go').disabled=false;$('go').textContent=br[cur].g?'Practise more':'Let it practise';h.fill(.5);document.querySelectorAll('[data-b]').forEach(o=>o.setAttribute('aria-pressed',o==e));view();mark()});
+new ResizeObserver(()=>{size();draw(0)}).observe(cv);size();for(let i=0;i<150;i++)live();storm=26;mark();params();nowRow();requestAnimationFrame(frame);
 }
 </script></body></html>
