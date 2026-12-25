@@ -118,9 +118,23 @@ const drum=(x,y,z,t,sub,c=M.blue,ry=0)=>{const g=new T.Group();g.position.set(x,
 const scale=(x,y,z)=>{add(sc,B(.66,.05,.66),M.dull,x,y+.025,z);add(sc,B(.03,.75,.03),M.alu,x+.33,y+.4,z-.33);add(sc,B(.2,.12,.05),M.pvc,x+.33,y+.8,z-.32);add(sc,B(.15,.06,.002),M.black,x+.33,y+.81,z-.294)};
 scale(-1.55,0,.55);drum(-1.55,.05,.55,'Methyl acetate','feed, 200 L');scale(-.82,0,.75);drum(-.82,.05,.75,'n-Butanol','feed, 200 L');scale(.95,0,.62);drum(.95,.05,.62,'Butyl acetate','product, 200 L',M.blue);
 drum(1.55,F3,.5,'Top product','200 L');{const g=new T.Group();g.position.set(.95,F2,.22);sc.add(g);add(g,C(.13,.34,32),M.steel,0,.17,0);add(g,C(.05,.05,20),M.steel,0,.36,0);const l=new T.Mesh(new T.CylinderGeometry(.1315,.1315,.13,20,1,true,-.7,1.4),label(['Methanol','side draw'],.2,.13));l.position.y=.18;g.add(l)}
-{const g=new T.Group();g.position.set(1.92,0,.7);g.rotation.y=-.6;sc.add(g);const d=drum(0,0,0,'Methyl acetate','full, 190 kg');sc.remove(d);d.position.set(0,.1,0);d.rotation.y=.5;g.add(d);
- for(const s of[-1,1]){add(g,C(.02,1.35,12),M.yellow,s*.2,.72,-.36,{r:[-.12,0,0]});add(g,C(.11,.05,24),M.black,s*.3,.11,-.28,{r:[0,0,Math.PI/2]});add(g,C(.05,.03,16),M.dull,s*.33,.11,-.28,{r:[0,0,Math.PI/2]})}
- for(const y of[.35,.85,1.3])add(g,C(.014,.42,10),M.yellow,0,y,-.32-(y-.7)*.12,{r:[0,0,Math.PI/2]});add(g,B(.5,.02,.5),M.yellow,0,.085,-.05)}
+const cart=(x,z,ry,ds)=>{const g=new T.Group();g.position.set(x,0,z);g.rotation.y=ry;sc.add(g);add(g,B(1.3,.05,.66),M.yellow,0,.2,0);for(const a of[-.5,.5])for(const b of[-.24,.24])add(g,C(.075,.045,20),M.black,a,.075,b,{r:[Math.PI/2,0,0]});
+ for(const b of[-.27,.27])add(g,C(.017,.85,12),M.yellow,-.66,.62,b);add(g,C(.017,.54,12),M.yellow,-.66,1.04,0,{r:[Math.PI/2,0,0]});add(g,C(.012,.54,12),M.yellow,-.66,.62,0,{r:[Math.PI/2,0,0]});
+ ds.forEach(([t,u],k)=>{const d=drum(0,0,0,t,u);sc.remove(d);d.position.set(-.31+.62*k,.225,0);d.rotation.y=-ry+.1;g.add(d)})};
+cart(1.85,.72,Math.PI/2,[['n-Butanol','full, 162 kg'],['Methyl acetate','full, 186 kg']]);
+/* the product room, a good walk away from the column */
+const PX0=-8.3,PX1=-4.9,PZ0=-1.6,pmx=(PX0+PX1)/2,pwx=PX1-PX0,pdz=Z1-PZ0,pzx=(PZ0+Z1)/2;
+add(sc,B(pwx,.12,pdz),fm(pwx,pdz),pmx,-.06,pzx);add(sc,B(pwx,2.75,.08),wm(pwx,2.75),pmx,1.375,PZ0-.04);add(sc,B(.08,2.75,pdz),wm(pdz,2.75),PX0-.04,1.375,pzx);
+add(sc,B(1.15,.05,.16),M.white,pmx,2.7,-.6,{s:0});add(sc,C(.018,1.1,10),M.lamp,pmx,2.66,-.6,{r:[0,0,Math.PI/2],s:0});
+add(sc,B(.9,.2,.01),label(['Product room'],.9,.2),pmx,2.25,PZ0+.01);
+[['Methyl acetate','feed'],['Methyl acetate','feed'],['n-Butanol','feed'],['Butyl acetate','product'],['Methanol','product']].forEach(([a,b],k)=>drum(PX0+.42+k*.64,0,PZ0+.4,a,b,M.blue,(k%3-1)*.12));
+cart(-6.95,.3,.12,[['Methanol','product']]);{const d=drum(-5.88,.304,1.08,'Butyl acetate','product');d.rotation.set(0,.12,Math.PI/2)}
+{const g=new T.Group();g.position.set(-5.4,0,.25);sc.add(g);add(g,B(.8,.03,.5),M.alu,0,.86,0);for(const a of[-.37,.37])for(const b of[-.22,.22])add(g,B(.025,.85,.025),M.alu,a,.43,b);
+ [0xf6d9a0,0xf3ead2,0xf6d9a0,0xe9f3ee,0xf3ead2].forEach((c,k)=>{const x=-.3+k*.11;add(g,C(.03,.085,20),std(c,0,.15),x,.918,.08);add(g,C(.012,.03,12),std(c,0,.15),x,.975,.08);add(g,C(.016,.022,12),M.red,x,.997,.08);add(g,B(.034,.035,.002),M.white,x,.915,.111)});
+ add(g,C(.09,.24,24),M.white,.27,.995,-.05);add(g,C(.02,.242,12),M.wood,.27,.996,-.05);add(g,C(.012,.95,10),M.steel,-.1,.892,-.13,{r:[0,.1,Math.PI/2]}).scale.y=.6}
+/* the mess: a barrel fell off the cart, one or two litres ran out */
+{const sh=new T.Shape(),q=[];for(let i=0;i<14;i++){const a=i/14*Math.PI*2,r=.2+.07*Math.sin(a*3+.6)+.04*Math.cos(a*5);q.push(new T.Vector2(r*1.35*Math.cos(a),r*Math.sin(a)))}sh.setFromPoints([...new T.CatmullRomCurve3(q.map(v=>new T.Vector3(v.x,v.y,0)),true).getPoints(70)].map(v=>new T.Vector2(v.x,v.y)));
+ add(sc,new T.ShapeGeometry(sh),new T.MeshPhysicalMaterial({color:0xc99a3c,roughness:.03,metalness:0,transparent:true,opacity:.75,clearcoat:1}),-7.02,.004,1.2,{r:[-Math.PI/2,0,0],s:0});add(sc,B(.2,.012,.24),M.white,-7.4,.012,1.3,{r:[0,.5,0]});add(sc,B(.2,.012,.24),M.white,-7.22,.014,.98,{r:[0,-.3,0]})}
 /* stairs and railings */
 const rod=(a,b,r=.02)=>{const u=new T.Vector3(...a),v=new T.Vector3(...b),d=v.clone().sub(u),h=add(sc,C(r,d.length(),10),M.yellow);h.position.copy(u).add(v).multiplyScalar(.5);h.quaternion.setFromUnitVectors(new T.Vector3(0,1,0),d.normalize())};
 const rail=(x0,y0,z0,x1,y1,z1,n)=>{for(const h of[.5,1])rod([x0,y0+h,z0],[x1,y1+h,z1],h===1?.021:.014);for(let i=0;i<=n;i++){const f=i/n,x=x0+(x1-x0)*f,y=y0+(y1-y0)*f,z=z0+(z1-z0)*f;rod([x,y,z],[x,y+1,z],.016)}};
@@ -143,7 +157,7 @@ const scr=document.createElement('canvas');scr.width=320;scr.height=240;const st
  const helm=std(0xf7f7f3,0,.35);add(g,new T.SphereGeometry(.128,32,16,0,6.3,0,1.57),helm,0,1.715,0).scale.set(1,1.02,1.12);add(g,C(.135,.012,32),helm,0,1.715,0).scale.z=1.14;add(g,B(.17,.012,.07),helm,0,1.712,.165,{r:[.12,0,0]});add(g,B(.03,.02,.13),helm,0,1.841,0);add(g,B(.05,.034,.004),label(['TE'],.05,.034,'#2458b8','#ffffff'),0,1.768,.128,{r:[-.5,0,0]})}
 
 /* ---------- light ---------- */
-sc.add(new T.HemisphereLight(0xf2fbf8,0x5b5344,.34));const sun=new T.DirectionalLight(0xfff3e0,.95);sun.position.set(-4,10,7.5);sun.target.position.set(.5,4.1,0);sc.add(sun,sun.target);sun.castShadow=true;sun.shadow.mapSize.set(2048,2048);Object.assign(sun.shadow.camera,{left:-5.6,right:5.6,top:5.6,bottom:-5.6,near:1,far:22});sun.shadow.bias=-.0004;sun.shadow.normalBias=.015;R.shadowMap.needsUpdate=true;
+sc.add(new T.HemisphereLight(0xf2fbf8,0x5b5344,.34));const sun=new T.DirectionalLight(0xfff3e0,.95);sun.position.set(-4,10,7.5);sun.target.position.set(.5,4.1,0);sc.add(sun,sun.target);sun.castShadow=true;sun.shadow.mapSize.set(3072,2048);Object.assign(sun.shadow.camera,{left:-9.6,right:5.6,top:5.6,bottom:-5.6,near:1,far:22});sun.shadow.bias=-.0004;sun.shadow.normalBias=.015;R.shadowMap.needsUpdate=true;
 
 {const seen=new Set();sc.traverse(o=>{for(const m of [].concat(o.material||[]))if(!seen.has(m)){seen.add(m);if(m!==M.lamp)m.color.convertSRGBToLinear();if(m.envMapIntensity!==undefined&&m.metalness<.5)m.envMapIntensity*=.45}})}
 
@@ -152,7 +166,7 @@ const ND=90,drops=new T.InstancedMesh(new T.SphereGeometry(.0024,8,6),std(0xffff
 const movedrops=t=>{for(let i=0;i<ND;i++){const f=(dp[i][0]+t*dp[i][2]/3.9)%1,y=Y.rec[1]-f*(Y.rec[1]-Y.str[0]);mt.makeScale(1,2.6,1);const m=y>Y.dwc[0]&&y<Y.dwc[1],gap=(y<=Y.dwc[0]&&y>Y.str[1])||(y>=Y.dwc[1]&&y<Y.rec[0]),q=m?.0415:gap?0:.0515;mt.setPosition((m?(i%2?XS:-XS):0)+q*Math.sin(dp[i][1]),y,q*Math.cos(dp[i][1]));drops.setMatrixAt(i,mt)}drops.instanceMatrix.needsUpdate=true};
 
 /* ---------- camera ---------- */
-const V={me:[.36,.98,.3,2.05,1.1,-.12,.06],desk:[-1.7,6.84,.3,.62,.7,.36,.14],all:[.45,4.25,0,9.2,3.4,-.16,.05],down:[.1,1.1,.1,2.6,3,-.3,.13],mid:[.2,4.2,0,2.7,2.7,-.24,.09],up:[-.32,7.05,0,2.7,3.9,.16,.11],wall:[0,3.88,CZ,3.6,1.3,-.16,.03],inside:[-.04,4.415,CZ,.21,.26,-.32,.1],boiler:[-.02,.74,CZ,.9,.6,-.07,.13]};
+const V={store:[-6.6,.75,.1,3.3,3.5,.14,.34],me:[.36,.98,.3,2.05,1.1,-.12,.06],desk:[-1.7,6.84,.3,.62,.7,.36,.14],all:[.45,4.25,0,9.2,3.4,-.16,.05],down:[.1,1.1,.1,2.6,3,-.3,.13],mid:[.2,4.2,0,2.7,2.7,-.24,.09],up:[-.32,7.05,0,2.7,3.9,.16,.11],wall:[0,3.88,CZ,3.6,1.3,-.16,.03],inside:[-.04,4.415,CZ,.21,.26,-.32,.1],boiler:[-.02,.74,CZ,.9,.6,-.07,.13]};
 let c=V.all.slice(),goal=null,name='all',open=0,openT=0,run=false,dirty=true,vis=true,last=0;const now=()=>performance.now();
 function place(){const a=cam.aspect,k=2*Math.tan(cam.fov*Math.PI/360),d=Math.max(c[3]/k,c[4]/(k*a)),cp=Math.cos(c[6]);cam.position.set(c[0]+d*Math.sin(c[5])*cp,c[1]+d*Math.sin(c[6]),c[2]+d*Math.cos(c[5])*cp);cam.near=Math.max(.01,d*.05);cam.far=d+14;cam.lookAt(c[0],c[1],c[2]);cam.updateProjectionMatrix()}
 const lim=()=>{c[3]=Math.min(11,Math.max(.09,c[3]));c[4]=Math.min(6,Math.max(.07,c[4]));c[5]=Math.min(1.25,Math.max(-1.15,c[5]));c[6]=Math.min(1,Math.max(-.12,c[6]));c[1]=Math.min(8.2,Math.max(.2,c[1]))};
