@@ -144,14 +144,14 @@ figure{margin:0}figcaption{font-size:15px;color:var(--soft);margin-top:8px}
 </style>
 <section class="band play"><div class="in">
   <h2>Try not to shake it</h2>
-  <p>This is how I remember the plant: a silver column through two floors, in a walk-in fume hood, with cables everywhere and full barrels to move every day. Inside, left of the wall, methyl acetate and butanol react. Methanol should leave at the side and butyl acetate at the bottom, both at more than 99%. Change one thing and let 30 hours pass.</p>
+  <p>This is how I remember the plant: a silver column, I think through three floors, in walk-in fume hoods, with cables everywhere and full barrels to move every day. The computer stood at the very top. Inside, left of the wall, methyl acetate and butanol react. Methanol should leave at the side and butyl acetate at the bottom, both at more than 99%. Change one thing and let 30 hours pass.</p>
 </div>
-  <div class="stage3" id="stage3"><canvas id="col" tabindex="0" role="img" aria-label="3D model of the mini-plant: an insulated column through two floors with feed and product drums"></canvas>
+  <div class="stage3" id="stage3"><canvas id="col" tabindex="0" role="img" aria-label="3D model of the mini-plant: an insulated column through three floors with feed and product drums and a control desk at the top"></canvas>
     <div class="zoom"><button id="zi" aria-label="Zoom in">+</button><button id="zo" aria-label="Zoom out">−</button></div></div>
   <div class="key" id="key"></div>
   <div class="views" id="views"></div>
 <div class="in">
-  <p>Drag to turn it, use + and − or two fingers to zoom. How big was it? I remember a full barrel almost every day, and that two hands went around the packing. With the 5 cm column from the paper, we calculate one barrel every three days. At 10 cm it is about one a day. So here it is 10 cm wide and 5 m tall, built from memory and arithmetic, not from a drawing.</p>
+  <p>Drag to turn it, use + and − or two fingers to zoom. How big was it? I remember a full barrel almost every day, and that two hands went around the packing. With the 5 cm column from the paper, we calculate one barrel every three days. At 10 cm it is about one a day. So here it is 10 cm wide and about 7 m tall, built from memory and arithmetic, not from a drawing.</p>
   <div class="rig">
     <div>
       <div class="now"><div><b id="h">0 h</b><span>since the change</span></div><div id="ms"><b id="m">99.8%</b><span>methanol, side</span></div><div id="bs"><b id="b">100%</b><span>butyl acetate, bottom</span></div></div>
@@ -263,7 +263,7 @@ const C=[['You change something',[['dm','Take 3% less off the top'],['dp','Take 
 const COL=[[255,190,70],[226,58,78],[178,120,240],[70,190,255]],NAME=['methyl acetate','butanol','butyl acetate','methanol'];
 let D=null,key='dm',t=0,run=0,last=0;const cv=$('col'),P3=window.THREE&&window.Plant3D?Plant3D(cv):null,g=P3?null:cv.getContext('2d');window.P3=P3;
 $('key').innerHTML=P3?NAME.map((n,i)=>`<span><i style="background:rgb(${COL[i]})"></i>${n}</span>`).join(''):'';
-const VW=[['all','Whole plant'],['down','Downstairs'],['up','Upstairs'],['boiler','Boiler'],['wall','Dividing wall'],['inside','Inside the packing']];
+const VW=[['all','Whole plant'],['down','Ground floor'],['mid','First floor'],['up','Top floor'],['desk','Computer'],['boiler','Boiler'],['wall','Dividing wall'],['inside','Inside the packing']];
 if(P3){$('views').innerHTML=VW.map(([k,l])=>`<button data-v="${k}" aria-pressed="${k=='all'}">${l}</button>`).join('')+'<button id="ins" aria-pressed="false">Take the insulation off</button>';
 const ins=()=>{$('ins').textContent=P3.isOpen()?'Put the insulation on':'Take the insulation off'};
 $('views').onclick=e=>{const v=e.target.dataset.v;if(e.target.id=='ins')P3.jackets(!P3.isOpen());else if(v){P3.view(v);for(const q of $('views').children)if(q.dataset.v)q.setAttribute('aria-pressed',q.dataset.v==v)}ins()};window.peel=()=>{P3.jackets(true);ins()};
