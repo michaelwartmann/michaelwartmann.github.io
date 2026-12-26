@@ -25,6 +25,7 @@ body{margin:0;background:var(--fog);color:var(--ink);font:17px/1.6 "DM Sans",sys
 h1,h2{font-weight:700;font-style:italic;letter-spacing:-.02em;line-height:1.04;margin:0;text-wrap:balance}
 h2{font-size:clamp(28px,4.4vw,46px)}
 button{font:inherit;color:inherit;cursor:pointer}
+.mth{margin:14px 0 0!important;font-size:15px}.mth a{color:inherit;text-underline-offset:3px}
 .band{padding:clamp(44px,6vw,86px) max(5vw,18px)}.in{max-width:1120px;margin:0 auto}
 :focus-visible{outline:3px solid #8fd3ff;outline-offset:2px}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
@@ -171,7 +172,7 @@ figure{margin:0}figcaption{font-size:15px;color:var(--soft);margin-top:8px}
   <div class="key" id="key"></div>
   <div class="views" id="views"></div>
 <div class="in">
-  <p>Drag to turn it, use + and − or two fingers to zoom. How big was it? I remember a full barrel almost every day, and that two hands went around the packing. With the 5 cm column from the paper, we calculate one barrel every three days. At 10 cm it is about one a day. So here it is 10 cm wide and about 7 m tall, built from memory and arithmetic, not from a drawing.</p>
+  <p>Drag to turn it, use + and − or two fingers to zoom. How big was it? I remember a full barrel almost every day, and that two hands went around the packing. With the 5 cm column from the paper, we calculate one barrel every three days. At 10 cm it is about one a day. So here it is 10 cm wide and about 7 m tall, built from memory and arithmetic, not from a drawing.</p><p class="mth"><a href="math/#column">The equations of this column</a></p>
   <div class="rig">
     <div>
       <div class="now"><div><b id="h">0 h</b><span>since the change</span></div><div id="ms"><b id="m">99.8%</b><span>methanol, side</span></div><div id="bs"><b id="b">100%</b><span>butyl acetate, bottom</span></div></div>
@@ -196,7 +197,7 @@ figure{margin:0}figcaption{font-size:15px;color:var(--soft);margin-top:8px}
   <div class="sq"><svg id="ch4" viewBox="0 0 560 560" role="img" aria-label="Square map with a pure liquid at each corner, thin boiling curves and the path of the column from the top to the boiler"></svg>
     <div><div class="acc" id="sb"><button data-p="cat" aria-pressed="true">Down past the catalyst</button><button data-p="side" aria-pressed="false">Down past the side draw</button><button id="tri" aria-pressed="false">Show the triangle</button></div>
       <div class="know"><label for="sv">Walk down the column</label><output id="sn" for="sv">The top</output><input type="range" id="sv" min="0" max="45" value="0"><ul class="mix" id="mx"></ul></div>
-      <p>The thick line is the virtual column, one dot per stage, white where the catalyst is. The thin lines show where a mixture goes if you just boil it and the reaction always has time to finish. They all begin at the same point on the lower edge, where methyl acetate and methanol boil together as one. The top of the column ends up right next to it, and that is why the top product never gets pure.</p><p id="trt" hidden>The corners of the triangle are the three products: top, side and bottom. All the feed together is the cross, and it has to lie inside. The closer it is to a corner, the more leaves there: 64% at the top, 30% at the bottom and only 6% at the side.</p></div></div>
+      <p>The thick line is the virtual column, one dot per stage, white where the catalyst is. The thin lines show where a mixture goes if you just boil it and the reaction always has time to finish. They all begin at the same point on the lower edge, where methyl acetate and methanol boil together as one. The top of the column ends up right next to it, and that is why the top product never gets pure.</p><p class="mth"><a href="math/#reaction">The math of the square</a></p><p id="trt" hidden>The corners of the triangle are the three products: top, side and bottom. All the feed together is the cross, and it has to lie inside. The closer it is to a corner, the more leaves there: 64% at the top, 30% at the bottom and only 6% at the side.</p></div></div>
 </div></section>
 
 
@@ -211,7 +212,7 @@ figure{margin:0}figcaption{font-size:15px;color:var(--soft);margin-top:8px}
 <section class="band res"><div class="in">
   <h2>What the controller is worth</h2>
   <ul id="bars"></ul>
-  <p>The heat and the methyl acetate are compared with the first set point that worked, not with a real plant. The off-spec hours come from the same six disturbances for all three. A cheap set point without the controller is a trap: it saves money until something changes.</p>
+  <p>The heat and the methyl acetate are compared with the first set point that worked, not with a real plant. The off-spec hours come from the same six disturbances for all three. A cheap set point without the controller is a trap: it saves money until something changes.</p><p class="mth"><a href="math/#mpc">The math of the controller</a></p>
 </div></section>
 
 <style>
@@ -228,7 +229,7 @@ figure{margin:0}figcaption{font-size:15px;color:var(--soft);margin-top:8px}
 </style>
 <section class="band learn"><div class="in">
   <h2>Watch it learn</h2>
-  <p>The model starts with what a textbook knows: every molecule that enters must leave or react, and how four liquids boil. What a textbook doesn't know is this particular column. That is packed into 12 numbers, such as how well the packing separates, how active the catalyst is and how the vapour splits at the wall. They are hard to measure directly, so the model has to learn them.</p>
+  <p>The model starts with what a textbook knows: every molecule that enters must leave or react, and how four liquids boil. What a textbook doesn't know is this particular column. That is packed into 12 numbers, such as how well the packing separates, how active the catalyst is and how the vapour splits at the wall. They are hard to measure directly, so the model has to learn them.</p><p class="mth"><a href="math/#learning">The math of the learning, and what it learned</a></p>
   <ul class="loop">
     <li><b>Predict</b>Run the model over the hours that have been recorded.</li>
     <li><b>Compare</b>Hold it against the readings, one set every half hour.</li>
@@ -252,7 +253,7 @@ figure{margin:0}figcaption{font-size:15px;color:var(--soft);margin-top:8px}
   <p>Six days in which everything goes slowly wrong: the catalyst dies by a quarter, methanol gets into the feed, the vapour shifts, the feed drops. Nobody tells the controllers. How many hours is a product below 99.5%?</p>
   <ul class="duel"><li><b>53 h</b><span>The fixed controller. Once methanol is in the feed, it adds more and more heat until it hits its limit.</span></li><li><b>22 h</b><span>The same controller with one extra line: never use more than 70% heat.</span></li><li><b>14 h</b><span>The learning controller. Nobody gave it that line. It noticed that heat hurts the butyl acetate later on, more than the fixed one thinks.</span></li></ul>
   <svg id="ch3" role="img" aria-label="Butyl acetate purity and heat over six days for three controllers"></svg>
-  <p id="s3">The learning controller watches what its own moves do, and slowly changes how much it believes in each of them. When it isn't sure, it falls back on what the fixed one knows. It isn't always right: checked against the changed column, three of its six beliefs about its own moves were good or at least pointed the right way, and three were wrong. It was also too sure of itself. Its worst dip was also a little deeper.</p>
+  <p id="s3">The learning controller watches what its own moves do, and slowly changes how much it believes in each of them. When it isn't sure, it falls back on what the fixed one knows. It isn't always right: checked against the changed column, three of its six beliefs about its own moves were good or at least pointed the right way, and three were wrong. It was also too sure of itself. Its worst dip was also a little deeper.</p><p class="mth"><a href="math/#adaptive">The math of the learning controller</a></p>
 </div></section>
 
 <style>
@@ -268,6 +269,7 @@ footer{background:var(--deep);color:#b9cfcc;padding:28px max(5vw,18px,calc((100v
   <div><h3>Does it steer better?</h3><p>When many things change, yes. But most of that gain also comes from one simple heat limit, which we only thought of after seeing the learning controller. On single upsets it had about as many bad hours as the fixed one, with 8% less heat. We also let it make small test moves to learn faster. They helped a little on single upsets and did harm on quiet days. And a real column would be a harder test than a simulated one.</p></div>
 </div></section>
 <footer>
+  <p><a href="math/">All equations and parameters</a></p>
   <p>Everything here is calculated, nothing was measured. The column is a model built mostly from published data. Vapour pressures and heats were put in from memory and only checked against the boiling points. Its size follows the laboratory column described in the 2006 INSERT paper. Number of stages, hold-ups and vapour split are assumptions, and the reaction rates were measured at much lower temperatures than the column runs at. The number of stages in the learning model was set after a first look at the training data, so its textbook start is not completely blind.</p>
   <p>Sources: Sander et al., Methyl acetate hydrolysis in a reactive divided wall column, 2006. Steinigeweg and Gmehling, Transesterification processes by combination of reactive distillation and pervaporation, 2002. This page is private work and not connected to BASF.</p>
   <p>Simulation, 3D model, drawings and first draft of the text: Claude, with Michael Wartmann.</p>

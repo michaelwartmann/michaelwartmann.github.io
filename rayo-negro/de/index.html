@@ -26,6 +26,7 @@ body{margin:0;background:var(--fog);color:var(--ink);font:17px/1.6 "DM Sans",sys
 h1,h2{font-weight:700;font-style:italic;letter-spacing:-.02em;line-height:1.04;margin:0;text-wrap:balance}
 h2{font-size:clamp(28px,4.4vw,46px)}
 button{font:inherit;color:inherit;cursor:pointer}
+.mth{margin:14px 0 0!important;font-size:15px}.mth a{color:inherit;text-underline-offset:3px}
 .band{padding:clamp(44px,6vw,86px) max(5vw,18px)}.in{max-width:1120px;margin:0 auto}
 :focus-visible{outline:3px solid #8fd3ff;outline-offset:2px}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
@@ -172,7 +173,7 @@ figure{margin:0}figcaption{font-size:15px;color:var(--soft);margin-top:8px}
   <div class="key" id="key"></div>
   <div class="views" id="views"></div>
 <div class="in">
-  <p>Ziehen zum Drehen, mit + und − oder zwei Fingern zoomen. Wie groß war sie? Ich erinnere mich an fast jeden Tag ein volles Fass, und dass zwei Hände um die Packung passten. Mit der 5-cm-Kolonne aus der Veröffentlichung kommen wir rechnerisch auf ein Fass alle drei Tage. Bei 10 cm ist es ungefähr eins am Tag. Deshalb ist sie hier 10 cm breit und etwa 7 m hoch, gebaut aus Erinnerung und Rechnung, nicht nach einer Zeichnung.</p>
+  <p>Ziehen zum Drehen, mit + und − oder zwei Fingern zoomen. Wie groß war sie? Ich erinnere mich an fast jeden Tag ein volles Fass, und dass zwei Hände um die Packung passten. Mit der 5-cm-Kolonne aus der Veröffentlichung kommen wir rechnerisch auf ein Fass alle drei Tage. Bei 10 cm ist es ungefähr eins am Tag. Deshalb ist sie hier 10 cm breit und etwa 7 m hoch, gebaut aus Erinnerung und Rechnung, nicht nach einer Zeichnung.</p><p class="mth"><a href="math/de/#column">Die Gleichungen dieser Kolonne</a></p>
   <div class="rig">
     <div>
       <div class="now"><div><b id="h">0 h</b><span>seit der Änderung</span></div><div id="ms"><b id="m">99.8%</b><span>Methanol, Seite</span></div><div id="bs"><b id="b">100%</b><span>Butylacetat, unten</span></div></div>
@@ -197,7 +198,7 @@ figure{margin:0}figcaption{font-size:15px;color:var(--soft);margin-top:8px}
   <div class="sq"><svg id="ch4" viewBox="0 0 560 560" role="img" aria-label="Quadratische Karte mit einer reinen Flüssigkeit an jeder Ecke, dünnen Siedekurven und dem Weg der Kolonne vom Kopf bis zum Verdampfer"></svg>
     <div><div class="acc" id="sb"><button data-p="cat" aria-pressed="true">Durch die Katalysatorseite</button><button data-p="side" aria-pressed="false">Durch die Abzugsseite</button><button id="tri" aria-pressed="false">Dreieck zeigen</button></div>
       <div class="know"><label for="sv">Geh die Kolonne hinunter</label><output id="sn" for="sv">Ganz oben</output><input type="range" id="sv" min="0" max="45" value="0"><ul class="mix" id="mx"></ul></div>
-      <p>Die dicke Linie ist die virtuelle Kolonne, ein Punkt pro Trennstufe, weiß dort, wo der Katalysator ist. Die dünnen Linien zeigen, wohin ein Gemisch wandert, wenn man es einfach kocht und die Reaktion immer genug Zeit hat. Sie beginnen alle am selben Punkt auf der unteren Kante, wo Methylacetat und Methanol gemeinsam sieden wie eine einzige Flüssigkeit. Der Kopf der Kolonne landet direkt daneben, und deshalb wird das Kopfprodukt nie rein.</p><p id="trt" hidden>Die Ecken des Dreiecks sind die drei Produkte: Kopf, Seite und Sumpf. Alles, was hineingeht, ist zusammen das Kreuz, und das muss innen liegen. Je näher es an einer Ecke liegt, desto mehr kommt dort heraus: 64 % oben, 30 % unten und nur 6 % an der Seite.</p></div></div>
+      <p>Die dicke Linie ist die virtuelle Kolonne, ein Punkt pro Trennstufe, weiß dort, wo der Katalysator ist. Die dünnen Linien zeigen, wohin ein Gemisch wandert, wenn man es einfach kocht und die Reaktion immer genug Zeit hat. Sie beginnen alle am selben Punkt auf der unteren Kante, wo Methylacetat und Methanol gemeinsam sieden wie eine einzige Flüssigkeit. Der Kopf der Kolonne landet direkt daneben, und deshalb wird das Kopfprodukt nie rein.</p><p class="mth"><a href="math/de/#reaction">Die Mathematik des Quadrats</a></p><p id="trt" hidden>Die Ecken des Dreiecks sind die drei Produkte: Kopf, Seite und Sumpf. Alles, was hineingeht, ist zusammen das Kreuz, und das muss innen liegen. Je näher es an einer Ecke liegt, desto mehr kommt dort heraus: 64 % oben, 30 % unten und nur 6 % an der Seite.</p></div></div>
 </div></section>
 
 
@@ -212,7 +213,7 @@ figure{margin:0}figcaption{font-size:15px;color:var(--soft);margin-top:8px}
 <section class="band res"><div class="in">
   <h2>Was der Regler wert ist</h2>
   <ul id="bars"></ul>
-  <p>Wärme und Methylacetat sind mit dem ersten Betriebspunkt verglichen, der funktioniert hat, nicht mit einer echten Anlage. Die Stunden mit unreinem Produkt stammen bei allen dreien aus denselben sechs Störungen. Ein billiger Betriebspunkt ohne Regler ist eine Falle: Er spart Geld, bis sich etwas ändert.</p>
+  <p>Wärme und Methylacetat sind mit dem ersten Betriebspunkt verglichen, der funktioniert hat, nicht mit einer echten Anlage. Die Stunden mit unreinem Produkt stammen bei allen dreien aus denselben sechs Störungen. Ein billiger Betriebspunkt ohne Regler ist eine Falle: Er spart Geld, bis sich etwas ändert.</p><p class="mth"><a href="math/de/#mpc">Die Mathematik des Reglers</a></p>
 </div></section>
 
 <style>
@@ -229,7 +230,7 @@ figure{margin:0}figcaption{font-size:15px;color:var(--soft);margin-top:8px}
 </style>
 <section class="band learn"><div class="in">
   <h2>Schau ihm beim Lernen zu</h2>
-  <p>Das Modell beginnt mit dem, was im Lehrbuch steht: Jedes Molekül, das hineingeht, muss wieder heraus oder reagieren, und wie vier Flüssigkeiten sieden. Was kein Lehrbuch weiß, ist diese eine Kolonne. Das steckt in 12 Zahlen, zum Beispiel wie gut die Packung trennt, wie aktiv der Katalysator ist und wie sich der Dampf an der Trennwand aufteilt. Direkt messen lassen sie sich schlecht, also muss das Modell sie lernen.</p>
+  <p>Das Modell beginnt mit dem, was im Lehrbuch steht: Jedes Molekül, das hineingeht, muss wieder heraus oder reagieren, und wie vier Flüssigkeiten sieden. Was kein Lehrbuch weiß, ist diese eine Kolonne. Das steckt in 12 Zahlen, zum Beispiel wie gut die Packung trennt, wie aktiv der Katalysator ist und wie sich der Dampf an der Trennwand aufteilt. Direkt messen lassen sie sich schlecht, also muss das Modell sie lernen.</p><p class="mth"><a href="math/de/#learning">Die Mathematik des Lernens, und was es gelernt hat</a></p>
   <ul class="loop">
     <li><b>Vorhersagen</b>Lass das Modell über die aufgezeichneten Stunden laufen.</li>
     <li><b>Vergleichen</b>Halte es gegen die Messwerte, alle halbe Stunde ein Satz.</li>
@@ -253,7 +254,7 @@ figure{margin:0}figcaption{font-size:15px;color:var(--soft);margin-top:8px}
   <p>Sechs Tage, an denen langsam alles schiefgeht: Der Katalysator verliert ein Viertel, Methanol gerät in den Zulauf, der Dampf verschiebt sich, der Zulauf sinkt. Den Reglern sagt das niemand. Wie viele Stunden liegt ein Produkt unter 99,5 %?</p>
   <ul class="duel"><li><b>53 h</b><span>Der feste Regler. Sobald Methanol im Zulauf ist, heizt er immer mehr, bis er an seine Grenze stößt.</span></li><li><b>22 h</b><span>Derselbe Regler mit einer Zeile mehr: nie mehr als 70 % Wärme.</span></li><li><b>14 h</b><span>Der lernende Regler. Die Zeile hat ihm niemand gegeben. Er hat gemerkt, dass Wärme dem Butylacetat später schadet, mehr als der feste glaubt.</span></li></ul>
   <svg id="ch3" role="img" aria-label="Reinheit des Butylacetats und Wärme über sechs Tage für drei Regler"></svg>
-  <p id="s3">Der lernende Regler schaut, was seine eigenen Eingriffe bewirken, und ändert langsam, wie sehr er an jeden davon glaubt. Wenn er unsicher ist, greift er auf das zurück, was der feste weiß. Er hat nicht immer recht: An der veränderten Kolonne geprüft, waren drei seiner sechs Annahmen über die eigenen Eingriffe gut oder zeigten zumindest in die richtige Richtung, drei waren falsch. Er war sich auch zu sicher. Und sein schlimmster Einbruch war etwas tiefer.</p>
+  <p id="s3">Der lernende Regler schaut, was seine eigenen Eingriffe bewirken, und ändert langsam, wie sehr er an jeden davon glaubt. Wenn er unsicher ist, greift er auf das zurück, was der feste weiß. Er hat nicht immer recht: An der veränderten Kolonne geprüft, waren drei seiner sechs Annahmen über die eigenen Eingriffe gut oder zeigten zumindest in die richtige Richtung, drei waren falsch. Er war sich auch zu sicher. Und sein schlimmster Einbruch war etwas tiefer.</p><p class="mth"><a href="math/de/#adaptive">Die Mathematik des lernenden Reglers</a></p>
 </div></section>
 
 <style>
@@ -269,6 +270,7 @@ footer{background:var(--deep);color:#b9cfcc;padding:28px max(5vw,18px,calc((100v
   <div><h3>Steuert es besser?</h3><p>Wenn sich vieles ändert, ja. Aber der größte Teil dieses Gewinns kommt auch von einer einfachen Wärmegrenze, auf die wir erst kamen, als wir den lernenden Regler gesehen hatten. Bei einzelnen Störungen hatte er etwa so viele schlechte Stunden wie der feste, mit 8 % weniger Wärme. Wir haben ihn auch kleine Testbewegungen machen lassen, damit er schneller lernt. Die halfen bei einzelnen Störungen ein wenig und schadeten an ruhigen Tagen. Und eine echte Kolonne wäre eine härtere Prüfung als eine simulierte.</p></div>
 </div></section>
 <footer>
+  <p><a href="math/de/">Alle Gleichungen und Parameter</a></p>
   <p>Hier ist alles berechnet, nichts gemessen. Die Kolonne ist ein Modell, das überwiegend auf veröffentlichten Daten beruht. Dampfdrücke und Wärmewerte wurden aus dem Gedächtnis eingesetzt und nur an den Siedepunkten geprüft. Ihre Größe folgt der Laborkolonne aus der INSERT-Veröffentlichung von 2006. Stufenzahl, Flüssigkeitsinhalt und Dampfaufteilung sind Annahmen, und die Reaktionsgeschwindigkeiten wurden bei viel niedrigeren Temperaturen gemessen, als sie in der Kolonne herrschen. Die Stufenzahl im lernenden Modell wurde nach einem ersten Blick auf die Trainingsdaten festgelegt, sein Lehrbuchstart ist also nicht ganz blind.</p>
   <p>Quellen: Sander et al., Methyl acetate hydrolysis in a reactive divided wall column, 2006. Steinigeweg und Gmehling, Transesterification processes by combination of reactive distillation and pervaporation, 2002. Diese Seite ist ein privates Projekt und steht in keiner Verbindung zur BASF.</p>
   <p>Simulation, 3D-Modell, Zeichnungen und erster Textentwurf: Claude, mit Michael Wartmann.</p>

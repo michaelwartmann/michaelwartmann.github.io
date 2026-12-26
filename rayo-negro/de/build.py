@@ -116,6 +116,12 @@ Everything here is calculated, nothing was measured. The column is a model built
 Sources: Sander et al.|||Quellen: Sander et al.
 Steinigeweg and Gmehling|||Steinigeweg und Gmehling
 This page is private work and not connected to BASF.|||Diese Seite ist ein privates Projekt und steht in keiner Verbindung zur BASF.
+The equations of this column</a>|||Die Gleichungen dieser Kolonne</a>
+The math of the square</a>|||Die Mathematik des Quadrats</a>
+The math of the controller</a>|||Die Mathematik des Reglers</a>
+The math of the learning, and what it learned</a>|||Die Mathematik des Lernens, und was es gelernt hat</a>
+The math of the learning controller</a>|||Die Mathematik des lernenden Reglers</a>
+All equations and parameters</a>|||Alle Gleichungen und Parameter</a>
 Simulation, 3D model, drawings and first draft of the text: Claude, with Michael Wartmann.|||Simulation, 3D-Modell, Zeichnungen und erster Textentwurf: Claude, mit Michael Wartmann.
 'Heat, compared with the first set point'|||'Wärme, verglichen mit dem ersten Betriebspunkt'
 '42% less'|||'42 % weniger'
@@ -212,6 +218,6 @@ for l in T.strip('\n').split('\n'):
 # 3D labels, paths, pictures with German labels
 s=s.replace('<meta charset="utf-8">','<meta charset="utf-8">\n<base href="../">',1)
 s=s.replace('<script src="plant3d.js">','<script>window.T3={"Methyl acetate":"Methylacetat","Butyl acetate":"Butylacetat","Product room":"Produktraum","Top product":"Kopfprodukt","feed":"Einsatzstoff","feed, 200 L":"Einsatz, 200 L","full, 162 kg":"voll, 162 kg","full, 186 kg":"voll, 186 kg","product":"Produkt","product, 200 L":"Produkt, 200 L","side draw":"Seitenabzug"}</script>\n<script src="plant3d.js">')
-s=s.replace('src="pics/','src="pics/de-')
+s=s.replace('src="pics/','src="pics/de-').replace('href="math/','href="math/de/')
 if miss:sys.exit('no match for:\n'+'\n'.join(miss))
 open(H+'/index.html','w',encoding='utf8').write(s);print('ok',len(s))
