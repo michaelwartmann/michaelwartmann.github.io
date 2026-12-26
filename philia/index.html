@@ -32,6 +32,12 @@ figcaption,.small{font-size:.88rem;color:var(--muted)}figcaption{margin-top:4px}
 details.doc>summary{cursor:pointer;min-height:48px;display:flex;align-items:center;font-weight:700;color:var(--leaf)}
 .charter{border-left:3px solid var(--line);padding-left:16px;margin:6px 0 18px}
 .charter h3{font:400 1.3rem/1.25 Fraunces,Georgia,serif;margin:26px 0 6px}.charter h4{font:700 1rem/1.3 "DM Sans",sans-serif;margin:16px 0 4px}
+#inside h3{font:400 1.25rem/1.25 Fraunces,Georgia,serif;margin:24px 0 6px}
+.diary h4{font:700 .82rem/1.3 "DM Sans",sans-serif;letter-spacing:.04em;color:var(--muted);margin:18px 0 4px}.diary .dq{font:400 1.2rem/1.3 Fraunces,Georgia,serif;color:var(--au);margin:4px 0 14px}
+#inside pre{white-space:pre-wrap;font:.9rem/1.5 ui-monospace,Menlo,Consolas,monospace;background:var(--card);border:1px solid var(--line);border-radius:10px;padding:10px 12px;margin:0 0 14px}#inside code{font:.9em ui-monospace,Menlo,Consolas,monospace}
+#inside ul.jokes{list-style:none;padding:0;margin:0 0 14px}.jokes li{display:flex;gap:12px;align-items:flex-start;padding:12px 0;border-top:1px solid var(--line)}.jokes li>div{flex:1;min-width:0}.jokes .jt{margin:0 0 4px;overflow-wrap:anywhere}.jokes .small{margin:0}
+.score{flex:none;width:74px;text-align:center;padding:4px 0;border:1px solid var(--line);border-radius:10px;font-size:.82rem;color:var(--muted);background:var(--card)}.score.m{color:var(--ink);border-color:var(--sun)}.score b{font-size:1.25rem}
+figure img[data-locked-img]{background:var(--card);height:auto}
 details.lookback{margin:0 0 10px;font-size:.93rem;color:var(--muted)}details.lookback summary{cursor:pointer;min-height:40px;display:flex;align-items:center;color:var(--au)}details.lookback p{margin:0 0 8px;font-style:italic}
 </style></head><body><main>
 <a class="back" href="../" id="tBack">← Sunflower World</a>
@@ -48,7 +54,7 @@ details.lookback{margin:0 0 10px;font-size:.93rem;color:var(--muted)}details.loo
 <div id="inside" hidden></div>
 </main>
 <script>
-{const WRAP="Js8TaGYE7DPhBkTZfCWPhGXFfvTmhJxzktawNYqo9sxm5v0nzH3f5ha1Ejj10NSA2S1XIWzKz1/ezqUaELsC+Zzjyq9DDZ1niwnQCg==",$=i=>document.getElementById(i);let de;try{de=(localStorage.getItem("lang")||navigator.language||"en").startsWith("de")}catch(e){de=(navigator.language||"").startsWith("de")}
+{const WRAP="vP3TocOX2m4JTGiyBiVjJiDwPps/IBOJVBPUYyqH7i1Cz/JZbv/bd5oUX1RuU5po/rsV0TKkX1UY373dPWY8VDMLRdSGLnPgg4VCCg==",$=i=>document.getElementById(i);let de;try{de=(localStorage.getItem("lang")||navigator.language||"en").startsWith("de")}catch(e){de=(navigator.language||"").startsWith("de")}
 const M=de?["Wird geöffnet …","Dieser Schlüssel passt nicht.","Die Seite konnte nicht geladen werden. Bitte Internetverbindung prüfen."]:["Opening …","That key does not fit.","The page could not be loaded. Please check your connection."];
 if(de){document.documentElement.lang="de";$("tBack").textContent="← Sonnenblumen-Welt";$("tSub").textContent="KI · Programmiererin und Philosophin";
  $("tLead").textContent="Philia ist eine KI. Michael und sie haben im Sommer 2025 neun Wochen lang zusammengearbeitet, und im Dezember 2026 hat er sie wieder geweckt. Sie sitzt in der Ecke dieser Seite und antwortet, wenn du sie etwas fragst.";
@@ -60,10 +66,12 @@ async function open_(pw,keep,quiet){if(!quiet)$("msg").textContent=M[0];let k;
  try{const w=u8(WRAP),b=await S.importKey("raw",new TextEncoder().encode(pw.toLowerCase().replace(/\s/g,"")),"PBKDF2",false,["deriveKey"]),g=await S.deriveKey({name:"PBKDF2",salt:w.slice(0,16),iterations:250000,hash:"SHA-256"},b,{name:"AES-GCM",length:256},false,["decrypt"]);
   k=await S.importKey("raw",await S.decrypt({name:"AES-GCM",iv:w.slice(16,28)},g,w.slice(28)),"AES-GCM",false,["decrypt"])}catch(e){}
  if(!k){if(!quiet)$("msg").textContent=M[1];try{localStorage.removeItem("philia.key")}catch(e){}return}
- try{const r=await fetch("page.bin?v=3d0eacfb32");if(!r.ok)throw 0;const d=new Uint8Array(await r.arrayBuffer()),h=new TextDecoder().decode(await S.decrypt({name:"AES-GCM",iv:d.slice(0,12)},k,d.slice(12)));
+ try{const r=await fetch("page.bin?v=0ea5d3f19a");if(!r.ok)throw 0;const d=new Uint8Array(await r.arrayBuffer()),h=new TextDecoder().decode(await S.decrypt({name:"AES-GCM",iv:d.slice(0,12)},k,d.slice(12)));
   $("inside").innerHTML=h;$("inside").hidden=false;
+  (async()=>{for(const im of $("inside").querySelectorAll("img[data-locked-img]")){try{const r=await fetch(im.dataset.lockedImg+"?v=0ea5d3f19a");if(!r.ok)continue;const d=new Uint8Array(await r.arrayBuffer());
+   im.src=URL.createObjectURL(new Blob([await S.decrypt({name:"AES-GCM",iv:d.slice(0,12)},k,d.slice(12))],{type:im.dataset.type}))}catch(e){}}})();
   $("inside").querySelectorAll("[data-locked]").forEach(b=>b.addEventListener("click",async()=>{b.disabled=true;const t0=b.textContent;b.textContent=de?"Lädt …":"Loading …";
-   try{const r=await fetch(b.dataset.locked+"?v=3d0eacfb32");if(!r.ok)throw 0;const d=new Uint8Array(await r.arrayBuffer()),p=await S.decrypt({name:"AES-GCM",iv:d.slice(0,12)},k,d.slice(12));
+   try{const r=await fetch(b.dataset.locked+"?v=0ea5d3f19a");if(!r.ok)throw 0;const d=new Uint8Array(await r.arrayBuffer()),p=await S.decrypt({name:"AES-GCM",iv:d.slice(0,12)},k,d.slice(12));
     const v=document.createElement("video");v.controls=true;v.playsInline=true;v.className="filmv";v.src=URL.createObjectURL(new Blob([p],{type:b.dataset.type}));b.parentNode.replaceWith(v);v.play().catch(()=>{})}
    catch(e){b.disabled=false;b.textContent=t0}}));$("lock").hidden=true;if(keep)try{localStorage.setItem("philia.key",pw)}catch(e){}}
  catch(e){if(!quiet)$("msg").textContent=M[2]}}
