@@ -37,6 +37,23 @@ Then I would change a set point, and after about four hours the column looked st
 On Christmas Eve 2026 I told Claude about it. By noon we had a virtual column with the reaction working, a controller that runs it, and a model that sees it tip over before it does.|||An Heiligabend 2026 habe ich Claude davon erzählt. Bis zum Mittag hatten wir eine virtuelle Kolonne, in der die Reaktion läuft, einen Regler, der sie fährt, und ein Modell, das sieht, dass sie kippt, bevor sie es tut.
 3D picture: computer with two chairs on the top floor, next to it the top of the column|||3D-Bild: Computer mit zwei Stühlen im obersten Stock, daneben der Kopf der Kolonne
 Two chairs at the top, one for Peter and one for me.|||Zwei Stühle ganz oben, einer für Peter und einer für mich.
+What Peter and I were up against|||Womit Peter und ich es zu tun hatten
+We rebuilt my version of the column: four premixed liquids and no catalyst. Then we gave it one small push and watched the methanol at the side for four days, with six ways to control it. I don't remember any more which ones Peter and I really used.|||Wir haben meine Version der Kolonne nachgebaut: vier vorgemischte Flüssigkeiten und kein Katalysator. Dann haben wir sie einmal leicht angestoßen und vier Tage lang auf das Methanol an der Seite geschaut, mit sechs Arten, sie zu regeln. Welche davon Peter und ich wirklich benutzt haben, weiß ich nicht mehr.
+>A small set-point change</button>|||>Eine kleine Sollwertänderung</button>
+>1% less feed arrives</button>|||>Es kommt 1 % weniger Zulauf an</button>
+>5% less heat</button>|||>5 % weniger Wärme</button>
+Purity of the methanol at the side over four days for six ways to control the column|||Reinheit des Methanols an der Seite über vier Tage für sechs Arten, die Kolonne zu regeln
+<th>What is held</th><th>after 4 hours</th><th>lowest in 4 days</th>|||<th>Was festgehalten wird</th><th>nach 4 Stunden</th><th>tiefster Wert in 4 Tagen</th>
+What saves it is one good thermometer on the feed side, where the temperature jumps. It sees the drift long before the purity does. It is a simulation with one run per case, not a measurement.|||Was sie rettet, ist ein gutes Thermometer auf der Zulaufseite, dort, wo die Temperatur springt. Es sieht das Driften lange vor der Reinheit. Das ist eine Simulation mit einem Lauf pro Fall, keine Messung.
+The math, and all six schemes</a>|||Die Mathematik und alle sechs Regelungen</a>
+['All flows','The reflux','The reflux ratio','A temperature, three ways']|||['Alle Ströme','Der Rücklauf','Das Rücklaufverhältnis','Eine Temperatur, auf drei Arten']
+With the flows or the ratio held, nothing seems to happen for a whole day. Then the methanol is lost. That is the drift I kept talking about.|||Hält man die Ströme oder das Verhältnis fest, scheint einen ganzen Tag lang nichts zu passieren. Dann ist das Methanol verloren. Das ist das Driften, von dem ich immer geredet habe.
+Nobody touched anything, only 1% less arrived. After four hours all of them look fine. Only the ones with a thermometer still are after four days.|||Niemand hat etwas angefasst, es kam nur 1 % weniger an. Nach vier Stunden sehen alle gut aus. Nach vier Tagen sind es nur noch die mit Thermometer.
+With the reflux held, less heat ruins the methanol within an hour. With the ratio held, it even looks better for two days, and then it collapses.|||Hält man den Rücklauf fest, ruiniert weniger Wärme das Methanol innerhalb einer Stunde. Beim festen Verhältnis sieht es zwei Tage lang sogar besser aus, und dann bricht es ein.
+>light: first 4 hours</text>|||>hell: erste 4 Stunden</text>
+k==4?'day 4':k|||k==4?'Tag 4':k
+y="17">methanol, %</text>|||y="17">Methanol, %</text>
+const f=v=>v.toFixed(1)+'%',g=|||const f=v=>v.toFixed(1).replace('.',',')+' %',g=
 One winter in seven pictures|||Ein Winter in sieben Bildern
 The one in the red hat is me.|||Der mit der roten Mütze bin ich.
 Seven drawings, scroll sideways|||Sieben Zeichnungen, seitwärts scrollen
