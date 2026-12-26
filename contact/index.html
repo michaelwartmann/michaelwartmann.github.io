@@ -1,0 +1,86 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Write to me · Sunflower World</title>
+<meta name="description" content="Send Michael Wartmann a message about Sunflower World and its apps.">
+<meta name="theme-color" content="#faf6ec">
+<link rel="icon" type="image/png" href="../icons/favicon-64.png">
+<link rel="apple-touch-icon" href="../icons/apple-touch-icon.png">
+<style>
+@font-face{font-family:"DM Sans";src:url(../fonts/dm-sans-regular.woff2) format("woff2");font-weight:400;font-display:swap}
+@font-face{font-family:"DM Sans";src:url(../fonts/dm-sans-bold.woff2) format("woff2");font-weight:500 700;font-display:swap}
+@font-face{font-family:Fraunces;src:url(../fonts/fraunces-regular.woff2) format("woff2");font-weight:400;font-display:swap}
+:root{color-scheme:light dark;--bg:#f7f2e9;--card:#fffcf6;--ink:#232c26;--muted:#5f675f;--line:#ddd5c6;--field:#8a8779;--sun:#e8a317;--leaf:#2f5d47;--err:#a5281f;--title:Fraunces,"Noto Serif SC","Songti SC",Georgia,serif}
+@media (prefers-color-scheme:dark){:root{--bg:#141c18;--card:#1c2621;--ink:#f3ede2;--muted:#b3bcb2;--line:#2f3b34;--field:#75827a;--sun:#f2b52f;--leaf:#9fd9b2;--err:#ff9d92}}
+*{box-sizing:border-box;min-width:0}[hidden]{display:none!important}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.55 "DM Sans",system-ui,-apple-system,"Segoe UI",Roboto,"PingFang SC","Noto Sans CJK SC","Microsoft YaHei",sans-serif;-webkit-font-smoothing:antialiased}
+main{max-width:640px;margin:0 auto;padding:0 16px 48px}
+:focus-visible{outline:3px solid var(--leaf);outline-offset:2px}
+header{display:flex;align-items:center;gap:8px;min-height:64px;margin:0 -16px;padding:8px 16px;border-bottom:1px solid var(--line)}
+header a{display:flex;align-items:center;gap:8px;min-height:44px;flex:1;color:inherit;text-decoration:none;font:400 1.2rem/1.15 var(--title)}
+header img{width:40px;height:40px;border-radius:10px;flex:none}
+.langs{display:flex;border:1px solid var(--line);border-radius:12px;overflow:hidden;background:var(--card);flex:none}
+.langs button{all:unset;cursor:pointer;min-width:40px;min-height:42px;display:grid;place-items:center;font-size:.85rem;font-weight:700;color:var(--muted)}
+.langs button[aria-pressed=true]{background:var(--sun);color:#2b2620}.langs button:focus-visible{outline:3px solid var(--leaf);outline-offset:-3px}
+h1{font:400 2.2rem/1.1 var(--title);margin:28px 0 8px}
+.lead{margin:0 0 20px;color:var(--muted)}
+form,.done{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:18px}
+label{display:block;font-weight:700;margin:0 0 5px}.f{margin:0 0 16px}
+label small{font-weight:400;font-size:.9rem;color:var(--muted)}
+input,textarea{display:block;width:100%;font:inherit;color:inherit;background:var(--bg);border:1px solid var(--field);border-radius:12px;padding:11px 12px;min-height:48px}
+textarea{min-height:160px;resize:vertical}[aria-invalid=true]{border-color:var(--err);border-width:2px}
+.hp{position:absolute;left:-9999px;width:1px;height:1px;min-height:0}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:48px;padding:0 24px;border:0;border-radius:12px;font:inherit;font-weight:700;text-decoration:none;cursor:pointer;background:var(--sun);color:#2b2620}
+.btn:disabled{opacity:.6;cursor:wait}
+#st{margin:12px 0 0;font-weight:700}#st:empty{display:none}#st.err{color:var(--err)}
+.done h2{font:400 1.6rem/1.15 var(--title);margin:0 0 6px}.done p{margin:0 0 16px}
+.note{font-size:.88rem;color:var(--muted);margin:16px 0 0}
+</style>
+</head>
+<body>
+<main>
+<header><a href="../"><img src="../icons/icon-192.png" alt="" width="40" height="40"><span data-t="site">Sunflower World</span></a>
+<div class="langs" role="group" aria-label="Language"><button type="button" data-l="en" lang="en">EN</button><button type="button" data-l="de" lang="de">DE</button><button type="button" data-l="zh" lang="zh">中文</button></div></header>
+<h1 data-t="h">Write to me</h1>
+<p class="lead" data-t="lead">A question, an idea, something that doesn’t work, or just hello? Your message goes straight to my inbox. I answer in English, German, Dutch or simple Chinese.</p>
+<form id="f" novalidate>
+  <div class="f"><label for="n" data-t="n">Your name</label><input id="n" name="name" required autocomplete="name" maxlength="100"></div>
+  <div class="f"><label for="e"><span data-t="e">Your email</span> <small data-t="eS">so I can answer</small></label><input id="e" name="email" type="email" inputmode="email" required autocomplete="email" maxlength="200"></div>
+  <div class="f"><label for="m" data-t="m">Your message</label><textarea id="m" name="message" required maxlength="5000"></textarea></div>
+  <input class="hp" type="checkbox" name="botcheck" tabindex="-1" autocomplete="off" aria-hidden="true">
+  <button class="btn" id="b" data-t="send">Send message</button>
+  <p id="st" role="status"></p>
+</form>
+<section class="done" id="ok" tabindex="-1" hidden><h2 data-t="okH">Thank you!</h2><p data-t="okP">Your message is on its way to me.</p><a class="btn" href="../" data-t="home">Back to the apps</a></section>
+<p class="note" data-t="note">Your name and email are only used to answer you. The form service Web3Forms delivers the message; nothing is stored on this site.</p>
+</main>
+<script>
+// Web3Forms access key: public by design, it only sends mail to Michael's own inbox (same key as the learning-journey contact page).
+const KEY="7c3678b3-7de3-4906-9a1a-ba9de4ab92ae";
+const T={en:{title:"Write to me · Sunflower World",sending:"Sending…",err:"Sorry, that did not work. Your text is still here; please try again in a moment.",miss:"Please fill in your name, email and message.",mail:"Please check your email address."},
+de:{title:"Schreib mir · Sunflower World",h:"Schreib mir",lead:"Eine Frage, eine Idee, etwas funktioniert nicht, oder einfach nur Hallo? Deine Nachricht kommt direkt in mein Postfach. Ich antworte auf Deutsch, Englisch, Niederländisch oder in einfachem Chinesisch.",n:"Dein Name",e:"Deine E-Mail",eS:"damit ich antworten kann",m:"Deine Nachricht",send:"Nachricht senden",okH:"Danke!",okP:"Deine Nachricht ist unterwegs zu mir.",home:"Zurück zu den Apps",note:"Name und E-Mail nutze ich nur, um dir zu antworten. Der Formulardienst Web3Forms stellt die Nachricht zu; auf dieser Seite wird nichts gespeichert.",sending:"Wird gesendet …",err:"Das hat leider nicht geklappt. Dein Text ist noch da; bitte versuch es gleich noch einmal.",miss:"Bitte Name, E-Mail und Nachricht ausfüllen.",mail:"Bitte prüf deine E-Mail-Adresse."},
+zh:{title:"写信给我 · 向日葵.世界",site:"向日葵.世界",h:"写信给我",lead:"有问题、有想法、哪里不好用，或者只想打个招呼？你的消息会直接发到我的邮箱。我可以用英语、德语、荷兰语或简单的中文回复。",n:"你的名字",e:"你的邮箱",eS:"方便我回复你",m:"你的消息",send:"发送消息",okH:"谢谢！",okP:"你的消息已经发给我了。",home:"回到应用页面",note:"你的名字和邮箱只用来回复你。消息由表单服务 Web3Forms 发送，本网站不保存任何内容。",sending:"正在发送…",err:"对不起，没有发成功。你写的内容还在，请等一下再试一次。",miss:"请填写名字、邮箱和消息。",mail:"请检查你的邮箱地址。"}};
+const $=i=>document.getElementById(i),f=$("f"),st=$("st"),els=[...document.querySelectorAll("[data-t]")];
+els.forEach(e=>T.en[e.dataset.t]=e.textContent);
+let L="en",stK="";const tx=k=>T[L][k]||T.en[k];
+function say(k,err){stK=k;st.className=err?"err":"";st.textContent=k?tx(k):""}
+function setLang(l){L=T[l]?l:"en";document.documentElement.lang=L==="zh"?"zh-Hans":L;document.title=tx("title");els.forEach(e=>e.textContent=tx(e.dataset.t));if(stK)st.textContent=tx(stK);
+document.querySelectorAll("[data-l]").forEach(b=>b.setAttribute("aria-pressed",b.dataset.l===L))}
+document.querySelectorAll("[data-l]").forEach(b=>b.onclick=()=>{setLang(b.dataset.l);try{localStorage.setItem("lang",L)}catch(e){}});
+let s=null;try{s=localStorage.getItem("lang")}catch(e){}setLang(s||(navigator.language||"en").slice(0,2));
+f.oninput=e=>e.target.removeAttribute("aria-invalid");
+f.onsubmit=async ev=>{ev.preventDefault();if(f.botcheck.checked)return;
+const v=i=>$(i).value.trim(),empty=["n","e","m"].filter(i=>!v(i)),bad=empty.length?empty:$("e").checkValidity()?[]:["e"];
+["n","e","m"].forEach(i=>bad.includes(i)?$(i).setAttribute("aria-invalid","true"):$(i).removeAttribute("aria-invalid"));
+if(bad.length){say(empty.length?"miss":"mail",1);$(bad[0]).focus();return}
+$("b").disabled=true;say("sending");
+try{const r=await fetch("https://api.web3forms.com/submit",{method:"POST",headers:{"Content-Type":"application/json",Accept:"application/json"},
+body:JSON.stringify({access_key:KEY,subject:"Sunflower World: message from "+v("n"),from_name:"Sunflower World",name:v("n"),email:v("e"),message:v("m"),language:L,botcheck:false})});
+const j=await r.json();if(!j.success)throw 0;f.reset();say("");f.hidden=true;$("ok").hidden=false;$("ok").focus()}catch(e){say("err",1)}
+$("b").disabled=false};
+</script>
+</body>
+</html>
