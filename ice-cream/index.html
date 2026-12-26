@@ -1,0 +1,124 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8">
+<title>The ice cream theorem</title>
+<meta name="claude:search" content="A funny playable model: three ice cream stalls at the Flaming Mountains in China. You run one of them. Set your price, move your stall, change the heat, get greedy, and watch a real network theory from a PhD thesis decide who earns what. With a few useful Chinese phrases for buying ice cream.">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="icon" type="image/png" href="../icons/favicon-64.png">
+<meta name="description" content="Three ice cream stalls at the Flaming Mountains. One is yours. Set your price, get greedy, and see what a PhD thesis has to say about it.">
+<meta property="og:title" content="The ice cream theorem">
+<meta property="og:description" content="A PhD thesis of 250 pages, explained with three ice cream stalls. One of them is yours.">
+<meta property="og:image" content="https://xn--iqru82bwkw.xn--rhqv96g/ice-cream/preview.jpg">
+<meta property="og:url" content="https://xn--iqru82bwkw.xn--rhqv96g/ice-cream/">
+<meta property="og:type" content="website">
+<meta name="twitter:card" content="summary_large_image">
+<style>
+@font-face{font-family:"DM Sans";src:url(../fonts/dm-sans-regular.woff2) format("woff2");font-weight:400;font-display:swap}
+@font-face{font-family:"DM Sans";src:url(../fonts/dm-sans-bold.woff2) format("woff2");font-weight:500 700;font-display:swap}
+@font-face{font-family:Fraunces;src:url(../fonts/fraunces-regular.woff2) format("woff2");font-display:swap}
+.home{display:inline-flex;min-height:44px;align-items:center;color:inherit;font-weight:500;text-decoration:none}
+:root{color-scheme:light dark;--bg:light-dark(#fff,#15140f);--ink:light-dark(#1d1a12,#f6f0e0);--soft:light-dark(#5c5644,#b9b19b);--line:light-dark(#ddd6c2,#3a3628);--tint:light-dark(#efe0bd,#2c281c)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.55 "DM Sans",system-ui,"PingFang SC","Noto Sans SC",sans-serif;overflow-x:clip}
+h1,h2{font-family:Fraunces,Georgia,serif;font-weight:400;line-height:1.1;margin:0;text-wrap:balance}h1{font-size:clamp(36px,6vw,58px)}h2{font-size:clamp(25px,3.6vw,34px)}p{margin:0;max-width:62ch}a{color:inherit}
+.w{max-width:1080px;margin:auto;padding:clamp(20px,3.4vw,40px) max(16px,4vw)}.head{display:grid;gap:12px;margin-bottom:22px}
+canvas{display:block;width:100%;height:clamp(330px,48vw,500px);border-radius:6px;cursor:pointer;touch-action:manipulation}
+.say{display:flex;flex-wrap:wrap;align-items:baseline;gap:2px 16px;padding:14px 0;min-height:66px}.say b{font:400 27px/1.2 Fraunces,"Songti SC","Noto Serif SC",serif}.say i{color:var(--soft)}
+.play{display:grid;gap:22px 44px}label{display:flex;justify-content:space-between;font-weight:500}label output{font-variant-numeric:tabular-nums}input{display:block;width:100%;height:44px;accent-color:#d9442b;margin:0}
+.row{display:flex;flex-wrap:wrap;gap:10px}button{min-height:46px;padding:0 20px;border:0;border-radius:23px;background:var(--ink);color:var(--bg);font:500 16px "DM Sans",sans-serif;cursor:pointer}button.q{background:none;color:var(--ink);box-shadow:inset 0 0 0 1.5px var(--line)}button.q[aria-pressed=true]{background:#f2b01e;color:#1d1a12;box-shadow:none}:focus-visible{outline:3px solid #d9442b;outline-offset:3px}
+.sum{display:grid;gap:14px;align-content:start}.sum div{display:grid;gap:2px}.big{font:400 36px/1.1 Fraunces,Georgia,serif;font-variant-numeric:tabular-nums}.verdict{font:400 21px/1.35 Fraunces,Georgia,serif;min-height:5.4em}
+table{border-collapse:collapse;width:100%;margin-top:14px}td{padding:11px 0;border-top:1px solid var(--line);vertical-align:top}td:first-child{width:38%;padding-right:18px;font-weight:700}
+.band{background:#d9442b;color:#fff}.band p{font:400 clamp(21px,3vw,29px)/1.4 Fraunces,Georgia,serif;max-width:40ch}.two{display:grid;gap:28px 48px}.two p+p,.two h2+p{margin-top:9px}
+.eq{font:400 clamp(19px,2.6vw,25px)/1.45 Fraunces,Georgia,serif;margin:10px 0}small{color:var(--soft);font-size:15px;display:block;max-width:72ch}
+@media(min-width:800px){.play,.two{grid-template-columns:1.15fr 1fr}.two{grid-template-columns:1fr 1fr}}
+</style></head><body><main>
+<section class="w">
+ <div class="head"><a class="home" href="../">← Sunflower World</a><h1>The ice cream theorem</h1><p>A PhD thesis of 250 pages, explained with three ice cream stalls at the Flaming Mountains, one of the hottest places in China. The yellow stall is yours. Tap the road to move it.</p></div>
+ <canvas id="c" role="img" aria-label="Red mountains, a giant thermometer and a road with ice cream stalls. Tourists walk to the stall that suits them best. The yellow stall is yours."></canvas>
+ <div class="say" aria-live="off"><b id="zh" lang="zh"></b><i id="py"></i><span id="en"></span></div>
+ <div class="play">
+  <div>
+   <label for="t">Heat <output id="to"></output></label><input id="t" type="range" min="-10" max="48" value="42">
+   <label for="p">Your price <output id="po"></output></label><input id="p" type="range" min="3" max="30" step="0.5" value="10">
+   <div class="row" style="margin-top:8px"><button id="fair" type="button">Follow the queue</button><button id="greed" type="button">Get greedy</button><button id="riv" class="q" type="button" aria-pressed="false">Send the rivals home</button></div>
+  </div>
+  <div class="sum"><div><span>You earn</span><span class="big" id="me"></span></div><div><span>Everyone together</span><span class="big" id="all"></span></div><p class="verdict" id="v"></p></div>
+ </div>
+</section>
+<section class="band"><div class="w"><p>If the queue is long, raise your price. If nobody comes, lower it. That is the whole thesis.</p></div></section>
+<section class="w"><h2>A dictionary for tourists</h2>
+<table><tbody>
+<tr><td>Potential</td><td>The number on the price sign.</td></tr>
+<tr><td>Flow</td><td>Tourists walking away with a cone.</td></tr>
+<tr><td>Inventory</td><td>What is left in the freezer.</td></tr>
+<tr><td>Conservation law</td><td>You can’t sell the same ice cream twice. People notice.</td></tr>
+<tr><td>Second law of thermodynamics</td><td>It melts. Always. In one direction.</td></tr>
+<tr><td>Entropy production</td><td>Sticky fingers.</td></tr>
+<tr><td>Steady state</td><td>The sellers stop repainting their signs and look at their phones.</td></tr>
+<tr><td>Decentralized control</td><td>Nobody is in charge, and somehow everybody has an ice cream.</td></tr>
+<tr><td>Cocontent</td><td>Add up everyone’s joy at the prices on the signs. Buyers and sellers, all of it.</td></tr>
+</tbody></table></section>
+<section class="w two">
+ <div><h2>The part that is not a joke</h2><div class="eq">change of price = queue − ice cream delivered = −∂P/∂price</div><p>P is the cocontent of the whole road. Each seller only looks at his own queue. Still, every change of a price sign moves the same number P downhill, and at the bottom everyone together is as well off as possible. That is how the thesis makes local decisions add up to a global one.</p></div>
+ <div><h2>Where it breaks</h2><p>Press “Get greedy”. You stop following your queue and ask for whatever is best for you. You earn more, and all of you together end up with less.</p><p>At 42 °C with rivals next door, greed brings you about ¥15 an hour, and hardly anyone notices. Send the rivals home and it is about ¥86, and everyone together loses 9%. The theory needs sellers who follow their queue. Making that worth their while is called game theory, and it did not make it into the thesis.</p></div>
+ <div><h2>A true story</h2><p>While working on my thesis I really wrote a draft about ice cream: two vendors, one supplier, and a diagram with two circles, ICE CREAM and CASH. It grew out of an example in a finance book by Helfert. The vendor with the higher costs goes out of business. The last section is called “conclusions”. It is empty.</p><p>The fun ideas of the thesis ended up in the appendix. This one did not even get that far.</p></div>
+ <div><h2>Field work</h2><p>In summer the ground here has been shown at 80 °C on a thermometer twelve metres tall, shaped like the Monkey King’s staff. In January it is about −2 °C on a good day. The theory still works. The business does not.</p><p>In Harbin people eat ice cream in the street in deep frost. My model has no explanation for this.</p></div>
+</section>
+<section class="w"><h2>And without the ice cream?</h2><p style="margin:9px 0 26px">The same network, but now the pipes can grow. <a href="../order/">Watch how order grows</a>.</p><small>A toy with made-up numbers and real mathematics: straight-line demand, tired feet that get more tired in the heat, and suppliers who want more money for more ice cream. No ice cream seller was consulted. The theory comes from <a href="../square/">my PhD thesis</a> with B. Erik Ydstie at Carnegie Mellon. Made with Claude. Sources for the mountain: <a href="https://news.cgtn.com/news/2023-07-20/Tourists-brave-torturous-temperatures-to-see-Flaming-Mountains-1lArxEktSJG/index.html">CGTN</a>, <a href="https://wanderlog.com/geoInMonth/1429/1/turpan-in-january">Turpan in January</a>. For Harbin: <a href="https://www.npr.org/transcripts/1169569396">NPR</a>.</small></section>
+</main>
+<script>
+{
+/*MODEL*/
+const N=41,KD=9/N,KL=800/N,KS=8,C=3,X=[...Array(N)].map((_,i)=>i/(N-1));
+const val=T=>Math.max(0,.52*T-1),walk=T=>3+Math.max(0,T)*.06;
+function spot(x,S,T){const v=val(T),a=S.map((s,j)=>[s.p+walk(T)*Math.abs(x-s.x),j]).sort((m,n)=>m[0]-n[0]);let n=0,s=0,u=v;for(const[c]of a){if(c<u){s+=c;n++;u=(KD*v+KL*s)/(KD+KL*n)}else break}return[u,a.map(([c,j])=>[j,Math.max(0,KL*(u-c)),c])]}
+function look(S,T){const q=S.map(()=>0);let P=0,W=0;const v=val(T);for(const x of X){const[u,l]=spot(x,S,T),f=Math.max(0,KD*(v-u));P+=f*f/2/KD;W+=v*f-f*f/2/KD;for(const[j,g,c]of l){q[j]+=g;P+=g*g/2/KL;W-=(c-S[j].p)*g+g*g/2/KL}}
+ S.forEach((s,j)=>{const m=Math.max(0,s.p-C);P+=KS*m*m/2;W-=C*q[j]+q[j]*q[j]/2/KS});return{q,P,W,earn:S.map((s,j)=>(s.p-C)*q[j]-q[j]*q[j]/2/KS)}}
+function relax(S,T,free,n=1){let r;for(let k=0;k<n;k++){r=look(S,T);S.forEach((s,j)=>{if(j||free)s.p=Math.max(C,s.p+(r.q[j]-KS*Math.max(0,s.p-C))*.9/(KS+400))})}return r}
+const copy=S=>S.map(s=>({...s}));
+function best(S,T){let b=[C,-1];const A=copy(S);A[0].p=C;relax(A,T,false,300);for(let p=C;p<=30;p+=.5){A[0].p=p;relax(A,T,false,60);const e=look(A,T).earn[0];if(e>b[1]+1e-9)b=[p,e]}return b}
+function calm(S,T){const A=copy(S);A.forEach(s=>s.p=8);relax(A,T,true,1500);return[A,look(A,T)]}
+/*END*/
+const $=i=>document.getElementById(i),cv=$('c'),x=cv.getContext('2d'),still=matchMedia('(prefers-reduced-motion:reduce)').matches;
+let T=42,mode='fair',alone=false,mx=.5,ref,all=[{x:.5,p:10},{x:.2,p:10},{x:.82,p:10}],S=all.slice(),now;
+const names=['You','老王','小李'];
+const lines={hot:[['好热啊！','Hǎo rè a!','So hot!'],['两个，谢谢！','Liǎng gè, xièxie!','Two, please!'],['快化了！','Kuài huà le!','It’s melting already!'],['还要排队吗？','Hái yào páiduì ma?','Do we still have to queue?']],dear:[['太贵了！','Tài guì le!','Too expensive!'],['便宜一点吧！','Piányi yìdiǎn ba!','A bit cheaper, come on!'],['我去那边买。','Wǒ qù nàbiān mǎi.','I’ll buy it over there.']],only:[['只有这一家吗？','Zhǐ yǒu zhè yì jiā ma?','Is this the only one?'],['太贵了！','Tài guì le!','Too expensive!']],cold:[['我要一个烤红薯。','Wǒ yào yí gè kǎo hóngshǔ.','I’ll have a roast sweet potato.'],['冻死我了！','Dòng sǐ wǒ le!','I’m freezing to death!'],['谁买冰淇淋啊？','Shéi mǎi bīngqílín a?','Who on earth buys ice cream?']]};
+let li=0;function speak(){const k=T<6?'cold':mode!='fair'&&S[0].p>ref[0][0].p+2?(alone?'only':'dear'):'hot',l=lines[k][li++%lines[k].length];$('zh').textContent=l[0];$('py').textContent=l[1];$('en').textContent=l[2]}
+function setup(){S=alone?[all[0]]:all;all[0].x=mx;ref=calm(S,T);text()}
+function text(){now=look(S,T);const W=ref[1].W,e=now.earn[0],f=ref[1].earn[0],pc=W>1?Math.max(0,Math.min(100,now.W/W*100)):0;$('to').textContent=T+' °C';$('po').textContent='¥'+S[0].p.toFixed(1);if(mode=='fair')$('p').value=S[0].p;
+ $('me').textContent='¥'+Math.round(e)+' an hour';$('all').textContent=W>1?(pc>99.95?'100':pc.toFixed(1))+'% of the best possible':'Nobody wants ice cream';
+ const d=Math.round(e-f);
+ $('v').textContent=T<6?'Too cold. All stalls have switched to roast sweet potatoes. Your theory is fine, your timing is not.':mode=='fair'?'You follow your queue like everybody else. Nobody planned this, and it can’t be done better.':S[0].p<=C+.01?'You sell at cost. The tourists love you. Your bank does not.':now.q[0]<.5?'Nobody comes. You are now the owner of a very cold box.':d>=1?(alone?`Greed pays: ¥${d} more an hour. The tourists pay for it, because there is nobody else to walk to.`:`Greed pays a little: ¥${d} more an hour. The others say thank you for the customers.`):d<=-1?`This price costs you ¥${-d} an hour. Economics can be cruel.`:'About the same for you as following the queue.'}
+let ppl=[],W0,H0;
+function born(o){const X0=Math.random(),[u,l]=spot(X0,S,T),s=l.reduce((a,b)=>a+b[1],0),v=val(T);let to=-1;if(s>0&&Math.random()<Math.min(1,KD*(v-u)/(KD*24)*2.2)){let r=Math.random()*s;for(const[j,g]of l){r-=g;if(r<=0){to=j;break}}}return{x:X0,lane:Math.random(),to,st:0,wait:0,hat:['#fff','#f2b01e','#8fd3c8','#17466b'][Math.random()*4|0],go:Math.random()<.5?-1:1,age:o?Math.random()*200:0}}
+function scene(){const D=Math.min(2,devicePixelRatio||1);W0=cv.clientWidth;H0=cv.clientHeight;if(cv.width!=Math.round(W0*D)||cv.height!=Math.round(H0*D)){cv.width=Math.round(W0*D);cv.height=Math.round(H0*D)}x.setTransform(D,0,0,D,0,0);
+ const h=Math.max(0,Math.min(1,(T+10)/58)),sm=W0<560,G=H0*.56,mix=(a,b)=>`rgb(${a.map((q,i)=>Math.round(q+(b[i]-q)*h))})`;
+ x.fillStyle=mix([190,214,228],[250,196,110]);x.fillRect(0,0,W0,H0);
+ x.fillStyle=mix([250,250,240],[255,240,190]);x.beginPath();x.arc(W0*.8,H0*.14,sm?20:30,0,7);x.fill();
+ for(let k=0;k<2;k++){x.fillStyle=k?mix([150,96,86],[204,66,40]):mix([170,130,124],[226,112,66]);x.beginPath();x.moveTo(0,G);const n=k?9:7,st=W0/n;for(let i=0;i<=n;i++){const y=G-H0*(k?.2:.31)*(.72+.28*Math.sin(i*2.4+k*1.7));x.lineTo((i-.5)*st,G-H0*(k?.07:.14));x.lineTo(i*st,y)}x.lineTo(W0,G);x.fill()}
+ if(T<1){x.fillStyle='#fff';const st=W0/9;for(let i=0;i<=9;i++){const y=G-H0*.2*(.72+.28*Math.sin(i*2.4+1.7));x.beginPath();x.moveTo(i*st,y);x.lineTo(i*st-st*.16,y+H0*.035);x.lineTo(i*st+st*.16,y+H0*.035);x.fill()}}
+ x.fillStyle=mix([222,216,206],[240,214,160]);x.fillRect(0,G,W0,H0-G);
+ // the staff
+ const tx=W0*.075,tw=sm?15:20,t0=H0*.08,t1=G+H0*.05;x.fillStyle='#8f1f16';x.fillRect(tx-tw/2,t0,tw,t1-t0);x.fillStyle='#f2b01e';x.fillRect(tx-tw/2-3,t0-5,tw+6,H0*.055);x.fillRect(tx-tw/2-3,t1-H0*.05,tw+6,H0*.055);x.fillStyle='#fff';x.fillRect(tx-3,t0+H0*.07,6,t1-t0-H0*.14);const L=(t1-t0-H0*.14)*h;x.fillStyle='#ff5a36';x.fillRect(tx-3,t1-H0*.07-L,6,L);
+ x.fillStyle='#1d1a12';x.font='700 15px "DM Sans",sans-serif';x.textAlign='left';x.fillText(T+' °C',tx+tw/2+8,t0+15);
+ const px=u=>W0*(.13+.79*u),R=H0*.8;
+ // stalls
+ S.forEach((s,j)=>{const c=px(s.x),w=sm?50:70,y=G+H0*.13;x.fillStyle=j?'#fff':'#f2b01e';x.fillRect(c-w/2,y-w*.42,w,w*.5);x.strokeStyle='#1d1a12';x.lineWidth=2;x.strokeRect(c-w/2,y-w*.42,w,w*.5);x.beginPath();x.moveTo(c-w/2+4,y-w*.42);x.lineTo(c-w/2+4,y-w);x.moveTo(c+w/2-4,y-w*.42);x.lineTo(c+w/2-4,y-w);x.stroke();
+  for(let i=0;i<6;i++){x.fillStyle=i%2?'#fff':j?'#17466b':'#d9442b';x.beginPath();x.moveTo(c-w*.62+i*w*1.24/6,y-w*.92);x.lineTo(c-w*.62+(i+1)*w*1.24/6,y-w*.92);x.lineTo(c-w*.45+(i+1)*w*.9/6,y-w*1.24);x.lineTo(c-w*.45+i*w*.9/6,y-w*1.24);x.fill()}
+  x.fillStyle='#1d1a12';x.textAlign='center';x.font=`700 ${sm?15:18}px "DM Sans",sans-serif`;x.fillText('¥'+s.p.toFixed(s.p>=10?0:1),c,y-w*.42+w*.33);x.font=`700 ${sm?14:15}px "DM Sans","PingFang SC","Noto Sans SC",sans-serif`;const nm=names[all.indexOf(s)],nw=x.measureText(nm).width+14;x.fillStyle='#fff';x.beginPath();x.roundRect(c-nw/2,y-w*1.33-16,nw,22,11);x.fill();x.fillStyle='#1d1a12';x.fillText(nm,c,y-w*1.33)});
+ // tourists
+ while(ppl.length<(sm?22:34))ppl.push(born(1));ppl=ppl.filter(p=>p.age<900);
+ for(const p of ppl){p.age++;const s=S[p.to];if(p.to>=0&&!s){p.to=-1}
+  if(!still){if(p.to<0){p.x+=p.go*.0009;if(p.x<-.1||p.x>1.08||p.age>420)p.age=999}else if(p.st==0){const d=s.x-p.x;p.x+=Math.sign(d)*Math.min(.0028,Math.abs(d));if(Math.abs(d)<.012+p.lane*.03){p.st=1}}else if(p.st==1){if(++p.wait>40)p.st=2}else{p.x+=p.go*.0016;if(p.x<-.1||p.x>1.08||++p.wait>330)p.age=999}}
+  const X1=px(p.x),b=sm?6:7.5,y=G+H0*(.2+.2*p.lane)+(still?0:Math.sin(p.age*.25)*1.2);x.fillStyle=T<6?'#5d6f86':'#7a4a34';x.beginPath();x.roundRect(X1-b*.8,y,b*1.6,b*2.3,b*.6);x.fill();x.fillStyle='#e9b98e';x.beginPath();x.arc(X1,y-b*.5,b*.8,0,7);x.fill();x.fillStyle=p.hat;x.fillRect(X1-b*1.2,y-b*1.15,b*2.4,b*.45);x.fillRect(X1-b*.65,y-b*1.7,b*1.3,b*.7);
+  if(p.st==2){x.fillStyle=T<6?'#8a3b5c':'#e8c07a';x.beginPath();x.moveTo(X1+b,y+b*.6);x.lineTo(X1+b*2,y+b*.6);x.lineTo(X1+b*1.5,y+b*1.9);x.fill();x.fillStyle=T<6?'#c97a3a':'#fff';x.beginPath();x.arc(X1+b*1.5,y+b*.35,b*.62,0,7);x.fill()}}}
+let fr=0;function tick(){fr++;relax(S,T,mode=='fair',4);if(fr%6==0)text();if(!still||fr%40==1)scene();if(fr%260==1)speak();requestAnimationFrame(tick)}
+$('t').oninput=()=>{T=+$('t').value;if(mode=='greed')all[0].p=best(alone?[all[0]]:all,T)[0];setup();li=0;speak()};
+$('p').oninput=()=>{mode='own';all[0].p=+$('p').value;text()};$('p').onchange=()=>{li=0;speak()};
+$('fair').onclick=()=>{mode='fair';text();li=0;speak()};
+$('greed').onclick=()=>{mode='greed';all[0].p=best(S,T)[0];$('p').value=all[0].p;text();li=0;speak()};
+$('riv').onclick=()=>{alone=!alone;$('riv').setAttribute('aria-pressed',alone);$('riv').textContent=alone?'Let the rivals back in':'Send the rivals home';ppl=[];if(mode=='greed')all[0].p=best(alone?[all[0]]:all,T)[0];setup();if(mode=='greed')$('p').value=all[0].p;li=0;speak()};
+cv.onclick=e=>{const r=cv.getBoundingClientRect();mx=Math.max(0,Math.min(1,((e.clientX-r.left)/r.width-.13)/.79));if(mode=='greed'){all[0].x=mx;all[0].p=best(S,T)[0];$('p').value=all[0].p}setup()};
+setup();speak();requestAnimationFrame(tick);
+window.__i={get S(){return S},get now(){return now},get ref(){return ref}};
+}
+</script></body></html>
