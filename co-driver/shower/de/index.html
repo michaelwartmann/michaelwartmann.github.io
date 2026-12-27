@@ -80,26 +80,28 @@ footer{padding-top:40px;padding-bottom:44px;font-size:15px;color:var(--soft)}
 </section>
 <section class="two"><div><h2>Mehr weiß es nicht</h2>
   <p>Das Programm bekommt diese Liste und schaut einmal pro Sekunde hin. Es weiß nicht, welcher Hahn heiß ist, dass der Schlauch ein paar Sekunden braucht oder dass jeder Hahn beide Anzeigen ändert.</p>
-  <table><thead><tr><th></th><th>kleinster Wert</th><th>größter Wert</th><th>Ziel</th><th>nah genug</th><th>schnellster Schritt pro Sekunde</th></tr></thead><tbody id="list"></tbody></table></div>
+  <div style="overflow-x:auto"><table><thead><tr><th></th><th>kleinster Wert</th><th>größter Wert</th><th>Ziel</th><th>nah genug</th><th>nie über</th><th>schnellster Schritt pro Sekunde</th></tr></thead><tbody id="list"></tbody></table></div></div>
 <div><h2>Wie es sich die Hähne verdient</h2>
   <ul><li>Es lernt nur aus Bewegungen. Hat es von einem Hahn zu wenig gesehen, bittet es dich, nur diesen zu drehen.</li>
   <li>Es prüft seine Vorhersagen an dem, was wirklich passiert ist. Es schlägt erst etwas vor, wenn sie klar besser sind als „nichts ändert sich“.</li>
   <li>Es steuert nur, wenn du es lässt. Es fängt langsam an und bleibt in der Nähe der Stellungen, die es kennt.</li>
+  <li>Es lernt, wie viel Spiel ein Hahn hat, und dreht weit genug, um hindurchzukommen.</li>
+  <li>Es hält Abstand zur Grenze „nie über“. Je mehr das Wasser schwankt, desto größer der Abstand.</li>
   <li>Macht das Wasser zu lange etwas Unerwartetes, gibt es die Hähne zurück und schaut wieder zu.</li></ul></div></section>
 <section><h2>Funktioniert es?</h2>
   <p>Wir haben 60 simulierte Menschen duschen lassen, jeden mit anderem Rauschen. Nach 150 Sekunden bekam das Programm die Hähne, während derselbe Mensch in einer gleichen Dusche allein weitermachte. Danach änderte sich viermal das Ziel, zweimal ging die Spülung, in der Küche lief heißes Wasser und der Boiler wurde kalt. Keine dieser Duschen kannte das Programm.</p>
   <div style="max-width:760px"><table><thead><tr><th></th><th>Mensch allein</th><th>mit dem Programm</th></tr></thead><tbody>
-  <tr><th scope="row">Zeit nah an beiden Zielen (1,5 °C und 1 l/min)</th><td>35%</td><td>50%</td></tr>
-  <tr><th scope="row">Sekunden über 43 °C</th><td>2,1</td><td>1,0</td></tr>
-  <tr><th scope="row">Zuschauzeit, bis es sich einen Vorschlag traut, Median</th><td>–</td><td>62 s, wenn du drehst, worum es bittet, sonst 76 s</td></tr></tbody></table></div>
-  <p>Der simulierte Mensch ist ein einfaches Skript und duscht nicht besonders gut. Ihn zu schlagen beweist also wenig. Die bessere Prüfung war der Klempner: In 60 Duschen vertauschte er die Hähne, meist während das Programm steuerte. In 53 Fällen gab es die Hähne zurück, meist innerhalb von 25 Sekunden. Danach musste es alles andersherum lernen, und über den ganzen Lauf war es nicht besser als der Mensch allein.</p>
-  <p><b>Im alten Haus scheitert es.</b> Dasselbe Programm, 60 Duschen: In 28 davon lernte es nie genug, um etwas vorzuschlagen. Wenn es steuerte, musste es die Hähne meist zurückgeben. Nah an beiden Zielen war es 17 % der Zeit, der Mensch allein 16 %.</p>
-  <p>Dasselbe Programm bekam unverändert auch eine Liste mit drei Stellgrößen und drei Messwerten eines langsamen, erfundenen Prozesses. In 40 Läufen durfte es etwa die Hälfte der Zeit steuern. Dabei blieb es, sobald sich ein neues Ziel eingestellt hatte, im Mittel bei 0,4 der erlaubten Abweichung.</p>
+  <tr><th scope="row">Zeit nah an beiden Zielen (1,5 °C und 1 l/min)</th><td>35%</td><td>51%</td></tr>
+  <tr><th scope="row">Sekunden über 43 °C</th><td>1,7</td><td>0,0</td></tr>
+  <tr><th scope="row">Zuschauzeit, bis es sich einen Vorschlag traut, Median</th><td>–</td><td>57 s, wenn du drehst, worum es bittet, sonst 61 s</td></tr></tbody></table></div>
+  <p>Der simulierte Mensch ist ein einfaches Skript und duscht nicht besonders gut. Ihn zu schlagen beweist also wenig. Die bessere Prüfung war der Klempner: In 60 Duschen vertauschte er mittendrin die Hähne. In 56 Fällen gab das Programm sie zurück, meist innerhalb von 30 Sekunden, und lernte alles andersherum.</p>
+  <p><b>Das alte Haus ist schwer.</b> Die erste Version scheiterte dort: In 26 von 60 Duschen lernte sie nie genug, um etwas vorzuschlagen. Jetzt findet das Programm selbst heraus, wie viel Spiel jeder Hahn hat. In 55 von 60 Duschen kommt es bis zu einem Vorschlag, meist nach etwa zweieinhalb Minuten. Nah an beiden Zielen ist es 21 % der Zeit, der Mensch 14 %. Beide liegen etwa 15 von 270 Sekunden über 43 °C, und das ist noch zu viel. Wer die besten Stellungen schon kennt und dazwischen nichts anfasst, käme auf 36 %, ohne sich zu verbrühen.</p>
+  <p>Dasselbe Programm bekam unverändert auch eine Liste mit drei Stellgrößen und drei Messwerten eines langsamen, erfundenen Prozesses. In 40 Läufen durfte es fast die ganze Zeit steuern, und sobald sich ein neues Ziel eingestellt hatte, lag es im Mittel um 0,4 der erlaubten Abweichung daneben.</p>
 </section>
 </main>
 <footer><p>Alles läuft in deinem Browser. Es ist eine simulierte Dusche, keine gemessene. Idee: Michael Wartmann. Programm, Simulation und erster Textentwurf: Claude. Entstanden aus <a href="/rayo-negro/live/de/">der Messwarte von El Rayo Negro</a>.</p></footer>
 <script type="module">
-import{CoDriver}from'/co-driver/controller.js?v=1';import{Shower,LIST}from'/co-driver/shower/shower.js?v=2';
+import{CoDriver}from'/co-driver/controller.js?v=2';import{Shower,LIST}from'/co-driver/shower/shower.js?v=3';
 const $=i=>document.getElementById(i),de=document.documentElement.lang=='de',f=(x,n=1)=>{const s=x.toFixed(n).replace('-','−');return de?s.replace('.',','):s},cl=(x,a,b)=>Math.max(a,Math.min(b,x));
 const TAP=['heißen Hahn','kalten Hahn'],TN=['Heiß','Kalt'],calm=matchMedia('(prefers-reduced-motion:reduce)').matches;
 let old=false,S,C,L,o,H,mk,on=true,rate=1,acc=0,prev=0,truth=false,why='',N=0,tr=null,hov=null,ahead=null;
@@ -110,9 +112,9 @@ let D=[],me=null;try{D=JSON.parse(localStorage.getItem('co-driver-showers'))||[]
 function note(k,...v){const t=S.t.toFixed(1),q=me.log,l=q[q.length-1];if(k=='m'){me.moves++;if(l&&l.startsWith(t+'m'))q.pop()}q.push(t+k+v.join(','))}
 function keep(){if(!me||!me.moves)return;if(!D.includes(me)){D.push(me);D=D.slice(-3)}try{localStorage.setItem('co-driver-showers',JSON.stringify(D))}catch(e){}}
 addEventListener('pagehide',()=>keep());
-function reset(){keep();frame.n=0;const seed=(Math.random()*1e9)|0;me={v:2,when:new Date().toISOString().slice(0,16),old,seed,moves:0,log:[]};S=new Shower(seed,old);L=structuredClone(LIST);C=new CoDriver(structuredClone(L));H=[];mk=[];why='';N=0;tr=null;o=null;ahead=null;acc=0;for(const b of document.querySelectorAll('[data-e]'))b.style.borderColor='';look();target()}
+function reset(){keep();frame.n=0;const seed=(Math.random()*1e9)|0;me={v:3,when:new Date().toISOString().slice(0,16),old,seed,moves:0,log:[]};S=new Shower(seed,old);L=structuredClone(LIST);C=new CoDriver(structuredClone(L));H=[];mk=[];why='';N=0;tr=null;o=null;ahead=null;acc=0;for(const b of document.querySelectorAll('[data-e]'))b.style.borderColor='';look();target()}
 function target(){$('tT').textContent=f(L.cvs[0].target,0)+' °C';$('tF').textContent=f(L.cvs[1].target,0)+' l/min';C.setList(structuredClone(L));
-  $('list').innerHTML=[...L.mvs.map((m,i)=>[['Stellgröße 1','Stellgröße 2'][i],m.lo,m.hi,'–','–',m.speed]),...L.cvs.map((c,i)=>[['Messwert 1','Messwert 2'][i],c.lo,c.hi,c.target,'± '+f(c.tol,c.tol%1?1:0),'–'])].map(r=>`<tr><th scope="row">${r[0]}</th>${r.slice(1).map(x=>`<td>${x}</td>`).join('')}</tr>`).join('')}
+  $('list').innerHTML=[...L.mvs.map((m,i)=>[['Stellgröße 1','Stellgröße 2'][i],m.lo,m.hi,'–','–','–',m.speed]),...L.cvs.map((c,i)=>[['Messwert 1','Messwert 2'][i],c.lo,c.hi,c.target,'± '+f(c.tol,c.tol%1?1:0),c.max??'–','–'])].map(r=>`<tr><th scope="row">${r[0]}</th>${r.slice(1).map(x=>`<td>${x}</td>`).join('')}</tr>`).join('')}
 /* one look a second */
 function look(){const y=S.read(),u=[...S.cmd];o=C.look(y,u);if(o.why)why=o.why;if(o.stage==2){why=''}if(o.move)S.cmd=o.move;H.push([S.t,y[0],y[1],S.cmd[0],S.cmd[1],o.stage==2]);if(H.length>200)H.shift();N++;if(N%5==0){note('r',y[0].toFixed(1),y[1].toFixed(1),S.cmd[0].toFixed(0),S.cmd[1].toFixed(0),o.stage);keep()}ahead=N>25?C.ahead():null;if(truth&&N%3==0)real();panel()}
 function real(){tr=[0,1].map(i=>{const a=S.copy(),b=S.copy(),r=[[0,0]];a.quiet=b.quiet=true;const d=b.cmd[i]>85?-10:10;b.cmd[i]+=d;for(let t=1;t<=30;t++){for(let j=0;j<10;j++){a.step(.1);b.step(.1)}r.push([(b.sens-a.sens)*10/d,(b.fl-a.fl)*10/d])}return r})}
@@ -125,7 +127,7 @@ function panel(){
   else if(o.stage==1)s=(why=='stuck'?'Ich erreiche das Ziel nicht. Die Hähne gehören dir. ':why=='you'?'Die Hähne gehören dir. ':'')+(big?`Ich würde heiß auf ${f(w[0],0)} und kalt auf ${f(w[1],0)} stellen.`:'Ich würde beide Hähne so lassen.');
   else if(why=='surprise'||why=='limit')s='Das habe ich nicht erwartet. Nimm du die Hähne, ich lerne neu.'+(N%1==0&&ask?` Es hilft, wenn du nur den ${ask} kurz drehst.`:'');
   else if(N<14)s='Ich sehe zwei Stellgrößen und zwei Anzeigen. Was wozu gehört, weiß ich noch nicht. Dusch einfach los.';
-  else if(o.ask>=0&&C.knows(o.ask)<.75)s=`Ich habe noch zu wenig vom ${ask} gesehen. Dreh nur diesen ein wenig und warte dann etwa zehn Sekunden.`;
+  else if(o.ask>=0&&C.knows(o.ask)<.75)s=`Ich habe noch zu wenig vom ${ask} gesehen. Dreh nur diesen um 10 bis 15 Punkte und lass ihn dann eine Weile in Ruhe.`;
   else s=`Ich glaube, ich kenne jetzt beide Hähne, aber meine Vorhersagen sind noch nicht gut genug. Dreh den ${ask} noch einmal.`;
   if($('say').textContent!=s)$('say').textContent=s;$('let').hidden=o.stage!=1;
   for(let i=0;i<2;i++)$('h'+i).textContent=o.stage==1&&Math.abs(d[i])>1.5?`Vorschlag ${f(w[i],0)}`:o.stage==2?'Programm steuert':'';

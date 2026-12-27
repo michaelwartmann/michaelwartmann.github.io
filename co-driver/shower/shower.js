@@ -26,4 +26,4 @@ export class Shower{
   read(){return this.quiet?[this.sens,this.fl]:[this.sens+.12*this.g(),this.fl+.07*this.g()]}
   event(i){if(i==0)this.flush=25;if(i==1)this.tap=40;if(i==2)this.cold=1;if(i==3)this.lime=.6;if(i==4)this.swap=1-this.swap;if(i==9){this.swap=0;this.cold=0;this.lime=1;this.flush=0;this.tap=0}}
 }
-export const LIST={mvs:[{lo:0,hi:100,speed:6},{lo:0,hi:100,speed:6}],cvs:[{lo:15,hi:48,target:38,tol:1},{lo:3,hi:15,target:9,tol:.7}]};
+export const LIST={mvs:[{lo:0,hi:100,speed:6},{lo:0,hi:100,speed:6}],cvs:[{lo:15,hi:48,target:38,tol:1,max:43},{lo:3,hi:15,target:9,tol:.7}]};
