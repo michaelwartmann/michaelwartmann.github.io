@@ -1,0 +1,182 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Die Dusche, die gelernt wird | Sunflower World</title>
+<link rel="icon" type="image/png" href="/icons/favicon-64.png">
+<meta name="theme-color" content="#d3e8e4">
+<meta name="description" content="Du drehst an den Hähnen. Ein Programm, das nichts über Duschen weiß, schaut zu und zeigt, was es gelernt hat.">
+<link rel="alternate" hreflang="en" href="https://xn--iqru82bwkw.xn--rhqv96g/co-driver/shower/"><link rel="alternate" hreflang="de" href="https://xn--iqru82bwkw.xn--rhqv96g/co-driver/shower/de/">
+<style>
+@font-face{font-family:"DM Sans";src:url(/fonts/dm-sans-regular.woff2) format("woff2");font-weight:400 500;font-display:swap}
+@font-face{font-family:"DM Sans";src:url(/fonts/dm-sans-bold.woff2) format("woff2");font-weight:700;font-display:swap}
+@font-face{font-family:Fraunces;src:url(/fonts/fraunces-regular.woff2) format("woff2");font-weight:400;font-display:swap}
+:root{color-scheme:light;--tile:#d3e8e4;--grout:#eef7f5;--white:#fff;--ink:#17353a;--soft:#48666a;--hot:#c4351f;--cold:#1f6fb2;--sun:#ffc629;--amber:#b87400;--line:#c3d5d2}
+*{box-sizing:border-box;min-width:0}[hidden]{display:none!important}
+body{margin:0;background:var(--grout);color:var(--ink);font:17px/1.5 "DM Sans",system-ui,sans-serif;overflow-x:clip}
+main,header,footer{max-width:1160px;margin:0 auto;padding:0 max(16px,env(safe-area-inset-left))}
+h1,h2{font-family:Fraunces,Georgia,serif;font-weight:400;line-height:1.1;margin:0;text-wrap:balance}h1{font-size:clamp(30px,5vw,50px)}h2{font-size:clamp(23px,2.6vw,30px)}h3{font-size:16px;line-height:1.3;margin:0}
+p{margin:.5em 0 0;max-width:62ch}a{color:inherit;text-underline-offset:3px}
+button{font:inherit;color:inherit;cursor:pointer;border:1px solid var(--line);background:var(--white);border-radius:10px;min-height:44px;padding:6px 14px;line-height:1.2}
+button:hover{border-color:var(--ink)}button[aria-pressed=true]{background:var(--ink);color:#fff;border-color:var(--ink)}:focus-visible{outline:3px solid #0a84c6;outline-offset:2px}
+header{padding-top:16px;padding-bottom:14px}.nav{display:flex;justify-content:space-between;gap:12px;margin-bottom:14px;font-size:15px}
+.stage{display:grid;grid-template-columns:minmax(0,1.02fr) minmax(0,1fr);gap:20px 28px;align-items:start}
+.room{position:relative;border-radius:16px 16px 0 0;overflow:hidden;background:var(--tile)}#scene{display:block;width:100%;height:330px}
+.read{position:absolute;left:14px;top:12px;display:grid;gap:10px;font-variant-numeric:tabular-nums}.read div{line-height:1.05}.read b{font-size:34px}.read span{display:block;font-size:14px;margin-top:3px}
+.tg{position:absolute;right:12px;top:12px;display:grid;gap:8px;justify-items:end}.tg>span{font-size:14px;font-weight:700}.tg div{display:flex;align-items:center;gap:4px;font-variant-numeric:tabular-nums}.tg output{min-width:4.6em;text-align:center;font-weight:700}.tg button{width:44px;padding:0;font-size:20px}
+.taps{display:grid;grid-template-columns:1fr 1fr;background:var(--white);border:1px solid var(--line);border-top:0;border-radius:0 0 16px 16px}
+.tap{padding:12px 14px 14px;display:grid;justify-items:center;gap:6px;--c:var(--hot)}.tap+.tap{border-left:1px solid var(--line);--c:var(--cold)}
+.tap svg{width:min(148px,100%);touch-action:none;cursor:grab;display:block}.tap .row{display:flex;gap:6px;width:100%;align-items:center}.tap .row button{width:44px;flex:none;padding:0;font-size:22px}.tap input{flex:1;width:100%;accent-color:var(--c);height:44px;margin:0}
+.tap b{font-variant-numeric:tabular-nums}.hint{font-size:14px;color:var(--soft);min-height:1.4em}
+.steps{display:grid;grid-template-columns:repeat(3,1fr);list-style:none;padding:0;margin:0 0 12px}.steps li{padding:0 6px 8px 0;border-bottom:4px solid var(--line);font-size:15px;color:var(--soft)}.steps li.on{border-color:var(--sun);color:var(--ink);font-weight:700}
+.say{background:var(--sun);border-radius:4px 16px 16px 16px;padding:14px 16px;font-size:18px;line-height:1.4;min-height:5.2em}.say button{margin-top:10px;background:var(--ink);color:#fff;border-color:var(--ink);font-weight:700}
+.learn{margin-top:18px}.lh{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:8px}.lh button{font-size:15px}
+.cv{display:grid;grid-template-columns:1fr 1fr;gap:14px 16px;margin-top:10px}.cv canvas{width:100%;height:112px;display:block;background:var(--white);border:1px solid var(--line);border-radius:6px;margin-top:4px}.cv p{font-size:14px;line-height:1.35;margin:4px 0 0;min-height:2.7em}.cv h3{font-size:15px}
+.key{font-size:14px;color:var(--soft);margin-top:4px}
+section{margin-top:40px}.bar{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-top:12px}
+.tr{position:relative;margin-top:14px}.tr canvas{width:100%;display:block;background:var(--white);border:1px solid var(--line);border-radius:6px;margin-top:4px}.tr h3{margin-top:12px}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:28px 40px}table{border-collapse:collapse;width:100%;font-variant-numeric:tabular-nums;margin-top:10px;font-size:16px}th,td{text-align:right;padding:8px 10px 8px 0;border-bottom:1px solid var(--line);font-weight:400}th:first-child{text-align:left}thead th{font-size:14px;color:var(--soft);vertical-align:bottom;line-height:1.25}
+ul{padding-left:1.1em;max-width:62ch;margin:.6em 0 0}li{margin:.35em 0}.steps li{margin:0}
+footer{padding-top:40px;padding-bottom:44px;font-size:15px;color:var(--soft)}
+@media(max-width:820px){.two{grid-template-columns:minmax(0,1fr)}.stage{display:flex;flex-direction:column;gap:12px;align-items:stretch}.stage>div{display:contents}.st{order:-1}.steps{margin-bottom:8px}.learn{margin-top:14px}.taps{margin-top:-12px}#scene{height:196px;background:var(--tile)}.room{background:var(--white);border:1px solid var(--line);border-bottom:0}.tg{position:static;display:flex;justify-content:space-between;padding:6px 8px;gap:4px;border-bottom:1px solid var(--line)}.tg output{min-width:3.9em;font-size:15px}.tg button{width:40px}.read b{font-size:28px}header p{font-size:16px}.tap{padding:10px 10px 12px}.tap svg{width:104px}.tap .row button{width:44px}.tap input{display:none}.tap .row{justify-content:center;gap:12px}.say{min-height:5.6em;font-size:16px;padding:10px 14px}h1{font-size:28px}header{padding-top:10px;padding-bottom:10px}.nav{margin-bottom:8px}section{margin-top:32px}}
+</style>
+</head>
+<body>
+<header>
+  <div class="nav"><a href="/">Sunflower World</a><a href="/co-driver/shower/" lang="en">English</a></div>
+  <h1>Du duschst, es lernt</h1>
+  <p>Dreh an den zwei Hähnen, bis die Sonnenblume zufrieden ist. Ein Programm schaut auf deine Hände und die zwei Anzeigen. Niemand hat ihm gesagt, was eine Dusche ist.</p>
+</header>
+<main>
+<div class="stage">
+  <div>
+    <div class="room"><canvas id="scene" role="img" aria-label="Eine Sonnenblume unter der Dusche"></canvas>
+      <div class="read"><div><b id="rT">–</b><span>Wasser</span></div><div><b id="rF">–</b><span>Liter pro Minute</span></div></div>
+      <div class="tg"><span>Ziel</span>
+        <div><button data-t="0" data-d="-1" aria-label="Ziel kälter">−</button><output id="tT"></output><button data-t="0" data-d="1" aria-label="Ziel wärmer">+</button></div>
+        <div><button data-t="1" data-d="-1" aria-label="Ziel weniger Wasser">−</button><output id="tF"></output><button data-t="1" data-d="1" aria-label="Ziel mehr Wasser">+</button></div></div>
+    </div>
+    <div class="taps" id="taps"></div>
+  </div>
+  <div>
+    <div class="st"><ol class="steps" id="steps"><li>Zuschauen</li><li>Vorschlagen</li><li>Steuern</li></ol>
+    <div class="say" ><div id="say" aria-live="polite"></div><button id="let" hidden>Lass es steuern</button></div></div>
+    <div class="learn"><div class="lh"><h2>Was es gelernt hat</h2><button id="truth" aria-pressed="false">Echte Dusche zeigen</button></div>
+      <p class="key">Seine Vermutung, was in den 30 Sekunden passiert, nachdem ein Hahn um 10 Punkte geöffnet wird. Je breiter das Gelb, desto unsicherer ist es. <span id="kt" hidden>Gestrichelt: was die Dusche wirklich tut. Das sieht das Programm nie.</span></p>
+      <div class="cv" id="cv"></div></div>
+  </div>
+</div>
+<section><h2>Mach Ärger</h2>
+  <div class="bar" id="ev"><button data-e="0">Jemand spült das Klo</button><button data-e="1">In der Küche läuft heißes Wasser</button><button data-e="2">Der Boiler wird kalt</button><button data-e="3">Kalk im heißen Hahn</button><button data-e="4">Ein Klempner vertauscht die Hähne</button><button data-e="9">Alles reparieren</button></div>
+  <div class="tr" id="tr"><h3>Wasser, °C</h3><canvas id="c0" height="150" role="img" aria-label="Temperatur der letzten drei Minuten"></canvas>
+    <h3>Durchfluss, Liter pro Minute</h3><canvas id="c1" height="130" role="img" aria-label="Durchfluss der letzten drei Minuten"></canvas>
+    <h3>Hähne, % offen: heiß in Rot, kalt in Blau</h3><canvas id="c2" height="130" role="img" aria-label="Beide Hähne der letzten drei Minuten"></canvas></div>
+  <p class="key" id="tip">Grünes Band: nah genug am Ziel. Gelber Hintergrund: das Programm hat gesteuert. Gestrichelt rechts: was es als Nächstes erwartet, wenn niemand die Hähne anfasst. Fahr über eine Kurve, um sie abzulesen.</p>
+  <div class="bar"><button id="go">Pause</button><button data-r="1" aria-pressed="true">Echtzeit</button><button data-r="3" aria-pressed="false">3-mal schneller</button><button id="re">Von vorn</button></div>
+</section>
+<section class="two"><div><h2>Mehr weiß es nicht</h2>
+  <p>Das Programm bekommt diese Liste und schaut einmal pro Sekunde hin. Es weiß nicht, welcher Hahn heiß ist, dass der Schlauch ein paar Sekunden braucht oder dass jeder Hahn beide Anzeigen ändert.</p>
+  <table><thead><tr><th></th><th>kleinster Wert</th><th>größter Wert</th><th>Ziel</th><th>nah genug</th><th>schnellster Schritt pro Sekunde</th></tr></thead><tbody id="list"></tbody></table></div>
+<div><h2>Wie es sich die Hähne verdient</h2>
+  <ul><li>Es lernt nur aus Bewegungen. Hat es von einem Hahn zu wenig gesehen, bittet es dich, nur diesen zu drehen.</li>
+  <li>Es prüft seine Vorhersagen an dem, was wirklich passiert ist. Es schlägt erst etwas vor, wenn sie klar besser sind als „nichts ändert sich“.</li>
+  <li>Es steuert nur, wenn du es lässt. Es fängt langsam an und bleibt in der Nähe der Stellungen, die es kennt.</li>
+  <li>Macht das Wasser zu lange etwas Unerwartetes, gibt es die Hähne zurück und schaut wieder zu.</li></ul></div></section>
+<section><h2>Funktioniert es?</h2>
+  <p>Wir haben 60 simulierte Menschen duschen lassen, jeden mit anderem Rauschen. Nach 150 Sekunden bekam das Programm die Hähne, während derselbe Mensch in einer gleichen Dusche allein weitermachte. Danach änderte sich viermal das Ziel, zweimal ging die Spülung, in der Küche lief heißes Wasser und der Boiler wurde kalt. Keine dieser Duschen kannte das Programm.</p>
+  <div style="max-width:760px"><table><thead><tr><th></th><th>Mensch allein</th><th>mit dem Programm</th></tr></thead><tbody>
+  <tr><th scope="row">Zeit nah an beiden Zielen (1,5 °C und 1 l/min)</th><td>35%</td><td>50%</td></tr>
+  <tr><th scope="row">Sekunden über 43 °C</th><td>2,1</td><td>1,0</td></tr>
+  <tr><th scope="row">Zuschauzeit, bis es sich einen Vorschlag traut, Median</th><td>–</td><td>62 s, wenn du drehst, worum es bittet, sonst 76 s</td></tr></tbody></table></div>
+  <p>Der simulierte Mensch ist ein einfaches Skript und duscht nicht besonders gut. Ihn zu schlagen beweist also wenig. Die bessere Prüfung war der Klempner: In 60 Duschen vertauschte er die Hähne, meist während das Programm steuerte. In 53 Fällen gab es die Hähne zurück, meist innerhalb von 25 Sekunden. Danach musste es alles andersherum lernen, und über den ganzen Lauf war es nicht besser als der Mensch allein.</p>
+  <p>Dasselbe Programm bekam unverändert auch eine Liste mit drei Stellgrößen und drei Messwerten eines langsamen, erfundenen Prozesses. In 40 Läufen durfte es etwa die Hälfte der Zeit steuern. Dabei blieb es, sobald sich ein neues Ziel eingestellt hatte, im Mittel bei 0,4 der erlaubten Abweichung.</p>
+</section>
+</main>
+<footer><p>Alles läuft in deinem Browser. Es ist eine simulierte Dusche, keine gemessene. Idee: Michael Wartmann. Programm, Simulation und erster Textentwurf: Claude. Entstanden aus <a href="/rayo-negro/live/de/">der Messwarte von El Rayo Negro</a>.</p></footer>
+<script type="module">
+import{CoDriver}from'/co-driver/controller.js?v=1';import{Shower,LIST}from'/co-driver/shower/shower.js?v=1';
+const $=i=>document.getElementById(i),de=document.documentElement.lang=='de',f=(x,n=1)=>{const s=x.toFixed(n).replace('-','−');return de?s.replace('.',','):s},cl=(x,a,b)=>Math.max(a,Math.min(b,x));
+const TAP=['heißen Hahn','kalten Hahn'],TN=['Heiß','Kalt'],calm=matchMedia('(prefers-reduced-motion:reduce)').matches;
+let S,C,L,o,H,mk,on=true,rate=1,acc=0,prev=0,truth=false,why='',N=0,tr=null,hov=null,ahead=null;
+$('taps').innerHTML=[0,1].map(i=>`<div class="tap"><svg viewBox="-60 -60 120 120" data-k="${i}" aria-hidden="true"><circle r="54" fill="#eef4f3" stroke="#c3d5d2"/><path id="arc${i}" fill="none" stroke="var(--c)" stroke-width="7"/><g id="gh${i}"><path d="M0-59 L6-46 L-6-46Z" fill="#ffc629" stroke="#17353a" stroke-width="1.5"/></g><g id="kn${i}"><path d="M-7-42Q0-46 7-42L10-12 42-7Q46 0 42 7L10 12 7 42Q0 46-7 42L-10 12-42 7Q-46 0-42-7L-10-12Z" fill="#fff" stroke="#8aa3a3" stroke-width="1.5"/><circle r="15" fill="var(--c)"/><path d="M0-40V-28" stroke="var(--c)" stroke-width="5" stroke-linecap="round"/></g></svg><div><b>${TN[i]} <span id="v${i}"></span></b></div><div class="row"><button data-m="${i}" data-d="-4" aria-label="${TN[i]} weniger">−</button><input type="range" min="0" max="100" step="1" id="s${i}" aria-label="${TN[i]}, %"><button data-m="${i}" data-d="4" aria-label="${TN[i]} mehr">+</button></div><div class="hint" id="h${i}"></div></div>`).join('');
+$('cv').innerHTML=[0,1].map(c=>[0,1].map(i=>`<div><h3>${[['Heißer Hahn, Temperatur','Kalter Hahn, Temperatur'],['Heißer Hahn, Durchfluss','Kalter Hahn, Durchfluss']][c][i]}</h3><canvas id="m${c}${i}" aria-hidden="true"></canvas><p id="p${c}${i}"></p></div>`).join('')).join('');
+function reset(){S=new Shower((Math.random()*1e9)|0);L=structuredClone(LIST);C=new CoDriver(structuredClone(L));H=[];mk=[];why='';N=0;tr=null;o=null;ahead=null;acc=0;for(const b of document.querySelectorAll('[data-e]'))b.style.borderColor='';look();target()}
+function target(){$('tT').textContent=f(L.cvs[0].target,0)+' °C';$('tF').textContent=f(L.cvs[1].target,0)+' l/min';C.setList(structuredClone(L));
+  $('list').innerHTML=[...L.mvs.map((m,i)=>[['Stellgröße 1','Stellgröße 2'][i],m.lo,m.hi,'–','–',m.speed]),...L.cvs.map((c,i)=>[['Messwert 1','Messwert 2'][i],c.lo,c.hi,c.target,'± '+f(c.tol,c.tol%1?1:0),'–'])].map(r=>`<tr><th scope="row">${r[0]}</th>${r.slice(1).map(x=>`<td>${x}</td>`).join('')}</tr>`).join('')}
+/* one look a second */
+function look(){const y=S.read(),u=[...S.cmd];o=C.look(y,u);if(o.why)why=o.why;if(o.stage==2){why=''}if(o.move)S.cmd=o.move;H.push([S.t,y[0],y[1],S.cmd[0],S.cmd[1],o.stage==2]);if(H.length>200)H.shift();N++;ahead=N>25?C.ahead():null;if(truth&&N%3==0)real();panel()}
+function real(){tr=[0,1].map(i=>{const a=S.copy(),b=S.copy(),r=[[0,0]];a.quiet=b.quiet=true;const d=b.cmd[i]>85?-10:10;b.cmd[i]+=d;for(let t=1;t<=30;t++){for(let j=0;j<10;j++){a.step(.1);b.step(.1)}r.push([(b.sens-a.sens)*10/d,(b.fl-a.fl)*10/d])}return r})}
+function mine(i,v){S.cmd[i]=cl(v,0,100);if(o.stage==2){C.permit(false);o.stage=C.stage;why='you'}else if(why&&why!='you'&&o.stage>0)why='';knobs();panel()}
+function panel(){
+  $('rT').textContent=f(H[H.length-1][1])+' °C';$('rF').textContent=f(H[H.length-1][2]);[...$('steps').children].forEach((x,i)=>{x.classList.toggle('on',i<=o.stage);if(i==o.stage)x.setAttribute('aria-current','step');else x.removeAttribute('aria-current')});
+  const w=o.want,d=w.map((v,i)=>v-S.cmd[i]),big=d.some(x=>Math.abs(x)>1.5);let s;
+  const ask=o.ask<0?'':TAP[o.ask];
+  if(o.stage==2)s=C.back?'Da komme ich nicht hin. Ich gehe dahin zurück, wo es zuletzt gepasst hat.':'Ich steuere. Fass einen Hahn an, und er gehört wieder dir.';
+  else if(o.stage==1)s=(why=='stuck'?'Ich erreiche das Ziel nicht. Die Hähne gehören dir. ':why=='you'?'Die Hähne gehören dir. ':'')+(big?`Ich würde heiß auf ${f(w[0],0)} und kalt auf ${f(w[1],0)} stellen.`:'Ich würde beide Hähne so lassen.');
+  else if(why=='surprise'||why=='limit')s='Das habe ich nicht erwartet. Nimm du die Hähne, ich lerne neu.'+(N%1==0&&ask?` Es hilft, wenn du nur den ${ask} kurz drehst.`:'');
+  else if(N<14)s='Ich sehe zwei Stellgrößen und zwei Anzeigen. Was wozu gehört, weiß ich noch nicht. Dusch einfach los.';
+  else if(o.ask>=0&&C.knows(o.ask)<.75)s=`Ich habe noch zu wenig vom ${ask} gesehen. Dreh nur diesen ein wenig und warte dann etwa zehn Sekunden.`;
+  else s=`Ich glaube, ich kenne jetzt beide Hähne, aber meine Vorhersagen sind noch nicht gut genug. Dreh den ${ask} noch einmal.`;
+  if($('say').textContent!=s)$('say').textContent=s;$('let').hidden=o.stage!=1;
+  for(let i=0;i<2;i++)$('h'+i).textContent=o.stage==1&&Math.abs(d[i])>1.5?`Vorschlag ${f(w[i],0)}`:o.stage==2?'Programm steuert':'';
+  knobs();learned()}
+const ang=v=>-135+v*2.7,pt=(a,r)=>[Math.sin(a*Math.PI/180)*r,-Math.cos(a*Math.PI/180)*r].map(x=>x.toFixed(2)).join(' ');
+function knobs(){for(let i=0;i<2;i++){const v=S.cmd[i],a=ang(v);$('kn'+i).setAttribute('transform',`rotate(${a})`);$('arc'+i).setAttribute('d',v>.5?`M${pt(-135,51)}A51 51 0 ${a+135>180?1:0} 1 ${pt(a,51)}`:'');$('v'+i).textContent=f(v,0)+(de?' %':'%');$('s'+i).value=v;const g=$('gh'+i);g.style.display=o&&o.stage==1?'':'none';if(o)g.setAttribute('transform',`rotate(${ang(o.want[i])})`)}}
+function fit(e,h){const r=devicePixelRatio||1,W=e.clientWidth,X=Math.round(W*r),Y=Math.round(h*r);if(e.width!=X||e.height!=Y){e.width=X;e.height=Y}const x=e.getContext('2d');x.setTransform(r,0,0,r,0,0);x.clearRect(0,0,W,h);x.font='13px "DM Sans",sans-serif';return[x,W]}
+function learned(){for(let c=0;c<2;c++)for(let i=0;i<2;i++){
+  const h=112,[x,W]=fit($('m'+c+i),h),m=c?2.2:7.5,R=C.response(c,i,30).map(([a,b])=>[a/10,b/10]),X=t=>30+t/30*(W-38),Y=v=>(h-16)/2-cl(v,-m,m)/m*((h-16)/2-4);
+  x.strokeStyle='#c3d5d2';x.fillStyle='#48666a';x.textBaseline='middle';x.textAlign='right';for(const v of c?[-2,0,2]:[-5,0,5]){x.lineWidth=v?1:1.5;x.beginPath();x.moveTo(30,Y(v));x.lineTo(W-4,Y(v));x.stroke();x.fillText((v>0?'+':'')+f(v,0),26,Y(v))}
+  x.textAlign='center';for(const t of[0,10,20,30])x.fillText(t+(t==30?' s':''),Math.min(X(t),W-14),h-8);
+  x.fillStyle='#ffc62970';x.beginPath();R.forEach((q,t)=>x.lineTo(X(t),Y(q[0]+q[1])));for(let t=30;t>=0;t--)x.lineTo(X(t),Y(R[t][0]-R[t][1]));x.fill();
+  const E=R[25],sure=E[1]<(c?.35:1.3);x.strokeStyle='#b87400';x.lineWidth=2.5;x.lineJoin='round';x.beginPath();R.forEach((q,t)=>x.lineTo(X(t),Y(q[0])));x.stroke();
+  if(truth&&tr){x.strokeStyle='#17353a';x.lineWidth=1.8;x.setLineDash([5,4]);x.beginPath();tr[i].forEach((q,t)=>x.lineTo(X(t),Y(q[c])));x.stroke();x.setLineDash([])}
+  let half=0;while(half<30&&Math.abs(R[half][0])<Math.abs(E[0])/2)half++;const a=Math.abs(E[0]),un=c?'l/min':'°C';
+  $('p'+c+i).textContent=!sure?'Weiß es noch nicht.':a<E[1]?'Kaum Wirkung.':`${E[0]>0?'+':'−'}${f(a)} ${un}, die Hälfte nach ${half} s. Plus/minus ${f(E[1])}.`}}
+/* trends */
+const SP=[[10,50],[0,16],[0,100]],TK=[[20,30,40],[5,10,15],[0,50,100]];
+function trend(c){const e=$('c'+c),h=+e.dataset.h||(e.dataset.h=e.getAttribute('height'),+e.dataset.h);e.style.height=h+'px';const[x,W]=fit(e,h),now=H[H.length-1][0],a=now-(W<500?90:180),b=now+(c<2?25:25),l=34,X=t=>l+(t-a)/(b-a)*(W-l-6),[lo,hi]=SP[c],Y=v=>h-20-(cl(v,lo,hi)-lo)/(hi-lo)*(h-28);
+  x.save();x.beginPath();x.rect(l,0,W-l-6,h-18);x.clip();x.fillStyle='#fff1c4';for(let i=1;i<H.length;i++)if(H[i][5])x.fillRect(X(H[i-1][0]),0,X(H[i][0])-X(H[i-1][0])+.6,h-18);
+  if(c<2){const v=L.cvs[c];x.fillStyle='#1c9a5a38';x.fillRect(l,Y(v.target+v.tol),W,Y(v.target-v.tol)-Y(v.target+v.tol))}x.restore();
+  x.textBaseline='middle';for(const v of TK[c]){x.strokeStyle='#dbe7e5';x.lineWidth=1;x.beginPath();x.moveTo(l,Y(v));x.lineTo(W-6,Y(v));x.stroke();x.fillStyle='#48666a';x.textAlign='right';x.fillText(v,l-6,Y(v))}
+  x.textAlign='center';for(let t=Math.ceil(a/30)*30;t<=now;t+=30)if(t>=0&&X(t)>l+10)x.fillText(Math.floor(t/60)+':'+String(t%60).padStart(2,'0'),X(t),h-8);
+  x.save();x.beginPath();x.rect(l,0,W-l-6,h-18);x.clip();for(const m of mk){x.strokeStyle='#17353a';x.lineWidth=1;x.setLineDash([2,4]);x.beginPath();x.moveTo(X(m),0);x.lineTo(X(m),h);x.stroke()}x.setLineDash([]);x.lineJoin='round';
+  for(const[j,col]of c<2?[[1+c,'#17353a']]:[[3,'#c4351f'],[4,'#1f6fb2']]){x.strokeStyle=col;x.lineWidth=2;x.beginPath();for(const p of H)x.lineTo(X(p[0]),Y(p[j]));x.stroke()}
+  if(c<2&&ahead){x.strokeStyle='#b87400';x.lineWidth=2;x.setLineDash([5,4]);x.beginPath();for(let t=0;t<=24;t++)x.lineTo(X(H[H.length-1][0]+t),Y(ahead[c][t]));x.stroke();x.setLineDash([])}
+  if(hov!==null){const t=a+(hov*W-l)/(W-l-6)*(b-a),p=H.reduce((m,q)=>Math.abs(q[0]-t)<Math.abs(m[0]-t)?q:m);x.strokeStyle='#17353a88';x.beginPath();x.moveTo(X(p[0]),0);x.lineTo(X(p[0]),h);x.stroke();const s=c==2?`heiß ${f(p[3],0)}, kalt ${f(p[4],0)}`:f(p[1+c])+(c?' l/min':' °C');x.font='bold 14px "DM Sans",sans-serif';const w=x.measureText(s).width+12,q=cl(X(p[0])+8,l,W-w-8);x.fillStyle='#17353a';x.fillRect(q,4,w,22);x.fillStyle='#fff';x.textAlign='left';x.fillText(s,q+6,15.5)}
+  x.restore()}
+$('tr').addEventListener('pointermove',e=>{if(e.target.tagName!='CANVAS')return;const r=e.target.getBoundingClientRect();hov=(e.clientX-r.left)/r.width});$('tr').addEventListener('pointerleave',()=>hov=null);
+/* the sunflower */
+const dr=Array.from({length:130},()=>[Math.random(),Math.random(),.8+Math.random()*.5]);let mood=[0,0],ph=0;
+function scene(dt){const e=$('scene'),h=e.clientHeight,[x,W]=fit(e,h),T=S.out,F=S.f,k=h/330;ph+=calm?0:dt;
+  x.strokeStyle='#eef7f5';x.lineWidth=2;const g=46*k;x.beginPath();for(let a=W/2%g;a<W;a+=g){x.moveTo(a,0);x.lineTo(a,h)}for(let a=0;a<h;a+=g){x.moveTo(0,a);x.lineTo(W,a)}x.stroke();
+  const wet=F>.4,dT=T-L.cvs[0].target,cold=wet?cl(-dT/9,0,1):.25,hot=wet?cl(dT/5,0,1):0;mood[0]+=(cold-mood[0])*.08;mood[1]+=(hot-mood[1])*.08;const[c,w]=mood,X=W/2,gy=h-16*k;
+  x.fillStyle='#fff';x.beginPath();x.ellipse(X,gy+6*k,120*k,13*k,0,0,7);x.fill();x.strokeStyle='#a9c4c0';x.lineWidth=1.5;x.stroke();
+  const sh=calm?0:Math.sin(ph*42)*2.6*c*k,lean=calm?w*14*k:w*(14+6*Math.sin(ph*5))*k,hx=X+sh+lean,hy=h*.55+c*10*k;
+  x.lineCap='round';x.strokeStyle='#3f7d3c';x.lineWidth=10*k;x.beginPath();x.moveTo(X,gy);x.quadraticCurveTo(X-6*k,(gy+hy)/2,hx,hy);x.stroke();
+  x.fillStyle='#4f9448';for(const s of[-1,1]){x.save();x.translate(X-1*k+sh*.5,gy-38*k);x.scale(s,1);x.rotate(c*.75-.25*(1-c)-w*.3);x.beginPath();x.moveTo(0,0);x.quadraticCurveTo(26*k,-28*k,58*k,-6*k);x.quadraticCurveTo(28*k,14*k,0,0);x.fill();x.restore()}
+  const R=30*k,mix=(p,q,t)=>p.map((v,i)=>Math.round(v+(q[i]-v)*t)),pc=mix(mix([255,198,41],[150,190,214],c*.6),[240,96,40],w*.65);
+  x.fillStyle=`rgb(${pc})`;x.strokeStyle='#0000001f';x.lineWidth=1;for(let i=0;i<17;i++){x.save();x.translate(hx,hy);x.rotate(i*Math.PI*2/17+Math.sin(ph*1.3)*.02);x.beginPath();x.ellipse(0,-R*(1.42-c*.12+w*.05),R*.27,R*.62,0,0,7);x.fill();x.stroke();x.restore()}
+  x.fillStyle='#7a4a20';x.beginPath();x.arc(hx,hy,R*1.06,0,7);x.fill();x.fillStyle='#ffdca3';x.beginPath();x.arc(hx,hy,R*.88,0,7);x.fill();
+  if(c>.05){x.fillStyle=`rgba(120,180,220,${c*.5})`;x.beginPath();x.arc(hx,hy,R*.88,0,7);x.fill()}if(w>.05){x.fillStyle=`rgba(235,70,40,${w*.55})`;x.beginPath();x.arc(hx,hy,R*.88,0,7);x.fill()}
+  const good=wet&&c<.18&&w<.3&&Math.abs(F-L.cvs[1].target)<1.3;x.strokeStyle=x.fillStyle='#3a2412';x.lineWidth=2.6*k;for(const s of[-1,1]){x.beginPath();if(good)x.arc(hx+s*R*.34,hy-R*.08,R*.15,Math.PI,0);else if(w>.5){x.moveTo(hx+s*R*.48,hy-R*.26);x.lineTo(hx+s*R*.24,hy-R*.12);x.lineTo(hx+s*R*.48,hy+R*.02)}else{x.arc(hx+s*R*.34,hy-R*.12,R*.1,0,7);x.fill();continue}x.stroke()}
+  x.beginPath();if(good)x.arc(hx,hy+R*.16,R*.34,.2,Math.PI-.2);else if(w>.4){x.ellipse(hx,hy+R*.42,R*.18,R*.24,0,0,7);x.fill()}else if(c>.35){for(let i=0;i<=6;i++)x.lineTo(hx+(i-3)*R*.12,hy+R*(.4+(i%2?.09:-.03)))}else{x.moveTo(hx-R*.22,hy+R*.38);x.lineTo(hx+R*.22,hy+R*.38)}x.stroke();
+  const top=h*.13,hw=52*k;x.strokeStyle='#8aa3a3';x.lineWidth=9*k;x.beginPath();x.moveTo(X,-5);x.lineTo(X,top-8*k);x.stroke();
+  const wc=mix(mix([50,125,190],[120,180,205],cl((T-15)/22,0,1)),[226,110,80],cl((T-36)/10,0,1)),n=Math.round(cl(F/14,0,1)*dr.length);x.strokeStyle=`rgba(${wc},.75)`;x.lineWidth=2.2*k;x.beginPath();
+  for(let i=0;i<n;i++){const d=dr[i];if(!calm)d[1]+=dt*d[2]*1.7;if(d[1]>1){d[1]%=1;d[0]=Math.random()}const y=top+6*k+d[1]*(gy-top-4*k),sx=X+(d[0]-.5)*2*(hw*.86+d[1]*34*k);if(Math.hypot(sx-hx,y-hy)<R*1.5&&y>hy-R*1.1)continue;x.moveTo(sx,y);x.lineTo(sx+(d[0]-.5)*3*k,y+11*k)}x.stroke();
+  if(T>39&&wet){x.fillStyle=`rgba(255,255,255,${cl((T-39)/14,0,.4)})`;for(let i=0;i<5;i++){const q=(ph*.18+i/5)%1;x.beginPath();x.arc(X+(i-2)*46*k+Math.sin(ph+i)*10*k,gy-q*h*.8,(14+q*26)*k,0,7);x.fill()}}
+  x.fillStyle='#b9cccb';x.beginPath();x.moveTo(X-14*k,top-14*k);x.lineTo(X+14*k,top-14*k);x.lineTo(X+hw,top+4*k);x.lineTo(X-hw,top+4*k);x.closePath();x.fill();x.fillStyle='#8aa3a3';x.fillRect(X-hw,top+3*k,hw*2,4*k)}
+function frame(t){const dt=Math.min(.1,(t-prev)/1000||0);prev=t;if(on){acc+=dt*rate;let g=0;while(acc>=.1&&g++<9){acc-=.1;S.step(.1);frame.n=(frame.n||0)+1;if(frame.n%10==0)look()}}scene(on?dt:0);for(let c=0;c<3;c++)trend(c);requestAnimationFrame(frame)}
+/* hands */
+$('taps').addEventListener('click',e=>{const b=e.target.closest('[data-m]');if(b)mine(+b.dataset.m,S.cmd[b.dataset.m]+ +b.dataset.d)});
+for(const i of[0,1])$('s'+i).addEventListener('input',e=>mine(i,+e.target.value));
+for(const s of document.querySelectorAll('[data-k]')){let last=null;const A=e=>{const r=s.getBoundingClientRect();return Math.atan2(e.clientX-r.left-r.width/2,-(e.clientY-r.top-r.height/2))*180/Math.PI};s.onpointerdown=e=>{s.setPointerCapture(e.pointerId);last=A(e)};s.onpointermove=e=>{if(last===null)return;const a=A(e);let d=a-last;d-=360*Math.round(d/360);last=a;mine(+s.dataset.k,S.cmd[s.dataset.k]+d/2.7)};s.onpointerup=s.onpointercancel=()=>last=null}
+document.querySelector('.tg').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;const c=+b.dataset.t,v=L.cvs[c];v.target=cl(v.target+ +b.dataset.d,c?4:30,c?13:42);target()});
+$('let').onclick=()=>{C.permit(true);why=''};$('truth').onclick=()=>{truth=!truth;$('truth').setAttribute('aria-pressed',truth);$('kt').hidden=!truth;if(truth)real();learned()};
+$('ev').onclick=e=>{const b=e.target.closest('[data-e]');if(!b)return;S.event(+b.dataset.e);mk.push(S.t);tr=null;if(truth)real();for(const q of document.querySelectorAll('[data-e]'))if(b.dataset.e=='9')q.style.borderColor='';if(b.dataset.e!='9')b.style.borderColor='#17353a'};
+$('go').onclick=()=>{on=!on;$('go').textContent=on?'Pause':'Weiter'};$('re').onclick=reset;
+document.querySelectorAll('[data-r]').forEach(b=>b.onclick=()=>{rate=+b.dataset.r;document.querySelectorAll('[data-r]').forEach(q=>q.setAttribute('aria-pressed',q==b))});
+document.addEventListener('visibilitychange',()=>prev=performance.now());
+reset();window.co={get S(){return S},get C(){return C},get o(){return o}};requestAnimationFrame(frame);
+</script>
+</body></html>
