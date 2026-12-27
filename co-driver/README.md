@@ -21,4 +21,6 @@ Tuned on seeds 1-40 (shower) and 900-929 (other). Frozen, then tested on 2001-20
 | shower, taps swapped once | 35% | 34%, handed back in 53 of 60 runs |
 | other process | – | steers 52% of the time, 0.40 tolerances off once settled |
 
+Old house (`node test/run.mjs 1 60 0 1 9,9,9,9 1`; long hot line, swinging heater, kitchen, 10 points of play in the taps): the same controller fails. 28 of 60 runs never reach a suggestion, 17% close to target against 16% for the operator alone. It has no idea of play in a handle, and it can't tell a kitchen from its own moves.
+
 Not done yet: small test moves of its own (it asks the operator instead), the plasma with eight magnets, the column and the GTL-style reactor.

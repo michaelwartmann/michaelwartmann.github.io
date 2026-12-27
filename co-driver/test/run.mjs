@@ -1,7 +1,7 @@
-/* node run.mjs [firstSeed] [count] [print] [help] [four troubles, e.g. 0,1,2,0]. A scripted operator showers for TW seconds, the co-driver watches (help=1: when things are calm he also makes the small move it asks for); then it gets the taps.
+/* node run.mjs [firstSeed] [count] [print] [help] [four troubles, e.g. 0,1,2,0] [1 = old house] [seconds per look]. A scripted operator showers for TW seconds, the co-driver watches (help=1: when things are calm he also makes the small move it asks for); then it gets the taps.
    The same trouble also hits a second shower where the operator simply carries on. */
 import{CoDriver}from'../controller.js';import{Shower,LIST}from'../shower/shower.js';
-const[S0=1,NN=20,pr=0,HELP=0,EV='0,1,2,0']=process.argv.slice(2).map((x,i)=>i==4?x:+x),TW=150,TE=420;
+const[S0=1,NN=20,pr=0,HELP=0,EV='0,1,2,0',OLD=0,EV_S=1]=process.argv.slice(2).map((x,i)=>i==4?x:+x),TW=150,TE=420;
 class Person{constructor(s){this.s=s;this.wait=4;this.turn=0}
   act(y,l,t,ask=-1){if(--this.wait>0)return;const eT=y[0]-l.cvs[0].target,eF=y[1]-l.cvs[1].target,s=this.s;this.wait=5+Math.floor(s.rnd()*5);
     const q=s.rnd(),h=s.swap,k=1-h;                                              /* he knows which tap is which */
@@ -11,10 +11,10 @@ class Person{constructor(s){this.s=s;this.wait=4;this.turn=0}
     s.cmd=s.cmd.map(x=>Math.max(0,Math.min(100,x)))}}
 const targets=[[0,38,9],[45,36,7],[95,39,10],[150,38,9],[215,36,11],[330,39,8]],ev=String(EV).split(',').map((e,i)=>[[185,260,300,375][i],+e]);
 let R=[];
-for(let q=0;q<NN;q++){const A=new Shower(S0+q),B=new Shower(S0+q),l=structuredClone(LIST),c=new CoDriver(l),pa=new Person(A),pb=new Person(B);let ready=null,inA=0,inB=0,n=0,hands=[],away=0,hot=0,hotB=0,rel=0;
+for(let q=0;q<NN;q++){const A=new Shower(S0+q,!!OLD),B=new Shower(S0+q,!!OLD),l=structuredClone(LIST),c=new CoDriver(l),pa=new Person(A),pb=new Person(B);let last=null,ready=null,inA=0,inB=0,n=0,hands=[],away=0,hot=0,hotB=0,rel=0;
   for(let t=0;t<TE;t++){for(const x of targets)if(x[0]==t){const z=structuredClone(l);z.cvs[0].target=x[1];z.cvs[1].target=x[2];Object.assign(l,z);c.setList(structuredClone(l))}
     for(const x of ev)if(x[0]==t){A.event(x[1]);B.event(x[1])}
-    const ya=A.read(),yb=B.read(),o=c.look(ya,A.cmd);if(ready===null&&o.stage>0)ready=t;
+    const ya=A.read(),yb=B.read(),full=t%EV_S==0,o=full?c.look(ya,A.cmd):{...last,move:null};last=o;if(ready===null&&o.stage>0)ready=t;
     if(t>=TW&&o.stage<2){if(o.why&&!rel){hands.push(o.why+'@'+t);rel=t+15}if(!rel||t>rel){c.permit(true);rel=0}}
     if(o.move)A.cmd=o.move;else pa.act(ya,l,t,HELP&&o.stage==0?o.ask:-1);pb.act(yb,l,t);
     if(t>=TW){n++;const k=y=>Math.abs(y[0]-l.cvs[0].target)<1.5&&Math.abs(y[1]-l.cvs[1].target)<1;inA+=k(ya);inB+=k(yb);away+=o.stage==2;hot+=ya[0]>43;hotB+=yb[0]>43}
