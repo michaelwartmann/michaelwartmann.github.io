@@ -244,7 +244,7 @@ figure{margin:0}figcaption{font-size:15px;color:var(--soft);margin-top:8px}
 </style>
 <section class="band learn"><div class="in">
   <h2>Schau ihm beim Lernen zu</h2>
-  <p>Das Modell beginnt mit dem, was im Lehrbuch steht: Jedes Molekül, das hineingeht, muss wieder heraus oder reagieren, und wie vier Flüssigkeiten sieden. Was kein Lehrbuch weiß, ist diese eine Kolonne. Das steckt in 12 Zahlen, zum Beispiel wie gut die Packung trennt, wie aktiv der Katalysator ist und wie sich der Dampf an der Trennwand aufteilt. Direkt messen lassen sie sich schlecht, also muss das Modell sie lernen.</p><p class="mth"><a href="math/de/#learning">Die Mathematik des Lernens, und was es gelernt hat</a></p>
+  <p>Dieses Modell ist nicht das, was man in der Industrie findet. Es ist ein vollständiges physikalisches Modell, wie es ein guter Ingenieur in Monaten baut, und es weiß von Anfang an, dass es eine Kolonne wie diese vor sich hat. Das Modell beginnt mit dem, was im Lehrbuch steht: Jedes Molekül, das hineingeht, muss wieder heraus oder reagieren, und wie vier Flüssigkeiten sieden. Was kein Lehrbuch weiß, ist diese eine Kolonne. Das steckt in 12 Zahlen, zum Beispiel wie gut die Packung trennt, wie aktiv der Katalysator ist und wie sich der Dampf an der Trennwand aufteilt. Direkt messen lassen sie sich schlecht, also muss das Modell sie lernen.</p><p class="mth"><a href="math/de/#learning">Die Mathematik des Lernens, und was es gelernt hat</a></p>
   <ul class="loop">
     <li><b>Vorhersagen</b>Lass das Modell über die aufgezeichneten Stunden laufen.</li>
     <li><b>Vergleichen</b>Halte es gegen die Messwerte, alle halbe Stunde ein Satz.</li>
@@ -265,7 +265,7 @@ figure{margin:0}figcaption{font-size:15px;color:var(--soft);margin-top:8px}
 </style>
 <section class="band steer"><div class="in">
   <h2>Jetzt lass es steuern</h2>
-  <p>Sechs Tage, an denen langsam alles schiefgeht: Der Katalysator verliert ein Viertel, Methanol gerät in den Zulauf, der Dampf verschiebt sich, der Zulauf sinkt. Den Reglern sagt das niemand. Wie viele Stunden liegt ein Produkt unter 99,5 %?</p>
+  <p>Dieser Regler benutzt das physikalische Modell nicht. Er arbeitet, wie es in der Industrie üblich ist: mit einem linearen Modell aus Sprungtests. Sechs Tage, an denen langsam alles schiefgeht: Der Katalysator verliert ein Viertel, Methanol gerät in den Zulauf, der Dampf verschiebt sich, der Zulauf sinkt. Den Reglern sagt das niemand. Wie viele Stunden liegt ein Produkt unter 99,5 %?</p>
   <ul class="duel"><li><b>53 h</b><span>Der feste Regler. Sobald Methanol im Zulauf ist, heizt er immer mehr, bis er an seine Grenze stößt.</span></li><li><b>22 h</b><span>Derselbe Regler mit einer Zeile mehr: nie mehr als 70 % Wärme.</span></li><li><b>14 h</b><span>Der lernende Regler. Die Zeile hat ihm niemand gegeben. Er hat gemerkt, dass Wärme dem Butylacetat später schadet, mehr als der feste glaubt.</span></li></ul>
   <svg id="ch3" role="img" aria-label="Reinheit des Butylacetats und Wärme über sechs Tage für drei Regler"></svg>
   <p id="s3">Der lernende Regler schaut, was seine eigenen Eingriffe bewirken, und ändert langsam, wie sehr er an jeden davon glaubt. Wenn er unsicher ist, greift er auf das zurück, was der feste weiß. Er hat nicht immer recht: An der veränderten Kolonne geprüft, waren drei seiner sechs Annahmen über die eigenen Eingriffe gut oder zeigten zumindest in die richtige Richtung, drei waren falsch. Er war sich auch zu sicher. Und sein schlimmster Einbruch war etwas tiefer.</p><p class="mth"><a href="math/de/#adaptive">Die Mathematik des lernenden Reglers</a></p>
@@ -276,6 +276,13 @@ figure{margin:0}figcaption{font-size:15px;color:var(--soft);margin-top:8px}
 @media(max-width:820px){.three{grid-template-columns:minmax(0,1fr)}}
 footer{background:var(--deep);color:#b9cfcc;padding:28px max(5vw,18px,calc((100vw - 1120px)/2)) 42px;font-size:15px}footer p{max-width:76ch;margin:0 0 10px}footer a{color:#fff}
 </style>
+<style>.room{background:var(--deep);color:#eef6f4}.room p{max-width:62ch;margin:.7em 0 0;color:#cfe0dd}.room a.go{display:inline-block;margin-top:22px;background:var(--lamp);color:#1c1204;font-weight:700;text-decoration:none;padding:13px 20px}.room a.go:hover{filter:brightness(1.1)}</style>
+<section class="band room"><div class="in">
+  <h2>In die Messwarte</h2>
+  <p>Bisher war die Kolonne zu brav. Jetzt klemmen die Ventile, Thermoelemente driften, der GC kommt zu spät und jemand wechselt das Fass. Drei Regler laufen live auf drei gleichen Kolonnen, und den Ärger machst du.</p>
+  <a class="go" href="live/de/">Messwarte öffnen</a>
+</div></section>
+
 <section class="band"><div class="in three">
   <h2>Und wie gut ist es wirklich?</h2>
   <div><h3>Es sah den Abgrund, bevor es etwas gelernt hatte</h3><p>Wir haben zehn kleine Änderungen gemacht, alle Regler aus, und sieben davon haben ein Produkt ruiniert. Schon das ungelernte Lehrbuchmodell sah alle sieben kommen, ohne Fehlalarm. Der Abgrund steckt in der Physik. Das Modell, das nur Daten kennt, ein übliches lineares, sah nach zehn Tagen Daten keinen einzigen.</p></div>

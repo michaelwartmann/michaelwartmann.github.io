@@ -243,7 +243,7 @@ figure{margin:0}figcaption{font-size:15px;color:var(--soft);margin-top:8px}
 </style>
 <section class="band learn"><div class="in">
   <h2>Watch it learn</h2>
-  <p>The model starts with what a textbook knows: every molecule that enters must leave or react, and how four liquids boil. What a textbook doesn't know is this particular column. That is packed into 12 numbers, such as how well the packing separates, how active the catalyst is and how the vapour splits at the wall. They are hard to measure directly, so the model has to learn them.</p><p class="mth"><a href="math/#learning">The math of the learning, and what it learned</a></p>
+  <p>This model isn't what you'd find in industry. It is a full physical model, the kind a good engineer builds in months, and it knows from the start that it is looking at a column like this one. It starts with what a textbook knows: every molecule that enters must leave or react, and how four liquids boil. What a textbook doesn't know is this particular column. That is packed into 12 numbers, such as how well the packing separates, how active the catalyst is and how the vapour splits at the wall. They are hard to measure directly, so the model has to learn them.</p><p class="mth"><a href="math/#learning">The math of the learning, and what it learned</a></p>
   <ul class="loop">
     <li><b>Predict</b>Run the model over the hours that have been recorded.</li>
     <li><b>Compare</b>Hold it against the readings, one set every half hour.</li>
@@ -264,7 +264,7 @@ figure{margin:0}figcaption{font-size:15px;color:var(--soft);margin-top:8px}
 </style>
 <section class="band steer"><div class="in">
   <h2>Now let it steer</h2>
-  <p>Six days in which everything goes slowly wrong: the catalyst dies by a quarter, methanol gets into the feed, the vapour shifts, the feed drops. Nobody tells the controllers. How many hours is a product below 99.5%?</p>
+  <p>This controller doesn't use the physical model. It works the way industry does: a linear model from step tests. Six days in which everything goes slowly wrong: the catalyst dies by a quarter, methanol gets into the feed, the vapour shifts, the feed drops. Nobody tells the controllers. How many hours is a product below 99.5%?</p>
   <ul class="duel"><li><b>53 h</b><span>The fixed controller. Once methanol is in the feed, it adds more and more heat until it hits its limit.</span></li><li><b>22 h</b><span>The same controller with one extra line: never use more than 70% heat.</span></li><li><b>14 h</b><span>The learning controller. Nobody gave it that line. It noticed that heat hurts the butyl acetate later on, more than the fixed one thinks.</span></li></ul>
   <svg id="ch3" role="img" aria-label="Butyl acetate purity and heat over six days for three controllers"></svg>
   <p id="s3">The learning controller watches what its own moves do, and slowly changes how much it believes in each of them. When it isn't sure, it falls back on what the fixed one knows. It isn't always right: checked against the changed column, three of its six beliefs about its own moves were good or at least pointed the right way, and three were wrong. It was also too sure of itself. Its worst dip was also a little deeper.</p><p class="mth"><a href="math/#adaptive">The math of the learning controller</a></p>
@@ -275,6 +275,13 @@ figure{margin:0}figcaption{font-size:15px;color:var(--soft);margin-top:8px}
 @media(max-width:820px){.three{grid-template-columns:minmax(0,1fr)}}
 footer{background:var(--deep);color:#b9cfcc;padding:28px max(5vw,18px,calc((100vw - 1120px)/2)) 42px;font-size:15px}footer p{max-width:76ch;margin:0 0 10px}footer a{color:#fff}
 </style>
+<style>.room{background:var(--deep);color:#eef6f4}.room p{max-width:62ch;margin:.7em 0 0;color:#cfe0dd}.room a.go{display:inline-block;margin-top:22px;background:var(--lamp);color:#1c1204;font-weight:700;text-decoration:none;padding:13px 20px}.room a.go:hover{filter:brightness(1.1)}</style>
+<section class="band room"><div class="in">
+  <h2>Into the control room</h2>
+  <p>So far the column was too well behaved. Now the valves stick, thermocouples drift, the GC comes late and somebody changes the barrel. Three controllers run live on three identical columns, and you make the trouble.</p>
+  <a class="go" href="live/">Open the control room</a>
+</div></section>
+
 <section class="band"><div class="in three">
   <h2>So how good is it?</h2>
   <div><h3>It saw the cliff before it learned anything</h3><p>We made ten small changes with all controls off, and seven of them ruined a product. The untaught textbook model already saw all seven coming, without a false alarm. The cliff is in the physics. The data-only model, a usual linear one, saw none after ten days of data.</p></div>

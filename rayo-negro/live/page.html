@@ -1,0 +1,140 @@
+<!DOCTYPE html>
+<html lang="{{en||de}}">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>{{The control room||Die Messwarte}} | El Rayo Negro</title>
+<link rel="icon" type="image/png" href="/icons/favicon-64.png">
+<meta name="description" content="{{Three identical columns, the same trouble, three controllers. One of them learns while it runs.||Drei gleiche Kolonnen, dieselben Störungen, drei Regler. Einer davon lernt im Betrieb.}}">
+<meta property="og:image" content="https://xn--iqru82bwkw.xn--rhqv96g/rayo-negro/preview.jpg">
+<link rel="alternate" hreflang="en" href="https://xn--iqru82bwkw.xn--rhqv96g/rayo-negro/live/"><link rel="alternate" hreflang="de" href="https://xn--iqru82bwkw.xn--rhqv96g/rayo-negro/live/de/">
+<style>
+@font-face{font-family:"DM Sans";src:url(/fonts/dm-sans-regular.woff2) format("woff2");font-weight:400 500;font-display:swap}
+@font-face{font-family:"DM Sans";src:url(/fonts/dm-sans-bold.woff2) format("woff2");font-weight:700;font-display:swap}
+:root{color-scheme:dark;--bg:#0b252b;--pan:#12363e;--key:#1d4a54;--ink:#eef6f4;--soft:#b9cfcc;--pid:#ff8b98;--lin:#46beff;--self:#ffb84d;--line:#ffffff2e}
+*{box-sizing:border-box;min-width:0}[hidden]{display:none!important}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 "DM Sans",system-ui,sans-serif;overflow-x:clip}
+main,header,footer{max-width:1240px;margin:0 auto;padding:0 max(4vw,16px)}
+h1,h2{font-style:italic;letter-spacing:-.02em;line-height:1.08;margin:0;text-wrap:balance}h1{font-size:clamp(32px,5vw,54px)}h2{font-size:clamp(22px,2.6vw,30px)}
+p{max-width:66ch;margin:.6em 0 0;color:#d7e6e3}a{color:inherit;text-underline-offset:3px}
+button{font:inherit;color:inherit;cursor:pointer;border:0;background:var(--key);min-height:44px;padding:6px 14px;line-height:1.2;text-align:left}
+button[aria-pressed=true]{background:var(--self);color:#1c1204;font-weight:700}button:hover{filter:brightness(1.15)}:focus-visible{outline:3px solid #8fd3ff;outline-offset:2px}
+header{padding-top:26px;padding-bottom:6px}.nav{display:flex;justify-content:space-between;gap:12px;margin-bottom:22px;font-size:15px}
+.bar{position:sticky;top:0;z-index:5;background:var(--bg);display:flex;flex-wrap:wrap;gap:8px;align-items:center;padding:10px 0;margin-top:14px;border-bottom:1px solid var(--line)}
+#clock{font-weight:700;font-size:20px;font-variant-numeric:tabular-nums;min-width:8.2em}#go{background:var(--ink);color:#10262b;font-weight:700}
+.score{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin-top:16px}.score button{padding:12px 14px;border-left:8px solid var(--c);background:var(--pan)}.score button[aria-pressed=true]{background:var(--key);color:var(--ink);box-shadow:inset 0 0 0 2px var(--c)}
+.score b{display:block;font-size:clamp(24px,3.4vw,38px);line-height:1.1;font-variant-numeric:tabular-nums}.score span{display:block;font-size:14px;font-weight:400;color:var(--soft)}.score .n{color:var(--ink);font-weight:700;font-size:16px}
+.tr h3{font-size:15px;font-weight:700;margin:12px 0 6px;color:var(--soft)}.ks{display:flex;flex-wrap:wrap;gap:8px}.ks button.done{box-shadow:inset 0 -4px 0 var(--pid)}#fix{background:none;box-shadow:inset 0 0 0 2px var(--soft)}
+#say{min-height:3em}
+.grid{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);gap:26px 34px;margin-top:22px}
+canvas{width:100%;display:block;background:var(--pan)}.ch{margin-bottom:14px}.ch h3{font-size:16px;margin:0 0 4px}
+.wrap{overflow-x:auto}table{border-collapse:collapse;width:100%;font-variant-numeric:tabular-nums;font-size:15px}th,td{padding:7px 8px 7px 0;text-align:right;border-bottom:1px solid var(--line);font-weight:400;white-space:nowrap}th:first-child{text-align:left;white-space:normal;line-height:1.25}thead th{color:var(--soft);font-size:13.5px;white-space:normal;line-height:1.2;vertical-align:bottom}caption{text-align:left;font-weight:700;padding:0 0 4px}
+.tabs{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:22px 34px;margin-top:26px}#gt{grid-column:3;margin:0}.al{color:#1c1204;background:var(--self);padding:1px 7px;font-weight:700}.bad{color:#fff;background:#c22339;padding:1px 7px;font-weight:700}
+section.t{padding:34px 0 0}section.t h2{margin-bottom:.2em}.ex{max-width:760px}.ex td:nth-child(4),.ex th:nth-child(4){color:var(--self);font-weight:700}
+ul{max-width:66ch;padding-left:1.1em;color:#d7e6e3}li{margin:.35em 0}footer{color:var(--soft);font-size:14.5px;padding-top:34px;padding-bottom:46px}
+@media(max-width:1000px){.tabs{grid-template-columns:minmax(0,1fr)}#gt{grid-column:1}}
+@media(max-width:860px){.bar{flex-wrap:nowrap;overflow-x:auto;gap:6px}.bar button{flex:none;font-size:14.5px;padding:6px 10px}#clock{flex:none;font-size:16px;min-width:6.6em}.grid{grid-template-columns:minmax(0,1fr)}.score{gap:6px}.score button{padding:9px 8px;border-left-width:5px}.score .n{font-size:13.5px;line-height:1.2;min-height:2.4em}.ks button{font-size:15px;padding:6px 11px}.score span{font-size:12.5px}th,td{padding-right:6px;font-size:14px}}
+</style>
+</head>
+<body>
+<header>
+  <div class="nav"><a href="{{/rayo-negro/||/rayo-negro/de/}}">El Rayo Negro</a><a href="{{/rayo-negro/live/de/||/rayo-negro/live/}}">{{Deutsch||English}}</a></div>
+  <h1>{{The control room||Die Messwarte}}</h1>
+  <p>{{Three identical columns run side by side, with the same noise, the same sticking valves and the same bad luck. Only the controller is different. Give them some trouble and see who gets the plant back.||Drei gleiche Kolonnen laufen nebeneinander, mit demselben Rauschen, denselben klemmenden Ventilen und demselben Pech. Nur der Regler ist ein anderer. Mach ihnen Ärger und schau, wer die Anlage wieder einfängt.}}</p>
+</header>
+<main>
+  <div class="bar"><button id="go">{{Start||Start}}</button><span id="clock">{{Loading…||Lädt…}}</span><button data-r="0.7" aria-pressed="false">{{Slow||Langsam}}</button><button data-r="2" aria-pressed="true">{{Normal||Normal}}</button><button data-r="50" aria-pressed="false">{{As fast as it can||So schnell es geht}}</button><button id="re">{{Start over||Von vorn}}</button></div>
+  <div class="score" id="score"></div>
+  <div class="grid">
+    <div>
+      <div class="ch"><h3>{{Methanol from the side, %||Methanol aus dem Seitenabzug, %}}</h3><canvas id="c0" height="210" role="img" aria-label="{{Trend of the methanol purity for the three controllers||Verlauf der Methanolreinheit für die drei Regler}}"></canvas></div>
+      <div class="ch"><h3>{{Butyl acetate from the bottom, %||Butylacetat aus dem Sumpf, %}}</h3><canvas id="c1" height="210" role="img" aria-label="{{Trend of the butyl acetate purity for the three controllers||Verlauf der Butylacetatreinheit für die drei Regler}}"></canvas></div>
+      <div class="ch"><h3>{{Heat to the boiler, % of the old recipe||Heizleistung, % des alten Rezepts}}</h3><canvas id="c2" height="150" role="img" aria-label="{{Trend of the heat for the three controllers||Verlauf der Heizleistung für die drei Regler}}"></canvas></div>
+      <p style="margin-top:0;font-size:15px">{{Lines: what really comes out of the column. Dots: what the GC of the selected column reported. Dashed, on the right: what its controller expects for the next 12 hours. Red line: the 99.5% limit.||Linien: was wirklich aus der Kolonne kommt. Punkte: was der GC der gewählten Kolonne gemeldet hat. Gestrichelt, rechts: was ihr Regler für die nächsten 12 Stunden erwartet. Rote Linie: die Grenze von 99,5 %.}}</p>
+    </div>
+  <div class="tr">
+    <h2>{{Make trouble||Mach Ärger}}</h2>
+    <div id="keys"></div>
+    <p id="say" aria-live="polite">{{Press Start, let it run for a few hours, then pick something. Nobody tells the controllers what it is.||Drück auf Start, lass es ein paar Stunden laufen und such dir dann etwas aus. Den Reglern sagt niemand, was es ist.}}</p>
+  </div>
+  </div>
+  <div class="tabs">
+<div class="wrap"><table id="mv"></table></div>
+      <div class="wrap"><table id="cv"></table></div>
+      <div class="wrap"><table id="gn"></table></div>
+      <p id="gt" style="font-size:15px"></p>
+  </div>
+  <section class="t"><h2>{{What the controllers know||Was die Regler wissen}}</h2>
+    <p>{{The chemistry and physics are only in the simulated columns. The controllers never see them. They get what a real one would get: thermocouples, flow meters, a pressure drop and a GC sample every ten minutes, which arrives ten minutes late.||Chemie und Physik stecken nur in den simulierten Kolonnen. Die Regler sehen davon nichts. Sie bekommen, was auch ein echter Regler bekäme: Thermoelemente, Durchflussmesser, einen Druckverlust und alle zehn Minuten eine GC-Probe, die zehn Minuten zu spät kommt.}}</p>
+    <ul>
+      <li>{{<b>PID only</b> holds three temperatures and otherwise keeps the recipe.||<b>Nur PID</b> hält drei Temperaturen und bleibt sonst beim Rezept.}}</li>
+      <li>{{<b>Linear APC</b> has a model from two step tests of four and a half days each, as is usual in industry. The model never changes.||<b>Lineare APC</b> hat ein Modell aus zwei Sprungtests von je viereinhalb Tagen, wie in der Industrie üblich. Das Modell ändert sich nie.}}</li>
+      <li>{{<b>Self-learning APC</b> is the same controller with the same step tests. But it keeps correcting its model while it runs, and only trusts what it has learned as far as it predicts better than the old model.||<b>Selbstlernende APC</b> ist derselbe Regler mit denselben Sprungtests. Er korrigiert sein Modell aber im Betrieb weiter und vertraut dem Gelernten nur so weit, wie es besser vorhersagt als das alte Modell.}}</li>
+    </ul>
+    <p>{{In between two GC samples, both APCs estimate the purities from the thermocouples. Every GC result recalibrates that estimate.||Zwischen zwei GC-Proben schätzen beide APCs die Reinheiten aus den Thermoelementen. Jedes GC-Ergebnis kalibriert diese Schätzung neu.}}</p>
+  </section>
+  <section class="t"><h2>{{The exam||Die Prüfung}}</h2>
+    <!--EXAM-->
+  </section>
+</main>
+<footer><p>{{Everything here is calculated live in your browser. It is a simulation, not a measurement, and the trouble is what we thought of, not what a real plant would come up with. This page is private work and not connected to BASF. Simulation, controllers and first draft of the text: Claude, with Michael Wartmann.||Alles hier wird live in deinem Browser berechnet. Es ist eine Simulation, keine Messung, und die Störungen haben wir uns ausgedacht. Eine echte Anlage hätte noch andere Ideen. Diese Seite ist private Arbeit und steht in keiner Verbindung zu BASF. Simulation, Regler und erster Textentwurf: Claude, mit Michael Wartmann.}}</p></footer>
+<script>
+{
+const $=i=>document.getElementById(i),de=document.documentElement.lang=='de',f=(x,n=1)=>isFinite(x)?(de?x.toFixed(n).replace('.',','):x.toFixed(n)):'–',P=de?' %':'%';
+const COL=['#ff8b98','#46beff','#ffb84d'],NAME=[{{'PID only','Linear APC','Self-learning APC'||'Nur PID','Lineare APC','Selbst\u00adlernende APC'}}];
+const K=[[{{'From upstream'||'Von vorne'}},[[1,{{'New barrel: 4% methanol in it'||'Neues Fass: 4 % Methanol drin'}}],[2,{{'10% more feed'||'10 % mehr Zulauf'}}],[3,{{'10% less feed'||'10 % weniger Zulauf'}}]]],
+ [{{'Equipment'||'Apparate'}},[[0,{{'Catalyst dies slowly'||'Katalysator stirbt langsam'}}],[4,{{'Steam valve sticks'||'Dampfventil klemmt'}}],[10,{{'Steam pressure dips for an hour'||'Dampfdruck fällt für eine Stunde'}}],[11,{{'Boiler fouls'||'Verdampfer verschmutzt'}}],[12,{{'Vapour split shifts'||'Dampfaufteilung verschiebt sich'}}]]],
+ [{{'Instruments'||'Messtechnik'}},[[5,{{'Two thermocouples drift'||'Zwei Thermoelemente driften'}}],[13,{{'One thermocouple dies, one freezes'||'Ein Thermoelement stirbt, eins friert ein'}}],[7,{{'GC badly calibrated'||'GC falsch kalibriert'}}],[6,{{'GC down for 12 h, during a barrel change'||'GC 12 h aus, beim Fasswechsel'}}],[8,{{'Feed meter reads 3% wrong'||'Zulaufmesser zeigt 3 % falsch'}}]]],
+ [{{'People'||'Menschen'}},[[9,{{'Loop left in manual, then the feed changes'||'Regler bleibt auf Hand, dann ändert sich der Zulauf'}}],[14,{{'Lab mixes up a sample'||'Labor vertauscht eine Probe'}}]]]];
+const LB=Object.fromEntries(K.flatMap(k=>k[1]));
+$('keys').innerHTML=K.map(([h,l])=>`<h3>${h}</h3><div class="ks">${l.map(([i,t])=>`<button data-e="${i}">${t}</button>`).join('')}</div>`).join('')+`<div class="ks" style="margin-top:14px"><button id="fix">{{Repair everything||Alles reparieren}}</button></div>`;
+let H=[[],[],[]],G=[[],[],[]],mark=[],sel=2,run=false,off=[0,0,0],hs=[0,0,0],n=0,t0=0,last=[];
+$('score').innerHTML=NAME.map((x,i)=>`<button data-s="${i}" style="--c:${COL[i]}" aria-pressed="${i==sel}"><span class="n">${x}</span><b id="s${i}">0 h</b><span>{{below 99.5%||unter 99,5 %}}</span><span id="q${i}"></span></button>`).join('');
+const w=new Worker('/rayo-negro/live/worker.js?v=1');
+w.onmessage=({data:d})=>{
+  if(d.err){$('clock').textContent='{{The simulation stopped. Press Start over.||Die Simulation ist stehen geblieben. Drück auf „Von vorn“.}}';run=false;return}
+  if(d.reset){H=[[],[],[]];G=[[],[],[]];mark=[];off=[0,0,0];hs=[0,0,0];n=0;t0=0;for(const b of document.querySelectorAll('[data-e]'))b.classList.remove('done');return}
+  if(d.v){const v=d.v,h=H[d.i];if(!t0)t0=v[0];h.push([v[0],v[1],v[2],100*v[15]]);if(h.length>240)h.shift();const g=G[d.i];if(v[16]>0&&(!g.length||g[g.length-1][0]!=v[16])){g.push([v[16],v[17],v[18]]);if(g.length>240)g.shift()}
+    last[d.i]=v;if(h.length>1||n){if(v[1]<99.5||v[2]<99.5)off[d.i]+=1/6;hs[d.i]+=100*v[15]}return}
+  if(d.tick){n++;requestAnimationFrame(draw)}
+};
+const SP=[[98.9,100.02],[98.9,100.02],[48,86]];
+function chart(c,k){
+  const e=$('c'+c),r=devicePixelRatio||1,W=e.clientWidth,HH=e._h||(e._h=+e.getAttribute('height'));e.style.height=HH+'px';if(e.width!=Math.round(W*r)||e.height!=Math.round(HH*r)){e.width=Math.round(W*r);e.height=Math.round(HH*r)}
+  const x=e.getContext('2d');x.setTransform(r,0,0,r,0,0);x.clearRect(0,0,W,HH);
+  const now=last[0][0],a=now-(W<500?20:36),b=now+12,l=44,R=W-8,T=8,B=HH-24,[lo,hi]=SP[c],X=t=>l+(t-a)/(b-a)*(R-l),Y=v=>B-(Math.max(lo,Math.min(hi,v))-lo)/(hi-lo)*(B-T);
+  x.font='13px "DM Sans",sans-serif';x.fillStyle='#ffffff0d';x.fillRect(X(now),T,R-X(now),B-T);x.lineWidth=1;x.textAlign='right';x.textBaseline='middle';
+  for(const v of c<2?[99,99.5,100]:[50,60,70,80]){x.strokeStyle=v==99.5?'#ff5a6e':'#ffffff22';x.lineWidth=v==99.5?1.5:1;x.beginPath();x.moveTo(l,Y(v));x.lineTo(R,Y(v));x.stroke();x.fillStyle='#b9cfcc';x.fillText(f(v,c<2?1:0),l-6,Y(v))}
+  x.textAlign='center';x.textBaseline='alphabetic';for(let t=Math.ceil((a-t0)/6)*6;t<=b-t0;t+=6)if(t>=0){x.fillText(t+' h',X(t+t0),HH-7)}
+  x.save();x.beginPath();x.rect(l,T-4,R-l,B-T+8);x.clip();
+  for(const m of mark){x.strokeStyle='#ffffff88';x.setLineDash([3,4]);x.beginPath();x.moveTo(X(m),T);x.lineTo(X(m),B);x.stroke();x.setLineDash([])}
+  if(c<2){x.fillStyle='#ffffffa8';for(const g of G[sel])if(g[0]>a){x.beginPath();x.arc(X(g[0]),Y(g[1+c]),1.9,0,7);x.fill()}}
+  for(const i of[0,1,2].filter(i=>i!=sel).concat(sel)){x.strokeStyle=COL[i];x.lineWidth=i==sel?3.4:1.9;x.lineJoin='round';x.beginPath();let s=0;for(const p of H[i])if(p[0]>=a-.3){const q=[X(p[0]),Y(p[1+c])];s++?x.lineTo(...q):x.moveTo(...q)}x.stroke()}
+  if(sel&&c<2){const v=last[sel],TT=[.33,.67,1,1.5,2,3,4,6,8,12];x.strokeStyle=COL[sel];x.lineWidth=2;x.setLineDash([6,5]);x.beginPath();x.moveTo(X(now),Y(v[3+c]));TT.forEach((t,j)=>x.lineTo(X(now+t),Y(v[25+12*c+j])));x.stroke();x.setLineDash([])}
+  x.restore()}
+const cell=(v,s)=>s==2?`<span class="bad">${v}</span>`:s==1?`<span class="al">${v}</span>`:v;
+function draw(){
+  if(!last[2])return;const v=last[sel],h=v[0]-t0,dd=Math.floor(h/24);
+  $('clock').textContent=`{{Day||Tag}} ${dd+1}, ${String(Math.floor(h%24)).padStart(2,'0')}:${String(Math.round(h*60%60)%60).padStart(2,'0')}`;
+  for(let i=0;i<3;i++){$('s'+i).textContent=f(off[i])+' h';$('q'+i).textContent=n>1?`{{heat||Wärme}} ${f(hs[i]/(n-1))}${P}`:''}
+  for(let c=0;c<3;c++)chart(c);
+  const M=v[13]?'{{manual||Hand}}':'',apc=sel>0,shed=v[14],near=(x,a,b,e)=>x<=a+e||x>=b-e?1:0;
+  const mv=[['{{Heat, %||Heizleistung, %}}',100*v[8],53,80,100*v[85],1],['{{Methyl acetate, % of recipe||Methylacetat, % des Rezepts}}',100*v[9],80,100,100*v[86],1],['{{Feed-side temperature, °C||Temperatur Zulaufseite, °C}}',v[10],92.18,98.18,95.18+v[88],1]];
+  $('mv').innerHTML=`<caption>{{Handles (MVs)||Stellgrößen (MVs)}}: ${NAME[sel]}</caption><thead><tr><th></th><th>{{now||jetzt}}</th><th>{{low||min}}</th><th>{{high||max}}</th><th>{{heading for||Ziel}}</th></tr></thead><tbody>`+mv.map(([a,x,l,u,g,d],i)=>`<tr><th scope="row">${a}</th><td>${i==2&&M?cell(f(x,d)+' '+M,1):cell(f(x,d),apc?near(x,l,u,.05):0)}</td><td>${apc?f(l,0):'–'}</td><td>${apc?f(u,0):'–'}</td><td>${apc&&!shed?f(g,d):'–'}</td></tr>`).join('')+`<tr><th scope="row">{{Butanol feed, % (measured, not ours to move)||Butanolzulauf, % (gemessen, nicht verstellbar)}}</th><td>${f(100*v[11],1)}</td><td>–</td><td>–</td><td>–</td></tr></tbody>`;
+  const pr=c=>v[25+12*c+9],cv=[['{{Methanol, % (estimate)||Methanol, % (Schätzung)}}',v[3],99.5,null,pr(0),2],['{{Butyl acetate, % (estimate)||Butylacetat, % (Schätzung)}}',v[4],99.5,null,pr(1),2],['{{Hottest catalyst, °C||Heißester Katalysator, °C}}',v[5],null,119,pr(2),1],['{{Flooding, %||Fluten, %}}',v[6],null,88,pr(3),0],['{{Liquid split valve, %||Flüssigkeitsteiler, %}}',v[7],18,50,pr(4),1]];
+  $('cv').innerHTML=`<caption>{{What must stay inside its limits (CVs)||Was in seinen Grenzen bleiben muss (CVs)}}</caption><thead><tr><th></th><th>{{now||jetzt}}</th><th>{{low||min}}</th><th>{{high||max}}</th><th>{{in 12 h||in 12 h}}</th></tr></thead><tbody>`+cv.map(([a,x,l,u,g,d])=>`<tr><th scope="row">${a}</th><td>${cell(f(x,d),(l!=null&&x<l)||(u!=null&&x>u)?2:0)}</td><td>${l==null?'–':f(l,l%1?1:0)}</td><td>${u==null?'–':f(u,0)}</td><td>${apc?f(g,d):'–'}</td></tr>`).join('')+'</tbody>';
+  $('gn').hidden=!apc;$('gt').hidden=!apc;
+  if(apc){const J=[[0,'{{10 points more heat||10 Punkte mehr Wärme}}'],[1,'{{5 points more methyl acetate||5 Punkte mehr Methylacetat}}'],[3,'{{feed side 3 °C hotter||Zulaufseite 3 °C heißer}}'],[5,'{{5% more butanol||5 % mehr Butanol}}']],F=x=>'×'+f(Math.exp(x),2);
+    $('gn').innerHTML=`<caption>{{What it believes: impurity after a move||Was er glaubt: Verunreinigung nach einem Schritt}}</caption><thead><tr><th></th><th>{{methanol, step test||Methanol, Sprungtest}}</th><th>{{now||jetzt}}</th><th>{{butyl ac., step test||Butylac., Sprungtest}}</th><th>{{now||jetzt}}</th></tr></thead><tbody>`+J.map(([j,t])=>`<tr><th scope="row">${t}</th><td>${F(v[90+j])}</td><td>${F(v[102+j])}</td><td>${F(v[96+j])}</td><td>${F(v[108+j])}</td></tr>`).join('')+'</tbody>';
+    $('gt').textContent=(shed?'{{The controller has given up for now and is walking back to a known good point. ||Der Regler hat vorerst aufgegeben und geht zurück zu einem bekannten guten Punkt. }}':'')+(sel==2?`{{How far it trusts what it has learned: methanol||So weit vertraut er dem Gelernten: Methanol}} ${f(100*v[20],0)}${P}, {{butyl acetate||Butylacetat}} ${f(100*v[21],0)}${P}.`:'{{This model never changes, whatever happens.||Dieses Modell ändert sich nie, egal was passiert.}}')}
+}
+const go=x=>{run=x;$('go').textContent=x?'{{Pause||Pause}}':'{{Start||Start}}';w.postMessage({go:x})};
+$('go').onclick=()=>go(!run);$('re').onclick=()=>{go(false);w.postMessage({reset:1});$('say').textContent='{{All three are back at the start.||Alle drei sind wieder am Anfang.}}'};
+document.querySelector('.bar').addEventListener('click',e=>{const r=e.target.dataset.r;if(!r)return;for(const b of document.querySelectorAll('[data-r]'))b.setAttribute('aria-pressed',b==e.target);w.postMessage({rate:+r})});
+$('score').onclick=e=>{const b=e.target.closest('[data-s]');if(!b)return;sel=+b.dataset.s;for(const q of $('score').children)q.setAttribute('aria-pressed',q==b);draw()};
+$('keys').onclick=e=>{if(e.target.id=='fix'){w.postMessage({ev:20});for(const b of document.querySelectorAll('[data-e]'))b.classList.remove('done');$('say').textContent='{{Everything is repaired. What the controllers have learned stays.||Alles ist repariert. Was die Regler gelernt haben, bleibt.}}';if(last[0])mark.push(last[0][0]);return}
+  const i=e.target.dataset.e;if(i===undefined||!last[0])return;w.postMessage({ev:+i});e.target.classList.add('done');mark.push(last[0][0]);$('say').textContent=LB[i]+'. {{It hits all three columns at the same moment. Watch the dashed line on the trends.||Es trifft alle drei Kolonnen im selben Moment. Es beginnt an der gestrichelten Linie in den Kurven.}}';if(!run)go(true)};
+addEventListener('resize',()=>requestAnimationFrame(draw));document.addEventListener('visibilitychange',()=>{if(document.hidden&&run)go(false)});
+}
+</script>
+</body></html>

@@ -1,0 +1,21 @@
+<p>{{Hours with a product below 99.5%, average of five simulated weeks that nobody had used for tuning. After each week came one trouble at a time, and 48 hours to deal with it.||Stunden mit einem Produkt unter 99,5 %, Mittel aus fünf simulierten Wochen, die niemand zum Einstellen benutzt hatte. Nach jeder Woche kam jeweils eine Störung, und danach 48 Stunden, um damit fertigzuwerden.}}</p>
+    <div class="wrap"><table class="ex"><thead><tr><th></th><th>{{PID only||Nur PID}}</th><th>{{linear APC||lineare APC}}</th><th>{{self-learning||selbstlernend}}</th></tr></thead><tbody><tr><th scope="row">{{A normal week||Eine normale Woche}}</th><td>{{0.4||0,4}}</td><td>{{1.1||1,1}}</td><td>{{1.7||1,7}}</td></tr>
+<tr><th scope="row">{{Catalyst dies slowly||Katalysator stirbt langsam}}</th><td>{{29.4||29,4}}</td><td>{{0.2||0,2}}</td><td>{{0.0||0,0}}</td></tr>
+<tr><th scope="row">{{New barrel, 4% methanol in it||Neues Fass, 4 % Methanol drin}}</th><td>{{42.3||42,3}}</td><td>{{20.2||20,2}}</td><td>{{27.4||27,4}}</td></tr>
+<tr><th scope="row">{{10% more feed||10 % mehr Zulauf}}</th><td>{{1.0||1,0}}</td><td>{{1.5||1,5}}</td><td>{{2.4||2,4}}</td></tr>
+<tr><th scope="row">{{10% less feed||10 % weniger Zulauf}}</th><td>{{0.0||0,0}}</td><td>{{0.5||0,5}}</td><td>{{2.4||2,4}}</td></tr>
+<tr><th scope="row">{{Steam valve sticks||Dampfventil klemmt}}</th><td>{{35.6||35,6}}</td><td>{{9.5||9,5}}</td><td>{{13.1||13,1}}</td></tr>
+<tr><th scope="row">{{Two thermocouples drift||Zwei Thermoelemente driften}}</th><td>{{13.8||13,8}}</td><td>{{0.3||0,3}}</td><td>{{0.1||0,1}}</td></tr>
+<tr><th scope="row">{{GC down for 12 h during a barrel change||GC 12 h aus beim Fasswechsel}}</th><td>{{38.1||38,1}}</td><td>{{0.8||0,8}}</td><td>{{0.5||0,5}}</td></tr>
+<tr><th scope="row">{{GC badly calibrated||GC falsch kalibriert}}</th><td>{{0.0||0,0}}</td><td>{{36.1||36,1}}</td><td>{{37.6||37,6}}</td></tr>
+<tr><th scope="row">{{Feed meter 3% wrong||Zulaufmesser 3 % falsch}}</th><td>{{0.0||0,0}}</td><td>{{0.7||0,7}}</td><td>{{0.1||0,1}}</td></tr>
+<tr><th scope="row">{{Loop in manual, feed changes||Regler auf Hand, Zulauf ändert sich}}</th><td>{{38.0||38,0}}</td><td>{{47.8||47,8}}</td><td>{{39.6||39,6}}</td></tr>
+<tr><th scope="row">{{Steam dips for an hour||Dampf fällt für eine Stunde}}</th><td>{{2.0||2,0}}</td><td>{{2.0||2,0}}</td><td>{{2.0||2,0}}</td></tr>
+<tr><th scope="row">{{Boiler fouls||Verdampfer verschmutzt}}</th><td>{{0.0||0,0}}</td><td>{{0.1||0,1}}</td><td>{{0.0||0,0}}</td></tr>
+<tr><th scope="row">{{Vapour split shifts||Dampfaufteilung verschiebt sich}}</th><td>{{0.0||0,0}}</td><td>{{0.3||0,3}}</td><td>{{0.0||0,0}}</td></tr>
+<tr><th scope="row">{{One thermocouple dies, one freezes||Ein Thermoelement stirbt, eins friert ein}}</th><td>{{0.0||0,0}}</td><td>{{0.7||0,7}}</td><td>{{0.2||0,2}}</td></tr>
+<tr><th scope="row"><b>{{All 14 troubles together||Alle 14 Störungen zusammen}}</b></th><td><b>200</b></td><td><b>121</b></td><td><b>125</b></td></tr>
+<tr><th scope="row">{{Heat used, %||Verbrauchte Wärme, %}}</th><td>60</td><td>63</td><td>64</td></tr></tbody></table></div>
+    <p>{{Both APCs clearly beat PID, and use more heat to do it. But the learning doesn't win yet: 125 hours against 121 is a tie.||Beide APCs sind deutlich besser als PID und verbrauchen dafür mehr Wärme. Aber das Lernen gewinnt noch nicht: 125 Stunden gegen 121 ist ein Unentschieden.}}</p>
+    <p>{{Two troubles beat everybody who trusts the instruments. If the GC is badly calibrated, both APCs steer happily towards the wrong purity, and plain PID wins. And if somebody leaves a loop in manual, all three struggle.||Zwei Störungen schlagen jeden, der den Messgeräten vertraut. Ist der GC falsch kalibriert, steuern beide APCs zufrieden auf die falsche Reinheit zu, und einfaches PID gewinnt. Und wenn jemand einen Regler auf Hand stehen lässt, haben alle drei Mühe.}}</p>
+    <p><a href="{{/rayo-negro/math/#live||/rayo-negro/math/de/#live}}">{{The math behind it||Die Mathematik dahinter}}</a></p>
