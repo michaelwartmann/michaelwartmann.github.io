@@ -43,6 +43,10 @@ ul{max-width:66ch;padding-left:1.1em;color:#d7e6e3}li{margin:.35em 0}footer{colo
   <p>Three identical columns run side by side, with the same noise, the same sticking valves and the same bad luck. Only the controller is different. Give them some trouble and see who gets the plant back.</p>
 </header>
 <main>
+  <section class="t" style="padding-top:14px"><h2>The goal</h2>
+    <p>The butanol feed is given. Turn it into butyl acetate and methanol, both at least 99.5% pure, without overheating the catalyst or flooding the column. When there is room left, use as little heat and methyl acetate as possible. Always in that order: first safe, then in spec, then cheap.</p>
+    <p>That is the goal of the two APCs. PID only holds its temperatures and knows nothing of purity or cost.</p>
+  </section>
   <div class="bar"><button id="go">Start</button><span id="clock">Loading…</span><button data-r="0.7" aria-pressed="false">Slow</button><button data-r="2" aria-pressed="true">Normal</button><button data-r="50" aria-pressed="false">As fast as it can</button><button id="re">Start over</button></div>
   <div class="score" id="score"></div>
   <div class="grid">
