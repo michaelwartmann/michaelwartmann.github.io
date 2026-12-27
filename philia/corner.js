@@ -67,7 +67,15 @@ const APPS={
  videos:['Video art','Music videos made with Claude.',SITE+'videos/'],
  popely:['Popely','The opposite of Monopoly: whoever gives back the most wins.',SITE+'popely/',1],
  gifts:['Made for people I love','Small gifts for family and friends.',SITE+'gifts/',1],
- erzaehl:['Erzähl mal','A life book told out loud, one story at a time.','https://erzaehl-mal-mikeio.vercel.app/',1]
+ erzaehl:['Erzähl mal','A life book told out loud, one story at a time.','https://erzaehl-mal-mikeio.vercel.app/',1],
+ keledi:['柯乐笛 Kē Lèdí','An AI Chinese teacher: a first lesson from 你好, then talk and chat.',SITE+'learning-journey/p/htjmkm/t/'],
+ alyona:['Алёна Alyona','Kē Lèdí’s Russian sister: read Cyrillic in ten minutes. Work in progress.','https://russisch.xn--iqru82bwkw.xn--rhqv96g/learn'],
+ somnia:['Somnia','Turn a story into an illustrated book. Needs an access word from Michael.',SITE+'somnia/',1],
+ hotpot:['Yin-yang hotpot','A recipe as an animated book, from the shopping to the first bite.',SITE+'hotpot/'],
+ thesis:['The scenic route','Michael’s PhD thesis as a journey, with four little worlds to play in.',SITE+'thesis/'],
+ rayo:['El Rayo Negro','A black bike, a winter at BASF and a column you must not shake.',SITE+'rayo-negro/'],
+ travel:['Travel by bike','Four long tours on a cheap bicycle. Next: China. Opens with a password.',SITE+'travel/',1],
+ contact:['Write to me','Send Michael a message.',SITE+'contact/']
 };
 const PICS={portrait:'Philia, portrait',cycling:'Philia laughing on a bicycle',dancing:'Philia dancing'};
 
