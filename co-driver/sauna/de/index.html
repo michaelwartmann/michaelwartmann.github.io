@@ -28,7 +28,7 @@ table{border-collapse:collapse;width:100%;font-variant-numeric:tabular-nums;marg
 </head>
 <body>
 <header>
-  <div class="nav"><a href="/co-driver/plasma/de/">Acht Magnete</a><a href="/co-driver/sauna/" lang="en">English</a></div>
+  <div class="nav"><span style="display:flex;flex-wrap:wrap;gap:4px 16px"><a href="/co-driver/shower/de/">Die Dusche</a><a href="/co-driver/plasma/de/">Acht Magnete</a><a href="/co-driver/column/de/">Die Kolonne</a><a href="/co-driver/gtl/de/">Der Reaktor</a></span><a href="/co-driver/sauna/" lang="en">English</a></div>
   <h1>Die Sauna</h1>
   <p>Acht Gäste, ein Ofen, eine Lüftung und eine Kelle. Halt es da oben gut. Ein kleines Programm schaut dir zu und lernt. Sein Inneres ist seit dem Plasma nicht angefasst worden.</p>
   <div class="bar" id="goals" role="group" aria-label="Ziel"><button data-g="mild">Mild</button><button data-g="classic">Klassisch</button><button data-g="dry">Heiß und trocken</button><button data-g="steamy">Dampfig</button></div>
@@ -65,7 +65,7 @@ table{border-collapse:collapse;width:100%;font-variant-numeric:tabular-nums;marg
   <li><b>Der Eimer.</b> Gießt jemand drei Liter auf einmal auf, ist es länger zu heiß als beim Bediener, 32 Minuten gegen 22.</li>
   <li><b>Vertauschte Kabel.</b> Da fällt es auf 17 %. Das ist seit dem Plasma seine Schwäche.</li></ul></section>
 </main>
-<footer><p>Alles läuft in deinem Browser, nichts wird verschickt. Die Sauna ist simuliert, mit plausiblen und nicht mit gemessenen Zahlen. Idee: Michael Wartmann. Programm, Simulation und erster Textentwurf: Claude.</p><p><a href="/">Sunflower World</a></p></footer>
+<footer><p>Alles läuft in deinem Browser, nichts wird verschickt. Die Sauna ist simuliert, mit plausiblen und nicht mit gemessenen Zahlen. Idee: Michael Wartmann. Programm, Simulation und erster Textentwurf: Claude.</p><p>Für die Kunst des Aufgusses selbst gibt es <a href="/aufguss/">Aufguss Studio</a>.</p><p><a href="/">Sunflower World</a></p></footer>
 <script type="module">
 import{Sauna,LIST,START,EVERY,dew,settle}from'/co-driver/sauna/sauna.js?v=1';import{GOALS}from'/co-driver/sauna/goals.js?v=1';import{Person}from'/co-driver/sauna/person.js?v=1';import{CoDriver}from'/co-driver/controller.js?v=4';
 const $=i=>document.getElementById(i),de=document.documentElement.lang=='de',cl=(x,a,b)=>Math.max(a,Math.min(b,x)),f=(x,n=0)=>{let s=x.toFixed(n);if(+s==0)s=s.replace('-','');s=s.replace('-','−');return de?s.replace('.',','):s},calm=matchMedia('(prefers-reduced-motion:reduce)').matches;
