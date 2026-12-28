@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Gas to wax | Sunflower World</title>
+<link rel="icon" type="image/png" href="/icons/favicon-64.png">
+<meta name="theme-color" content="#f3eee6">
+<meta name="description" content="Run a small gas-to-liquids reactor with recycle and ramp it up and down. The program from the shower watches and learns this too.">
+<link rel="alternate" hreflang="en" href="https://xn--iqru82bwkw.xn--rhqv96g/co-driver/gtl/"><link rel="alternate" hreflang="de" href="https://xn--iqru82bwkw.xn--rhqv96g/co-driver/gtl/de/">
+<link rel="stylesheet" href="/co-driver/plant/plant.css?v=1">
+</head>
+<body>
+<header>
+  <div class="nav"><span><a href="/co-driver/shower/">The shower</a><a href="/co-driver/plasma/">The plasma</a><a href="/co-driver/column/">The column</a></span><a href="/co-driver/gtl/de/" lang="de">Deutsch</a></div>
+  <h1>Gas to wax</h1>
+  <p>Hydrogen and carbon monoxide become wax, and a lot of heat. What doesn't react goes round again, so every mistake comes back. Take the load up and down. The program from the shower watches, and nobody has told it any chemistry.</p>
+  <div class="bar" id="goals" role="group" aria-label="Goal"><button data-g="normal">Normal load</button><button data-g="low">Low load</button><button data-g="high">High load</button><button data-g="wax">Heavier wax</button></div>
+</header>
+<main>
+<div class="stage">
+  <div>
+    <div class="room"><canvas id="scene" role="img" aria-label="The gas loop with compressor, reactor, wax tank and flare"></canvas></div>
+    <div class="hands" id="handles"></div>
+    <div class="bar"><button id="go">Pause</button><button data-r="1" aria-pressed="false">1×</button><button data-r="3" aria-pressed="true">3×</button><button data-r="10" aria-pressed="false">10×</button><button id="re">Start over</button></div>
+  </div>
+  <div>
+    <div class="st"><ol class="steps" id="steps"><li>Watching</li><li>Suggesting</li><li>Steering</li></ol>
+    <div class="say"><div id="say" aria-live="polite"></div><button id="let" hidden>Let it steer</button><button id="other">Let someone else teach it</button></div></div>
+    <div id="reads"></div>
+    <p class="key">Green band: close enough. Red line: never above. Yellow background: the program was steering. The program looks every 6 minutes of plant time. A new goal is approached over three and a half hours: that is the ramp.</p>
+  </div>
+</div>
+<section><h2>Make trouble</h2>
+  <div class="bar" id="ev"><button data-e="0">Less hydrogen in the gas</button><button data-e="1">The recycle compressor weakens</button><button data-e="2">Nitrogen slips in</button><button data-e="3" data-k="1">The cooling gets dirty</button><button data-e="4" data-k="1">The catalyst gets tired</button><button data-e="5" data-k="1">Sticky valves</button><button data-e="6" data-k="1">Swap fresh gas and purge</button><button data-e="9">Repair everything</button></div>
+  <div class="side" id="moves"></div></section>
+<section><div class="lh"><h2>What it has learned</h2><button id="truth" aria-pressed="false">Show the real reactor</button></div>
+  <p class="key">Its guess of what each reading does in the three and a half hours after one handle is moved. The wider the yellow, the less sure it is. <span id="kt" hidden>Dashed: what the plant really does from where it is now. The program never sees that.</span></p>
+  <div class="mat" id="mat"></div></section>
+<section class="two"><div><h2>All it is told</h2>
+  <p>This list and one look every 6 minutes. It doesn't know that gas goes round in a circle, that the reaction heats itself, or that the wax quality answers an hour late.</p>
+  <div style="overflow-x:auto"><table><thead><tr><th></th><th>lowest</th><th>highest</th><th>target</th><th>close enough</th></tr></thead><tbody id="list"></tbody></table></div></div>
+<div><h2>What is real in it</h2>
+  <ul><li>The loop is real: what the reaction doesn't use in the right proportion piles up, and only the purge lets it out. Nitrogen and light gas gather there too.</li>
+  <li>Hotter makes faster, and faster makes hotter. The temperature shoots over before it settles. Cool too hard at high load, and unused gas piles up until the pressure trips.</li>
+  <li>Hotter also makes lighter product. That is why wax quality and temperature pull on the same handle.</li>
+  <li>Much is left out: the reactor is one well-stirred point without hot spots, the reaction rates are plausible and not measured, and there is no start-up.</li></ul></div></section>
+<section><h2>Does it work?</h2>
+  <p>20 simulated operators each ran a reactor for 50 hours of plant time. Then the program got the handles for another 50, with four ramps to new goals, while the same operator carried on alone with an identical reactor. The program had never seen any of these runs.</p>
+  <div style="max-width:760px;overflow-x:auto"><table><thead><tr><th>Time with every reading near its target</th><th>operator alone</th><th>with the program</th></tr></thead><tbody><tr><th scope="row">No trouble</th><td>73%</td><td>98%</td></tr>
+  <tr><th scope="row">Ramps seven times faster</th><td>73%</td><td>94%</td></tr>
+  <tr><th scope="row">Less hydrogen in the gas</th><td>62%</td><td>93%</td></tr>
+  <tr><th scope="row">The recycle compressor weakens</th><td>73%</td><td>98%</td></tr>
+  <tr><th scope="row">Nitrogen slips in</th><td>66%</td><td>97%</td></tr>
+  <tr><th scope="row">The cooling gets dirty</th><td>65%</td><td>95%</td></tr>
+  <tr><th scope="row">The catalyst gets tired</th><td>23%</td><td>36%</td></tr>
+  <tr><th scope="row">Sticky valves</th><td>68%</td><td>97%</td></tr>
+  <tr><th scope="row">Fresh gas and purge swapped</th><td>23%</td><td>40%</td></tr></tbody></table></div>
+  <p>It dared to suggest something after about 23 hours of plant time. The scripted operator is simple: he turns one handle at a time and waits, so beating him proves little.</p>
+  <h3>Where it failed</h3>
+  <ul><li><b>A tired catalyst.</b> The old goals can no longer all be met at once. The program can't say so. It keeps pulling, and it lost the reactor 6 times in 20 runs, the operator 5 times.</li>
+  <li><b>Swapped handles.</b> With fresh gas and purge swapped it lost the reactor 6 times in 20 runs, the operator 15 times.</li>
+  <li><b>Dirty cooling.</b> It lost one reactor in 20 runs, and it went above the red temperature line more often than the operator did.</li>
+  <li><b>It only learns what someone shows it.</b> In my first version the operator moved the hydrogen handle so little that the gas supply's own drift hid the effect, and the program often never trusted itself. We gave him bolder test moves and the gas a steadier supply. The program is the same file as on the other pages.</li></ul>
+</section>
+</main>
+<footer><p>Everything runs in your browser and nothing is sent. The plant is simulated and simplified. Idea: Michael Wartmann. Program, simulation and first draft of the text: Claude.</p><p><a href="/">Sunflower World</a></p></footer>
+<script type="module">
+import{Reactor,LIST,LOOK,RAMP}from'/co-driver/gtl/gtl.js?v=1';import{Person}from'/co-driver/gtl/person.js?v=1';import{GOALS}from'/co-driver/gtl/goals.js?v=1';import{run,num}from'/co-driver/plant/plant.js?v=1';
+let ph=0,tank=.3;
+const KIND=[['#8fd0ff','H₂'],['#ff9d4d','CO'],['#9a8ea6','N₂'],['#d9c7e6','light']],dots=[...Array(150)].map((_,i)=>[(i*.618034)%1,(i*.754877)%1,((i*.569840)%1-.5)]);
+function draw(x,w,h,S,dt,y){ph+=dt;const l=w*.2,r=w*.77,t=78,b=h-112,rw=Math.min(74,w*.17),rt=t+34,rb=b-34,N=S.now,sum=S.n.reduce((a,v)=>a+v,0),X=S.n.map(v=>v/sum),lost=!!S.lost;
+  const txt=(s,a,c,col='#f6edf4',al='left',f='14px')=>{x.font=f+' "DM Sans",sans-serif';x.textAlign=al;x.fillStyle=col;x.fillText(s,a,c)},pipe=(p,c,k)=>{x.strokeStyle=c;x.lineWidth=k;x.lineJoin='round';x.lineCap='round';x.beginPath();p.forEach((q,i)=>i?x.lineTo(...q):x.moveTo(...q));x.stroke()};
+  const P=[[l,b],[l,t],[r,t],[r,b],[l,b]],seg=P.slice(1).map((q,i)=>Math.abs(q[0]-P[i][0])+Math.abs(q[1]-P[i][1])),all=seg.reduce((a,v)=>a+v,0),at=s=>{let d=(s%1)*all;for(let i=0;i<4;i++){if(d<=seg[i]){const u=d/seg[i];return[P[i][0]+(P[i+1][0]-P[i][0])*u,P[i][1]+(P[i+1][1]-P[i][1])*u,i]}d-=seg[i]}return[...P[0],0]};
+  pipe(P,'#4a3b58',24);pipe(P,'#120c18',18);
+  pipe([[0,t],[l,t]],'#4a3b58',16);pipe([[0,t],[l,t]],'#120c18',10);
+  /* reactor: boiling water around, tube inside */
+  const hot=Math.max(0,Math.min(1,(S.T-210)/36)),core=[Math.round(120+135*hot),Math.round(40+110*hot*hot),Math.round(110-70*hot)];
+  x.fillStyle='#2b5f8f';x.strokeStyle='#b9aebf';x.lineWidth=2.5;x.beginPath();x.roundRect(r-rw/2-13,rt,rw+26,rb-rt,14);x.fill();x.save();x.clip();for(let i=0;i<22;i++){const s=(i*.37+ph*(.15+N.r*.05))%1,a=i%2?r-rw/2-7:r+rw/2+7;x.strokeStyle='rgba(255,255,255,.6)';x.lineWidth=1.1;x.beginPath();x.arc(a+3*Math.sin(i*7),rb-s*(rb-rt),1.5+s*2,0,7);x.stroke()}x.restore();x.stroke();
+  const g=x.createLinearGradient(0,rt,0,rb);g.addColorStop(0,`rgb(${core})`);g.addColorStop(1,`rgb(${core.map(v=>Math.round(v*.72))})`);x.fillStyle=lost?'#3a3042':g;x.beginPath();x.roundRect(r-rw/2,rt+8,rw,rb-rt-16,8);x.fill();
+  /* the gas: as many dots as there is pressure, coloured by what is in it */
+  const many=Math.round(Math.min(150,N.p*4.6)),ed=[X[0],X[0]+X[1],X[0]+X[1]+X[2]];
+  for(let i=0;i<many;i++){const[s,k,o]=dots[i],q=at(s+(lost?0:ph*.045)),wide=q[2]==2&&q[1]>rt&&q[1]<rb?rw*.8:13,v=q[2]%2==0;x.fillStyle=KIND[k<ed[0]?0:k<ed[1]?1:k<ed[2]?2:3][0];x.beginPath();x.arc(q[0]+(v?o*wide:0),q[1]+(v?0:o*13),2.7,0,7);x.fill()}
+  for(let i=0;i<9;i++){const s=(i/9+ph*S.act[0]*.012)%1;x.fillStyle=KIND[i%3?0:1][0];x.beginPath();x.arc(s*l,t+((i*.62)%1-.5)*7,2.7,0,7);x.fill()}
+  txt('Fresh gas',6,t-20);
+  /* compressor */
+  const cy=(t+b)/2;x.fillStyle='#33273f';x.strokeStyle='#b9aebf';x.lineWidth=2.5;x.beginPath();x.arc(l,cy,24,0,7);x.fill();x.stroke();x.save();x.translate(l,cy);x.rotate(ph*(S.up.comp?2:4));x.strokeStyle='#ffc629';x.lineWidth=3;for(let i=0;i<3;i++){x.rotate(2.0944);x.beginPath();x.moveTo(0,3);x.quadraticCurveTo(9,6,15,0);x.stroke()}x.restore();
+  /* purge to the flare */
+  const fx=Math.max(20,l*.36),fy=b-18;pipe([[l-10,b],[fx,b],[fx,fy]],'#4a3b58',9);const f=lost?0:7+S.act[3]*5+2*Math.sin(ph*11);if(f){x.fillStyle='#ff7a3c';x.beginPath();x.moveTo(fx-6,fy);x.quadraticCurveTo(fx-9,fy-f*.5,fx+2*Math.sin(ph*5),fy-f);x.quadraticCurveTo(fx+9,fy-f*.5,fx+6,fy);x.fill();x.fillStyle='#ffd257';x.beginPath();x.moveTo(fx-3,fy);x.quadraticCurveTo(fx-4,fy-f*.3,fx,fy-f*.55);x.quadraticCurveTo(fx+4,fy-f*.3,fx+3,fy);x.fill()}txt('Purge',fx,b+24,'#f6edf4','center');
+  /* cooler and wax */
+  const sx=(l+r)/2,q=(S.wax-.85)/.08,wc=[Math.round(214+34*q),Math.round(170+66*q),Math.round(84+126*q)];x.fillStyle='#33273f';x.strokeStyle='#b9aebf';x.lineWidth=2.5;x.beginPath();x.roundRect(sx-30,b-22,60,44,12);x.fill();x.stroke();x.strokeStyle='#9ccbff';x.lineWidth=2;x.beginPath();for(let i=0;i<=30;i++){const a=sx-22+i*44/30,c=b-6+6*Math.sin(i*.95+ph*2);i?x.lineTo(a,c):x.moveTo(a,c)}x.stroke();
+  if(!lost)for(let i=0;i<3;i++){const s=(i/3+ph*(.2+y[0]*.09))%1;x.fillStyle=`rgb(${wc})`;x.beginPath();x.ellipse(sx,b+22+s*26,3,5,0,0,7);x.fill()}
+  tank=(tank+dt*y[0]*.0022)%1;x.fillStyle='#33273f';x.strokeStyle='#7d6d8a';x.beginPath();x.roundRect(sx-44,b+48,88,42,6);x.fill();x.save();x.clip();x.fillStyle=`rgb(${wc})`;x.fillRect(sx-44,b+90-6-32*tank,88,60);x.restore();x.stroke();txt('Wax',sx+54,b+68);txt(num(y[0],1)+' kg/h',sx+54,b+87,'#ffe9ad','left','bold 15px');
+  /* readings where they are measured */
+  x.shadowColor='#000';x.shadowBlur=6;txt(lost?'off':num(y[1],1)+' °C',r,(rt+rb)/2+5,'#fff','center','bold 15px');x.shadowBlur=0;
+  const mx=l+36,my=t+34;txt(num(y[3],1)+' bar',mx,my,'#ffe9ad','left','bold 15px');KIND.forEach(([c,n],i)=>{const a=my+20+i*19;x.fillStyle=c;x.beginPath();x.arc(mx+5,a-5,4.5,0,7);x.fill();txt(num(100*X[i])+' % '+n,mx+16,a,'#e6dcec','left','13px')})}
+run({Plant:Reactor,LIST,LOOK,RAMP,Person,GOALS,first:'normal',draw,
+  lost:{pressure:'The pressure went above 31 bar and the plant shut itself down. The crew is starting it again.',runaway:'The reactor ran away and the plant shut itself down. The crew is starting it again.'},
+  handles:[{name:'Fresh gas',unit:'mol/min',d:1,step:.5,test:2,less:'less',more:'more'},{name:'Hydrogen',unit:'H₂/CO',d:3,step:.005,test:.02,less:'less',more:'more'},{name:'Cooling water',unit:'°C',d:1,step:.5,test:2,less:'colder',more:'warmer'},{name:'Purge',unit:'mol/min',d:1,step:.1,test:.5,less:'less',more:'more'}],
+  readings:[{name:'Product',unit:'kg/h',d:1,view:[3,9],mat:.8},{name:'Reactor',unit:'°C',d:1,view:[212,240],mat:4},{name:'H₂/CO in the loop',unit:'',d:2,view:[1.4,3.2],mat:.3},{name:'Loop pressure',unit:'bar',d:1,view:[6,30],mat:2},{name:'Wax quality',unit:'%',d:1,view:[86,92],mat:.6}]});
+</script>
+</body></html>

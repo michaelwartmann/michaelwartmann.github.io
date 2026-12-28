@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Aus Gas wird Wachs | Sunflower World</title>
+<link rel="icon" type="image/png" href="/icons/favicon-64.png">
+<meta name="theme-color" content="#f3eee6">
+<meta name="description" content="Fahr einen kleinen Gas-zu-Wachs-Reaktor mit Kreislauf hoch und runter. Das Programm von der Dusche schaut zu und lernt auch das.">
+<link rel="alternate" hreflang="en" href="https://xn--iqru82bwkw.xn--rhqv96g/co-driver/gtl/"><link rel="alternate" hreflang="de" href="https://xn--iqru82bwkw.xn--rhqv96g/co-driver/gtl/de/">
+<link rel="stylesheet" href="/co-driver/plant/plant.css?v=1">
+</head>
+<body>
+<header>
+  <div class="nav"><span><a href="/co-driver/shower/de/">Die Dusche</a><a href="/co-driver/plasma/de/">Das Plasma</a><a href="/co-driver/column/de/">Die Kolonne</a></span><a href="/co-driver/gtl/" lang="en">English</a></div>
+  <h1>Aus Gas wird Wachs</h1>
+  <p>Aus Wasserstoff und Kohlenmonoxid werden Wachs und viel Wärme. Was nicht reagiert, läuft noch einmal im Kreis, also kommt jeder Fehler zurück. Fahr die Last hoch und runter. Das Programm von der Dusche schaut zu. Chemie hat ihm niemand beigebracht.</p>
+  <div class="bar" id="goals" role="group" aria-label="Ziel"><button data-g="normal">Normale Last</button><button data-g="low">Niedrige Last</button><button data-g="high">Hohe Last</button><button data-g="wax">Schwereres Wachs</button></div>
+</header>
+<main>
+<div class="stage">
+  <div>
+    <div class="room"><canvas id="scene" role="img" aria-label="Der Gaskreislauf mit Verdichter, Reaktor, Wachstank und Fackel"></canvas></div>
+    <div class="hands" id="handles"></div>
+    <div class="bar"><button id="go">Pause</button><button data-r="1" aria-pressed="false">1×</button><button data-r="3" aria-pressed="true">3×</button><button data-r="10" aria-pressed="false">10×</button><button id="re">Von vorn</button></div>
+  </div>
+  <div>
+    <div class="st"><ol class="steps" id="steps"><li>Zuschauen</li><li>Vorschlagen</li><li>Steuern</li></ol>
+    <div class="say"><div id="say" aria-live="polite"></div><button id="let" hidden>Lass es steuern</button><button id="other">Lass es jemand anderen lehren</button></div></div>
+    <div id="reads"></div>
+    <p class="key">Grünes Band: nah genug. Rote Linie: nie darüber. Gelber Hintergrund: das Programm hat gesteuert. Das Programm schaut alle 6 Minuten Anlagenzeit hin. Ein neues Ziel wird über dreieinhalb Stunden angefahren, das ist die Rampe.</p>
+  </div>
+</div>
+<section><h2>Mach Ärger</h2>
+  <div class="bar" id="ev"><button data-e="0">Weniger Wasserstoff im Gas</button><button data-e="1">Der Kreislaufverdichter wird schwach</button><button data-e="2">Stickstoff kommt mit</button><button data-e="3" data-k="1">Die Kühlung verschmutzt</button><button data-e="4" data-k="1">Der Katalysator wird müde</button><button data-e="5" data-k="1">Klemmende Ventile</button><button data-e="6" data-k="1">Frischgas und Abgas vertauschen</button><button data-e="9">Alles reparieren</button></div>
+  <div class="side" id="moves"></div></section>
+<section><div class="lh"><h2>Was es gelernt hat</h2><button id="truth" aria-pressed="false">Echten Reaktor zeigen</button></div>
+  <p class="key">Seine Vermutung, was jeder Messwert in den dreieinhalb Stunden nach einer Verstellung tut. Je breiter das Gelb, desto unsicherer ist es. <span id="kt" hidden>Gestrichelt: was die Anlage von hier aus wirklich tut. Das sieht das Programm nie.</span></p>
+  <div class="mat" id="mat"></div></section>
+<section class="two"><div><h2>Mehr weiß es nicht</h2>
+  <p>Diese Liste und alle 6 Minuten ein Blick. Es weiß nicht, dass Gas im Kreis läuft, dass die Reaktion sich selbst heizt oder dass die Wachsqualität erst nach einer Stunde antwortet.</p>
+  <div style="overflow-x:auto"><table><thead><tr><th></th><th>kleinster Wert</th><th>größter Wert</th><th>Ziel</th><th>nah genug</th></tr></thead><tbody id="list"></tbody></table></div></div>
+<div><h2>Was daran echt ist</h2>
+  <ul><li>Der Kreislauf ist echt: Was die Reaktion nicht im richtigen Verhältnis verbraucht, sammelt sich an, und nur das Abgas lässt es hinaus. Auch Stickstoff und leichte Gase sammeln sich dort.</li>
+  <li>Heißer macht schneller, und schneller macht heißer. Die Temperatur schießt erst über, bevor sie sich beruhigt. Wer bei hoher Last zu stark kühlt, staut ungenutztes Gas, bis der Druck die Anlage abschaltet.</li>
+  <li>Heißer macht auch das Produkt leichter. Deshalb ziehen Wachsqualität und Temperatur am selben Griff.</li>
+  <li>Vieles fehlt: Der Reaktor ist ein einziger gut gerührter Punkt ohne heiße Stellen, die Reaktionsgeschwindigkeiten sind plausibel und nicht gemessen, und ein Anfahren gibt es nicht.</li></ul></div></section>
+<section><h2>Funktioniert es?</h2>
+  <p>20 simulierte Bediener haben je 50 Stunden Anlagenzeit einen Reaktor gefahren. Danach bekam das Programm für weitere 50 Stunden die Griffe, mit vier Rampen zu neuen Zielen, während derselbe Bediener mit einem gleichen Reaktor allein weiterfuhr. Keinen dieser Läufe kannte das Programm.</p>
+  <div style="max-width:760px;overflow-x:auto"><table><thead><tr><th>Zeit mit allen Messwerten nah am Ziel</th><th>Bediener allein</th><th>mit dem Programm</th></tr></thead><tbody><tr><th scope="row">Kein Ärger</th><td>73%</td><td>98%</td></tr>
+  <tr><th scope="row">Rampen siebenmal so schnell</th><td>73%</td><td>94%</td></tr>
+  <tr><th scope="row">Weniger Wasserstoff im Gas</th><td>62%</td><td>93%</td></tr>
+  <tr><th scope="row">Der Kreislaufverdichter wird schwach</th><td>73%</td><td>98%</td></tr>
+  <tr><th scope="row">Stickstoff kommt mit</th><td>66%</td><td>97%</td></tr>
+  <tr><th scope="row">Die Kühlung verschmutzt</th><td>65%</td><td>95%</td></tr>
+  <tr><th scope="row">Der Katalysator wird müde</th><td>23%</td><td>36%</td></tr>
+  <tr><th scope="row">Klemmende Ventile</th><td>68%</td><td>97%</td></tr>
+  <tr><th scope="row">Frischgas und Abgas vertauscht</th><td>23%</td><td>40%</td></tr></tbody></table></div>
+  <p>Nach etwa 23 Stunden Anlagenzeit traute es sich den ersten Vorschlag. Der Bediener ist ein einfaches Skript: Er verstellt immer nur einen Griff und wartet. Ihn zu schlagen beweist wenig.</p>
+  <h3>Wo es gescheitert ist</h3>
+  <ul><li><b>Ein müder Katalysator.</b> Die alten Ziele lassen sich nicht mehr alle zugleich erreichen. Das kann das Programm nicht sagen. Es zieht weiter und verlor den Reaktor 6-mal in 20 Läufen, der Bediener 5-mal.</li>
+  <li><b>Vertauschte Griffe.</b> Sind Frischgas und Abgas vertauscht, verlor es den Reaktor 6-mal in 20 Läufen, der Bediener 15-mal.</li>
+  <li><b>Schmutzige Kühlung.</b> Es verlor einen Reaktor in 20 Läufen und lag häufiger über der roten Temperaturlinie als der Bediener.</li>
+  <li><b>Es lernt nur, was ihm jemand zeigt.</b> In meiner ersten Fassung bewegte der Bediener den Wasserstoffgriff so wenig, dass die Schwankung der Gasversorgung die Wirkung verdeckte, und das Programm traute sich oft nie etwas zu. Wir haben ihm mutigere Testschritte und dem Gas eine ruhigere Versorgung gegeben. Das Programm ist dieselbe Datei wie auf den anderen Seiten.</li></ul>
+</section>
+</main>
+<footer><p>Alles läuft in deinem Browser, nichts wird verschickt. Die Anlage ist simuliert und vereinfacht. Idee: Michael Wartmann. Programm, Simulation und erster Textentwurf: Claude.</p><p><a href="/">Sunflower World</a></p></footer>
+<script type="module">
+import{Reactor,LIST,LOOK,RAMP}from'/co-driver/gtl/gtl.js?v=1';import{Person}from'/co-driver/gtl/person.js?v=1';import{GOALS}from'/co-driver/gtl/goals.js?v=1';import{run,num}from'/co-driver/plant/plant.js?v=1';
+let ph=0,tank=.3;
+const KIND=[['#8fd0ff','H₂'],['#ff9d4d','CO'],['#9a8ea6','N₂'],['#d9c7e6','leicht']],dots=[...Array(150)].map((_,i)=>[(i*.618034)%1,(i*.754877)%1,((i*.569840)%1-.5)]);
+function draw(x,w,h,S,dt,y){ph+=dt;const l=w*.2,r=w*.77,t=78,b=h-112,rw=Math.min(74,w*.17),rt=t+34,rb=b-34,N=S.now,sum=S.n.reduce((a,v)=>a+v,0),X=S.n.map(v=>v/sum),lost=!!S.lost;
+  const txt=(s,a,c,col='#f6edf4',al='left',f='14px')=>{x.font=f+' "DM Sans",sans-serif';x.textAlign=al;x.fillStyle=col;x.fillText(s,a,c)},pipe=(p,c,k)=>{x.strokeStyle=c;x.lineWidth=k;x.lineJoin='round';x.lineCap='round';x.beginPath();p.forEach((q,i)=>i?x.lineTo(...q):x.moveTo(...q));x.stroke()};
+  const P=[[l,b],[l,t],[r,t],[r,b],[l,b]],seg=P.slice(1).map((q,i)=>Math.abs(q[0]-P[i][0])+Math.abs(q[1]-P[i][1])),all=seg.reduce((a,v)=>a+v,0),at=s=>{let d=(s%1)*all;for(let i=0;i<4;i++){if(d<=seg[i]){const u=d/seg[i];return[P[i][0]+(P[i+1][0]-P[i][0])*u,P[i][1]+(P[i+1][1]-P[i][1])*u,i]}d-=seg[i]}return[...P[0],0]};
+  pipe(P,'#4a3b58',24);pipe(P,'#120c18',18);
+  pipe([[0,t],[l,t]],'#4a3b58',16);pipe([[0,t],[l,t]],'#120c18',10);
+  /* reactor: boiling water around, tube inside */
+  const hot=Math.max(0,Math.min(1,(S.T-210)/36)),core=[Math.round(120+135*hot),Math.round(40+110*hot*hot),Math.round(110-70*hot)];
+  x.fillStyle='#2b5f8f';x.strokeStyle='#b9aebf';x.lineWidth=2.5;x.beginPath();x.roundRect(r-rw/2-13,rt,rw+26,rb-rt,14);x.fill();x.save();x.clip();for(let i=0;i<22;i++){const s=(i*.37+ph*(.15+N.r*.05))%1,a=i%2?r-rw/2-7:r+rw/2+7;x.strokeStyle='rgba(255,255,255,.6)';x.lineWidth=1.1;x.beginPath();x.arc(a+3*Math.sin(i*7),rb-s*(rb-rt),1.5+s*2,0,7);x.stroke()}x.restore();x.stroke();
+  const g=x.createLinearGradient(0,rt,0,rb);g.addColorStop(0,`rgb(${core})`);g.addColorStop(1,`rgb(${core.map(v=>Math.round(v*.72))})`);x.fillStyle=lost?'#3a3042':g;x.beginPath();x.roundRect(r-rw/2,rt+8,rw,rb-rt-16,8);x.fill();
+  /* the gas: as many dots as there is pressure, coloured by what is in it */
+  const many=Math.round(Math.min(150,N.p*4.6)),ed=[X[0],X[0]+X[1],X[0]+X[1]+X[2]];
+  for(let i=0;i<many;i++){const[s,k,o]=dots[i],q=at(s+(lost?0:ph*.045)),wide=q[2]==2&&q[1]>rt&&q[1]<rb?rw*.8:13,v=q[2]%2==0;x.fillStyle=KIND[k<ed[0]?0:k<ed[1]?1:k<ed[2]?2:3][0];x.beginPath();x.arc(q[0]+(v?o*wide:0),q[1]+(v?0:o*13),2.7,0,7);x.fill()}
+  for(let i=0;i<9;i++){const s=(i/9+ph*S.act[0]*.012)%1;x.fillStyle=KIND[i%3?0:1][0];x.beginPath();x.arc(s*l,t+((i*.62)%1-.5)*7,2.7,0,7);x.fill()}
+  txt('Frischgas',6,t-20);
+  /* compressor */
+  const cy=(t+b)/2;x.fillStyle='#33273f';x.strokeStyle='#b9aebf';x.lineWidth=2.5;x.beginPath();x.arc(l,cy,24,0,7);x.fill();x.stroke();x.save();x.translate(l,cy);x.rotate(ph*(S.up.comp?2:4));x.strokeStyle='#ffc629';x.lineWidth=3;for(let i=0;i<3;i++){x.rotate(2.0944);x.beginPath();x.moveTo(0,3);x.quadraticCurveTo(9,6,15,0);x.stroke()}x.restore();
+  /* purge to the flare */
+  const fx=Math.max(20,l*.36),fy=b-18;pipe([[l-10,b],[fx,b],[fx,fy]],'#4a3b58',9);const f=lost?0:7+S.act[3]*5+2*Math.sin(ph*11);if(f){x.fillStyle='#ff7a3c';x.beginPath();x.moveTo(fx-6,fy);x.quadraticCurveTo(fx-9,fy-f*.5,fx+2*Math.sin(ph*5),fy-f);x.quadraticCurveTo(fx+9,fy-f*.5,fx+6,fy);x.fill();x.fillStyle='#ffd257';x.beginPath();x.moveTo(fx-3,fy);x.quadraticCurveTo(fx-4,fy-f*.3,fx,fy-f*.55);x.quadraticCurveTo(fx+4,fy-f*.3,fx+3,fy);x.fill()}txt('Abgas',fx,b+24,'#f6edf4','center');
+  /* cooler and wax */
+  const sx=(l+r)/2,q=(S.wax-.85)/.08,wc=[Math.round(214+34*q),Math.round(170+66*q),Math.round(84+126*q)];x.fillStyle='#33273f';x.strokeStyle='#b9aebf';x.lineWidth=2.5;x.beginPath();x.roundRect(sx-30,b-22,60,44,12);x.fill();x.stroke();x.strokeStyle='#9ccbff';x.lineWidth=2;x.beginPath();for(let i=0;i<=30;i++){const a=sx-22+i*44/30,c=b-6+6*Math.sin(i*.95+ph*2);i?x.lineTo(a,c):x.moveTo(a,c)}x.stroke();
+  if(!lost)for(let i=0;i<3;i++){const s=(i/3+ph*(.2+y[0]*.09))%1;x.fillStyle=`rgb(${wc})`;x.beginPath();x.ellipse(sx,b+22+s*26,3,5,0,0,7);x.fill()}
+  tank=(tank+dt*y[0]*.0022)%1;x.fillStyle='#33273f';x.strokeStyle='#7d6d8a';x.beginPath();x.roundRect(sx-44,b+48,88,42,6);x.fill();x.save();x.clip();x.fillStyle=`rgb(${wc})`;x.fillRect(sx-44,b+90-6-32*tank,88,60);x.restore();x.stroke();txt('Wachs',sx+54,b+68);txt(num(y[0],1)+' kg/h',sx+54,b+87,'#ffe9ad','left','bold 15px');
+  /* readings where they are measured */
+  x.shadowColor='#000';x.shadowBlur=6;txt(lost?'aus':num(y[1],1)+' °C',r,(rt+rb)/2+5,'#fff','center','bold 15px');x.shadowBlur=0;
+  const mx=l+36,my=t+34;txt(num(y[3],1)+' bar',mx,my,'#ffe9ad','left','bold 15px');KIND.forEach(([c,n],i)=>{const a=my+20+i*19;x.fillStyle=c;x.beginPath();x.arc(mx+5,a-5,4.5,0,7);x.fill();txt(num(100*X[i])+' % '+n,mx+16,a,'#e6dcec','left','13px')})}
+run({Plant:Reactor,LIST,LOOK,RAMP,Person,GOALS,first:'normal',draw,
+  lost:{pressure:'Der Druck stieg über 31 bar, und die Anlage hat sich abgeschaltet. Die Mannschaft fährt sie wieder an.',runaway:'Der Reaktor ist durchgegangen, und die Anlage hat sich abgeschaltet. Die Mannschaft fährt sie wieder an.'},
+  handles:[{name:'Frischgas',unit:'mol/min',d:1,step:.5,test:2,less:'weniger',more:'mehr'},{name:'Wasserstoff',unit:'H₂/CO',d:3,step:.005,test:.02,less:'weniger',more:'mehr'},{name:'Kühlwasser',unit:'°C',d:1,step:.5,test:2,less:'kälter',more:'wärmer'},{name:'Abgas',unit:'mol/min',d:1,step:.1,test:.5,less:'weniger',more:'mehr'}],
+  readings:[{name:'Produkt',unit:'kg/h',d:1,view:[3,9],mat:.8},{name:'Reaktor',unit:'°C',d:1,view:[212,240],mat:4},{name:'H₂/CO im Kreislauf',unit:'',d:2,view:[1.4,3.2],mat:.3},{name:'Druck im Kreislauf',unit:'bar',d:1,view:[6,30],mat:2},{name:'Wachsqualität',unit:'%',d:1,view:[86,92],mat:.6}]});
+</script>
+</body></html>

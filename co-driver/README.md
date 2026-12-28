@@ -36,7 +36,7 @@ New in version 2: play of each handle learned by refitting the recorded looks; a
 
 Tried without gain: forecasting the swing, averaging the reading, a wider dead zone, weighting errors above `max` more heavily.
 
-Weak spots: in the old house the end effect of the hot tap changes sign with the flow, which one linear model can't hold. It still scalds about as often as the scripted operator. The learned play is rough. No test moves of its own yet. Not done: two showers on one heater, the column, the GTL-style reactor.
+Weak spots: in the old house the end effect of the hot tap changes sign with the flow, which one linear model can't hold. It still scalds about as often as the scripted operator. The learned play is rough. No test moves of its own yet. Not done: two showers on one heater.
 
 ## Get clean: 100 unseen random showers (job.mjs 5001 100), policy tuned on 1-40
 
@@ -75,3 +75,30 @@ Tuned on plasma seeds 1-28 and shower seeds 1-40, 101-200. Tested once on 5001-5
 | old house | 15.8% (14.2 s) | 16.8% (16.8 s) |
 
 Weak: the magnets' common mode drifts unseen; no knowledge of the point where the edge opens.
+
+## Step 3: the column and the reactor with recycle
+
+`controller.js` is unchanged (version 3), so the shower and plasma tests were not run again. Only the lists differ.
+
+- `column/column.js`: methanol and water, 10 stages, floods with hysteresis. 3 handles, 4 readings, a look every 8 minutes, about 4 hours to settle.
+- `gtl/gtl.js`: gas to wax with recycle and purge. Overshoots when warmed, trips on pressure when cooled too hard at high load. 4 handles, 5 readings, a look every 6 minutes, goals ramped over 35 looks.
+- `plant/`: what both pages share. `frame.html` + each `page.html` -> `build.py` writes both languages (`build.py FOLDER` writes a preview), `plant.js` the page, `worker.js` the controller's thread, `goals.mjs` writes `goals.js`.
+- `test/plant.mjs column|gtl [first seed] [runs] [print every n] [trouble 0-6 or -]`, `RAMP=5` in front for faster ramps.
+
+Built on seeds 1-12, tested once on 5001-5020. Share of time all readings within 1.5 tol, operator / co-driver:
+
+| column | | reactor | |
+|---|---|---|---|
+| no trouble | 63 / 86% | no trouble | 73 / 98% |
+| water in the feed | 42 / 76% | ramps in 5 looks | 73 / 94% |
+| feed pump surges | 57 / 77% | hydrogen-poor gas | 62 / 93% |
+| warm cooling water | 57 / 86% | recycle compressor weak | 73 / 98% |
+| cold draught | 57 / 82% | nitrogen slips in | 66 / 97% |
+| sticky valves | 49 / 67% | cooling fouls | 65 / 95%, 0 / 1 lost |
+| fouled packing | 58 / 82% | tired catalyst | 23 / 36%, 5 / 6 lost |
+| reflux and heat swapped | 21 / 31% | sticky valves | 68 / 97% |
+| | | fresh gas and purge swapped | 23 / 40%, 15 / 6 lost |
+
+What the list has to get right: a reading with a wide tolerance is never tested, so the controller never trusts itself (pressure drop 2.5 -> 1 mbar). Before that, 3 of 10 columns were never ready.
+What was changed in the simulated world to make the reactor learnable: larger test moves of the hydrogen handle, half the drift in the fresh gas, a look every 6 instead of 5 minutes. Before that, 3 of 10 were never ready.
+Weak: swapped handles; goals that can no longer be reached (it can't say so); it doesn't see flooding coming.

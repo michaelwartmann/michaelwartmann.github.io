@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="{{en||de}}">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title><!--title--> | Sunflower World</title>
+<link rel="icon" type="image/png" href="/icons/favicon-64.png">
+<meta name="theme-color" content="#f3eee6">
+<meta name="description" content="<!--about-->">
+<link rel="alternate" hreflang="en" href="https://xn--iqru82bwkw.xn--rhqv96g/co-driver/DIR/"><link rel="alternate" hreflang="de" href="https://xn--iqru82bwkw.xn--rhqv96g/co-driver/DIR/de/">
+<link rel="stylesheet" href="/co-driver/plant/plant.css?v=1">
+</head>
+<body>
+<header>
+  <div class="nav"><span><a href="/co-driver/shower/{{||de/}}">{{The shower||Die Dusche}}</a><a href="/co-driver/plasma/{{||de/}}">{{The plasma||Das Plasma}}</a><!--other--></span><a href="{{/co-driver/DIR/de/||/co-driver/DIR/}}" lang="{{de||en}}">{{Deutsch||English}}</a></div>
+  <h1><!--title--></h1>
+  <p><!--intro--></p>
+  <div class="bar" id="goals" role="group" aria-label="{{Goal||Ziel}}"><!--goals--></div>
+</header>
+<main>
+<div class="stage">
+  <div>
+    <div class="room"><canvas id="scene" role="img" aria-label="<!--alt-->"></canvas></div>
+    <div class="hands" id="handles"></div>
+    <div class="bar"><button id="go">{{Pause||Pause}}</button><button data-r="1" aria-pressed="false">1×</button><button data-r="3" aria-pressed="true">3×</button><button data-r="10" aria-pressed="false">10×</button><button id="re">{{Start over||Von vorn}}</button></div>
+  </div>
+  <div>
+    <div class="st"><ol class="steps" id="steps"><li>{{Watching||Zuschauen}}</li><li>{{Suggesting||Vorschlagen}}</li><li>{{Steering||Steuern}}</li></ol>
+    <div class="say"><div id="say" aria-live="polite"></div><button id="let" hidden>{{Let it steer||Lass es steuern}}</button><button id="other">{{Let someone else teach it||Lass es jemand anderen lehren}}</button></div></div>
+    <div id="reads"></div>
+    <p class="key">{{Green band: close enough. Red line: never above. Yellow background: the program was steering.||Grünes Band: nah genug. Rote Linie: nie darüber. Gelber Hintergrund: das Programm hat gesteuert.}} <!--clock--></p>
+  </div>
+</div>
+<section><h2>{{Make trouble||Mach Ärger}}</h2>
+  <div class="bar" id="ev"><!--trouble--><button data-e="9">{{Repair everything||Alles reparieren}}</button></div>
+  <div class="side" id="moves"></div></section>
+<section><div class="lh"><h2>{{What it has learned||Was es gelernt hat}}</h2><button id="truth" aria-pressed="false"><!--truth--></button></div>
+  <p class="key"><!--curves--> <span id="kt" hidden>{{Dashed: what the plant really does from where it is now. The program never sees that.||Gestrichelt: was die Anlage von hier aus wirklich tut. Das sieht das Programm nie.}}</span></p>
+  <div class="mat" id="mat"></div></section>
+<section class="two"><div><h2>{{All it is told||Mehr weiß es nicht}}</h2>
+  <p><!--told--></p>
+  <div style="overflow-x:auto"><table><thead><tr><th></th><th>{{lowest||kleinster Wert}}</th><th>{{highest||größter Wert}}</th><th>{{target||Ziel}}</th><th>{{close enough||nah genug}}</th></tr></thead><tbody id="list"></tbody></table></div></div>
+<div><h2>{{What is real in it||Was daran echt ist}}</h2>
+  <ul><!--real--></ul></div></section>
+<section><h2>{{Does it work?||Funktioniert es?}}</h2>
+  <p><!--test--></p>
+  <div style="max-width:760px;overflow-x:auto"><table><thead><tr><th>{{Time with every reading near its target||Zeit mit allen Messwerten nah am Ziel}}</th><th>{{operator alone||Bediener allein}}</th><th>{{with the program||mit dem Programm}}</th></tr></thead><tbody><!--table--></tbody></table></div>
+  <p><!--after--></p>
+  <h3>{{Where it failed||Wo es gescheitert ist}}</h3>
+  <ul><!--failed--></ul>
+</section>
+</main>
+<footer><p>{{Everything runs in your browser and nothing is sent. The plant is simulated and simplified. Idea: Michael Wartmann. Program, simulation and first draft of the text: Claude.||Alles läuft in deinem Browser, nichts wird verschickt. Die Anlage ist simuliert und vereinfacht. Idee: Michael Wartmann. Programm, Simulation und erster Textentwurf: Claude.}}</p><p><a href="/">Sunflower World</a></p></footer>
+<script type="module">
+<!--script-->
+</script>
+</body></html>

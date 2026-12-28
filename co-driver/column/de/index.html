@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Die Kolonne | Sunflower World</title>
+<link rel="icon" type="image/png" href="/icons/favicon-64.png">
+<meta name="theme-color" content="#f3eee6">
+<meta name="description" content="Fahr eine kleine Destillationskolonne. Das Programm, das die Dusche und das Plasma gelernt hat, schaut zu und lernt auch das.">
+<link rel="alternate" hreflang="en" href="https://xn--iqru82bwkw.xn--rhqv96g/co-driver/column/"><link rel="alternate" hreflang="de" href="https://xn--iqru82bwkw.xn--rhqv96g/co-driver/column/de/">
+<link rel="stylesheet" href="/co-driver/plant/plant.css?v=1">
+</head>
+<body>
+<header>
+  <div class="nav"><span><a href="/co-driver/shower/de/">Die Dusche</a><a href="/co-driver/plasma/de/">Das Plasma</a><a href="/co-driver/gtl/de/">Der Reaktor</a></span><a href="/co-driver/column/" lang="en">English</a></div>
+  <h1>Die Kolonne</h1>
+  <p>Methanol steigt nach oben, Wasser fließt nach unten, und jeder Griff bewegt alles. Bring die Messwerte in ihre grünen Bänder. Das Programm von der Dusche schaut zu. Niemand hat ihm gesagt, was eine Kolonne ist.</p>
+  <div class="bar" id="goals" role="group" aria-label="Ziel"><button data-g="normal">Normal</button><button data-g="top">Reineres Methanol</button><button data-g="bottom">Saubereres Wasser</button><button data-g="heat">Heizung sparen</button></div>
+</header>
+<main>
+<div class="stage">
+  <div>
+    <div class="room"><canvas id="scene" role="img" aria-label="Die Kolonne, unten der Verdampfer, oben der Kondensator"></canvas></div>
+    <div class="hands" id="handles"></div>
+    <div class="bar"><button id="go">Pause</button><button data-r="1" aria-pressed="false">1×</button><button data-r="3" aria-pressed="true">3×</button><button data-r="10" aria-pressed="false">10×</button><button id="re">Von vorn</button></div>
+  </div>
+  <div>
+    <div class="st"><ol class="steps" id="steps"><li>Zuschauen</li><li>Vorschlagen</li><li>Steuern</li></ol>
+    <div class="say"><div id="say" aria-live="polite"></div><button id="let" hidden>Lass es steuern</button><button id="other">Lass es jemand anderen lehren</button></div></div>
+    <div id="reads"></div>
+    <p class="key">Grünes Band: nah genug. Rote Linie: nie darüber. Gelber Hintergrund: das Programm hat gesteuert. Das Programm schaut alle 8 Minuten Anlagenzeit hin. Bei 3× sind das drei Blicke pro Sekunde.</p>
+  </div>
+</div>
+<section><h2>Mach Ärger</h2>
+  <div class="bar" id="ev"><button data-e="0">Mehr Wasser im Zulauf</button><button data-e="1">Die Zulaufpumpe legt zu</button><button data-e="2">Warmes Kühlwasser</button><button data-e="3">Kalte Zugluft</button><button data-e="4" data-k="1">Klemmende Ventile</button><button data-e="5" data-k="1">Verschmutzte Packung</button><button data-e="6" data-k="1">Rücklauf und Heizung vertauschen</button><button data-e="9">Alles reparieren</button></div>
+  <div class="side" id="moves"></div></section>
+<section><div class="lh"><h2>Was es gelernt hat</h2><button id="truth" aria-pressed="false">Echte Kolonne zeigen</button></div>
+  <p class="key">Seine Vermutung, was jeder Messwert in den 5 Stunden nach einer Verstellung tut. Je breiter das Gelb, desto unsicherer ist es. <span id="kt" hidden>Gestrichelt: was die Anlage von hier aus wirklich tut. Das sieht das Programm nie.</span></p>
+  <div class="mat" id="mat"></div></section>
+<section class="two"><div><h2>Mehr weiß es nicht</h2>
+  <p>Diese Liste und alle 8 Minuten ein Blick. Es weiß nicht, was da kocht, dass die Heizung oben in Minuten und unten in Stunden wirkt oder dass zu viel davon die Kolonne flutet.</p>
+  <div style="overflow-x:auto"><table><thead><tr><th></th><th>kleinster Wert</th><th>größter Wert</th><th>Ziel</th><th>nah genug</th></tr></thead><tbody id="list"></tbody></table></div></div>
+<div><h2>Was daran echt ist</h2>
+  <ul><li>Siedepunkte und Dampf stammen aus veröffentlichten Daten für Methanol und Wasser, beim Druck jeder der zehn Stufen. Nach einer Verstellung dauert es etwa vier Stunden, bis Ruhe ist.</li>
+  <li>Bei zu viel Heizung und Rücklauf zusammen staut die Packung ihre Flüssigkeit. Der Druckverlust springt, die Trennung ist weg, und sie läuft erst leer, wenn man deutlich unter den Punkt zurückgeht, an dem es anfing.</li>
+  <li>Die Laborwerte an den beiden Tanks sind nur für dich. Das Programm fährt nach Temperatur, wie bei vielen echten Kolonnen.</li>
+  <li>Weggelassen: Füllstände, die weglaufen, An- und Abfahren und die Wärme, die im Stahl steckt.</li></ul></div></section>
+<section><h2>Funktioniert es?</h2>
+  <p>20 simulierte Bediener haben je 67 Stunden Anlagenzeit eine Kolonne gefahren. Danach bekam das Programm für weitere 67 Stunden die Griffe, mit vier neuen Zielen, während derselbe Bediener mit einer gleichen Kolonne allein weiterfuhr. Keinen dieser Läufe kannte das Programm.</p>
+  <div style="max-width:760px;overflow-x:auto"><table><thead><tr><th>Zeit mit allen Messwerten nah am Ziel</th><th>Bediener allein</th><th>mit dem Programm</th></tr></thead><tbody><tr><th scope="row">Kein Ärger</th><td>63%</td><td>86%</td></tr>
+  <tr><th scope="row">Mehr Wasser im Zulauf</th><td>42%</td><td>76%</td></tr>
+  <tr><th scope="row">Die Zulaufpumpe legt zu</th><td>57%</td><td>77%</td></tr>
+  <tr><th scope="row">Warmes Kühlwasser</th><td>57%</td><td>86%</td></tr>
+  <tr><th scope="row">Kalte Zugluft</th><td>57%</td><td>82%</td></tr>
+  <tr><th scope="row">Klemmende Ventile</th><td>49%</td><td>67%</td></tr>
+  <tr><th scope="row">Verschmutzte Packung</th><td>58%</td><td>82%</td></tr>
+  <tr><th scope="row">Rücklauf und Heizung vertauscht</th><td>21%</td><td>31%</td></tr></tbody></table></div>
+  <p>Nach etwa 24 Stunden Anlagenzeit traute es sich den ersten Vorschlag. Der Bediener ist ein einfaches Skript: Er verstellt immer nur einen Griff und wartet. Ihn zu schlagen beweist wenig.</p>
+  <h3>Wo es gescheitert ist</h3>
+  <ul><li><b>Das Programm ist unverändert, aber meine erste Liste war schlecht.</b> Ich hatte beim Druckverlust eine großzügige Toleranz eingetragen. Keine Verstellung war je groß genug, um seine Vorhersage dort zu prüfen, und so traute es sich oft nie etwas zu. Eine engere Toleranz hat das behoben. Wer die Liste schreibt, muss das immer noch wissen.</li>
+  <li><b>Vertauschte Griffe.</b> Wenn Rücklauf und Heizung die Plätze tauschen, fängt es sich kaum, und der Bediener auch nicht. In vielen Läufen war die Kolonne geflutet, bevor es jemand verstanden hatte.</li>
+  <li><b>Fluten.</b> Es kennt nur gerade Linien und sieht diese Klippe nicht. Es bleibt unter der roten Linie, und ohne Ärger hat das gereicht. Mit verschmutzter Packung oder zu starker Zulaufpumpe kam es in manchen Läufen trotzdem darüber, kürzer als der Bediener.</li></ul>
+</section>
+</main>
+<footer><p>Alles läuft in deinem Browser, nichts wird verschickt. Die Anlage ist simuliert und vereinfacht. Idee: Michael Wartmann. Programm, Simulation und erster Textentwurf: Claude.</p><p><a href="/">Sunflower World</a></p></footer>
+<script type="module">
+import{Column,LIST,LOOK}from'/co-driver/column/column.js?v=1';import{Person}from'/co-driver/column/person.js?v=1';import{GOALS}from'/co-driver/column/goals.js?v=1';import{run,num}from'/co-driver/plant/plant.js?v=1';
+let ph=0;
+const mix=(a,b,t)=>a.map((v,i)=>Math.round(v+(b[i]-v)*t)),rgb=(c,a=1)=>`rgba(${c.join(',')},${a})`,WATER=[56,132,214],METH=[246,156,58],tone=x=>mix(WATER,METH,Math.max(0,Math.min(1,x)));
+const drop=[...Array(46)].map((_,i)=>[(i*.618)%1,(i*.377)%1,.7+(i*.23)%.6]);
+function draw(x,w,h,S,dt,y){ph+=dt;const F=S.flows,cx=w*.42,W=Math.min(92,w*.2),top=84,bot=h-104,sh=(bot-top)/10,L=cx-W/2,R=cx+W/2,right=Math.min(w-62,R+Math.max(96,w*.27)),fl=S.flood;
+  const pipe=(p,c,b)=>{x.strokeStyle=c;x.lineWidth=b;x.lineJoin='round';x.beginPath();p.forEach((q,i)=>i?x.lineTo(...q):x.moveTo(...q));x.stroke()},txt=(s,a,b,c='#f6edf4',al='left',f='14px')=>{x.font=f+' "DM Sans",sans-serif';x.textAlign=al;x.fillStyle=c;x.fillText(s,a,b)},
+    flow=(p,c,v,b=3)=>{pipe(p,rgb(c,.4),b+3);x.save();x.setLineDash([7,11]);x.lineDashOffset=-ph*(8+v*9);pipe(p,rgb(c),b);x.restore()};
+  const cT=tone(S.x[0]),cB=tone(S.x[11]);
+  /* top: vapour to the cooler, drum, reflux, product */
+  flow([[cx,top],[cx,46],[right-22,46]],mix(cT,[255,255,255],.5),F.V*.6,3);
+  x.fillStyle='#33273f';x.strokeStyle='#8fb7e6';x.lineWidth=2;x.beginPath();x.roundRect(right-22,32,44,30,6);x.fill();x.stroke();x.beginPath();for(let i=0;i<=30;i++){const a=right-16+i*32/30,b=47+7*Math.sin(i*.9+ph*(1+S.act[2]/25));i?x.lineTo(a,b):x.moveTo(a,b)}x.strokeStyle='#9ccbff';x.stroke();
+  flow([[right,62],[right,top+14]],cT,F.V*.6);x.fillStyle='#33273f';x.strokeStyle='#7d6d8a';x.beginPath();x.roundRect(right-26,top+14,52,22,11);x.fill();x.stroke();x.save();x.clip();x.fillStyle=rgb(cT);x.fillRect(right-26,top+25,52,12);x.restore();
+  flow([[right-26,top+25],[R+4,top+25],[R-6,top+25]],cT,F.R,1.5+F.R*.5);
+  const ty=top+92;flow([[right,top+36],[right,ty]],cT,F.D,1.5+F.D*.5);
+  const tank=(a,b,c,name,lab)=>{x.fillStyle='#33273f';x.strokeStyle='#7d6d8a';x.lineWidth=2;x.beginPath();x.roundRect(a-30,b,60,46,6);x.fill();x.stroke();x.save();x.clip();x.fillStyle=rgb(c);x.fillRect(a-30,b+16+Math.sin(ph*1.5),60,40);x.restore();txt(name,a,b+63,'#f6edf4','center');txt(lab,a,b+80,'#cbbfd4','center','13px')};
+  const lab=S.lab();tank(right,ty,cT,'Methanol',num(lab[0],1)+' % Wasser');
+  /* the packing, stage by stage */
+  for(let i=1;i<=10;i++){const b=top+(i-1)*sh;x.fillStyle=rgb(tone(S.x[i]),.42+.4*fl);x.fillRect(L,b,W,sh+.6);x.strokeStyle='rgba(255,255,255,.13)';x.lineWidth=1;x.beginPath();for(let k=0;k<=8;k++){const a=L+k*W/8;x.moveTo(a,b+(k%2?sh:0));x.lineTo(a+W/8*(k<8),b+(k%2?0:sh))}x.stroke()}
+  x.save();x.beginPath();x.rect(L,top,W,bot-top);x.clip();
+  for(const[a,b,v]of drop){const s=((b+ph*v*(.16+F.R*.02)*(1-.8*fl))%1),q=top+s*(bot-top),k=Math.max(1,Math.min(10,Math.ceil(s*10)));x.fillStyle=rgb(mix(tone(S.x[k]),[255,255,255],.35));x.beginPath();x.ellipse(L+a*W,q,1.8,3.4,0,0,7);x.fill();
+    const u=1-((b*1.7+ph*v*F.V*.055)%1);x.strokeStyle='rgba(255,255,255,.55)';x.lineWidth=1.2;x.beginPath();x.arc(L+((a*1.9)%1)*W,top+u*(bot-top),2.6+fl*3,0,7);x.stroke()}
+  if(fl>.03){x.fillStyle=`rgba(255,255,255,${.35*fl})`;x.fillRect(L,bot-(bot-top)*Math.min(1,fl*1.1),W,bot-top)}x.restore();
+  x.strokeStyle=fl>.15?'#ff8d80':'#b9aebf';x.lineWidth=3;x.beginPath();x.roundRect(L-2,top-10,W+4,bot-top+20,14);x.stroke();
+  if(fl>.15){x.fillStyle='#ff8d80';x.beginPath();x.roundRect(cx-44,(top+bot)/2-15,88,28,6);x.fill();txt('geflutet',cx,(top+bot)/2+5,'#2a1f33','center','bold 15px')}
+  /* feed */
+  const fy=top+5.5*sh;flow([[8,fy],[L-2,fy]],mix(WATER,METH,.5),F.F*.6,4);txt('Zulauf',10,fy-12);
+  /* thermometers */
+  for(const[k,i]of[[3,0],[9,1]]){const b=top+(k-.5)*sh;x.fillStyle='#ffc629';x.beginPath();x.arc(L-2,b,5,0,7);x.fill();txt(num(y[i],1)+' °C',L-13,b+5,'#ffe9ad','right','bold 15px')}
+  txt(num(y[2])+' mbar',cx+9,38,'#ffe9ad','left','bold 15px');
+  /* boiler */
+  const by=bot+22,q=(S.act[1]-3)/4;pipe([[cx-16,bot+8],[cx-16,by+4]],'#7d6d8a',3);pipe([[cx+16,bot+8],[cx+16,by+4]],'#7d6d8a',3);x.fillStyle='#33273f';x.strokeStyle='#b9aebf';x.lineWidth=2.5;x.beginPath();x.roundRect(cx-52,by,104,44,18);x.fill();x.save();x.clip();x.fillStyle=rgb(cB,.85);x.fillRect(cx-52,by+14,104,34);for(let i=0;i<16;i++){const s=(i*.37+ph*(.3+F.V*.09))%1;x.strokeStyle='rgba(255,255,255,.6)';x.lineWidth=1.2;x.beginPath();x.arc(cx-44+(i*29)%90,by+42-s*28,1.5+s*2.4,0,7);x.stroke()}x.restore();x.stroke();
+  for(let i=0;i<7;i++){const a=cx-39+i*13,s=5+10*Math.max(.05,q)+2.4*Math.sin(ph*9+i*2);x.fillStyle=i%2?'#ffb02e':'#ff7a3c';x.beginPath();x.moveTo(a-5,by+62);x.quadraticCurveTo(a-4,by+56,a,by+61-s);x.quadraticCurveTo(a+4,by+56,a+5,by+62);x.fill()}
+  const wy=Math.min(by-24,h-90);flow([[cx+52,by+26],[right-52,by+26],[right-52,wy+30],[right-30,wy+30]],cB,F.B,1.5+F.B*.5);tank(right,wy,cB,'Wasser',num(lab[1],1)+' % Methanol')}
+run({Plant:Column,LIST,LOOK,Person,GOALS,first:'normal',draw,lost:{},
+  handles:[{name:'Rücklauf',unit:'%',d:0,step:1,test:4,less:'weniger',more:'mehr'},{name:'Heizung',unit:'kW',d:2,step:.05,test:.2,less:'weniger',more:'mehr'},{name:'Kühlung',unit:'%',d:0,step:1,test:3,less:'weniger',more:'mehr'}],
+  readings:[{name:'Temperatur oben',unit:'°C',d:1,view:[62,74],mat:1.6},{name:'Temperatur unten',unit:'°C',d:1,view:[66,98],mat:6},{name:'Druck',unit:'mbar',d:0,view:[900,1100],mat:50},{name:'Druckverlust',unit:'mbar',d:1,view:[0,16],mat:1.2}]});
+</script>
+</body></html>
