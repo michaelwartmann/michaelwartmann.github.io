@@ -1,0 +1,178 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Eight magnets | Sunflower World</title>
+<link rel="icon" type="image/png" href="/icons/favicon-64.png">
+<meta name="theme-color" content="#f3eee6">
+<meta name="description" content="Shape a slow-motion plasma with eight magnets. The program that learned the shower watches and learns this too.">
+<link rel="alternate" hreflang="en" href="https://xn--iqru82bwkw.xn--rhqv96g/co-driver/plasma/"><link rel="alternate" hreflang="de" href="https://xn--iqru82bwkw.xn--rhqv96g/co-driver/plasma/de/">
+<style>
+@font-face{font-family:"DM Sans";src:url(/fonts/dm-sans-regular.woff2) format("woff2");font-weight:400 500;font-display:swap}
+@font-face{font-family:"DM Sans";src:url(/fonts/dm-sans-bold.woff2) format("woff2");font-weight:700;font-display:swap}
+@font-face{font-family:Fraunces;src:url(/fonts/fraunces-regular.woff2) format("woff2");font-weight:400;font-display:swap}
+:root{color-scheme:light;--bg:#f3eee6;--white:#fff;--ink:#2a1f33;--soft:#65586e;--pull:#b4510a;--push:#1f62a8;--sun:#ffc629;--line:#d8cfc6;--glow:#c8357f}
+*{box-sizing:border-box;min-width:0}[hidden]{display:none!important}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.5 "DM Sans",system-ui,sans-serif;overflow-x:clip}
+main,header,footer{max-width:1160px;margin:0 auto;padding:0 max(16px,env(safe-area-inset-left))}
+h1,h2{font-family:Fraunces,Georgia,serif;font-weight:400;line-height:1.1;margin:0;text-wrap:balance}h1{font-size:clamp(30px,5vw,50px)}h2{font-size:clamp(23px,2.6vw,30px)}h3{font-size:16px;line-height:1.3;margin:0}
+p{margin:.5em 0 0;max-width:62ch}a{color:inherit;text-underline-offset:3px}
+button{font:inherit;color:inherit;cursor:pointer;border:1px solid var(--line);background:var(--white);border-radius:10px;min-height:44px;padding:6px 14px;line-height:1.2}
+button:hover{border-color:var(--ink)}button[aria-pressed=true]{background:var(--ink);color:#fff;border-color:var(--ink)}:focus-visible{outline:3px solid #0a84c6;outline-offset:2px}
+header{padding-top:16px;padding-bottom:14px}.nav{display:flex;justify-content:space-between;gap:12px;margin-bottom:14px;font-size:15px}
+.stage{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:20px 28px;align-items:start}
+.bar{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-top:12px}
+.room{position:relative;background:#1d1526;border-radius:16px 16px 0 0;overflow:hidden;color:#f6edf4}#scene{display:block;width:100%;height:520px}
+.mag{position:absolute;width:52px;height:48px;margin:-24px 0 0 -26px;padding:0;border-radius:12px;border:2px solid #7d6d8a;background:#33273f;color:#fff;font-size:15px;font-weight:700;font-variant-numeric:tabular-nums;touch-action:none;line-height:1}
+.mag small{display:block;font-size:12px;font-weight:400;margin-top:3px}.mag small:empty{display:none}.mag[aria-pressed=true]{background:#fff;color:var(--ink);border-color:var(--sun);box-shadow:0 0 0 3px var(--sun)}.mag.ask{border-color:var(--sun)}
+.hand{background:var(--white);border:1px solid var(--line);border-top:0;padding:10px 14px 12px}.hand .row{display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:10px;align-items:center;margin-top:6px}.hand input{width:100%;height:44px;margin:0;accent-color:var(--ink)}.hand button{min-width:92px;font-weight:700}
+.load{display:grid;grid-template-columns:1fr 1fr;gap:4px 18px;background:var(--white);border:1px solid var(--line);border-top:0;border-radius:0 0 16px 16px;padding:10px 14px 12px;font-size:15px}.load p{grid-column:1/-1;margin:0;font-size:14px;color:var(--soft);line-height:1.35}.load b{font-variant-numeric:tabular-nums}
+.g{position:relative;height:10px;border-radius:5px;background:var(--line);margin-top:4px}.g i{position:absolute;top:0;height:100%;border-radius:5px;background:var(--glow)}.g:after{content:"";position:absolute;left:50%;top:-3px;width:2px;height:16px;background:var(--ink)}
+.steps{display:grid;grid-template-columns:repeat(3,1fr);list-style:none;padding:0;margin:0 0 12px}.steps li{margin:0;padding:0 6px 8px 0;border-bottom:4px solid var(--line);font-size:15px;color:var(--soft)}.steps li.on{border-color:var(--sun);color:var(--ink);font-weight:700}
+.say{background:var(--sun);border-radius:4px 16px 16px 16px;padding:14px 16px;font-size:18px;line-height:1.4;min-height:5.2em}.say button{margin:10px 6px 0 0;background:var(--ink);color:#fff;border-color:var(--ink);font-weight:700}
+.learn{margin-top:18px}.lh{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:8px}.lh button{font-size:15px}
+.eight{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin-top:10px}.eight div{font-size:14px;line-height:1.25}.eight canvas{width:100%;height:132px;display:block;background:var(--white);border:1px solid var(--line);border-radius:6px;margin-bottom:3px}
+.key{font-size:14px;color:var(--soft);margin-top:4px}section{margin-top:40px}
+.tr{position:relative;margin-top:14px}.tr canvas{width:100%;display:block;background:var(--white);border:1px solid var(--line);border-radius:6px;margin-top:4px}.tr h3{margin-top:12px}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:28px 40px}table{border-collapse:collapse;width:100%;font-variant-numeric:tabular-nums;margin-top:10px;font-size:16px}th,td{text-align:right;padding:8px 10px 8px 0;border-bottom:1px solid var(--line);font-weight:400}th:first-child{text-align:left}thead th{font-size:14px;color:var(--soft);vertical-align:bottom;line-height:1.25}
+ul{padding-left:1.1em;max-width:62ch;margin:.6em 0 0}li{margin:.35em 0}footer{padding-top:40px;padding-bottom:44px;font-size:15px;color:var(--soft)}
+@media(max-width:820px){.two{grid-template-columns:minmax(0,1fr)}.stage{display:flex;flex-direction:column;gap:12px;align-items:stretch}.stage>div{display:contents}.st{order:-1}.steps{margin-bottom:8px}.hand,.load{margin-top:-12px}#scene{height:400px}.say{min-height:4.6em;font-size:16px;padding:10px 14px}.eight{gap:8px}.eight canvas{height:104px}h1{font-size:28px}header{padding-top:10px;padding-bottom:10px}header p{font-size:16px}.nav{margin-bottom:8px}#shapes{gap:6px}#shapes button{padding:4px 10px;font-size:15px;flex:auto}section{margin-top:32px}}
+</style>
+</head>
+<body>
+<header>
+  <div class="nav"><a href="/co-driver/shower/">The shower</a><a href="/co-driver/plasma/de/" lang="de">Deutsch</a></div>
+  <h1>Eight magnets</h1>
+  <p>A plasma in slow motion. Bring its edge onto the dashed line. The program that learned the shower watches, and nobody has told it what a plasma is.</p>
+  <div class="bar" id="shapes" role="group" aria-label="Target shape"><button data-s="calm">Calm</button><button data-s="tall">Tall</button><button data-s="dee">D-shape</button><button data-s="wide">Wide</button><button data-s="tilt">Tilted</button></div>
+</header>
+<main>
+<div class="stage">
+  <div>
+    <div class="room" id="room"><canvas id="scene" role="img" aria-label="Cross-section of the plasma between eight magnets"></canvas></div>
+    <div class="hand"><b id="hn"></b><div class="row"><button id="less">Push</button><input type="range" min="-30" max="30" step="1" id="sl"><button id="more">Pull</button></div></div>
+    <div class="load"><div>Sideways <b id="l0"></b><div class="g"><i id="g0"></i></div></div><div>Up and down <b id="l1"></b><div class="g"><i id="g1"></i></div></div><p>Load of the fast loop that keeps the plasma in the middle. Your magnets should take this work off it.</p></div>
+  </div>
+  <div>
+    <div class="st"><ol class="steps" id="steps"><li>Watching</li><li>Suggesting</li><li>Steering</li></ol>
+    <div class="say"><div id="say" aria-live="polite"></div><button id="let" hidden>Let it steer</button><button id="show">Let someone else teach it</button></div></div>
+    <div class="learn"><div class="lh"><h2>What it has learned</h2><button id="truth" aria-pressed="false">Show the real plasma</button></div>
+      <p class="key">Its guess of where the edge goes, half a minute after one magnet pulls 10 points more. Drawn 6 times larger than it is. The wider the yellow, the less sure it is. <span id="kt" hidden>Dashed: what the plasma really does. The program never sees that.</span></p>
+      <div class="eight" id="eight"></div></div>
+  </div>
+</div>
+<section><h2>Make trouble</h2>
+  <div class="bar" id="ev"><button data-e="0">A burst of heat</button><button data-e="1">Dust falls in</button><button data-e="2">A shove from below</button><button data-e="3">The top magnet dies</button><button data-e="4">Swap two magnet cables</button><button data-e="9">Repair everything</button></div>
+  <div class="tr" id="tr"><h3>Edge, cm away from the line: worst place in black, average in pink</h3><canvas id="c0" height="140" role="img" aria-label="Distance from the target over the last five minutes"></canvas>
+    <h3>Load of the fast loop, %: sideways in black, up and down in pink</h3><canvas id="c1" height="120" role="img" aria-label="Load over the last five minutes"></canvas>
+    <h3>All eight magnets, %: the chosen one in black</h3><canvas id="c2" height="140" role="img" aria-label="Magnets over the last five minutes"></canvas></div>
+  <p class="key">Green band: close enough. Yellow background: the program was steering.</p>
+  <div class="bar"><button id="go">Pause</button><button data-r="1" aria-pressed="false">1×</button><button data-r="3" aria-pressed="true">3×</button><button data-r="10" aria-pressed="false">10×</button><button id="re">Start over</button></div>
+</section>
+<section class="two"><div><h2>All it is told</h2>
+  <p>This list and one look a second. For the shower the list had two handles and two readings. It doesn't know where a magnet sits, that its field arrives late through a metal wall, or that every magnet moves the whole edge.</p>
+  <div style="overflow-x:auto"><table><thead><tr><th></th><th>lowest</th><th>highest</th><th>target</th><th>close enough</th></tr></thead><tbody id="list"></tbody></table></div></div>
+<div><h2>What is real in it</h2>
+  <ul><li>The edge is a true magnetic field line, computed from the plasma current and the eight magnets. When it opens or touches the wall, the plasma is gone.</li>
+  <li>A tall plasma wants to fall up or down. A fast loop, 50 corrections a second, holds it, as in a real machine. It only has so much strength.</li>
+  <li>Much is left out: the ring is flat here, the current inside has no structure, and there is no turbulence. A real plasma does all this thousands of times faster.</li></ul></div></section>
+<section><h2>Does it work?</h2>
+  <p>20 simulated operators each shaped a plasma for ten minutes. Then the program got the magnets for another ten, with four new shapes, while the same operator carried on alone with an identical plasma. The trouble came in the middle. The program had never seen any of these runs.</p>
+  <div style="max-width:760px;overflow-x:auto"><table><thead><tr><th>Time with all ten readings near their target</th><th>operator alone</th><th>with the program</th></tr></thead><tbody>
+  <tr><th scope="row">No trouble</th><td>73%</td><td>95%</td></tr>
+  <tr><th scope="row">A burst of heat</th><td>66%</td><td>87%</td></tr>
+  <tr><th scope="row">Dust falls in</th><td>68%</td><td>90%</td></tr>
+  <tr><th scope="row">A shove</th><td>72%</td><td>95%</td></tr>
+  <tr><th scope="row">The top magnet dies</th><td>51%</td><td>93%</td></tr>
+  <tr><th scope="row">Two cables swapped</th><td>25%</td><td>62%</td></tr></tbody></table></div>
+  <p>It dared to suggest something after about six minutes of watching. Beating the scripted operator proves little: he turns one magnet at a time, and the program moves all eight together.</p>
+  <h3 style="margin-top:22px">Where it failed</h3>
+  <ul><li><b>The list alone was not enough.</b> The program from the shower, unchanged, took about 14 minutes to trust itself or never did. It expected every handle to be as strong as a tap, and blamed play in the magnets that isn't there. We changed three general things: it now learns how strong handles are, it blames its own ignorance until it is first trusted, and it no longer forgets everything when a reading leaves its range. None of them knows about plasmas, and the shower runs with the same file.</li>
+  <li><b>Swapped cables.</b> With the top and the right magnet swapped, it lost the plasma in 5 of 20 runs, the operator in 6.</li>
+  <li><b>It doesn't see the cliff.</b> A plasma can open suddenly when one magnet pulls too hard. The program only knows straight lines. It stays safe because it keeps to settings it has seen.</li>
+  <li><b>It wastes current.</b> All eight magnets can drift up or down together without changing the shape much. Nobody told it to care, so it doesn't.</li></ul>
+</section>
+</main>
+<footer><p>Everything runs in your browser and nothing is sent. The plasma is simulated and simplified. Idea: Michael Wartmann. Program, simulation and first draft of the text: Claude. First came <a href="/co-driver/shower/">the shower</a>.</p><p><a href="/">Sunflower World</a></p></footer>
+<script type="module">
+import{Plasma,LIST,START,MAG,NG,NR,wall}from'/co-driver/plasma/plasma.js?v=1';import{SHAPES}from'/co-driver/plasma/shapes.js?v=1';import{Person}from'/co-driver/plasma/person.js?v=1';
+const $=i=>document.getElementById(i),de=document.documentElement.lang=='de',cl=(x,a,b)=>Math.max(a,Math.min(b,x)),f=(x,n=0)=>{let s=x.toFixed(n);if(+s==0)s=s.replace('-','');s=s.replace('-','−');return de?s.replace('.',','):s},sg=x=>(Math.round(x)>0?'+':'')+f(x);
+const NAME=['top','top right','right','bottom right','bottom','bottom left','left','top left'],Up=s=>s[0].toUpperCase()+s.slice(1),calm=matchMedia('(prefers-reduced-motion:reduce)').matches;
+/* the program on its own thread, or on this one if that is not allowed */
+let W=null,local=null,id=0,wait=null;
+const got=a=>{if(a&&a.id===id&&wait){const w=wait;wait=null;w(a)}};
+try{W=new Worker('/co-driver/plasma/worker.js?v=1',{type:'module'});W.onmessage=e=>got(e.data);W.onerror=()=>fall()}catch(e){fall()}
+let past=[];
+async function fall(){if(local)return;W=null;local=(await import('/co-driver/plasma/worker.js?v=1')).answer;for(const m of past)local(m);past=[];if(wait&&last){const a=local(last);a.id=last.id;got(a)}}
+let last=null;function tell(m){if(W){past.push(m);if(past.length>20)past.shift();W.postMessage(m)}else if(local)local(m);else past.push(m)}
+function look(m){m.id=++id;last=m;return new Promise(r=>{wait=r;if(W)W.postMessage(m);else if(local){const a=local(m);a.id=m.id;got(a)}})}
+let S,L,o,P=null,H,mk,sel=0,on=true,rate=3,acc=0,prev=0,n=0,run=0,busy=false,shape='tall',why='',truth=false,real=null,model=null,knows=null,down=0,losses=0,taught=0;
+$('room').insertAdjacentHTML('beforeend',NAME.map((s,i)=>`<button class="mag" data-k="${i}" aria-pressed="false" aria-label="Magnet ${s}"><span></span><small></small></button>`).join(''));
+$('eight').innerHTML=NAME.map((s,i)=>`<div><canvas id="e${i}" aria-hidden="true"></canvas>${Up(s)}</div>`).join('');
+const mags=[...document.querySelectorAll('.mag')];
+function reset(){run++;busy=false;wait=null;S=new Plasma((Math.random()*1e9)|0);L=structuredClone(LIST);P=null;H=[];mk=[];o={stage:0,ask:0,want:[...START]};model=knows=real=null;why='';acc=n=down=losses=0;for(const b of document.querySelectorAll('[data-e]'))b.style.borderColor='';aim('tall',true);hands();panel();eight()}
+function aim(k,fresh){shape=k;SHAPES[k].gaps.forEach((g,i)=>L.cvs[i].target=g);tell({list:structuredClone(L),fresh:!!fresh});for(const b of $('shapes').children)b.setAttribute('aria-pressed',b.dataset.s==k);
+  $('list').innerHTML=[[`8 handles`,L.mvs[0].lo,L.mvs[0].hi,'–','–'],...L.cvs.map((c,i)=>[`Reading ${i+1}`,c.lo,c.hi,f(c.target,1),'± '+f(c.tol,c.tol%1?1:0)])].map(r=>`<tr><th scope="row">${r[0]}</th>${r.slice(1).map(x=>`<td>${typeof x=='number'?f(x):x}</td>`).join('')}</tr>`).join('')}
+/* one look a second */
+async function see(){const me=run,y=S.read(),u=[...S.cmd];busy=true;n++;const a=await look({y,u,model:n%4==0||n<3});if(me!=run)return;busy=false;const was=o.stage;o=a;if(a.model){model=a.model;knows=a.knows;eight()}if(o.why&&o.stage<2)why=o.why;if(o.stage==2)why='';
+  if(o.move){S.cmd=o.move}else if(P){P.act(y,L,o.ask);if(++taught%130==0&&o.stage==0){const k=Object.keys(SHAPES);aim(k[(k.indexOf(shape)+1)%k.length])}if(o.stage==1){P=null;why='taught'}}
+  const e=y.slice(0,NG).map((v,i)=>Math.abs(v-L.cvs[i].target));H.push([S.t,Math.max(...e),e.reduce((s,v)=>s+v,0)/NG,y[8],y[9],...S.cmd,o.stage==2]);if(H.length>320)H.shift();if(truth&&n%6==0)seek();hands();panel()}
+function seek(){const r=(d,i)=>{const p=S.copy();p.quiet=true;if(d)p.cmd[i]+=d;for(let t=0;t<300;t++)p.step(.1);return p.lost?null:p.read()},b=r(0);if(!b)return;real=NAME.map((_,i)=>{const d=S.cmd[i]>20?-10:10,q=r(d,i);return q&&q.map((v,j)=>(v-b[j])*10/d)});eight()}
+function mine(i,v){if(S.lost)return;if(P){P=null}S.cmd[i]=cl(v,-30,30);if(o.stage==2){tell({permit:false});o.stage=1;why='you'}else if(why&&why!='you')why='';hands();panel()}
+function hands(){mags.forEach((b,i)=>{b.firstChild.textContent=sg(S.cmd[i]);const d=o.want[i]-S.cmd[i];b.lastChild.textContent=o.stage==1&&!P&&Math.abs(d)>1.5?'→ '+sg(o.want[i]):'';b.setAttribute('aria-pressed',i==sel);b.classList.toggle('ask',o.stage==0&&o.ask==i&&n>10);if(i!=sel)b.style.color=S.cmd[i]>.5?'#ffb27a':S.cmd[i]<-.5?'#9ccbff':'#fff';else b.style.color=''});
+  $('hn').textContent=`Magnet ${NAME[sel]}: ${sg(S.cmd[sel])}`;$('sl').value=S.cmd[sel];$('sl').setAttribute('aria-label',`Magnet ${NAME[sel]}, %`)}
+function panel(){[...$('steps').children].forEach((x,i)=>{x.classList.toggle('on',i<=o.stage);if(i==o.stage)x.setAttribute('aria-current','step');else x.removeAttribute('aria-current')});
+  for(const c of[0,1]){const v=S.lost?0:cl(S.f[c]/.55*100,-100,100);$('l'+c).textContent=f(v)+' %';const g=$('g'+c).style;g.left=Math.min(50,50+v/2)+'%';g.width=Math.abs(v)/2+'%'}
+  const w=o.ask>=0?NAME[o.ask]:'',big=o.want.some((v,i)=>Math.abs(v-S.cmd[i])>1.5);let s;
+  if(S.lost)s={wall:'The plasma touched the wall and went out. A new one is coming.',open:'The edge tore open and the plasma was gone. A new one is coming.',drift:'The fast loop couldn\'t hold it. A new plasma is coming.'}[S.lost];
+  else if(P)s=`A scripted operator is turning the magnets. I watch and ask for what I haven't understood yet.`+(w?` Now: ${w}.`:'');
+  else if(o.stage==2)s='I\'m steering. Touch a magnet and it is yours again. Or give me another shape.';
+  else if(o.stage==1)s=(why=='limit'?'That went out of its range, so you have the magnets. I still think I know how it works. ':why=='stuck'?'I can\'t reach this shape. The magnets are yours. ':why=='taught'?'Learned enough. ':'')+(big?'I would set the magnets to the small numbers under the arrows.':'I would leave everything as it is.');
+  else s=why=='surprise'?'That is not what I expected. You have the magnets, I\'m learning again.':n<12?'Choose a magnet, then push or pull the edge towards the dashed line. I\'m watching.':w?`I don't understand this one yet: ${w}. Move it by 5 to 10 points and wait a moment.`:'I\'m watching.';
+  if($('say').textContent!=s)$('say').textContent=s;$('let').hidden=o.stage!=1||!!S.lost||!!P;$('show').hidden=o.stage>0||!!P}
+/* drawing */
+function fit(e,h){const r=Math.min(3,devicePixelRatio||1),w=e.clientWidth;if(e.width!=Math.round(w*r)||e.height!=Math.round(h*r)){e.width=Math.round(w*r);e.height=Math.round(h*r)}const x=e.getContext('2d');x.setTransform(r,0,0,r,0,0);x.clearRect(0,0,w,h);return[x,w]}
+let ph=0,fade=1,ghost=null;const curve=(x,p)=>{x.beginPath();p.forEach((q,i)=>i?x.lineTo(q[0],q[1]):x.moveTo(q[0],q[1]));x.closePath()};
+function scene(dt){const e=$('scene'),h=e.clientHeight,[x,w]=fit(e,h),k=Math.min((w-56)/2.3,(h-52)/2.8),X=w/2,Y=h/2,at=q=>[X+q[0]*k,Y-q[1]*k];ph+=calm?0:dt;
+  mags.forEach((b,i)=>{const q=at(MAG[i].map(v=>v*1.02));b.style.left=q[0]+'px';b.style.top=q[1]+'px'});
+  const V=Array.from({length:96},(_,i)=>{const a=i*Math.PI/48,r=wall(a);return at([r*Math.sin(a),r*Math.cos(a)])});curve(x,V);x.fillStyle='#0d0813';x.fill();x.lineWidth=5;x.strokeStyle='#6e6079';x.stroke();
+  if(!S.lost)ghost=S.outline();fade=S.lost?Math.max(0,fade-dt*2):Math.min(1,fade+dt*1.5);
+  if(ghost&&fade>0){const jit=(q,i)=>{const a=i*2*Math.PI/NR,j=calm?0:.004*Math.sin(3*a+ph*2.1)+.003*Math.sin(7*a-ph*3.3);return at([q[0]*(1+j),q[1]*(1+j)])},p=ghost.map(jit),c=at(S.x),hot=cl(.5+S.heat,0,1);x.save();x.globalAlpha=fade;curve(x,p);x.save();x.clip();const g=x.createRadialGradient(c[0],c[1],k*.1,c[0],c[1],k*.95);g.addColorStop(0,`rgba(${150+hot*70},${90+hot*60},190,.20)`);g.addColorStop(.55,'rgba(214,70,150,.34)');g.addColorStop(.85,'rgba(255,96,160,.75)');g.addColorStop(1,'rgba(255,170,205,.95)');x.fillStyle=g;x.fillRect(0,0,w,h);
+    for(let m=0;m<3;m++){const z=.3+m*.22+(calm?0:.015*Math.sin(ph*1.4+m*2));curve(x,ghost.map(q=>at([S.x[0]+(q[0]-S.x[0])*z,S.x[1]+(q[1]-S.x[1])*z])));x.strokeStyle=`rgba(255,190,220,${.12+m*.06})`;x.lineWidth=1.5;x.stroke()}x.restore();
+    for(const[b,a]of[[14,.16],[7,.35],[2.5,1]]){curve(x,p);x.lineWidth=b;x.strokeStyle=`rgba(255,${150+a*60},${190+a*30},${a})`;x.stroke()}x.restore()}
+  curve(x,SHAPES[shape].line.map(at));x.setLineDash([7,6]);x.lineWidth=2.5;x.strokeStyle='#ffc629';x.stroke();x.setLineDash([]);
+  if(o.stage==2&&!S.lost){x.font='bold 15px "DM Sans",sans-serif';x.textAlign='center';x.fillStyle='#ffe9ad';x.fillText('steering',X,Y+5)}
+  if(S.lost){x.font='17px "DM Sans",sans-serif';x.textAlign='center';x.fillStyle='#f6edf4';x.fillText('lost',X,Y+5)}}
+/* eight small pictures: how the edge moves when one magnet pulls. Eight readings, joined by a smooth closed curve */
+const B8=Array.from({length:NG},(_,j)=>Array.from({length:NR},(_,k)=>{const d=(k/NR-j/NG)*2*Math.PI;let s=1;for(let m=1;m<4;m++)s+=2*Math.cos(m*d);return(s+Math.cos(4*d))/NG}));
+const round=(v,k)=>v.reduce((s,q,j)=>s+q*B8[j][k],0);
+function eight(){for(let i=0;i<NG;i++){const e=$('e'+i),h=e.clientHeight||104,[x,w]=fit(e,h),k=Math.min(w/2.5,h/3),X=w/2,Y=h/2,base=SHAPES.calm.line,pt=(d,t)=>base.map((q,a)=>{const r=Math.hypot(...q),z=(r-cl(d(a),-6,6)*.01*6)*k+(t||0),A=a*2*Math.PI/NR;return[X+z*Math.sin(A),Y-z*Math.cos(A)]});
+  const m=model&&model[i];if(m){const g=a=>round(m.slice(0,NG).map(v=>v[0]),a),sd=a=>Math.sqrt(m.slice(0,NG).reduce((s,v,j)=>s+(v[1]*B8[j][a])**2,0))*1.5+.15;x.beginPath();pt(a=>g(a)-sd(a)).forEach((q,j)=>j?x.lineTo(...q):x.moveTo(...q));x.closePath();pt(a=>g(a)+sd(a)).reverse().forEach((q,j)=>j?x.lineTo(...q):x.moveTo(...q));x.closePath();x.fillStyle='#ffc62999';x.fill('evenodd')}
+  curve(x,pt(()=>0));x.lineWidth=1;x.strokeStyle='#a498ad';x.stroke();if(m){curve(x,pt(a=>round(m.slice(0,NG).map(v=>v[0]),a)));x.lineWidth=2;x.strokeStyle='#c8357f';x.stroke()}
+  if(truth&&real&&real[i]){curve(x,pt(a=>round(real[i].slice(0,NG),a)));x.setLineDash([4,3]);x.lineWidth=1.6;x.strokeStyle='#2a1f33';x.stroke();x.setLineDash([])}
+  const q=MAG[i],z=.93;x.fillStyle=knows&&knows[i]>.7?'#2a1f33':'#b9aebf';x.beginPath();x.arc(X+cl(q[0]*k*z,-w/2+6,w/2-6),Y-cl(q[1]*k*z,-h/2+6,h/2-6),4.5,0,7);x.fill()}}
+function trend(c){const e=$('c'+c),h=+e.dataset.h,[x,W2]=fit(e,h),l=38,now=S.t,a=now-300,b=now+6,[lo,hi]=[[0,12],[-100,100],[-30,30]][c],X=t=>l+(t-a)/(b-a)*(W2-l-6),Y=v=>8+(hi-cl(v,lo,hi))/(hi-lo)*(h-30);
+  let s=null;x.fillStyle='#ffc62938';for(const p of H){if(p[13]&&s===null)s=p[0];if(!p[13]&&s!==null){x.fillRect(X(Math.max(a,s)),0,X(p[0])-X(Math.max(a,s)),h-18);s=null}}if(s!==null)x.fillRect(X(Math.max(a,s)),0,X(now)-X(Math.max(a,s)),h-18);
+  if(c<2){const t=c?15:1.5;x.fillStyle='#4f944833';x.fillRect(l,Y(t),W2-l-6,Y(c?-t:0)-Y(t))}
+  x.font='13px "DM Sans",sans-serif';x.lineWidth=1;for(const v of[[0,4,8,12],[-100,0,100],[-30,0,30]][c]){x.strokeStyle='#e8e0d8';x.beginPath();x.moveTo(l,Y(v));x.lineTo(W2-6,Y(v));x.stroke();x.fillStyle='#65586e';x.textAlign='right';x.fillText(f(v),l-6,Y(v)+4)}
+  x.textAlign='center';for(let t=Math.ceil(a/60)*60;t<=now;t+=60)if(t>=0&&X(t)>l+10)x.fillText(Math.floor(t/60)+' min',X(t),h-4);
+  x.save();x.beginPath();x.rect(l,0,W2-l-6,h-18);x.clip();for(const m of mk){x.strokeStyle='#2a1f33';x.setLineDash([2,4]);x.beginPath();x.moveTo(X(m),0);x.lineTo(X(m),h);x.stroke()}x.setLineDash([]);x.lineJoin='round';
+  const J=c==0?[[2,'#c8357f',2],[1,'#2a1f33',2]]:c==1?[[4,'#c8357f',2],[3,'#2a1f33',2]]:[...NAME.map((_,i)=>[5+i,'#a498ad',1.3]),[5+sel,'#2a1f33',2.4]];
+  for(const[j,col,lw]of J){x.strokeStyle=col;x.lineWidth=lw;x.beginPath();let p0=-9;for(const p of H){p[0]-p0>4?x.moveTo(X(p[0]),Y(p[j])):x.lineTo(X(p[0]),Y(p[j]));p0=p[0]}x.stroke()}x.restore()}
+function frame(t){const dt=Math.min(.1,(t-prev)/1000||0);prev=t;if(on){if(S.lost){down+=dt;if(!frame.l){frame.l=1;losses++;mk.push(S.t);hands();panel()}if(down>3){const k=[S.gain,S.map,S.t];S.reset();[S.gain,S.map,S.t]=k;down=0;frame.l=0;o.want=[...S.cmd];hands();panel()}}else{acc=Math.min(acc+dt*rate,1.5);let g=0;while(acc>=.1&&!busy&&!S.lost&&g++<14){acc-=.1;S.step(.1);if(++frame.n%10==0&&!S.lost)see()}}}scene(on?dt:0);if(++frame.c%4==0)for(let c=0;c<3;c++)trend(c);requestAnimationFrame(frame)}frame.n=frame.c=0;
+/* hands */
+for(let c=0;c<3;c++)$('c'+c).dataset.h=$('c'+c).getAttribute('height'),$('c'+c).style.height=$('c'+c).dataset.h+'px';
+const pick=i=>{sel=i;hands()};
+mags.forEach((b,i)=>{let s=null;const a=i*Math.PI/4;b.onclick=()=>pick(i);b.onpointerdown=e=>{b.setPointerCapture(e.pointerId);s=[e.clientX,e.clientY,S.cmd[i],0];pick(i)};b.onpointermove=e=>{if(!s)return;const d=(e.clientX-s[0])*Math.sin(a)-(e.clientY-s[1])*Math.cos(a);if(Math.abs(d)>6||s[3]){s[3]=1;mine(i,s[2]+d*.3)}};b.onpointerup=b.onpointercancel=()=>s=null;b.onkeydown=e=>{const d={ArrowUp:1,ArrowRight:1,ArrowDown:-1,ArrowLeft:-1}[e.key];if(d){e.preventDefault();pick(i);mine(i,S.cmd[i]+d)}}});
+$('sl').oninput=e=>mine(sel,+e.target.value);$('less').onclick=()=>mine(sel,S.cmd[sel]-3);$('more').onclick=()=>mine(sel,S.cmd[sel]+3);
+$('shapes').onclick=e=>{const b=e.target.closest('button');if(b){aim(b.dataset.s);panel()}};
+$('let').onclick=()=>{tell({permit:true});why=''};$('show').onclick=()=>{P=new Person(S);taught=0;setRate(10);hands();panel()};
+$('truth').onclick=()=>{truth=!truth;$('truth').setAttribute('aria-pressed',truth);$('kt').hidden=!truth;if(truth&&!S.lost)seek();eight()};
+$('ev').onclick=e=>{const b=e.target.closest('[data-e]');if(!b||S.lost)return;S.event(+b.dataset.e);mk.push(S.t);for(const q of document.querySelectorAll('[data-e]'))if(b.dataset.e=='9')q.style.borderColor='';if(b.dataset.e>2&&b.dataset.e<9)b.style.borderColor='#2a1f33'};
+function setRate(r){rate=r;document.querySelectorAll('[data-r]').forEach(q=>q.setAttribute('aria-pressed',+q.dataset.r==r))}
+document.querySelectorAll('[data-r]').forEach(b=>b.onclick=()=>setRate(+b.dataset.r));$('go').onclick=()=>{on=!on;$('go').textContent=on?'Pause':'Go on'};$('re').onclick=()=>{setRate(3);reset()};
+document.addEventListener('visibilitychange',()=>prev=performance.now());addEventListener('resize',eight);
+reset();window.co={get S(){return S},get o(){return o}};requestAnimationFrame(frame);
+</script>
+</body></html>

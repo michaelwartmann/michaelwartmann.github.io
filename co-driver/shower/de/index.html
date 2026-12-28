@@ -78,7 +78,7 @@ footer{padding-top:40px;padding-bottom:44px;font-size:15px;color:var(--soft)}
     <h3>Hähne, % offen: heiß in Rot, kalt in Blau</h3><canvas id="c2" height="130" role="img" aria-label="Beide Hähne der letzten drei Minuten"></canvas></div>
   <p class="key" id="tip">Grünes Band: nah genug am Ziel. Gelber Hintergrund: das Programm hat gesteuert. Gestrichelt rechts: was es als Nächstes erwartet, wenn niemand die Hähne anfasst. Fahr über eine Kurve, um sie abzulesen.</p>
   <div class="bar"><button id="go">Pause</button><button data-r="1" aria-pressed="true">Echtzeit</button><button data-r="3" aria-pressed="false">3-mal schneller</button><button id="re">Von vorn</button><button id="copy">Meine Duschen kopieren</button></div>
-  <p class="key">Deine letzten drei Duschen bleiben in diesem Browser gespeichert, auch wenn du die Seite schließt. Nichts wird irgendwohin geschickt, außer du sprichst mit Philia in der Ecke.</p>
+  <p class="key">Deine letzten drei Duschen bleiben in diesem Browser gespeichert, auch wenn du die Seite schließt. <span data-sent="Was du Philia schreibst, wird mit einer Notiz über deine Dusche verschickt.">Nichts wird irgendwohin geschickt.</span></p>
 </section>
 <section class="two"><div><h2>Mehr weiß es nicht</h2>
   <p>Das Programm bekommt diese Liste und schaut einmal pro Sekunde hin. Es weiß nicht, welcher Hahn heiß ist, dass der Schlauch ein paar Sekunden braucht oder dass jeder Hahn beide Anzeigen ändert.</p>
@@ -105,12 +105,13 @@ footer{padding-top:40px;padding-bottom:44px;font-size:15px;color:var(--soft)}
   <tr><th scope="row">Zuschauzeit, bis es sich einen Vorschlag traut, Median</th><td>–</td><td>57 s, wenn du drehst, worum es bittet, sonst 61 s</td></tr></tbody></table></div>
   <p>Der simulierte Mensch ist ein einfaches Skript und duscht nicht besonders gut. Ihn zu schlagen beweist also wenig. Die bessere Prüfung war der Klempner: In 60 Duschen vertauschte er mittendrin die Hähne. In 56 Fällen gab das Programm sie zurück, meist innerhalb von 30 Sekunden, und lernte alles andersherum.</p>
   <p><b>Das alte Haus ist schwer.</b> Die erste Version scheiterte dort: In 26 von 60 Duschen lernte sie nie genug, um etwas vorzuschlagen. Jetzt findet das Programm selbst heraus, wie viel Spiel jeder Hahn hat. In 55 von 60 Duschen kommt es bis zu einem Vorschlag, meist nach etwa zweieinhalb Minuten. Nah an beiden Zielen ist es 21 % der Zeit, der Mensch 14 %. Beide liegen etwa 15 von 270 Sekunden über 43 °C, und das ist noch zu viel. Wer die besten Stellungen schon kennt und dazwischen nichts anfasst, käme auf 36 %, ohne sich zu verbrühen.</p>
+  <p><b>Seitdem hat es etwas von einem Plasma gelernt.</b> <a href="/co-driver/plasma/de/">Acht Magnete</a> haben uns drei Schwächen gezeigt, deshalb hat sich das Programm in allgemeinen Punkten geändert. Die Zahlen oben stammen von vorher. In 60 anderen Duschen, vorher und nachher: im modernen Bad 51 % und 55 % der Zeit nah an beiden Zielen, erster Vorschlag im Mittel nach 84 und 67 Sekunden. Im alten Haus 16 % und 17 %, aber 14 und 17 Sekunden über 43 °C. Also schneller, und dort etwas heißer.</p>
   <p>Dasselbe Programm bekam unverändert auch eine Liste mit drei Stellgrößen und drei Messwerten eines langsamen, erfundenen Prozesses. In 40 Läufen durfte es fast die ganze Zeit steuern, und sobald sich ein neues Ziel eingestellt hatte, lag es im Mittel um 0,4 der erlaubten Abweichung daneben.</p>
 </section>
 </main>
 <footer><p>Dusche und Programm laufen in deinem Browser. Es ist eine simulierte Dusche, keine gemessene. Idee: Michael Wartmann. Programm, Simulation und erster Textentwurf: Claude. Entstanden aus <a href="/rayo-negro/live/de/">der Messwarte von El Rayo Negro</a>.</p><p><a href="/co-driver/engineer/">Für jemanden, der eine Modellmatrix lesen kann: unter der Dusche (auf Englisch)</a><br><a href="/co-driver/story/">Wie sich die Frage geändert hat: die Geschichte (auf Englisch)</a></p></footer>
 <script type="module">
-import{CoDriver}from'/co-driver/controller.js?v=3';import{Shower,LIST,house}from'/co-driver/shower/shower.js?v=5';import{Sensible}from'/co-driver/policy.js?v=2';
+import{CoDriver}from'/co-driver/controller.js?v=4';import{Shower,LIST,house}from'/co-driver/shower/shower.js?v=5';import{Sensible}from'/co-driver/policy.js?v=2';
 const HOW={first:0,second:1,quality:0,amount:1,want:38,band:[30,41],stop:43,flow:8};
 const $=i=>document.getElementById(i),de=document.documentElement.lang=='de',f=(x,n=1)=>{const s=x.toFixed(n).replace('-','−');return de?s.replace('.',','):s},cl=(x,a,b)=>Math.max(a,Math.min(b,x));
 const TAP=['heißen Hahn','kalten Hahn'],TN=['Heiß','Kalt'],calm=matchMedia('(prefers-reduced-motion:reduce)').matches;
@@ -218,5 +219,6 @@ Shower: ${['modern bathroom','old house: long hot line, small swinging gas heate
 ${P?'A scripted demonstration of a sensible person is showering now.':`The program is ${st}. It would set hot ${o.want[0].toFixed(0)}, cold ${o.want[1].toFixed(0)}.`} Its message on the page: "${$('say').textContent}". Effect it believes in for 10 more points: hot tap ${G[0][0]} °C and ${G[1][0]} l/min; cold tap ${G[0][1]} °C and ${G[1][1]} l/min. Play it believes in: hot plus/minus ${(C.play(0)*100).toFixed(0)}, cold plus/minus ${(C.play(1)*100).toFixed(0)}. Trust ${(C.t||0).toFixed(2)} of 1; it suggests above 0.7.`}};
 window.co={get S(){return S},get C(){return C},get o(){return o}};requestAnimationFrame(frame);
 </script>
-<script type="module">const s=document.createElement('script');s.src='/philia/corner.js?v=co1';document.body.append(s)</script>
+<!-- Philia is ready but stays out unless the address ends in ?philia -->
+<script type="module">if(new URLSearchParams(location.search).has('philia')){const s=document.createElement('script');s.src='/philia/corner.js?v=co1';document.body.append(s);for(const e of document.querySelectorAll('[data-sent]'))e.textContent=e.dataset.sent}</script>
 </body></html>

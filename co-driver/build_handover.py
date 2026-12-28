@@ -1,7 +1,7 @@
 """Writes handover.txt: the whole thing in one text file, for a person or for any AI. Run it after changing the code (the expected numbers come from the environment, see README)."""
 import os
 H=os.path.dirname(os.path.abspath(__file__));e=os.environ
-FILES=['controller.js','policy.js','shower/shower.js','test/run.mjs','test/other.mjs','test/job.mjs','test/steptest.mjs','test/limit.mjs']
+FILES=['controller.js','policy.js','shower/shower.js','test/run.mjs','test/other.mjs','test/job.mjs','test/steptest.mjs','test/limit.mjs','plasma/plasma.js','plasma/person.js','test/plasma.mjs']
 head=f'''THE SHOWER THAT GETS LEARNED
 A present, in one file. Version of 28 December 2026.
 
@@ -57,10 +57,12 @@ Play (backlash) in handle i:
     x_i(k) = min(u_i(k)+w_i, max(u_i(k)-w_i, x_i(k-1)))
   w_i comes from the grid 0, 1, 2, 3.5, 5, 7, 10, 14 % of range. From time to time all looks are learned again with neighbouring w, and the Kalman log likelihood decides.
   A larger play has to win by 3 per percent, plus 1.
+  The prior is scaled by a common factor from 1, 1/2, 1/4, 1/8, chosen by the same likelihood. Eight magnets needed 1/4 or less, two taps don't.
 
 Learning, per reading, h = [xbar, 1]:
     S = h'Ph + r,  K = Ph/S,  theta += K (y - h'theta),  P -= K K' S
   The bias d is the last element and does a random walk with q = r (0.08 + 6 L). L is "loud": it jumps to 1 after a 4-sigma surprise when no handle moved lately, and decays by 0.8 per look.
+  Until it is first trusted, sigma includes the model's own uncertainty h'Ph, so a slow response isn't mistaken for somebody else's doing. Afterwards it is the noise alone.
   So somebody else's doing goes into the bias and not into the gains. That is what makes learning from a reacting operator possible.
   r is estimated from quiet innovations. theta gets q = 2e-6 per look while something is still under way.
 
@@ -75,7 +77,7 @@ Moving: horizon 36 looks (checked at 1 2 3 4 6 8 11 15 20 27 36), two moves per 
   The Var(G) term makes it cautious along directions it has not learned. Bounds: the range it has seen, plus 6 to 13 %. Solved by coordinate descent. The first move is rate limited and starts slowly.
 
 Handing back: the smoothed 5-look error stays above 2.5 tol (or 3.75 times the usual) for about a dozen looks, or a reading leaves its range, or the target can't be reached (then it first walks back to the last good place).
-  After a surprise P is inflated, trust is reset, and it watches again.
+  Leaving the range or not reaching the target keeps the model. After a surprise P is inflated, trust is reset, and it watches again.
 
 
 ======================================================================
@@ -95,6 +97,19 @@ Then the question changed from "hold 38 degC" to "get clean without getting hurt
     keeps correcting, steps aside          98    105 s        0.1              45
     policy.js, steps aside                100    127 s        0.2               5
   Stepping aside is a third handle. In a plant it is called the off-spec tank.
+
+
+The table above is version 2 of the controller. Version 3 (the one in this file) after the plasma, both on 60 other showers (seeds 8001-8060), no help from the person:
+                            version 2                       version 3
+    modern bathroom          51 %,  0.0 s above 43 degC       55 %,  0.0 s
+    taps swapped 4 times     28 %,  2.5 s                     27 %,  4.1 s
+    old house                16 %, 14.2 s                     17 %, 16.8 s
+  A simplified slow-motion plasma, 8 magnets, 10 readings, 20 unseen runs (seeds 5001-5020), share of time with all ten within 1.5 tol:
+                            scripted person   version 3
+    no trouble                    73 %           95 %       (version 2: 68 %, ready after 14 min instead of 6)
+    top magnet dead               51 %           93 %
+    two cables swapped            25 %           62 %       (plasma lost in 5 of 20 runs, person 6)
+  To play:  https://xn--iqru82bwkw.xn--rhqv96g/co-driver/plasma/
 
 
 ======================================================================
@@ -117,7 +132,8 @@ Steps 2 and 4 to 6 came from the human. The mistakes in between came mostly from
 - The play it finds is rough, often 2 to 3.5 % where 5 % is true.
 - It makes no test moves of its own. It asks the operator.
 - No integrating readings, no measured disturbances, no steady-state economics.
-- The numbers inside (thresholds, penalties) were tuned on showers. A second made-up process went well, but two processes don't prove "general".
+- The numbers inside (thresholds, penalties) were tuned on showers. The plasma did not work with the list alone: it took three general changes to the code.
+- With more handles than it needs, the useless combination drifts: all eight magnets can wander up or down together.
 
 
 ======================================================================
@@ -145,6 +161,9 @@ node test/steptest.mjs 1 10 0               (the step-tested rival)
 {e['F']}
 node test/job.mjs 1 20 fiddler,sensible any (get clean)
 {e['E1']}
+
+node test/plasma.mjs 1 3                    (eight magnets: seconds until it suggests, % in shape with it, person alone, mean distance in tol for both, % steering, plasmas lost by both)
+{e['G']}
 
 Your own plant: write something with a step and a reading, make a list, and call look() once per look. test/other.mjs is the shortest example.
 

@@ -25,6 +25,7 @@ const BINS = [
   HOR = [5, 12, 24],
   FG = 0.015,
   PLAY = [0, 0.01, 0.02, 0.035, 0.05, 0.07, 0.1, 0.14],
+  MIGHT = [1, 0.5, 0.25, 0.125],
   KFIT = 600,
   DEAD = 0.3,
   MORE = 3;
@@ -35,6 +36,7 @@ export class CoDriver {
     const m = (this.m = list.mvs.length),
       p = (this.p = list.cvs.length),
       n = (this.n = m * NB);
+    this.school = Infinity; /* the look at which it was first trusted */
     this.k = 0;
     this.u = [];
     this.y = [];
@@ -53,12 +55,15 @@ export class CoDriver {
     this.dirty = false;
     this.S = this.fresh(list.mvs.map(() => 0));
   }
-  /* everything that is learned from the looks so far, for one guess of the play in each handle (W: index into PLAY).
+  /* everything that is learned from the looks so far, for one guess of the play in each handle (W: index into PLAY)
+     and one of how strongly handles act here at all (Q: index into MIGHT; many handles are usually weaker each).
      Kept apart so that the same looks can be learned again with another guess. */
-  fresh(W) {
-    const { m, n } = this;
+  fresh(W, Q = 0) {
+    const { m, n } = this,
+      z = MIGHT[Q];
     return {
       W: W.slice(),
+      Q,
       X: [],
       ph: [],
       ll: 0,
@@ -69,7 +74,7 @@ export class CoDriver {
       last: W.map(() => -1),
       cv: this.list.cvs.map(() => {
         const P = new Float64Array((n + 1) ** 2);
-        for (let i = 0; i < n; i++) P[i * (n + 2)] = PRI[i % NB] ** 2;
+        for (let i = 0; i < n; i++) P[i * (n + 2)] = (z * PRI[i % NB]) ** 2;
         P[n * (n + 2)] = 4;
         return {
           th: new Float64Array(n + 1),
@@ -255,20 +260,30 @@ export class CoDriver {
             se = Math.sqrt(Math.max(0, c.syy - b * c.sxy) / c.w / c.sxx);
           c.skill = Math.max(c.skill, clip(1 - Math.abs(b - 1) - se, 0, 1));
         }
-        /* a surprise with no move behind it is somebody else's doing: let the offset take it, not the model */
-        const s = (nu * nu) / c.r2;
-        c.loud = Math.max(c.loud * 0.8, s > 16 ? (k - S.lastMove > 6 ? 1 : 0.25) : 0);
-        const qd = c.r2 * (0.08 + (c.loud > 0.05 ? 6 * c.loud : 0));
-        P[n * (N + 1)] += qd;
-        if (k - S.lastMove < L) for (let i = 0; i < n; i++) P[i * (N + 1)] += 2e-6;
+        /* a surprise with no move behind it is somebody else's doing: let the offset take it, not the model.
+           As long as it has never been trusted (school), it first blames its own ignorance. */
         const K = new Float64Array(N);
-        let Sv = c.r2;
+        let v0 = 0;
         for (let i = 0; i < N; i++) {
           let a = 0;
           for (let j = 0; j < N; j++) a += P[i * N + j] * h[j];
           K[i] = a;
-          Sv += a * h[i];
+          v0 += a * h[i];
         }
+        
+        const s = (nu * nu) / (c.r2 + (k < this.school ? v0 : 0));
+        c.loud = Math.max(c.loud * 0.8, s > 16 ? (k - S.lastMove > 6 ? 1 : 0.25) : 0);
+        const qd = c.r2 * (0.08 + (c.loud > 0.05 ? 6 * c.loud : 0)),
+          drift = k - S.lastMove < L ? 2e-6 : 0;
+        P[n * (N + 1)] += qd;
+        K[n] += qd;
+        let Sv = c.r2 + v0 + qd;
+        if (drift)
+          for (let i = 0; i < n; i++) {
+            P[i * (N + 1)] += drift;
+            K[i] += drift * h[i];
+            Sv += drift * h[i] * h[i];
+          }
         S.ll -= 0.5 * (Math.log(Sv) + Math.min((nu * nu) / Sv, 16));
         if (s > 400 && c.out < 2 && k > 20) {
           c.out++;
@@ -304,11 +319,11 @@ export class CoDriver {
     }
     if (this.opens.includes(k + 1)) this.open(S);
   }
-  /* learn all looks again with another play in one handle, and say how well that explains them */
+  /* learn all looks again with another play in one handle (i < m) or another strength (i = m), and say how well that explains them */
   again(i, w) {
     const W = this.S.W.slice();
-    W[i] = w;
-    const S = this.fresh(W);
+    if (i < this.m) W[i] = w;
+    const S = this.fresh(W, i < this.m ? this.S.Q : w);
     for (let k = 0; k < this.k; k++) this.step(S, k);
     return S;
   }
@@ -317,10 +332,11 @@ export class CoDriver {
       S = this.S,
       cost = this.k * p * (n + 1) ** 2 * 4,
       nc = clip(Math.floor(6e7 / cost), 1, 4),
-      i = this.turn % m,
-      o = (this.turn++ / m) | 0,
-      c = S.W[i];
-    const cand = PLAY.map((_, w) => w)
+      i = (this.turn + m) % (m + 1),
+      o = (this.turn++ / (m + 1)) | 0,
+      c = i < m ? S.W[i] : S.Q;
+    const cand = (i < m ? PLAY : MIGHT)
+      .map((_, w) => w)
       .filter((w) => w != c && Math.abs(w - c) < 3)
       .sort((a, b) => Math.abs(a - c) - Math.abs(b - c) || a - b);
     if (nc < 2 && o % 2) cand.reverse();
@@ -329,7 +345,7 @@ export class CoDriver {
       bl = S.ll;
     for (const w of cand.slice(0, nc)) {
       const Q = this.again(i, w),
-        l = Q.ll - (MORE * (PLAY[w] - PLAY[c])) / PLAY[1];
+        l = Q.ll - (i < m ? (MORE * (PLAY[w] - PLAY[c])) / PLAY[1] : 0);
       if (l > bl + 1) {
         best = Q;
         bl = l;
@@ -345,7 +361,7 @@ export class CoDriver {
   open(S) {
     const N = this.n + 1;
     for (const c of S.cv) {
-      for (let i = 0; i < this.n; i++) c.P[i * (N + 1)] += 0.5 * PRI[i % NB] ** 2;
+      for (let i = 0; i < this.n; i++) c.P[i * (N + 1)] += 0.5 * (MIGHT[S.Q] * PRI[i % NB]) ** 2;
       c.e0 = c.e1 = c.w = c.sxx = c.sxy = c.syy = 0;
     }
     S.moved.fill(0);
@@ -393,7 +409,10 @@ export class CoDriver {
   judge(off, ok) {
     const t = (this.t = this.trust());
     let s = this.stage;
-    if (s == 0 && t > 0.7) s = 1;
+    if (s == 0 && t > 0.7) {
+      s = 1;
+      this.school = Math.min(this.school, this.k);
+    }
     if (s == 1 && t < 0.2) s = 0;
     if (s == 1 && this.allowed && t > 0.5 && this.k > this.rest) {
       s = 2;
@@ -433,7 +452,7 @@ export class CoDriver {
   hand(w) {
     this.stage = 1;
     this.allowed = false;
-    if (w != "stuck") {
+    if (w == "surprise") {
       this.opens.push(this.k);
       this.open(this.S);
       this.stage = 0;

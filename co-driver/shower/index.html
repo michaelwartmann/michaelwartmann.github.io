@@ -78,7 +78,7 @@ footer{padding-top:40px;padding-bottom:44px;font-size:15px;color:var(--soft)}
     <h3>Taps, % open: hot in red, cold in blue</h3><canvas id="c2" height="130" role="img" aria-label="Both taps over the last three minutes"></canvas></div>
   <p class="key" id="tip">Green band: close enough to the target. Yellow background: the program was steering. Dashed on the right: what it expects next if nobody touches the taps. Move over a curve to read it.</p>
   <div class="bar"><button id="go">Pause</button><button data-r="1" aria-pressed="true">Real time</button><button data-r="3" aria-pressed="false">3 times faster</button><button id="re">Start over</button><button id="copy">Copy my showers</button></div>
-  <p class="key">Your last three showers are kept in this browser, even if you close the page. Nothing is sent anywhere, unless you talk to Philia in the corner.</p>
+  <p class="key">Your last three showers are kept in this browser, even if you close the page. <span data-sent="What you write to Philia is sent, with a note about your shower.">Nothing is sent anywhere.</span></p>
 </section>
 <section class="two"><div><h2>All it is told</h2>
   <p>The program gets this list and one look a second. It doesn't know which tap is hot, that the hose takes a few seconds, or that each tap changes both readings.</p>
@@ -105,12 +105,13 @@ footer{padding-top:40px;padding-bottom:44px;font-size:15px;color:var(--soft)}
   <tr><th scope="row">Watching time until it dares to suggest something, median</th><td>–</td><td>57 s if you turn what it asks for, 61 s if not</td></tr></tbody></table></div>
   <p>The simulated person is a simple script and not a great showerer, so beating it proves little. The better test was the plumber: in 60 showers he swapped the taps halfway. In 56 cases the program gave them back, mostly within 30 seconds, and learned everything the other way round.</p>
   <p><b>The old house is hard.</b> The first version failed there: in 26 of 60 showers it never learned enough to suggest anything. Now it works out by itself how much play each tap has. It gets as far as a suggestion in 55 of 60, typically after two and a half minutes. It is close to both targets 21% of the time, the person 14%. Both spend about 15 of 270 seconds above 43 °C, which is still too much. Someone who already knew the best tap positions and never touched them in between would reach 36%, without scalding.</p>
+  <p><b>Since then it learned something from a plasma.</b> <a href="/co-driver/plasma/">Eight magnets</a> showed us three weak spots, so the program changed in general ways. The numbers above are from before. On 60 other showers, before and after: close to both targets 51% and 55% of the time in the modern bathroom, first suggestion after 84 and 67 seconds on average. In the old house 16% and 17%, but 14 and 17 seconds above 43 °C. So quicker, and there a bit hotter.</p>
   <p>We also gave the same program, unchanged, a list with three handles and three readings of a slow made-up process. In 40 runs it was trusted to steer almost all the time, and once a new target had settled it was off by 0.4 of the allowed deviation on average.</p>
 </section>
 </main>
 <footer><p>The shower and the program run in your browser. It is a simulated shower, not a measured one. Idea: Michael Wartmann. Program, simulation and first draft of the text: Claude. It grew out of <a href="/rayo-negro/live/">the control room of El Rayo Negro</a>.</p><p><a href="/co-driver/engineer/">For someone who can read a model matrix: under the shower</a><br><a href="/co-driver/story/">How the question changed: the story</a></p></footer>
 <script type="module">
-import{CoDriver}from'/co-driver/controller.js?v=3';import{Shower,LIST,house}from'/co-driver/shower/shower.js?v=5';import{Sensible}from'/co-driver/policy.js?v=2';
+import{CoDriver}from'/co-driver/controller.js?v=4';import{Shower,LIST,house}from'/co-driver/shower/shower.js?v=5';import{Sensible}from'/co-driver/policy.js?v=2';
 const HOW={first:0,second:1,quality:0,amount:1,want:38,band:[30,41],stop:43,flow:8};
 const $=i=>document.getElementById(i),de=document.documentElement.lang=='de',f=(x,n=1)=>{const s=x.toFixed(n).replace('-','−');return de?s.replace('.',','):s},cl=(x,a,b)=>Math.max(a,Math.min(b,x));
 const TAP=['hot tap','cold tap'],TN=['Hot','Cold'],calm=matchMedia('(prefers-reduced-motion:reduce)').matches;
@@ -218,5 +219,6 @@ Shower: ${['modern bathroom','old house: long hot line, small swinging gas heate
 ${P?'A scripted demonstration of a sensible person is showering now.':`The program is ${st}. It would set hot ${o.want[0].toFixed(0)}, cold ${o.want[1].toFixed(0)}.`} Its message on the page: "${$('say').textContent}". Effect it believes in for 10 more points: hot tap ${G[0][0]} °C and ${G[1][0]} l/min; cold tap ${G[0][1]} °C and ${G[1][1]} l/min. Play it believes in: hot plus/minus ${(C.play(0)*100).toFixed(0)}, cold plus/minus ${(C.play(1)*100).toFixed(0)}. Trust ${(C.t||0).toFixed(2)} of 1; it suggests above 0.7.`}};
 window.co={get S(){return S},get C(){return C},get o(){return o}};requestAnimationFrame(frame);
 </script>
-<script type="module">const s=document.createElement('script');s.src='/philia/corner.js?v=co1';document.body.append(s)</script>
+<!-- Philia is ready but stays out unless the address ends in ?philia -->
+<script type="module">if(new URLSearchParams(location.search).has('philia')){const s=document.createElement('script');s.src='/philia/corner.js?v=co1';document.body.append(s);for(const e of document.querySelectorAll('[data-sent]'))e.textContent=e.dataset.sent}</script>
 </body></html>

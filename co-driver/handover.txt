@@ -53,10 +53,12 @@ Play (backlash) in handle i:
     x_i(k) = min(u_i(k)+w_i, max(u_i(k)-w_i, x_i(k-1)))
   w_i comes from the grid 0, 1, 2, 3.5, 5, 7, 10, 14 % of range. From time to time all looks are learned again with neighbouring w, and the Kalman log likelihood decides.
   A larger play has to win by 3 per percent, plus 1.
+  The prior is scaled by a common factor from 1, 1/2, 1/4, 1/8, chosen by the same likelihood. Eight magnets needed 1/4 or less, two taps don't.
 
 Learning, per reading, h = [xbar, 1]:
     S = h'Ph + r,  K = Ph/S,  theta += K (y - h'theta),  P -= K K' S
   The bias d is the last element and does a random walk with q = r (0.08 + 6 L). L is "loud": it jumps to 1 after a 4-sigma surprise when no handle moved lately, and decays by 0.8 per look.
+  Until it is first trusted, sigma includes the model's own uncertainty h'Ph, so a slow response isn't mistaken for somebody else's doing. Afterwards it is the noise alone.
   So somebody else's doing goes into the bias and not into the gains. That is what makes learning from a reacting operator possible.
   r is estimated from quiet innovations. theta gets q = 2e-6 per look while something is still under way.
 
@@ -71,7 +73,7 @@ Moving: horizon 36 looks (checked at 1 2 3 4 6 8 11 15 20 27 36), two moves per 
   The Var(G) term makes it cautious along directions it has not learned. Bounds: the range it has seen, plus 6 to 13 %. Solved by coordinate descent. The first move is rate limited and starts slowly.
 
 Handing back: the smoothed 5-look error stays above 2.5 tol (or 3.75 times the usual) for about a dozen looks, or a reading leaves its range, or the target can't be reached (then it first walks back to the last good place).
-  After a surprise P is inflated, trust is reset, and it watches again.
+  Leaving the range or not reaching the target keeps the model. After a surprise P is inflated, trust is reset, and it watches again.
 
 
 ======================================================================
@@ -91,6 +93,19 @@ Then the question changed from "hold 38 degC" to "get clean without getting hurt
     keeps correcting, steps aside          98    105 s        0.1              45
     policy.js, steps aside                100    127 s        0.2               5
   Stepping aside is a third handle. In a plant it is called the off-spec tank.
+
+
+The table above is version 2 of the controller. Version 3 (the one in this file) after the plasma, both on 60 other showers (seeds 8001-8060), no help from the person:
+                            version 2                       version 3
+    modern bathroom          51 %,  0.0 s above 43 degC       55 %,  0.0 s
+    taps swapped 4 times     28 %,  2.5 s                     27 %,  4.1 s
+    old house                16 %, 14.2 s                     17 %, 16.8 s
+  A simplified slow-motion plasma, 8 magnets, 10 readings, 20 unseen runs (seeds 5001-5020), share of time with all ten within 1.5 tol:
+                            scripted person   version 3
+    no trouble                    73 %           95 %       (version 2: 68 %, ready after 14 min instead of 6)
+    top magnet dead               51 %           93 %
+    two cables swapped            25 %           62 %       (plasma lost in 5 of 20 runs, person 6)
+  To play:  https://xn--iqru82bwkw.xn--rhqv96g/co-driver/plasma/
 
 
 ======================================================================
@@ -113,7 +128,8 @@ Steps 2 and 4 to 6 came from the human. The mistakes in between came mostly from
 - The play it finds is rough, often 2 to 3.5 % where 5 % is true.
 - It makes no test moves of its own. It asks the operator.
 - No integrating readings, no measured disturbances, no steady-state economics.
-- The numbers inside (thresholds, penalties) were tuned on showers. A second made-up process went well, but two processes don't prove "general".
+- The numbers inside (thresholds, penalties) were tuned on showers. The plasma did not work with the list alone: it took three general changes to the code.
+- With more handles than it needs, the useless combination drifts: all eight magnets can wander up or down together.
 
 
 ======================================================================
@@ -130,18 +146,21 @@ Then, inside that folder, this is what you should see:
 
 node test/run.mjs 1 10 0 1
   (last line: seconds until it suggests, % close with it, % close person alone, % of time steering, seconds above 43 with it, person alone)
-mean 64.0  51.8  34.9  99.6  0.0  1.9
+mean 49.6  53.9  34.9  99.6  0.0  1.9
 node test/run.mjs 1 10 0 1 0,4,0,1          (the taps get swapped)
-mean 64.0  34.8  36.0  51.7  0.0  2.2
+mean 49.6  39.1  36.0  54.1  0.0  2.2
 node test/run.mjs 1 10 0 1 9,9,9,9 1        (old house)
-mean 195.4  22.5  18.2  86.1  14.6  12.8
+mean 114.8  23.2  18.2  79.9  16.8  12.8
 node test/other.mjs 10 750                  (another process: distances in units of tol)
-steering 100% off right after a target change 2.82 off later 0.41
+steering 100% off right after a target change 2.52 off later 0.40
 node test/steptest.mjs 1 10 0               (the step-tested rival)
-step-tested MPC: close to both targets 68.0% seconds above 43 °C 0.0
+step-tested MPC: close to both targets 63.3% seconds above 43 °C 0.3
 node test/job.mjs 1 20 fiddler,sensible any (get clean)
 fiddler          clean 20/20 median 100 s  ouch 6.0 s, unhurt 14/20  luxury 203.1 s, taps turned 44.5 times
 sensible         clean 20/20 median 127 s  ouch 0.2 s, unhurt 16/20  luxury 185.4 s, taps turned 4.5 times
+
+node test/plasma.mjs 1 3                    (eight magnets: seconds until it suggests, % in shape with it, person alone, mean distance in tol for both, % steering, plasmas lost by both)
+     428.33  94.22  75.06  0.28  0.69  99.83  0.00  0.00
 
 Your own plant: write something with a step and a reading, make a list, and call look() once per look. test/other.mjs is the shortest example.
 
@@ -182,6 +201,7 @@ const BINS = [
   HOR = [5, 12, 24],
   FG = 0.015,
   PLAY = [0, 0.01, 0.02, 0.035, 0.05, 0.07, 0.1, 0.14],
+  MIGHT = [1, 0.5, 0.25, 0.125],
   KFIT = 600,
   DEAD = 0.3,
   MORE = 3;
@@ -192,6 +212,7 @@ export class CoDriver {
     const m = (this.m = list.mvs.length),
       p = (this.p = list.cvs.length),
       n = (this.n = m * NB);
+    this.school = Infinity; /* the look at which it was first trusted */
     this.k = 0;
     this.u = [];
     this.y = [];
@@ -210,12 +231,15 @@ export class CoDriver {
     this.dirty = false;
     this.S = this.fresh(list.mvs.map(() => 0));
   }
-  /* everything that is learned from the looks so far, for one guess of the play in each handle (W: index into PLAY).
+  /* everything that is learned from the looks so far, for one guess of the play in each handle (W: index into PLAY)
+     and one of how strongly handles act here at all (Q: index into MIGHT; many handles are usually weaker each).
      Kept apart so that the same looks can be learned again with another guess. */
-  fresh(W) {
-    const { m, n } = this;
+  fresh(W, Q = 0) {
+    const { m, n } = this,
+      z = MIGHT[Q];
     return {
       W: W.slice(),
+      Q,
       X: [],
       ph: [],
       ll: 0,
@@ -226,7 +250,7 @@ export class CoDriver {
       last: W.map(() => -1),
       cv: this.list.cvs.map(() => {
         const P = new Float64Array((n + 1) ** 2);
-        for (let i = 0; i < n; i++) P[i * (n + 2)] = PRI[i % NB] ** 2;
+        for (let i = 0; i < n; i++) P[i * (n + 2)] = (z * PRI[i % NB]) ** 2;
         P[n * (n + 2)] = 4;
         return {
           th: new Float64Array(n + 1),
@@ -412,20 +436,30 @@ export class CoDriver {
             se = Math.sqrt(Math.max(0, c.syy - b * c.sxy) / c.w / c.sxx);
           c.skill = Math.max(c.skill, clip(1 - Math.abs(b - 1) - se, 0, 1));
         }
-        /* a surprise with no move behind it is somebody else's doing: let the offset take it, not the model */
-        const s = (nu * nu) / c.r2;
-        c.loud = Math.max(c.loud * 0.8, s > 16 ? (k - S.lastMove > 6 ? 1 : 0.25) : 0);
-        const qd = c.r2 * (0.08 + (c.loud > 0.05 ? 6 * c.loud : 0));
-        P[n * (N + 1)] += qd;
-        if (k - S.lastMove < L) for (let i = 0; i < n; i++) P[i * (N + 1)] += 2e-6;
+        /* a surprise with no move behind it is somebody else's doing: let the offset take it, not the model.
+           As long as it has never been trusted (school), it first blames its own ignorance. */
         const K = new Float64Array(N);
-        let Sv = c.r2;
+        let v0 = 0;
         for (let i = 0; i < N; i++) {
           let a = 0;
           for (let j = 0; j < N; j++) a += P[i * N + j] * h[j];
           K[i] = a;
-          Sv += a * h[i];
+          v0 += a * h[i];
         }
+        
+        const s = (nu * nu) / (c.r2 + (k < this.school ? v0 : 0));
+        c.loud = Math.max(c.loud * 0.8, s > 16 ? (k - S.lastMove > 6 ? 1 : 0.25) : 0);
+        const qd = c.r2 * (0.08 + (c.loud > 0.05 ? 6 * c.loud : 0)),
+          drift = k - S.lastMove < L ? 2e-6 : 0;
+        P[n * (N + 1)] += qd;
+        K[n] += qd;
+        let Sv = c.r2 + v0 + qd;
+        if (drift)
+          for (let i = 0; i < n; i++) {
+            P[i * (N + 1)] += drift;
+            K[i] += drift * h[i];
+            Sv += drift * h[i] * h[i];
+          }
         S.ll -= 0.5 * (Math.log(Sv) + Math.min((nu * nu) / Sv, 16));
         if (s > 400 && c.out < 2 && k > 20) {
           c.out++;
@@ -461,11 +495,11 @@ export class CoDriver {
     }
     if (this.opens.includes(k + 1)) this.open(S);
   }
-  /* learn all looks again with another play in one handle, and say how well that explains them */
+  /* learn all looks again with another play in one handle (i < m) or another strength (i = m), and say how well that explains them */
   again(i, w) {
     const W = this.S.W.slice();
-    W[i] = w;
-    const S = this.fresh(W);
+    if (i < this.m) W[i] = w;
+    const S = this.fresh(W, i < this.m ? this.S.Q : w);
     for (let k = 0; k < this.k; k++) this.step(S, k);
     return S;
   }
@@ -474,10 +508,11 @@ export class CoDriver {
       S = this.S,
       cost = this.k * p * (n + 1) ** 2 * 4,
       nc = clip(Math.floor(6e7 / cost), 1, 4),
-      i = this.turn % m,
-      o = (this.turn++ / m) | 0,
-      c = S.W[i];
-    const cand = PLAY.map((_, w) => w)
+      i = (this.turn + m) % (m + 1),
+      o = (this.turn++ / (m + 1)) | 0,
+      c = i < m ? S.W[i] : S.Q;
+    const cand = (i < m ? PLAY : MIGHT)
+      .map((_, w) => w)
       .filter((w) => w != c && Math.abs(w - c) < 3)
       .sort((a, b) => Math.abs(a - c) - Math.abs(b - c) || a - b);
     if (nc < 2 && o % 2) cand.reverse();
@@ -486,7 +521,7 @@ export class CoDriver {
       bl = S.ll;
     for (const w of cand.slice(0, nc)) {
       const Q = this.again(i, w),
-        l = Q.ll - (MORE * (PLAY[w] - PLAY[c])) / PLAY[1];
+        l = Q.ll - (i < m ? (MORE * (PLAY[w] - PLAY[c])) / PLAY[1] : 0);
       if (l > bl + 1) {
         best = Q;
         bl = l;
@@ -502,7 +537,7 @@ export class CoDriver {
   open(S) {
     const N = this.n + 1;
     for (const c of S.cv) {
-      for (let i = 0; i < this.n; i++) c.P[i * (N + 1)] += 0.5 * PRI[i % NB] ** 2;
+      for (let i = 0; i < this.n; i++) c.P[i * (N + 1)] += 0.5 * (MIGHT[S.Q] * PRI[i % NB]) ** 2;
       c.e0 = c.e1 = c.w = c.sxx = c.sxy = c.syy = 0;
     }
     S.moved.fill(0);
@@ -550,7 +585,10 @@ export class CoDriver {
   judge(off, ok) {
     const t = (this.t = this.trust());
     let s = this.stage;
-    if (s == 0 && t > 0.7) s = 1;
+    if (s == 0 && t > 0.7) {
+      s = 1;
+      this.school = Math.min(this.school, this.k);
+    }
     if (s == 1 && t < 0.2) s = 0;
     if (s == 1 && this.allowed && t > 0.5 && this.k > this.rest) {
       s = 2;
@@ -590,7 +628,7 @@ export class CoDriver {
   hand(w) {
     this.stage = 1;
     this.allowed = false;
-    if (w != "stuck") {
+    if (w == "surprise") {
       this.opens.push(this.k);
       this.open(this.S);
       this.stage = 0;
@@ -1721,4 +1759,366 @@ console.log(
   (R.reduce((s, r) => s + r[0], 0) / NN).toFixed(1) + "%, seconds above 43 °C",
   (R.reduce((s, r) => s + r[1], 0) / NN).toFixed(1),
 );
+>>>>> END
+
+<<<<< FILE plasma/plasma.js
+/* The plasma, in slow motion. Only the page and the tests know this file; the controller never does.
+   Flat cross-section, no torus: one plasma current, eight magnets around it, all as straight wires. Lengths in m, readings in cm.
+   - The edge is a real flux line of plasma + magnets, the one that encloses the area the plasma has at its present heat.
+   - Sideways and up/down the plasma is pushed by the magnets and, outwards, by its own hoop force. A tall plasma is unstable up/down.
+   - A fast loop (PID, 50 times a second, limited strength) holds it in the middle. The slower magnets should take the steady load off it.
+   - Every magnet arrives late: power supply, then the metal wall that lets its field through slowly.
+   Lost: the edge touches the wall for a second, or the flux line opens. */
+export const NG = 8,
+  NR = 64;
+const EL = [0.95, 1.2],
+  MG = [1.1, 1.36],
+  ANG = Array.from({ length: NG }, (_, i) => (i * Math.PI) / 4) /* 0 = top, clockwise */,
+  ell = (e, a) => 1 / Math.hypot(Math.sin(a) / e[0], Math.cos(a) / e[1]);
+export const MAG = ANG.map((a) => [ell(MG, a) * Math.sin(a), ell(MG, a) * Math.cos(a)]),
+  wall = (a) => ell(EL, a);
+export const START = [10, 0, -12, 0, 10, 0, 6, 0];
+const DIR = Array.from({ length: NR }, (_, i) => {
+    const a = (i * 2 * Math.PI) / NR;
+    return [Math.sin(a), Math.cos(a)];
+  }),
+  FULL = 1 /* a magnet at 100 carries this share of the plasma current */,
+  FMAX = 0.55,
+  DRAG = 0.3,
+  WALL = [5, 3.5, 4, 3, 5, 3.5, 6, 3];
+export class Plasma {
+  constructor(seed = 1) {
+    this.s = seed >>> 0 || 1;
+    this.reset();
+  }
+  reset() {
+    this.t = 0;
+    this.cmd = [...START];
+    this.sup = [...START];
+    this.I = START.map((x) => x / 100);
+    this.gain = Array(NG).fill(1);
+    this.map = ANG.map((_, i) => i);
+    this.heat = 0;
+    this.burst = 0;
+    this.dust = 0;
+    this.w = [0, 0, 0];
+    this.x = [0, 0];
+    this.v = [0, 0];
+    this.f = [0, 0];
+    this.in = [0, 0];
+    this.r = Array(NR).fill(0.74);
+    this.touch = 0;
+    this.lost = null;
+    const q = this.quiet;
+    this.quiet = true;
+    for (let i = 0; i < 400; i++) this.step(0.1);
+    this.quiet = q || false;
+    this.t = 0;
+    return this;
+  }
+  rnd() {
+    let t = (this.s += 0x6d2b79f5);
+    t = Math.imul(t ^ (t >>> 15), t | 1);
+    t ^= t + Math.imul(t ^ (t >>> 7), t | 61);
+    return ((t ^ (t >>> 14)) >>> 0) / 4294967296;
+  }
+  g() {
+    return Math.sqrt(-2 * Math.log(1 - this.rnd())) * Math.cos(6.2832 * this.rnd());
+  }
+  copy() {
+    const c = Object.create(Plasma.prototype);
+    Object.assign(c, this);
+    for (const k of ["cmd", "sup", "I", "gain", "map", "w", "x", "v", "f", "in", "r"]) c[k] = [...this[k]];
+    return c;
+  }
+  /* pull on the plasma current at its middle: magnets, plus the hoop force to the right */
+  force() {
+    let a = 0.25 * (1 + this.heat + 0.05 * this.w[0]),
+      b = 0;
+    for (let j = 0; j < NG; j++) {
+      const dx = MAG[j][0] - this.x[0],
+        dy = MAG[j][1] - this.x[1],
+        q = (FULL * this.I[j]) / (dx * dx + dy * dy);
+      a += q * dx;
+      b += q * dy;
+    }
+    return [a, b + 0.012 * this.w[1]];
+  }
+  step(dt) {
+    if (this.lost) return;
+    this.t += dt;
+    const n = this.quiet ? 0 : Math.sqrt(dt);
+    for (let i = 0; i < 3; i++) this.w[i] += (-this.w[i] * dt) / 40 + n * this.g() * 0.2;
+    this.burst = Math.max(0, this.burst - dt);
+    this.dust = Math.max(0, this.dust - dt);
+    this.heat += (((this.burst ? 0.5 : 0) - (this.dust ? 0.4 : 0) - this.heat) * dt) / 4;
+    for (let i = 0; i < NG; i++) {
+      this.sup[i] += ((this.cmd[this.map[i]] * this.gain[i] - this.sup[i]) * dt) / 0.8;
+      this.I[i] += ((this.sup[i] / 100 - this.I[i]) * dt) / WALL[i];
+    }
+    /* the fast loop, five times per 0.1 s */
+    const h = 0.02;
+    for (let k = Math.round(dt / h); k > 0; k--) {
+      const F = this.force();
+      for (let c = 0; c < 2; c++) {
+        const want = -(4 * this.x[c] + this.in[c] + 0.5 * this.v[c]),
+          lim = Math.max(-FMAX, Math.min(FMAX, want));
+        if (want == lim) this.in[c] += 5 * this.x[c] * h;
+        this.f[c] += ((lim - this.f[c]) * h) / 0.05;
+        this.v[c] = (F[c] + this.f[c]) / DRAG;
+        this.x[c] += this.v[c] * h;
+      }
+      if (Math.hypot(...this.x) > 0.5) return this.lose("drift");
+    }
+    this.edge();
+    if (this.lost) return;
+    const g = Math.min(...this.gaps());
+    this.touch = g < 0 ? this.touch + dt : 0;
+    if (this.touch > 1) this.lose("wall");
+  }
+  lose(why) {
+    this.lost = why;
+  }
+  /* move the edge onto the flux line that encloses the right area (Newton, starting from the last edge) */
+  edge() {
+    const A = Math.PI * 0.74 ** 2 * (1 + 0.22 * this.heat + 0.012 * this.w[2]);
+    const B = [0, 0];
+    for (let j = 0; j < NG; j++) {
+      const dx = MAG[j][0] - this.x[0],
+        dy = MAG[j][1] - this.x[1],
+        q = (FULL * this.I[j]) / (dx * dx + dy * dy);
+      B[0] -= q * dx;
+      B[1] -= q * dy;
+    }
+    for (let it = 0; it < 2; it++) {
+      let s0 = 0,
+        s1 = 0,
+        area = 0;
+      const ps = [],
+        dp = [];
+      for (let k = 0; k < NR; k++) {
+        const r = this.r[k],
+          [ex, ey] = DIR[k],
+          X = this.x[0] + r * ex,
+          Y = this.x[1] + r * ey;
+        let p = -Math.log(r),
+          d = -1 / r;
+        for (let j = 0; j < NG; j++) {
+          const dx = X - MAG[j][0],
+            dy = Y - MAG[j][1],
+            q = dx * dx + dy * dy,
+            I = FULL * this.I[j];
+          p -= 0.5 * I * Math.log(q);
+          d -= (I * (dx * ex + dy * ey)) / q;
+        }
+        /* the fast loop's field, and the hoop force seen as a field, are the same everywhere: together they cancel the push at the middle */
+        p += r * (B[0] * ex + B[1] * ey);
+        d += B[0] * ex + B[1] * ey;
+        if (d > -0.25) return this.lose("open");
+        ps.push(p);
+        dp.push(d);
+        area += r * r;
+        s0 += (r * p) / d;
+        s1 += r / d;
+      }
+      const w = Math.PI / NR;
+      area *= w;
+      const c = ((A - area) / (2 * w) + s0) / s1;
+      for (let k = 0; k < NR; k++)
+        this.r[k] = Math.max(0.1, this.r[k] + Math.max(-0.05, Math.min(0.05, (c - ps[k]) / dp[k])));
+    }
+  }
+  gaps() {
+    return ANG.map((a, i) => {
+      const k = (i * NR) / NG;
+      return 100 * (wall(a) - this.r[k] - this.x[0] * DIR[k][0] - this.x[1] * DIR[k][1]);
+    });
+  }
+  /* eight distances to the wall in cm, then the load of the fast loop sideways and up/down in % */
+  read() {
+    const y = [...this.gaps(), (100 * this.f[0]) / FMAX, (100 * this.f[1]) / FMAX];
+    return this.quiet ? y : y.map((v, i) => v + (i < NG ? 0.15 : 1.2) * this.g());
+  }
+  outline() {
+    return this.r.map((r, k) => [this.x[0] + r * DIR[k][0], this.x[1] + r * DIR[k][1]]);
+  }
+  event(i, a = 0) {
+    if (i == 0) this.burst = 40;
+    if (i == 1) this.dust = 25;
+    if (i == 2) this.x[1] += 0.1;
+    if (i == 3) this.gain[a] = 0;
+    if (i == 4) [this.map[0], this.map[2]] = [this.map[2], this.map[0]];
+    if (i == 9) {
+      this.gain.fill(1);
+      this.map = ANG.map((_, i) => i);
+      this.burst = this.dust = 0;
+    }
+  }
+}
+/* gaps the plasma really has with these magnet settings, everything settled and quiet: used to make targets that can be reached */
+export function settle(cmd) {
+  const p = new Plasma(1);
+  p.quiet = true;
+  p.cmd = [...cmd];
+  for (let i = 0; i < 600; i++) p.step(0.1);
+  return p;
+}
+/* a target that can be reached: these settings, corrected until the fast loop has nothing left to do */
+export function shape(cmd) {
+  const u = [...cmd];
+  let p;
+  for (let k = 0; k < 6; k++) {
+    p = settle(u);
+    if (p.lost) return null;
+    const [a, b] = p.read().slice(NG);
+    if (Math.hypot(a, b) < 0.5) break;
+    u[2] += a * 0.3;
+    u[6] -= a * 0.3;
+    u[0] += b * 0.37;
+    u[4] -= b * 0.37;
+  }
+  return { cmd: u, gaps: p.gaps(), low: Math.min(...p.gaps()), line: p.outline() };
+}
+/* the list for the controller. Magnets in % (plus pulls, minus pushes), distances to the wall in cm (as far as anyone should let them go), load of the fast loop in %. */
+export const LIST = {
+  mvs: Array.from({ length: NG }, () => ({ lo: -30, hi: 30, speed: 2 })),
+  cvs: [
+    ...[42, 30, 26, 30, 42, 32, 23, 32].map((g) => ({ lo: g - 10, hi: g + 10, target: g, tol: 1.5 })),
+    { lo: -100, hi: 100, target: 0, tol: 15 },
+    { lo: -100, hi: 100, target: 0, tol: 15 },
+  ],
+};
+>>>>> END
+
+<<<<< FILE plasma/person.js
+/* a scripted operator: looks at the worst place and turns the magnet next to it; when all is well he makes the move the program asks for. s: the plasma */
+import { NG } from "./plasma.js";
+export class Person {
+  constructor(s) {
+    this.s = s;
+    this.wait = 6;
+    this.up = {};
+  }
+  act(y, l, ask) {
+    if (--this.wait > 0) return;
+    const s = this.s,
+      u = s.cmd;
+    this.wait = 5 + Math.floor(s.rnd() * 5);
+    const e = y.map((v, i) => (v - l.cvs[i].target) / l.cvs[i].tol);
+    let w = 0;
+    e.forEach((v, i) => {
+      if (Math.abs(v) > Math.abs(e[w])) w = i;
+    });
+    const c = (x, m) => Math.max(-m, Math.min(m, x)),
+      d = y[w] - l.cvs[w].target;
+    if (Math.abs(e[w]) > (ask >= 0 ? 1.7 : 1)) {
+      if (w < NG) u[w] += c(d * 1.8, 6);
+      else {
+        const [a, b] = w == NG ? [2, 6] : [0, 4],
+          k = c(d * 0.3, 6);
+        s.rnd() < 0.5 ? (u[a] += k) : (u[b] -= k);
+      }
+    } else if (ask >= 0) {
+      u[ask] += (this.up[ask] = -(this.up[ask] || -1)) * 9;
+      this.wait = 9;
+    }
+    s.cmd = u.map((x) => c(x, 30));
+  }
+}
+>>>>> END
+
+<<<<< FILE test/plasma.mjs
+/* node plasma.mjs [first seed] [runs] [print] [troubles 0..4 or - for none] [looks watching] [help 1|0].
+   A scripted operator shapes a plasma while the co-driver watches; from TW on it gets the magnets when it dares.
+   The same trouble hits a second plasma where the operator simply carries on. A lost plasma is started again after 10 s. */
+import { CoDriver } from "../controller.js";
+import { Plasma, LIST, START, shape } from "../plasma/plasma.js";
+import { Person } from "../plasma/person.js";
+const [S0 = 1, NN = 10, PR = 0, EV = "-", TW = 600, HELP = 1] = process.argv.slice(2).map((x, i) => (i == 3 ? x : +x)),
+  TE = TW + 600;
+const mean = (a) => a.reduce((s, v) => s + v, 0) / (a.length || 1),
+  R = [];
+for (let q = 0; q < NN; q++) {
+  const A = new Plasma(S0 + q),
+    B = new Plasma(S0 + q),
+    X = new Plasma(S0 + q + 5e5),
+    l = structuredClone(LIST),
+    c = new CoDriver(l),
+    pa = new Person(A),
+    pb = new Person(B);
+  const T = { at: 0 },
+    st = { ready: null, a: [], b: [], la: 0, lb: 0, steer: 0, why: [], down: [0, 0] };
+  for (let t = 0; t < TE; t++) {
+    if (t == 0 || (t < TW ? t % 130 == 0 : (t - TW) % 150 == 0)) {
+      let z = null;
+      while (!z || z.gaps.some((g, i) => Math.abs(g - (LIST.cvs[i].lo + 10)) > 7.5) || z.cmd.some((u) => Math.abs(u) > 26)) {
+        const a = X.g() * 6,
+          b = X.g() * 4,
+          k = X.g() * 4;
+        z = shape(
+          START.map(
+            (v, i) => v + a * Math.cos((i * Math.PI) / 2) + b * Math.sin((i * 3 * Math.PI) / 4) + k * Math.sin((i * Math.PI) / 2),
+          ),
+        );
+      }
+      const n = structuredClone(l);
+      z.gaps.forEach((g, i) => (n.cvs[i].target = g));
+      Object.assign(l, n);
+      c.setList(structuredClone(l));
+    }
+    if (EV != "-" && t == TW + 225) [A, B].forEach((p) => p.event(+EV));
+    const run = (p, k) => {
+      if (p.lost) {
+        if (!st.down[k]) {
+          st[k ? "lb" : "la"] += t >= TW;
+          if (PR) console.log(t, k ? "B" : "A", "LOST", p.lost);
+        }
+        if (++st.down[k] > 10) {
+          const keep = [p.gain, p.map];
+          p.reset();
+          [p.gain, p.map] = keep;
+          st.down[k] = 0;
+        }
+      }
+      return p.lost;
+    };
+    let o = null;
+    if (!run(A, 0)) {
+      const y = A.read();
+      o = c.look(y, A.cmd);
+      if (st.ready === null && o.stage > 0) st.ready = t;
+      if (t >= TW && o.stage == 1) {
+        if (o.why) st.why.push(o.why + "@" + t);
+        c.permit(true);
+      }
+      if (o.move) A.cmd = o.move;
+      else pa.act(y, l, HELP ? o.ask : -1);
+      if (t >= TW) {
+        const e = y.map((v, i) => Math.abs(v - l.cvs[i].target) / l.cvs[i].tol);
+        st.a.push([mean(e), +e.every((v) => v < 1.5)]);
+        st.steer += o.stage == 2;
+      }
+      if (PR && t % PR == 0)
+        console.log(t, o.stage, c.t.toFixed(2), "skill", c.cv.map((x) => x.skill.toFixed(2)).join(" "), "know", l.mvs.map((_, i) => c.knows(i).toFixed(2)).join(" "),
+          "e", y.map((v, i) => ((v - l.cvs[i].target) / l.cvs[i].tol).toFixed(1)).join(" "), "u", A.cmd.map((v) => v.toFixed(0)).join(" "), "play", c.S.W.join(""), o.why);
+    } else if (t >= TW) st.a.push([9, 0]);
+    if (!run(B, 1)) {
+      const y = B.read();
+      pb.act(y, l, -1);
+      if (t >= TW) {
+        const e = y.map((v, i) => Math.abs(v - l.cvs[i].target) / l.cvs[i].tol);
+        st.b.push([mean(e), +e.every((v) => v < 1.5)]);
+      }
+    } else if (t >= TW) st.b.push([9, 0]);
+    for (let i = 0; i < 10; i++) {
+      A.step(0.1);
+      B.step(0.1);
+    }
+  }
+  const pc = (a, j) => mean(a.map((x) => x[j]));
+  const r = [st.ready ?? 999, 100 * pc(st.a, 1), 100 * pc(st.b, 1), pc(st.a, 0), pc(st.b, 0), (100 * st.steer) / (TE - TW), st.la, st.lb];
+  R.push(r);
+  console.log("seed", S0 + q, "ready", r[0], "all ok %: co", r[1].toFixed(0), "person", r[2].toFixed(0), "| off: co", r[3].toFixed(2), "person", r[4].toFixed(2), "| steering", r[5].toFixed(0) + "%", "lost", st.la, st.lb, st.why.join(" "));
+}
+console.log("MEAN ready, ok co, ok person, off co, off person, steering, lost co, lost person\n    ", R[0].map((_, j) => mean(R.map((r) => r[j])).toFixed(2)).join("  "));
 >>>>> END
