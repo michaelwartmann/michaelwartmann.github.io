@@ -11,7 +11,7 @@
     "falafel-for-kim": "gift-falafel-for-kim", alina: "gift-alina", mallika: "gift-mallika",
     sebastian: "gift-sebastian", rick: "gift-rick"
   };
-  if (/^\/sandra\/?$/i.test(location.pathname) && !/^\/sandra/.test(location.pathname)) location.replace("/sandra/");
+  if (/^\/sand[rv]a\/?$/i.test(location.pathname) && !/^\/sandra/.test(location.pathname)) location.replace("/sandra/");
   var parts = location.pathname.split("/");
   var to = moved[decodeURIComponent(parts[1] || "")];
   if (to) {
