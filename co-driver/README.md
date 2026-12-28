@@ -102,3 +102,27 @@ Built on seeds 1-12, tested once on 5001-5020. Share of time all readings within
 What the list has to get right: a reading with a wide tolerance is never tested, so the controller never trusts itself (pressure drop 2.5 -> 1 mbar). Before that, 3 of 10 columns were never ready.
 What was changed in the simulated world to make the reactor learnable: larger test moves of the hydrogen handle, half the drift in the fresh gas, a look every 6 instead of 5 minutes. Before that, 3 of 10 were never ready.
 Weak: swapped handles; goals that can no longer be reached (it can't say so); it doesn't see flooding coming.
+
+## Is the list any good? `check.js`
+
+`check(list, recording, rhythms)` lets the controller learn from a recording of moves at different rhythms and says what stands in the way of trust: rhythm, tolerances nobody can test or hold, goals out of reach, handles not understood, play, twins. It knows nothing about the process. `exercise()` makes such a recording. `test/check.mjs` tries it on shower and plasma with good and spoiled lists. The controller file stays as it is.
+
+## Sauna: the first process with a frozen controller
+
+`sauna/`: `sauna.js` the simulator and the list (written before anything was tried, not changed since), `person.js` the scripted keeper, `goals.mjs` writes `goals.js`, `page.html` + `build.py`. `test/sauna.mjs [first seed] [runs] [print] [trouble 0-6 or -] [minutes between looks]`. `controller.js` is version 3, untouched.
+
+Built on seeds 1-12, where the exam's goals and the keeper were made more realistic after a first try. Tested once on 5001-5020. All three readings within 1.5 tol; minutes too hot of 840 in brackets.
+
+| | keeper | co-driver |
+|---|---|---|
+| no trouble | 13% (13) | 61% (3) |
+| ten more guests | 12% (18) | 51% (3) |
+| icy, windy night | 11% (44) | 60% (3) |
+| vent sticks | 13% (12) | 56% (3) |
+| part of the stove fails | 9% (13) | 50% (3) |
+| a whole bucket | 12% (22) | 49% (32) |
+| door left open 8 min | 13% (19) | 41% (54) |
+| stove and vent swapped | 6% (7) | 17% (3) |
+
+Look every 1 / 2 / 3 / 4 min: 64% (16) / 61% (3) / 56% (3) / 49% (1). The check had said 2 (on 20 other recordings: 2 eleven times, 3 seven times, 1 twice). Known positions, set and left alone: 8%.
+Weak: after the open door it overheats the sauna. The keeper is a weak opponent.

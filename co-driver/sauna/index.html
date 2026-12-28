@@ -1,0 +1,131 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>The sauna | Sunflower World</title>
+<link rel="icon" type="image/png" href="/icons/favicon-64.png">
+<meta name="description" content="Run a sauna for eight guests: stove, fresh air, water. A small program watches and learns to do it with you.">
+<style>
+@font-face{font-family:"DM Sans";src:url(/fonts/dm-sans-regular.woff2) format("woff2");font-weight:400 500;font-display:swap}
+@font-face{font-family:"DM Sans";src:url(/fonts/dm-sans-bold.woff2) format("woff2");font-weight:700;font-display:swap}
+@font-face{font-family:Fraunces;src:url(/fonts/fraunces-regular.woff2) format("woff2");font-weight:400;font-display:swap}
+:root{color-scheme:light;--bg:#e9f0ee;--white:#fff;--ink:#22302f;--soft:#546563;--line:#c6d3d0;--sun:#ffc629;--c0:#c2410c;--c1:#0f766e;--c2:#2563a8}
+*{box-sizing:border-box;min-width:0}[hidden]{display:none!important}body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.5 "DM Sans",system-ui,sans-serif;overflow-x:clip}
+main,header,footer{max-width:1160px;margin:0 auto;padding:0 16px}h1,h2{font-family:Fraunces,Georgia,serif;font-weight:400;line-height:1.1;margin:0}h1{font-size:clamp(28px,5vw,50px)}h2{font-size:clamp(23px,2.6vw,30px)}h3{font-size:16px;line-height:1.3;margin:0}
+p{margin:.5em 0 0;max-width:62ch}a{color:inherit;text-underline-offset:3px}button{font:inherit;color:inherit;cursor:pointer;border:1px solid var(--line);background:var(--white);border-radius:10px;min-height:44px;padding:6px 14px;line-height:1.2}button:hover{border-color:var(--ink)}button[aria-pressed=true]{background:var(--ink);color:#fff;border-color:var(--ink)}:focus-visible{outline:3px solid #0a84c6;outline-offset:2px}
+header{padding-top:14px;padding-bottom:12px}.nav{display:flex;justify-content:space-between;margin-bottom:10px;font-size:15px}.bar{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}
+.stage{display:grid;grid-template-columns:1.1fr 1fr;gap:20px 28px;align-items:start}#scene{display:block;width:100%;height:380px;border-radius:16px 16px 0 0;background:#5a3a22}
+.read{display:grid;grid-template-columns:repeat(3,1fr);background:var(--white);border:1px solid var(--line);border-top:0}.read div{padding:8px 10px;border-right:1px solid var(--line);font-size:14px;line-height:1.3}.read div:last-child{border:0}.read b{display:block;font-size:22px;font-variant-numeric:tabular-nums}.read .far b{color:var(--c0)}.read small{color:var(--soft);font-size:13px}
+.hands{background:var(--white);border:1px solid var(--line);border-top:0;border-radius:0 0 16px 16px;padding:8px 14px 12px}.h{margin-top:6px}.h .t{display:flex;justify-content:space-between;gap:8px}.h .t span{color:var(--soft);font-size:14px}.h .r{display:grid;grid-template-columns:52px 1fr 52px;gap:10px;align-items:center}.h .r button{padding:0;font-size:20px}.h input{width:100%;height:44px;margin:0}.h.ask{background:#fff4cf;margin-inline:-14px;padding:0 14px}
+.steps{display:grid;grid-template-columns:repeat(3,1fr);list-style:none;padding:0;margin:0 0 10px}.steps li{padding:0 6px 6px 0;border-bottom:4px solid var(--line);font-size:15px;color:var(--soft)}.steps li.on{border-color:var(--sun);color:var(--ink);font-weight:700}
+.say{background:var(--sun);border-radius:4px 16px 16px 16px;padding:12px 16px;font-size:17px;line-height:1.4;min-height:5.4em}.say button{margin:10px 6px 0 0;background:var(--ink);color:#fff;border-color:var(--ink);font-weight:700}
+.learn{margin-top:18px}.lh{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:8px}.key{font-size:14px;color:var(--soft);margin-top:6px}.nine{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-top:10px}.nine div{font-size:13px;line-height:1.25}.nine canvas{width:100%;height:92px;display:block;background:var(--white);border:1px solid var(--line);border-radius:6px;margin-bottom:3px}
+section{margin-top:36px}.tr canvas{width:100%;height:120px;display:block;background:var(--white);border:1px solid var(--line);border-radius:6px;margin-top:4px}.tr h3{margin-top:12px}.two{display:grid;grid-template-columns:1fr 1fr;gap:28px 40px}
+table{border-collapse:collapse;width:100%;font-variant-numeric:tabular-nums;margin-top:10px;font-size:16px}th,td{text-align:right;padding:8px 10px 8px 0;border-bottom:1px solid var(--line);font-weight:400}th:first-child{text-align:left}thead th{font-size:14px;color:var(--soft);vertical-align:bottom;line-height:1.25}tr.pick>*{background:#fff4cf;font-weight:700}ul{padding-left:1.1em;max-width:62ch;margin:.6em 0 0}li{margin:.35em 0}.steps li{margin:0}footer{padding:36px 16px 44px;font-size:15px;color:var(--soft)}
+@media(max-width:820px){.two{grid-template-columns:minmax(0,1fr)}.stage{display:flex;flex-direction:column;align-items:stretch;gap:10px}.stage>div{display:contents}.st{order:-1}#scene{height:250px}.read,.hands{margin-top:-10px}.say{min-height:4.6em;font-size:16px;padding:10px 14px}.bar button{padding:4px 11px;font-size:15px}th,td{padding-right:8px;font-size:15px}}
+</style>
+</head>
+<body>
+<header>
+  <div class="nav"><a href="/co-driver/plasma/">Eight magnets</a><a href="/co-driver/sauna/de/" lang="de">Deutsch</a></div>
+  <h1>The sauna</h1>
+  <p>Eight guests, one stove, a vent and a ladle. Keep it good up there. A small program watches you and learns. Its inside hasn't been touched since the plasma.</p>
+  <div class="bar" id="goals" role="group" aria-label="Goal"><button data-g="mild">Mild</button><button data-g="classic">Classic</button><button data-g="dry">Hot and dry</button><button data-g="steamy">Steamy</button></div>
+</header>
+<main>
+<div class="stage">
+  <div>
+    <canvas id="scene" role="img" aria-label="A sauna with guests on three benches and a stove"></canvas>
+    <div class="read" id="read"></div>
+    <div class="hands" id="hands"></div>
+  </div>
+  <div>
+    <div class="st"><ol class="steps" id="steps"><li>Watching</li><li>Suggesting</li><li>Steering</li></ol>
+    <div class="say"><div id="say" aria-live="polite"></div><button id="let" hidden>Let it steer</button><button id="show">Let someone else teach it</button></div></div>
+    <div class="learn"><div class="lh"><h2>What it has learned</h2><button id="truth" aria-pressed="false">Show the real sauna</button></div>
+    <p class="key">Its guess for the 70 minutes after a handle goes up by 10. The wider the yellow, the less sure it is. <span id="kt" hidden>Dashed: what this sauna really does right now.</span></p><div class="nine" id="nine"></div></div>
+  </div>
+</div>
+<section><h2>Make trouble</h2><div class="bar" id="ev"><button data-e="0">Leave the door open</button><button data-e="1">Ten more guests</button><button data-e="2">Pour a whole bucket</button><button data-e="3">Part of the stove fails</button><button data-e="4">An icy, windy night</button><button data-e="5">The vent sticks</button><button data-e="6">Swap stove and vent cables</button><button data-e="9">Repair everything</button></div>
+  <div class="tr" id="tr"></div><p class="key">Green band: close enough. Yellow background: the program was steering.</p>
+  <div class="bar"><button id="go">Pause</button><button data-r="1">1 min per second</button><button data-r="5">5 min</button><button data-r="20">20 min</button><button id="re">Start over</button></div></section>
+<section class="two"><div><h2>What was automatic</h2>
+  <p>For the shower and the plasma we chose by hand how often the program looks. This time a second small program did. It gets the list and a recording of somebody moving every handle up and down, lets the controller learn from it at different rhythms, and says what is wrong with the list. For the sauna it picked a look every 2 minutes and had no other complaint.</p>
+  <table><thead><tr><th>A look every</th><th>all three readings close</th><th>minutes too hot, of 840</th></tr></thead><tbody><tr><th scope="row">1 min</th><td>64%</td><td>16</td></tr><tr class="pick"><th scope="row">2 min</th><td>61%</td><td>3</td></tr><tr><th scope="row">3 min</th><td>56%</td><td>3</td></tr><tr><th scope="row">4 min</th><td>49%</td><td>1</td></tr></tbody></table>
+  <p>So its choice was good, though not clearly better than one minute. It also depends on the recording: with 20 others it chose 2 minutes eleven times, 3 minutes seven times and 1 minute twice. Writing the list was not automatic, and neither was the sauna itself.</p></div>
+<div><h2>All it is told</h2><table><thead><tr><th></th><th>lowest</th><th>highest</th><th>goal</th><th>close enough</th></tr></thead><tbody id="list"></tbody></table>
+  <p>Reading 2 also has a line it should never cross: 55. It doesn't know that stones store heat, that water comes by the ladle, or that anyone is sitting there.</p></div></section>
+<section><h2>Does it work?</h2>
+  <p>20 simulated saunas it had never seen. It watched a scripted keeper for 15 hours, then got the handles for 14 hours with four new goals, while the same keeper carried on in an identical sauna. The share of time all three readings were close:</p>
+  <div style="max-width:820px;overflow-x:auto"><table><thead><tr><th></th><th>keeper</th><th>program</th><th>too hot, keeper</th><th>too hot, program</th></tr></thead><tbody id="res"></tbody></table></div>
+  <p>Too hot, in minutes of 840: the air above 100 °C, or so moist that steam condenses hard on the skin. The first suggestion came after about five hours of watching. The keeper is a simple script. Somebody who knew the right positions for every goal beforehand and only set those got 8%, because stones and walls need hours and guests come and go.</p>
+  <h3 style="margin-top:20px">Where it failed</h3><ul>
+  <li><b>The open door.</b> When the door stays open for eight minutes, the program ends up overheating the sauna: 54 minutes too hot, the keeper only 19. A person sees the door and waits. The program only sees a temperature falling.</li>
+  <li><b>The bucket.</b> After somebody pours three litres at once, it is too hot for longer than with the keeper, 32 minutes against 22.</li>
+  <li><b>Swapped cables.</b> It drops to 17%. That has been its weak spot since the plasma.</li></ul></section>
+</main>
+<footer><p>Everything runs in your browser and nothing is sent. The sauna is simulated, with plausible and not measured numbers. Idea: Michael Wartmann. Program, simulation and first draft of the text: Claude.</p><p><a href="/">Sunflower World</a></p></footer>
+<script type="module">
+import{Sauna,LIST,START,EVERY,dew,settle}from'/co-driver/sauna/sauna.js?v=1';import{GOALS}from'/co-driver/sauna/goals.js?v=1';import{Person}from'/co-driver/sauna/person.js?v=1';import{CoDriver}from'/co-driver/controller.js?v=4';
+const $=i=>document.getElementById(i),de=document.documentElement.lang=='de',cl=(x,a,b)=>Math.max(a,Math.min(b,x)),f=(x,n=0)=>{let s=x.toFixed(n);if(+s==0)s=s.replace('-','');s=s.replace('-','−');return de?s.replace('.',','):s},calm=matchMedia('(prefers-reduced-motion:reduce)').matches;
+const HN=['Stove','Fresh air','Water'],HU=['%','%','ml a minute'],RN=['Upper bench','Moisture','Stale air'],RU=['°C','g/kg','ppm CO₂'],COL=['#c2410c','#0f766e','#2563a8'];
+$('hands').innerHTML=HN.map((n,i)=>`<div class="h" id="h${i}"><div class="t"><b>${n} <span id="v${i}"></span></b><span id="w${i}"></span></div><div class="r"><button data-h="${i}" data-d="-1" aria-label="${n} less">−</button><input type="range" id="s${i}" min="${LIST.mvs[i].lo}" max="${LIST.mvs[i].hi}" step="1" aria-label="${n}" style="accent-color:${COL[i]}"><button data-h="${i}" data-d="1" aria-label="${n} more">+</button></div></div>`).join('');
+$('read').innerHTML=RN.map((n,i)=>`<div id="r${i}">${n}<b></b><small></small></div>`).join('');
+$('nine').innerHTML=RN.flatMap((r,j)=>HN.map((h,i)=>`<div><canvas id="n${j}${i}" aria-hidden="true"></canvas>${h} → ${r}</div>`)).join('');
+$('tr').innerHTML=[...RN.map((r,j)=>`${r}, ${RU[j]}`),'Handles: stove red, fresh air green, water blue'].map((t,j)=>`<h3>${t}</h3><canvas id="c${j}" role="img" aria-label="${t}"></canvas>`).join('');
+$('res').innerHTML=[['No trouble',13,61,13,3],['Ten more guests',12,51,18,3],['Icy, windy night',11,60,44,3],['The vent sticks',13,56,12,3],['Part of the stove fails',9,50,13,3],['A whole bucket',12,49,22,32],['Door left open',13,41,19,54],['Cables swapped',6,17,7,3]].map(r=>`<tr><th scope="row">${r[0]}</th><td>${r[1]}%</td><td>${r[2]}%</td><td>${r[3]}</td><td>${r[4]}</td></tr>`).join('');
+let S,L,c,o,P,H,mk,goal,why,n,acc=0,prev=0,rate=5,on=true,truth=false,real=null,taught=0,puff=[],lastPour=0,ph=0,step=0;
+function reset(){S=new Sauna((Math.random()*1e9)|0);L=structuredClone(LIST);aim('steamy');c=new CoDriver(structuredClone(L));P=null;H=[];mk=[];o={stage:0,ask:-1,want:[...START]};why='';n=acc=step=0;real=null;lastPour=S.poured;puff=[];document.querySelectorAll('[data-e]').forEach(b=>b.style.borderColor='');draw9();panel()}
+function aim(k){goal=k;GOALS[k].forEach((g,i)=>L.cvs[i].target=g);if(c)c.setList(structuredClone(L));document.querySelectorAll('[data-g]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.g==k));$('list').innerHTML=[...L.mvs.map((m,i)=>[`Handle ${i+1}`,m.lo,m.hi,'–','–']),...L.cvs.map((v,i)=>[`Reading ${i+1}`,v.lo,v.hi,v.target,'± '+v.tol])].map(r=>`<tr><th scope="row">${r[0]}</th>${r.slice(1).map(x=>`<td>${x}</td>`).join('')}</tr>`).join('')}
+function see(){const y=S.read();n++;o=c.look(y,S.cmd);if(o.why&&o.stage<2)why=o.why;if(o.stage==2)why='';if(o.move)S.cmd=o.move;else if(P){P.act(y,L,o.ask,EVERY);if((taught+=EVERY)%300==0&&o.stage==0){const k=Object.keys(GOALS);aim(k[(k.indexOf(goal)+1)%4])}if(o.stage==1){P=null;why='taught'}}
+  H.push([S.t,...y,...S.cmd,o.stage==2,...L.cvs.map(v=>v.target)]);if(H.length>330)H.shift();if(n%3==0){if(truth&&n%30==0)seek();draw9()}panel()}
+function seek(){const r=i=>{const s=S.copy();s.quiet=true;if(i>=0)s.cmd[i]+=10;const q=[s.read()];for(let k=0;k<35;k++){for(let j=0;j<20;j++)s.step(.1);q.push(s.read())}return q},b=r(-1);real=[0,1,2].map(i=>r(i).map((q,k)=>q.map((v,j)=>v-b[k][j])))}
+function mine(i,v){P=null;S.cmd[i]=cl(v,LIST.mvs[i].lo,LIST.mvs[i].hi);if(o.stage==2){c.permit(false);o.stage=1;why='you'}else if(why!='you')why='';panel()}
+function feel(){const d=dew(S.x),T=S.T;return S.tooHot()?'Too hot. People are leaving.':d>43?'The steam bites.':T<68?'Lukewarm. Somebody coughs.':S.co>1900?'Stuffy.':d<27&&T>86?'Hot and dry.':d>37?'Soft, moist heat.':'Good heat.'}
+function panel(){const y=H.length?H[H.length-1].slice(1,4):S.read();y.forEach((v,i)=>{const e=$('r'+i),t=L.cvs[i];e.children[0].textContent=`${f(v)} ${RU[i]}`;e.children[1].textContent=`goal ${f(t.target)}`;e.classList.toggle('far',Math.abs(v-t.target)>1.5*t.tol)});
+  S.cmd.forEach((v,i)=>{$('v'+i).textContent=`${f(v)} ${HU[i]}`;$('s'+i).value=v;const d=o.want[i]-v;$('w'+i).textContent=o.stage==1&&!P&&Math.abs(d)>1.5?`I would → ${f(o.want[i])}`:'';$('h'+i).classList.toggle('ask',o.stage==0&&o.ask==i&&n>6)});
+  [...$('steps').children].forEach((x,i)=>x.classList.toggle('on',i<=o.stage));const w=o.ask>=0?HN[o.ask]:'';let s;
+  if(P)s='A scripted keeper is running the sauna. I watch and ask for what I haven\'t understood yet.'+(w?` Now: ${w}.`:'');
+  else if(o.stage==2)s='I\'m steering. Touch a handle and it is yours again. Or give me another goal.';
+  else if(o.stage==1)s=(why=='limit'?'That went out of its range, so you have the handles. ':why=='stuck'?'I can\'t reach this goal. The handles are yours. ':why=='taught'?'Learned enough. ':'')+'I know what I would do. It stands next to the handles.';
+  else s=why=='limit'?'That went far out of its range. You have the handles, and I\'m watching again.':why=='surprise'?'That is not what I expected. You have the handles, I\'m learning again.':n<8?'Bring the three readings to their goals. The stove is slow, so be patient with it. I\'m watching.':w?`I don't understand this one yet: ${w}. Move it by 15 to 20 and give it half an hour.`:'I\'m watching.';
+  if($('say').textContent!=s)$('say').textContent=s;$('let').hidden=o.stage!=1||!!P;$('show').hidden=o.stage>0||!!P}
+function fit(e){const h=e.clientHeight,w=e.clientWidth,r=Math.min(3,devicePixelRatio||1);if(e.width!=Math.round(w*r)||e.height!=Math.round(h*r)){e.width=Math.round(w*r);e.height=Math.round(h*r)}const x=e.getContext('2d');x.setTransform(r,0,0,r,0,0);x.clearRect(0,0,w,h);return[x,w,h]}
+const SKIN=['#e8b48f','#c98d62','#8a5a3b','#f0c4a4','#a9714b'],HAT=['#b9b2a3','#7c8f6b','#a65f46','#d9c79b','#5f7486'];
+function scene(dt){const[x,w,h]=fit($('scene'));ph+=calm?0:dt;const g=h/250,warm=cl((S.T-50)/50,0,1);
+  let G=x.createLinearGradient(0,0,0,h);G.addColorStop(0,`rgb(${150+warm*60},${98+warm*22},${58})`);G.addColorStop(1,'#6d4527');x.fillStyle=G;x.fillRect(0,0,w,h);x.strokeStyle='#0000001f';x.lineWidth=1;for(let y=14*g;y<h;y+=17*g){x.beginPath();x.moveTo(0,y);x.lineTo(w,y);x.stroke()}
+  /* window in the door */
+  const dx=w*.64,dw=w*.12,open=S.door>.05;x.fillStyle=open?'#dff1f5':'#3b2616';x.fillRect(dx,46*g,dw,h-46*g-14*g);x.fillStyle=S.cold?'#1d3350':open?'#f4fbfd':'#8fb7bd';x.fillRect(dx+6,54*g,dw-12,h-54*g-26*g);if(S.cold){x.fillStyle='#fff';for(let i=0;i<9;i++){x.beginPath();x.arc(dx+10+(i*37%(dw-20)),60*g+((i*53+ph*30)%(h-110*g)),1.6,0,7);x.fill()}}
+  /* vent */
+  x.fillStyle='#2f1d10';x.fillRect(w*.5,14*g,w*.09,12*g);x.fillStyle='#e8d6b8';const op=S.vent/100;x.fillRect(w*.5+2,16*g,(w*.09-4)*(1-op),8*g);
+  /* benches */
+  const B=[[0,.5,92],[0,.58-.08,150],[0,.5,205]],bw=[w*.3,w*.42,w*.54];[205,150,92].forEach((y,i)=>{const W=bw[2-i];x.fillStyle=['#c98f55','#d29a60','#dba86d'][i];x.fillRect(0,y*g,W,9*g);x.fillStyle='#00000033';x.fillRect(0,(y+9)*g,W,(i==0?36:46)*g)});
+  const N=Math.round(S.guests+(S.group>0?10:0)),tier=[[92,bw[0]],[150,bw[1]],[205,bw[2]]];let k=0;
+  const hot=S.tooHot();for(let t=0;t<3;t++){const cap=[4,6,8][t],m=Math.min(cap,Math.ceil((N-k)/(3-t)));for(let i=0;i<m;i++,k++){const X=(i+.5)*tier[t][1]/m,Y=tier[t][0]*g,r=8.5*g,sw=calm?0:Math.sin(ph*1.3+k*1.7)*1.2,dn=hot&&t<2?5*g:0;x.fillStyle=SKIN[k%5];x.beginPath();x.ellipse(X,Y-12*g,9*g,14*g,0,0,7);x.fill();x.fillStyle=['#f5f0e4','#bcd3d6','#e7c8a0'][k%3];x.fillRect(X-10*g,Y-9*g,20*g,9*g);x.fillStyle=SKIN[k%5];x.beginPath();x.arc(X+sw,Y-31*g+dn,r,0,7);x.fill();x.fillStyle=HAT[(k*3)%5];x.beginPath();x.moveTo(X+sw-10*g,Y-34*g+dn);x.quadraticCurveTo(X+sw,Y-58*g+dn,X+sw+10*g,Y-34*g+dn);x.fill()}}
+  /* stove */
+  const sx=w*.8,sw=w*.17,sy=150*g;x.fillStyle='#23201f';x.fillRect(sx,sy,sw,h-sy-10*g);const gl=cl((S.stone-90)/160,0,1);x.fillStyle=`rgba(255,${90+gl*70},30,${.15+S.cmd[0]/140})`;x.fillRect(sx+8,sy+26*g,sw-16,10*g);x.fillRect(sx+8,sy+44*g,sw-16,10*g);
+  for(let i=0;i<13;i++){const a=i%7,b=i<7?0:1;x.fillStyle=`rgb(${95+gl*120+(i%3)*8},${88-gl*20+(i%3)*8},${84-gl*40})`;x.beginPath();x.ellipse(sx+sw*(.1+a*.135+b*.07),sy-(3+b*10)*g,sw*.085,8*g,i,0,7);x.fill()}
+  /* steam: every ladle is a puff that rises to the ceiling and moves over to the guests */
+  if(S.poured!=lastPour){lastPour=S.poured;if(!calm)for(let i=0;i<7;i++)puff.push([sx+sw*(.2+Math.random()*.6),sy-10*g,0,Math.random()])}puff=puff.filter(p=>p[2]<3.2).slice(-90);for(const p of puff){p[2]+=dt*(rate>5?2:1);const u=p[2],up=Math.min(u*95*g,(105+p[3]*14)*g),side=Math.max(0,u-.8)*(w*.24)*(1+p[3]*.4);const px=p[0]-side,py=p[1]-up,R=(16+u*22)*g,q=x.createRadialGradient(px,py,0,px,py,R);q.addColorStop(0,`rgba(255,255,255,${.42*(1-u/3.2)})`);q.addColorStop(1,'rgba(255,255,255,0)');x.fillStyle=q;x.fillRect(px-R,py-R,2*R,2*R)}
+  const fog=cl((S.x-22)/70,0,.5);G=x.createLinearGradient(0,0,0,h*.75);G.addColorStop(0,`rgba(255,255,255,${fog})`);G.addColorStop(1,'rgba(255,255,255,0)');x.fillStyle=G;x.fillRect(0,0,w,h);
+  x.font='700 16px "DM Sans",sans-serif';const t=feel(),tw=x.measureText(t).width+22;x.fillStyle=hot?'#b91c1c':'#22302fdd';x.beginPath();x.roundRect(w-tw-10,10,tw,30,8);x.fill();x.fillStyle='#fff';x.textAlign='left';x.fillText(t,w-tw+1,30)}
+function draw9(){for(let j=0;j<3;j++)for(let i=0;i<3;i++){const[x,w,h]=fit($(`n${j}${i}`)),R=c.response(j,i,35).map(q=>q.map(v=>v*10/(L.mvs[i].hi-L.mvs[i].lo))),m=[14,9,220][j],X=t=>5+t*(w-10)/35,Y=v=>h/2-cl(v,-m,m)/m*(h/2-5);x.strokeStyle='#d5dfdd';x.beginPath();x.moveTo(0,h/2);x.lineTo(w,h/2);x.stroke();
+  x.fillStyle='#ffc62977';x.beginPath();R.forEach((q,t)=>x.lineTo(X(t),Y(q[0]+2*q[1])));R.slice().reverse().forEach((q,t)=>x.lineTo(X(35-t),Y(q[0]-2*q[1])));x.fill();x.strokeStyle=COL[i];x.lineWidth=2.2;x.beginPath();R.forEach((q,t)=>x.lineTo(X(t),Y(q[0])));x.stroke();
+  if(truth&&real){x.setLineDash([4,3]);x.strokeStyle='#22302f';x.lineWidth=1.6;x.beginPath();real[i].forEach((q,t)=>x.lineTo(X(t),Y(q[j])));x.stroke();x.setLineDash([])}
+  const v=R[35][0];x.font='13px "DM Sans",sans-serif';x.fillStyle='#546563';x.textAlign='right';if(c.moved[i]>.05)x.fillText((v>0?'+':'')+f(v,j==2?0:1),w-5,h-6)}}
+function trends(){for(let j=0;j<4;j++){const[x,w,h]=fit($('c'+j)),l=40,b=Math.max(S.t,60),a=b-600,X=t=>l+(t-a)/600*(w-l-6),[lo,hi]=[[50,110],[0,80],[400,2400],[0,160]][j],Y=v=>6+(hi-cl(v,lo,hi))/(hi-lo)*(h-26);
+  let s=null;x.fillStyle='#ffc62938';for(const p of H){if(p[7]&&s===null)s=p[0];if(!p[7]&&s!==null){x.fillRect(X(Math.max(a,s)),0,X(p[0])-X(Math.max(a,s)),h-18);s=null}}if(s!==null)x.fillRect(X(Math.max(a,s)),0,X(S.t)-X(Math.max(a,s)),h-18);
+  x.save();x.beginPath();x.rect(l,0,w-l-6,h);x.clip();if(j<3){x.fillStyle='#4f944840';for(let q=1;q<H.length;q++){const p=H[q],t=L.cvs[j].tol*1.5;x.fillRect(X(H[q-1][0]),Y(p[8+j]+t),X(p[0])-X(H[q-1][0])+.6,Y(p[8+j]-t)-Y(p[8+j]+t))}}x.restore();
+  x.font='13px "DM Sans",sans-serif';x.fillStyle='#546563';for(const v of[lo,(lo+hi)/2,hi]){x.textAlign='right';x.fillText(f(v),l-5,Y(v)+5);x.strokeStyle='#e3ebe9';x.beginPath();x.moveTo(l,Y(v));x.lineTo(w-6,Y(v));x.stroke()}x.textAlign='center';for(let t=Math.ceil(a/120)*120;t<=b;t+=120)if(t>=0&&X(t)>l+12&&X(t)<w-16)x.fillText(t/60+' h',X(t),h-4);
+  x.save();x.beginPath();x.rect(l,0,w-l-6,h-18);x.clip();x.setLineDash([2,4]);x.strokeStyle='#22302f';for(const m of mk){x.beginPath();x.moveTo(X(m),0);x.lineTo(X(m),h);x.stroke()}x.setLineDash([]);x.lineWidth=2;for(const[q,k]of j<3?[[1+j,'#22302f']]:[[4,COL[0]],[5,COL[1]],[6,COL[2]]]){x.strokeStyle=k;x.beginPath();H.forEach(p=>x.lineTo(X(p[0]),Y(p[q])));x.stroke()}x.restore()}}
+function frame(t){const dt=Math.min(.1,(t-prev)/1000||0);prev=t;if(on){acc+=dt*rate;while(acc>=.1){acc-=.1;S.step(.1);if(++step%(EVERY*10)==0)see()}}scene(on?dt:0);if(++frame.n%5==0)trends();requestAnimationFrame(frame)}frame.n=0;
+function setRate(r){rate=r;document.querySelectorAll('[data-r]').forEach(b=>b.setAttribute('aria-pressed',+b.dataset.r==r))}
+$('hands').onclick=e=>{const b=e.target.closest('[data-h]');if(b){const i=+b.dataset.h;mine(i,S.cmd[i]+b.dataset.d*5)}};[0,1,2].forEach(i=>$('s'+i).oninput=e=>mine(i,+e.target.value));
+$('goals').onclick=e=>{const b=e.target.closest('button');if(b){aim(b.dataset.g);panel()}};$('let').onclick=()=>{c.permit(true);why=''};$('show').onclick=()=>{P=new Person(S);taught=0;setRate(20);panel()};
+$('truth').onclick=()=>{truth=!truth;$('truth').setAttribute('aria-pressed',truth);$('kt').hidden=!truth;if(truth)seek();draw9()};
+$('ev').onclick=e=>{const b=e.target.closest('[data-e]');if(!b)return;S.event(+b.dataset.e);mk.push(S.t);document.querySelectorAll('[data-e]').forEach(q=>{if(b.dataset.e=='9')q.style.borderColor=''});if(+b.dataset.e>2&&b.dataset.e!='9')b.style.borderColor='#22302f'};
+document.querySelectorAll('[data-r]').forEach(b=>b.onclick=()=>setRate(+b.dataset.r));$('go').onclick=()=>{on=!on;$('go').textContent=on?'Pause':'Go on'};$('re').onclick=()=>{setRate(5);reset()};addEventListener('resize',draw9);document.addEventListener('visibilitychange',()=>prev=performance.now());
+setRate(5);reset();window.co={get S(){return S},get o(){return o}};requestAnimationFrame(frame);
+</script>
+</body></html>
