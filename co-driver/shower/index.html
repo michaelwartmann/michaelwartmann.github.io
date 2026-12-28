@@ -28,7 +28,8 @@ header{padding-top:16px;padding-bottom:14px}.nav{display:flex;justify-content:sp
 .taps{display:grid;grid-template-columns:1fr 1fr;background:var(--white);border:1px solid var(--line);border-top:0;border-radius:0 0 16px 16px}
 .tap{padding:12px 14px 14px;display:grid;justify-items:center;gap:6px;--c:var(--hot)}.tap+.tap{border-left:1px solid var(--line);--c:var(--cold)}
 .tap svg{width:min(148px,100%);touch-action:none;cursor:grab;display:block}.tap .row{display:flex;gap:6px;width:100%;align-items:center}.tap .row button{width:44px;flex:none;padding:0;font-size:22px}.tap input{flex:1;width:100%;accent-color:var(--c);height:44px;margin:0}
-.tap b{font-variant-numeric:tabular-nums}.hint{font-size:14px;color:var(--soft);min-height:1.4em}
+.tap b{font-variant-numeric:tabular-nums}.body{display:grid;grid-template-columns:auto minmax(0,1fr);gap:12px;align-items:center;background:var(--white);border:1px solid var(--line);border-width:0 1px 1px;padding:10px 14px;font-size:15px;line-height:1.3}.body button{background:var(--ink);color:#fff;border-color:var(--ink);font-weight:700;min-width:8.2em;min-height:48px}.body span{font-size:14px;color:var(--soft);font-variant-numeric:tabular-nums}.pg{height:6px;border-radius:3px;background:var(--line);margin:4px 0}.pg i{display:block;height:100%;width:0;border-radius:3px;background:var(--sun)}
+.hint{font-size:14px;color:var(--soft);min-height:1.4em}
 .steps{display:grid;grid-template-columns:repeat(3,1fr);list-style:none;padding:0;margin:0 0 12px}.steps li{padding:0 6px 8px 0;border-bottom:4px solid var(--line);font-size:15px;color:var(--soft)}.steps li.on{border-color:var(--sun);color:var(--ink);font-weight:700}
 .say{background:var(--sun);border-radius:4px 16px 16px 16px;padding:14px 16px;font-size:18px;line-height:1.4;min-height:5.2em}.say button{margin-top:10px;background:var(--ink);color:#fff;border-color:var(--ink);font-weight:700}
 .learn{margin-top:18px}.lh{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:8px}.lh button{font-size:15px}
@@ -39,15 +40,15 @@ section{margin-top:40px}.bar{display:flex;flex-wrap:wrap;gap:8px;align-items:cen
 .two{display:grid;grid-template-columns:1fr 1fr;gap:28px 40px}table{border-collapse:collapse;width:100%;font-variant-numeric:tabular-nums;margin-top:10px;font-size:16px}th,td{text-align:right;padding:8px 10px 8px 0;border-bottom:1px solid var(--line);font-weight:400}th:first-child{text-align:left}thead th{font-size:14px;color:var(--soft);vertical-align:bottom;line-height:1.25}
 ul{padding-left:1.1em;max-width:62ch;margin:.6em 0 0}li{margin:.35em 0}.steps li{margin:0}
 footer{padding-top:40px;padding-bottom:44px;font-size:15px;color:var(--soft)}
-@media(max-width:820px){.two{grid-template-columns:minmax(0,1fr)}.stage{display:flex;flex-direction:column;gap:12px;align-items:stretch}.stage>div{display:contents}.st{order:-1}.steps{margin-bottom:8px}.learn{margin-top:14px}.taps{margin-top:-12px}#scene{height:196px;background:var(--tile)}.room{background:var(--white);border:1px solid var(--line);border-bottom:0}.tg{position:static;display:flex;justify-content:space-between;padding:6px 8px;gap:4px;border-bottom:1px solid var(--line)}.tg output{min-width:3.9em;font-size:15px}.tg button{width:40px}.read b{font-size:28px}header p{font-size:16px}.tap{padding:10px 10px 12px}.tap svg{width:104px}.tap .row button{width:44px}.tap input{display:none}.tap .row{justify-content:center;gap:12px}.say{min-height:5.6em;font-size:16px;padding:10px 14px}h1{font-size:28px}header{padding-top:10px;padding-bottom:10px}#house{margin-top:8px}.nav{margin-bottom:8px}section{margin-top:32px}}
+@media(max-width:820px){.two{grid-template-columns:minmax(0,1fr)}.stage{display:flex;flex-direction:column;gap:12px;align-items:stretch}.stage>div{display:contents}.st{order:-1}.steps{margin-bottom:8px}.learn{margin-top:14px}.taps,.body{margin-top:-12px}.body{padding:8px 10px}#house{flex-wrap:nowrap;gap:6px}#house button{padding:4px 10px;font-size:14px;flex:auto}#scene{height:164px;background:var(--tile)}.room{background:var(--white);border:1px solid var(--line);border-bottom:0}.tg{position:static;display:flex;justify-content:space-between;padding:6px 8px;gap:4px;border-bottom:1px solid var(--line)}.tg output{min-width:3.9em;font-size:15px}.tg button{width:40px}.read b{font-size:28px}header p{font-size:16px}.tap{padding:10px 10px 12px}.tap svg{width:84px}.tap .hint{min-height:0}.tap .row button{width:44px}.tap input{display:none}.tap .row{justify-content:center;gap:12px}.say{min-height:4.8em;font-size:16px;padding:10px 14px}h1{font-size:28px}header{padding-top:10px;padding-bottom:10px}#house{margin-top:8px}.nav{margin-bottom:8px}section{margin-top:32px}}
 </style>
 </head>
 <body>
 <header>
   <div class="nav"><a href="/">Sunflower World</a><a href="/co-driver/shower/de/" lang="de">Deutsch</a></div>
   <h1>You shower, it learns</h1>
-  <p>Turn the two taps until the sunflower is happy. A program watches your hands and the two readings. Nobody has told it what a shower is.</p>
-  <div class="bar" id="house"><button data-h="0" aria-pressed="true">Modern bathroom</button><button data-h="1" aria-pressed="false">Old house</button></div>
+  <p>Get the sunflower clean without burning her. A program watches and learns. Nobody has told it what a shower is.</p>
+  <div class="bar" id="house"><button data-h="0" aria-pressed="true">Modern bathroom</button><button data-h="1" aria-pressed="false">Old house</button><button data-h="2" aria-pressed="false">Some other shower</button></div>
   <p id="oldp" hidden>Long hot line, a small gas heater that swings, someone in the kitchen, and taps with so much play that the first 5 points do nothing, or 10 when you turn back. Good luck.</p>
 </header>
 <main>
@@ -59,11 +60,12 @@ footer{padding-top:40px;padding-bottom:44px;font-size:15px;color:var(--soft)}
         <div><button data-t="0" data-d="-1" aria-label="Target cooler">−</button><output id="tT"></output><button data-t="0" data-d="1" aria-label="Target warmer">+</button></div>
         <div><button data-t="1" data-d="-1" aria-label="Target less water">−</button><output id="tF"></output><button data-t="1" data-d="1" aria-label="Target more water">+</button></div></div>
     </div>
+    <div class="body"><button id="step"></button><div><b id="jobt"></b><div class="pg" aria-hidden="true"><i id="pg"></i></div><span id="jobs"></span></div></div>
     <div class="taps" id="taps"></div>
   </div>
   <div>
     <div class="st"><ol class="steps" id="steps"><li>Watching</li><li>Suggesting</li><li>Steering</li></ol>
-    <div class="say" ><div id="say" aria-live="polite"></div><button id="let" hidden>Let it steer</button></div></div>
+    <div class="say" ><div id="say" aria-live="polite"></div><button id="show" hidden>Show me your way</button> <button id="let" hidden>Let it steer</button></div></div>
     <div class="learn"><div class="lh"><h2>What it has learned</h2><button id="truth" aria-pressed="false">Show the real shower</button></div>
       <p class="key">Its guess of what happens in the 30 seconds after a tap is opened by 10 points. The wider the yellow, the less sure it is. <span id="kt" hidden>Dashed: what the shower really does. The program never sees that.</span></p>
       <div class="cv" id="cv"></div></div>
@@ -89,6 +91,13 @@ footer{padding-top:40px;padding-bottom:44px;font-size:15px;color:var(--soft)}
   <li>It keeps a distance from the "never above" limit. The more the water swings, the bigger the distance.</li>
   <li>When the water does something it didn't expect for too long, it gives the taps back and starts watching again.</li></ul></div></section>
 <section><h2>Does it work?</h2>
+  <p>First the real goal: get clean without getting hurt. 100 random showers, from decent to awful, one in three with a heater that quits when too little hot water runs. Both taps start shut, six minutes. The rules were fixed before we tried.</p>
+  <div style="max-width:860px;overflow-x:auto"><table><thead><tr><th></th><th>clean</th><th>clean after</th><th>seconds above 43 °C</th><th>nice water after that</th><th>taps turned</th></tr></thead><tbody>
+  <tr><th scope="row">Keeps correcting, stays under</th><td>99</td><td>102 s</td><td>8.3</td><td>197 s</td><td>45</td></tr>
+  <tr><th scope="row">Keeps correcting, steps aside</th><td>98</td><td>105 s</td><td>0.1</td><td>194 s</td><td>45</td></tr>
+  <tr><th scope="row">Michael's way: hot first, then hands off, steps aside</th><td>100</td><td>127 s</td><td>0.2</td><td>183 s</td><td>5</td></tr></tbody></table></div>
+  <p>Stepping aside does more against scalding than any program here. And turning a tap five times instead of 45 costs about 20 seconds, no more. The one who keeps correcting has a head start: he opens both taps to a good guess at once.</p>
+  <h3 style="margin-top:22px">The strict test: 38 °C and 9 litres, all the time</h3>
   <p>We let 60 simulated people shower, each with different noise. After 150 seconds the program got the taps, while the same person carried on alone in an identical shower. Then the target changed four times, the toilet was flushed twice, the kitchen ran hot water and the boiler went cold. The program had never seen any of these showers.</p>
   <div style="max-width:760px"><table><thead><tr><th></th><th>person alone</th><th>with the program</th></tr></thead><tbody>
   <tr><th scope="row">Time close to both targets (1.5 °C and 1 l/min)</th><td>35%</td><td>51%</td></tr>
@@ -101,10 +110,11 @@ footer{padding-top:40px;padding-bottom:44px;font-size:15px;color:var(--soft)}
 </main>
 <footer><p>Everything runs in your browser. It is a simulated shower, not a measured one. Idea: Michael Wartmann. Program, simulation and first draft of the text: Claude. It grew out of <a href="/rayo-negro/live/">the control room of El Rayo Negro</a>.</p></footer>
 <script type="module">
-import{CoDriver}from'/co-driver/controller.js?v=2';import{Shower,LIST}from'/co-driver/shower/shower.js?v=3';
+import{CoDriver}from'/co-driver/controller.js?v=2';import{Shower,LIST,house}from'/co-driver/shower/shower.js?v=4';import{Sensible}from'/co-driver/policy.js?v=1';
+const HOW={first:0,second:1,quality:0,amount:1,want:38,band:[30,41],stop:43,flow:8};
 const $=i=>document.getElementById(i),de=document.documentElement.lang=='de',f=(x,n=1)=>{const s=x.toFixed(n).replace('-','−');return de?s.replace('.',','):s},cl=(x,a,b)=>Math.max(a,Math.min(b,x));
 const TAP=['hot tap','cold tap'],TN=['Hot','Cold'],calm=matchMedia('(prefers-reduced-motion:reduce)').matches;
-let old=false,S,C,L,o,H,mk,on=true,rate=1,acc=0,prev=0,truth=false,why='',N=0,tr=null,hov=null,ahead=null;
+let J,P=null,old=0,S,C,L,o,H,mk,on=true,rate=1,acc=0,prev=0,truth=false,why='',N=0,tr=null,hov=null,ahead=null;
 $('taps').innerHTML=[0,1].map(i=>`<div class="tap"><svg viewBox="-60 -60 120 120" data-k="${i}" aria-hidden="true"><circle r="54" fill="#eef4f3" stroke="#c3d5d2"/><path id="arc${i}" fill="none" stroke="var(--c)" stroke-width="7"/><g id="gh${i}"><path d="M0-59 L6-46 L-6-46Z" fill="#ffc629" stroke="#17353a" stroke-width="1.5"/></g><g id="kn${i}"><path d="M-7-42Q0-46 7-42L10-12 42-7Q46 0 42 7L10 12 7 42Q0 46-7 42L-10 12-42 7Q-46 0-42-7L-10-12Z" fill="#fff" stroke="#8aa3a3" stroke-width="1.5"/><circle r="15" fill="var(--c)"/><path d="M0-40V-28" stroke="var(--c)" stroke-width="5" stroke-linecap="round"/></g></svg><div><b>${TN[i]} <span id="v${i}"></span></b></div><div class="row"><button data-m="${i}" data-d="-4" aria-label="${TN[i]} less">−</button><input type="range" min="0" max="100" step="1" id="s${i}" aria-label="${TN[i]}, %"><button data-m="${i}" data-d="4" aria-label="${TN[i]} more">+</button></div><div class="hint" id="h${i}"></div></div>`).join('');
 $('cv').innerHTML=[0,1].map(c=>[0,1].map(i=>`<div><h3>${[['Hot tap, temperature','Cold tap, temperature'],['Hot tap, flow','Cold tap, flow']][c][i]}</h3><canvas id="m${c}${i}" aria-hidden="true"></canvas><p id="p${c}${i}"></p></div>`).join('')).join('');
 /* diary: seed plus everything the operator did is enough to replay a shower exactly */
@@ -112,28 +122,36 @@ let D=[],me=null;try{D=JSON.parse(localStorage.getItem('co-driver-showers'))||[]
 function note(k,...v){const t=S.t.toFixed(1),q=me.log,l=q[q.length-1];if(k=='m'){me.moves++;if(l&&l.startsWith(t+'m'))q.pop()}q.push(t+k+v.join(','))}
 function keep(){if(!me||!me.moves)return;if(!D.includes(me)){D.push(me);D=D.slice(-3)}try{localStorage.setItem('co-driver-showers',JSON.stringify(D))}catch(e){}}
 addEventListener('pagehide',()=>keep());
-function reset(){keep();frame.n=0;const seed=(Math.random()*1e9)|0;me={v:3,when:new Date().toISOString().slice(0,16),old,seed,moves:0,log:[]};S=new Shower(seed,old);L=structuredClone(LIST);C=new CoDriver(structuredClone(L));H=[];mk=[];why='';N=0;tr=null;o=null;ahead=null;acc=0;for(const b of document.querySelectorAll('[data-e]'))b.style.borderColor='';look();target()}
+function reset(){keep();frame.n=0;const seed=(Math.random()*1e9)|0;me={v:4,when:new Date().toISOString().slice(0,16),old,seed,moves:0,log:[]};S=new Shower(seed,old==2?house(seed):!!old).close();P=null;J={inn:false,b:1,wet:0,soap:0,rinse:0,clean:null,ouch:0,lux:0,over:0};L=structuredClone(LIST);C=new CoDriver(structuredClone(L));H=[];mk=[];why='';N=0;tr=null;o=null;ahead=null;acc=0;for(const b of document.querySelectorAll('[data-e]'))b.style.borderColor='';look();target()}
 function target(){$('tT').textContent=f(L.cvs[0].target,0)+' °C';$('tF').textContent=f(L.cvs[1].target,0)+' l/min';C.setList(structuredClone(L));
   $('list').innerHTML=[...L.mvs.map((m,i)=>[['Handle 1','Handle 2'][i],m.lo,m.hi,'–','–','–',m.speed]),...L.cvs.map((c,i)=>[['Reading 1','Reading 2'][i],c.lo,c.hi,c.target,'± '+f(c.tol,c.tol%1?1:0),c.max??'–','–'])].map(r=>`<tr><th scope="row">${r[0]}</th>${r.slice(1).map(x=>`<td>${x}</td>`).join('')}</tr>`).join('')}
 /* one look a second */
-function look(){const y=S.read(),u=[...S.cmd];o=C.look(y,u);if(o.why)why=o.why;if(o.stage==2){why=''}if(o.move)S.cmd=o.move;H.push([S.t,y[0],y[1],S.cmd[0],S.cmd[1],o.stage==2]);if(H.length>200)H.shift();N++;if(N%5==0){note('r',y[0].toFixed(1),y[1].toFixed(1),S.cmd[0].toFixed(0),S.cmd[1].toFixed(0),o.stage);keep()}ahead=N>25?C.ahead():null;if(truth&&N%3==0)real();panel()}
+function look(){const y=S.read(),u=[...S.cmd];o=C.look(y,u);if(o.why)why=o.why;if(o.stage==2){why=''}if(P){const q=P.look(y,u);S.cmd=q.move;if(!(J.wet>=3&&J.soap<15))go(q.in);else go(false)}else if(o.move)S.cmd=o.move;H.push([S.t,y[0],y[1],S.cmd[0],S.cmd[1],o.stage==2]);if(H.length>200)H.shift();N++;if(N%5==0){note('r',y[0].toFixed(1),y[1].toFixed(1),S.cmd[0].toFixed(0),S.cmd[1].toFixed(0),o.stage);keep()}ahead=N>25?C.ahead():null;if(truth&&N%3==0)real();panel()}
 function real(){tr=[0,1].map(i=>{const a=S.copy(),b=S.copy(),r=[[0,0]];a.quiet=b.quiet=true;const d=b.cmd[i]>85?-10:10;b.cmd[i]+=d;for(let t=1;t<=30;t++){for(let j=0;j<10;j++){a.step(.1);b.step(.1)}r.push([(b.sens-a.sens)*10/d,(b.fl-a.fl)*10/d])}return r})}
-function mine(i,v){S.cmd[i]=cl(v,0,100);note('m',S.cmd[0].toFixed(2),S.cmd[1].toFixed(2));if(o.stage==2){C.permit(false);o.stage=C.stage;why='you'}else if(why&&why!='you'&&o.stage>0)why='';knobs();panel()}
+/* the third knob, and the job: 3 s decent water, 15 s soap aside, 10 s decent water, then luxury */
+function go(v){if(J.inn==v)return;J.inn=v;note('b',+v);job()}
+function body(dt){J.b=cl(J.b+(J.inn?-dt:dt),0,1);const T=S.out,ok=T>30&&T<41&&S.f>3;J.over=Math.max(0,J.over-dt);if(J.b<.5){if(T>43&&S.f>.5){J.ouch+=dt;J.over=1.5}if(J.wet<3){if(ok)J.wet+=dt}else if(J.soap>=15&&J.rinse<10){if(ok)J.rinse+=dt}else if(J.clean!==null&&T>35&&T<41&&S.f>3)J.lux+=dt}else if(J.wet>=3&&J.soap<15)J.soap+=dt;if(J.clean===null&&J.rinse>=10)J.clean=S.t}
+function job(){const n=x=>x.toFixed(0),q=J.clean!==null?[`Clean after ${n(J.clean)} s. The rest is luxury.`,1]:J.wet<3?['Get wet: 3 seconds of water you can stand',J.wet/3]:J.soap<15?['Soap up, next to the water',J.soap/15]:['Wash the soap off: 10 seconds',J.rinse/10];
+  if($('jobt').textContent!=q[0])$('jobt').textContent=q[0];$('pg').style.width=(100*cl(q[1],0,1))+'%';$('step').textContent=J.inn?'Step aside':'Step under';
+  $('jobs').textContent=J.over>0&&J.b<.5?'Ouch! Too hot.':`Too hot: ${n(J.ouch)} s`+(J.clean!==null?`, nice water: ${n(J.lux)} s`:'')}
+function mine(i,v){if(P){P=null;why='you'}S.cmd[i]=cl(v,0,100);note('m',S.cmd[0].toFixed(2),S.cmd[1].toFixed(2));if(o.stage==2){C.permit(false);o.stage=C.stage;why='you'}else if(why&&why!='you'&&o.stage>0)why='';knobs();panel()}
 function panel(){
   $('rT').textContent=f(H[H.length-1][1])+' °C';$('rF').textContent=f(H[H.length-1][2]);[...$('steps').children].forEach((x,i)=>{x.classList.toggle('on',i<=o.stage);if(i==o.stage)x.setAttribute('aria-current','step');else x.removeAttribute('aria-current')});
   const w=o.want,d=w.map((v,i)=>v-S.cmd[i]),big=d.some(x=>Math.abs(x)>1.5);let s;
   const ask=o.ask<0?'':TAP[o.ask];
-  if(o.stage==2)s=C.back?'I can\'t get there. I\'m going back to where it last worked.':'I\'m steering. Touch a tap and it is yours again.';
+  $('show').hidden=!!P||N>3&&!(J.clean!==null);$('show').textContent=J.clean!==null?'Start again, show me your way':'Show me your way';
+  if(P)s={first:'Hot first, up to a normal amount. Then I wait until it really arrives, and don\'t touch it again.',grip:'Now cold, slowly, until I notice it grips.',turn:'A bit of cold, in one go.',wait:P.ok?'Good enough. I leave both taps alone and step aside when I have to.':'Waiting to see what that did.'}[P.phase];
+  else if(o.stage==2)s=C.back?'I can\'t get there. I\'m going back to where it last worked.':'I\'m steering. Touch a tap and it is yours again.';
   else if(o.stage==1)s=(why=='stuck'?'I can\'t reach the target. The taps are yours. ':why=='you'?'The taps are yours. ':'')+(big?`I would set hot to ${f(w[0],0)} and cold to ${f(w[1],0)}.`:'I would leave both taps as they are.');
   else if(why=='surprise'||why=='limit')s='That is not what I expected. You take the taps, I\'m learning again.'+(N%1==0&&ask?` It helps if you turn only the ${ask} for a moment.`:'');
-  else if(N<14)s='I see two handles and two readings. I don\'t know yet what belongs to what. Just start showering.';
+  else if(N<14)s='I see two handles and two readings. I don\'t know yet what belongs to what. Open a tap.';
   else if(o.ask>=0&&C.knows(o.ask)<.75)s=`I haven\'t seen enough of the ${ask}. Turn only that one by 10 to 15 points, then leave it alone for a while.`;
   else s=`I think I know both taps now, but my predictions aren\'t good enough yet. Turn the ${ask} once more.`;
-  if($('say').textContent!=s)$('say').textContent=s;$('let').hidden=o.stage!=1;
-  for(let i=0;i<2;i++)$('h'+i).textContent=o.stage==1&&Math.abs(d[i])>1.5?`suggests ${f(w[i],0)}`:o.stage==2?'program steers':'';
+  if($('say').textContent!=s)$('say').textContent=s;$('let').hidden=o.stage!=1||!!P;job();
+  for(let i=0;i<2;i++)$('h'+i).textContent=P?'':o.stage==1&&Math.abs(d[i])>1.5?`suggests ${f(w[i],0)}`:o.stage==2?'program steers':'';
   knobs();learned()}
 const ang=v=>-135+v*2.7,pt=(a,r)=>[Math.sin(a*Math.PI/180)*r,-Math.cos(a*Math.PI/180)*r].map(x=>x.toFixed(2)).join(' ');
-function knobs(){for(let i=0;i<2;i++){const v=S.cmd[i],a=ang(v);$('kn'+i).setAttribute('transform',`rotate(${a})`);$('arc'+i).setAttribute('d',v>.5?`M${pt(-135,51)}A51 51 0 ${a+135>180?1:0} 1 ${pt(a,51)}`:'');$('v'+i).textContent=f(v,0)+(de?' %':'%');$('s'+i).value=v;const g=$('gh'+i);g.style.display=o&&o.stage==1?'':'none';if(o)g.setAttribute('transform',`rotate(${ang(o.want[i])})`)}}
+function knobs(){for(let i=0;i<2;i++){const v=S.cmd[i],a=ang(v);$('kn'+i).setAttribute('transform',`rotate(${a})`);$('arc'+i).setAttribute('d',v>.5?`M${pt(-135,51)}A51 51 0 ${a+135>180?1:0} 1 ${pt(a,51)}`:'');$('v'+i).textContent=f(v,0)+(de?' %':'%');$('s'+i).value=v;const g=$('gh'+i);g.style.display=o&&o.stage==1&&!P?'':'none';if(o)g.setAttribute('transform',`rotate(${ang(o.want[i])})`)}}
 function fit(e,h){const r=devicePixelRatio||1,W=e.clientWidth,X=Math.round(W*r),Y=Math.round(h*r);if(e.width!=X||e.height!=Y){e.width=X;e.height=Y}const x=e.getContext('2d');x.setTransform(r,0,0,r,0,0);x.clearRect(0,0,W,h);x.font='13px "DM Sans",sans-serif';return[x,W]}
 function learned(){for(let c=0;c<2;c++)for(let i=0;i<2;i++){
   const h=112,[x,W]=fit($('m'+c+i),h),m=c?2.2:7.5,R=C.response(c,i,30).map(([a,b])=>[a/10,b/10]),X=t=>30+t/30*(W-38),Y=v=>(h-16)/2-cl(v,-m,m)/m*((h-16)/2-4);
@@ -161,11 +179,11 @@ $('tr').addEventListener('pointermove',e=>{if(e.target.tagName!='CANVAS')return;
 const dr=Array.from({length:130},()=>[Math.random(),Math.random(),.8+Math.random()*.5]);let mood=[0,0],ph=0;
 function scene(dt){const e=$('scene'),h=e.clientHeight,[x,W]=fit(e,h),T=S.out,F=S.f,k=h/330;ph+=calm?0:dt;
   x.strokeStyle='#eef7f5';x.lineWidth=2;const g=46*k;x.beginPath();for(let a=W/2%g;a<W;a+=g){x.moveTo(a,0);x.lineTo(a,h)}for(let a=0;a<h;a+=g){x.moveTo(0,a);x.lineTo(W,a)}x.stroke();
-  const wet=F>.4,dT=T-L.cvs[0].target,cold=wet?cl(-dT/9,0,1):.25,hot=wet?cl(dT/5,0,1):0;mood[0]+=(cold-mood[0])*.08;mood[1]+=(hot-mood[1])*.08;const[c,w]=mood,X=W/2,gy=h-16*k;
+  const wet=F>.4&&J.b<.5,dT=T-L.cvs[0].target,cold=wet?cl(-dT/9,0,1):.1,hot=wet?cl(dT/5,0,1):0;mood[0]+=(cold-mood[0])*.08;mood[1]+=(hot-mood[1])*.08;const[c,w]=mood,X=W/2,PX=X+J.b*J.b*(3-2*J.b)*125*k,gy=h-16*k;
   x.fillStyle='#fff';x.beginPath();x.ellipse(X,gy+6*k,120*k,13*k,0,0,7);x.fill();x.strokeStyle='#a9c4c0';x.lineWidth=1.5;x.stroke();
-  const sh=calm?0:Math.sin(ph*42)*2.6*c*k,lean=calm?w*14*k:w*(14+6*Math.sin(ph*5))*k,hx=X+sh+lean,hy=h*.55+c*10*k;
-  x.lineCap='round';x.strokeStyle='#3f7d3c';x.lineWidth=10*k;x.beginPath();x.moveTo(X,gy);x.quadraticCurveTo(X-6*k,(gy+hy)/2,hx,hy);x.stroke();
-  x.fillStyle='#4f9448';for(const s of[-1,1]){x.save();x.translate(X-1*k+sh*.5,gy-38*k);x.scale(s,1);x.rotate(c*.75-.25*(1-c)-w*.3);x.beginPath();x.moveTo(0,0);x.quadraticCurveTo(26*k,-28*k,58*k,-6*k);x.quadraticCurveTo(28*k,14*k,0,0);x.fill();x.restore()}
+  const sh=calm?0:Math.sin(ph*42)*2.6*c*k,lean=calm?w*14*k:w*(14+6*Math.sin(ph*5))*k,hx=PX+sh+lean,hy=h*.55+c*10*k;
+  x.lineCap='round';x.strokeStyle='#3f7d3c';x.lineWidth=10*k;x.beginPath();x.moveTo(PX,gy);x.quadraticCurveTo(PX-6*k,(gy+hy)/2,hx,hy);x.stroke();
+  x.fillStyle='#4f9448';for(const s of[-1,1]){x.save();x.translate(PX-1*k+sh*.5,gy-38*k);x.scale(s,1);x.rotate(c*.75-.25*(1-c)-w*.3);x.beginPath();x.moveTo(0,0);x.quadraticCurveTo(26*k,-28*k,58*k,-6*k);x.quadraticCurveTo(28*k,14*k,0,0);x.fill();x.restore()}
   const R=30*k,mix=(p,q,t)=>p.map((v,i)=>Math.round(v+(q[i]-v)*t)),pc=mix(mix([255,198,41],[150,190,214],c*.6),[240,96,40],w*.65);
   x.fillStyle=`rgb(${pc})`;x.strokeStyle='#0000001f';x.lineWidth=1;for(let i=0;i<17;i++){x.save();x.translate(hx,hy);x.rotate(i*Math.PI*2/17+Math.sin(ph*1.3)*.02);x.beginPath();x.ellipse(0,-R*(1.42-c*.12+w*.05),R*.27,R*.62,0,0,7);x.fill();x.stroke();x.restore()}
   x.fillStyle='#7a4a20';x.beginPath();x.arc(hx,hy,R*1.06,0,7);x.fill();x.fillStyle='#ffdca3';x.beginPath();x.arc(hx,hy,R*.88,0,7);x.fill();
@@ -177,17 +195,17 @@ function scene(dt){const e=$('scene'),h=e.clientHeight,[x,W]=fit(e,h),T=S.out,F=
   for(let i=0;i<n;i++){const d=dr[i];if(!calm)d[1]+=dt*d[2]*1.7;if(d[1]>1){d[1]%=1;d[0]=Math.random()}const y=top+6*k+d[1]*(gy-top-4*k),sx=X+(d[0]-.5)*2*(hw*.86+d[1]*34*k);if(Math.hypot(sx-hx,y-hy)<R*1.5&&y>hy-R*1.1)continue;x.moveTo(sx,y);x.lineTo(sx+(d[0]-.5)*3*k,y+11*k)}x.stroke();
   if(T>39&&wet){x.fillStyle=`rgba(255,255,255,${cl((T-39)/14,0,.4)})`;for(let i=0;i<5;i++){const q=(ph*.18+i/5)%1;x.beginPath();x.arc(X+(i-2)*46*k+Math.sin(ph+i)*10*k,gy-q*h*.8,(14+q*26)*k,0,7);x.fill()}}
   x.fillStyle='#b9cccb';x.beginPath();x.moveTo(X-14*k,top-14*k);x.lineTo(X+14*k,top-14*k);x.lineTo(X+hw,top+4*k);x.lineTo(X-hw,top+4*k);x.closePath();x.fill();x.fillStyle='#8aa3a3';x.fillRect(X-hw,top+3*k,hw*2,4*k)}
-function frame(t){const dt=Math.min(.1,(t-prev)/1000||0);prev=t;if(on){acc+=dt*rate;let g=0;while(acc>=.1&&g++<9){acc-=.1;S.step(.1);frame.n=(frame.n||0)+1;if(frame.n%10==0)look()}}scene(on?dt:0);for(let c=0;c<3;c++)trend(c);requestAnimationFrame(frame)}
+function frame(t){const dt=Math.min(.1,(t-prev)/1000||0);prev=t;if(on){acc+=dt*rate;let g=0;while(acc>=.1&&g++<9){acc-=.1;S.step(.1);body(.1);frame.n=(frame.n||0)+1;if(frame.n%10==0)look()}}scene(on?dt:0);for(let c=0;c<3;c++)trend(c);requestAnimationFrame(frame)}
 /* hands */
 $('taps').addEventListener('click',e=>{const b=e.target.closest('[data-m]');if(b)mine(+b.dataset.m,S.cmd[b.dataset.m]+ +b.dataset.d)});
 for(const i of[0,1])$('s'+i).addEventListener('input',e=>mine(i,+e.target.value));
 for(const s of document.querySelectorAll('[data-k]')){let last=null;const A=e=>{const r=s.getBoundingClientRect();return Math.atan2(e.clientX-r.left-r.width/2,-(e.clientY-r.top-r.height/2))*180/Math.PI};s.onpointerdown=e=>{s.setPointerCapture(e.pointerId);last=A(e)};s.onpointermove=e=>{if(last===null)return;const a=A(e);let d=a-last;d-=360*Math.round(d/360);last=a;mine(+s.dataset.k,S.cmd[s.dataset.k]+d/2.7)};s.onpointerup=s.onpointercancel=()=>last=null}
 document.querySelector('.tg').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;const c=+b.dataset.t,v=L.cvs[c];v.target=cl(v.target+ +b.dataset.d,c?4:30,c?13:42);note('t',L.cvs[0].target,L.cvs[1].target);target()});
-$('let').onclick=()=>{note('p');C.permit(true);why=''};$('truth').onclick=()=>{truth=!truth;$('truth').setAttribute('aria-pressed',truth);$('kt').hidden=!truth;if(truth)real();learned()};
+$('step').onclick=()=>{if(P)P=null;go(!J.inn)};$('show').onclick=()=>{if(N>3)reset();P=new Sensible(HOW);note('w');panel()};$('let').onclick=()=>{note('p');C.permit(true);why=''};$('truth').onclick=()=>{truth=!truth;$('truth').setAttribute('aria-pressed',truth);$('kt').hidden=!truth;if(truth)real();learned()};
 $('ev').onclick=e=>{const b=e.target.closest('[data-e]');if(!b)return;S.event(+b.dataset.e);note('e',b.dataset.e);mk.push(S.t);tr=null;if(truth)real();for(const q of document.querySelectorAll('[data-e]'))if(b.dataset.e=='9')q.style.borderColor='';if(b.dataset.e!='9')b.style.borderColor='#17353a'};
 $('copy').onclick=async()=>{keep();const b=$('copy'),t=D.length?'Shower diary '+JSON.stringify(D):'';let ok=!!t;if(t)try{await navigator.clipboard.writeText(t)}catch(e){const a=document.createElement('textarea');a.value=t;document.body.append(a);a.select();ok=document.execCommand('copy');a.remove()}
   b.textContent=ok?'Copied':t?'Copying didn\'t work':'Turn a tap first';setTimeout(()=>b.textContent='Copy my showers',2500)};
-$('go').onclick=()=>{on=!on;$('go').textContent=on?'Pause':'Go on'};$('re').onclick=reset;$('house').onclick=e=>{const b=e.target.closest('button');if(!b)return;old=b.dataset.h=='1';for(const q of $('house').children)q.setAttribute('aria-pressed',q==b);$('oldp').hidden=!old;reset();if(truth)real()};
+$('go').onclick=()=>{on=!on;$('go').textContent=on?'Pause':'Go on'};$('re').onclick=reset;$('house').onclick=e=>{const b=e.target.closest('button');if(!b)return;old=+b.dataset.h;for(const q of $('house').children)q.setAttribute('aria-pressed',q==b);$('oldp').hidden=old!=1;reset();if(truth)real()};
 document.querySelectorAll('[data-r]').forEach(b=>b.onclick=()=>{rate=+b.dataset.r;document.querySelectorAll('[data-r]').forEach(q=>q.setAttribute('aria-pressed',q==b))});
 document.addEventListener('visibilitychange',()=>prev=performance.now());
 reset();window.co={get S(){return S},get C(){return C},get o(){return o}};requestAnimationFrame(frame);

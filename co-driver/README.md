@@ -9,6 +9,8 @@
 Choose the time between looks so that the process reacts within about 5 to 35 looks. That is the only hidden assumption about speed.
 
 - `shower/`: first process. `shower.js` is the simulator (the controller never sees it), `page.html` the page in both languages, `build.py` writes `index.html` and `de/index.html`.
+- `policy.js`: how a sensible person gets through a process that may be bad (Michael's way): open the difficult handle first and leave it, work with the other, wait, accept a band, stay on the harmless side, and use the third handle, stepping aside. In a plant that is the off-spec tank.
+- `test/job.mjs [first seed] [runs] [ways] [any|old|modern]`: get clean in a random shower. The score is written at the top of the file and was fixed before the policy was tried.
 - `test/run.mjs [first seed] [runs] [print] [help] [troubles] [1 = old house]`: scripted operator against co-driver.
 - `test/other.mjs [runs] [learning looks] [first seed]`: a different process, 3 handles and 3 readings, same controller file.
 - `test/limit.mjs [first seed] [runs] [1 = old house]`: what the best fixed taps would reach.
@@ -30,3 +32,15 @@ New in version 2: play of each handle learned by refitting the recorded looks; a
 Tried without gain: forecasting the swing, averaging the reading, a wider dead zone, weighting errors above `max` more heavily.
 
 Weak spots: in the old house the end effect of the hot tap changes sign with the flow, which one linear model can't hold. It still scalds about as often as the scripted operator. The learned play is rough. No test moves of its own yet. Not done: heater that quits below a minimum flow, two showers on one heater, plasma with eight magnets, the column, the GTL-style reactor.
+
+## Get clean: 100 unseen random showers (job.mjs 5001 100), policy tuned on 1-40
+
+| | clean | after | s above 43 °C | nice water after | taps turned |
+|---|---|---|---|---|---|
+| keeps correcting, stays under | 99 | 102 s | 8.3 | 197 s | 45 |
+| keeps correcting, steps aside | 98 | 105 s | 0.1 | 194 s | 45 |
+| co-driver when ready, steps aside | 100 | 108 s | 0.1 | 197 s | 78 |
+| sensible, stays under | 100 | 125 s | 7.5 | 187 s | 4.7 |
+| sensible, steps aside | 100 | 127 s | 0.2 | 183 s | 4.7 |
+
+The person who keeps correcting opens both taps to a good guess at once, which is a head start. Not in the policy yet: hints from a human, choosing the difficult handle by itself (the list names it), a clock for giving up.
