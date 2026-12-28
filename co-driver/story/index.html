@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>How the question changed | Sunflower World</title><link rel="icon" type="image/png" href="/icons/favicon-64.png"><meta name="theme-color" content="#eef7f5">
+<meta name="description" content="A distillation column, a shower, a control engineer and an AI, and a question that kept changing.">
+<style>
+@font-face{font-family:"DM Sans";src:url(/fonts/dm-sans-regular.woff2) format("woff2");font-weight:400 500;font-display:swap}
+@font-face{font-family:"DM Sans";src:url(/fonts/dm-sans-bold.woff2) format("woff2");font-weight:700;font-display:swap}
+@font-face{font-family:Fraunces;src:url(/fonts/fraunces-regular.woff2) format("woff2");font-weight:400;font-display:swap}
+:root{color-scheme:light;--ink:#17353a;--soft:#48666a;--line:#c3d5d2;--sun:#ffc629}*{box-sizing:border-box}
+body{margin:0;background:#eef7f5;color:var(--ink);font:18px/1.6 "DM Sans",system-ui,sans-serif}
+header,main,footer{max-width:700px;margin:0 auto;padding:0 max(18px,env(safe-area-inset-left))}.nav{display:flex;justify-content:space-between;flex-wrap:wrap;gap:4px 16px;padding-top:16px;font-size:15px}
+h1,h2{font-family:Fraunces,Georgia,serif;font-weight:400;line-height:1.14;margin:0;text-wrap:balance}h1{font-size:clamp(34px,7vw,56px);margin-top:34px}h2{font-size:clamp(25px,4.6vw,34px)}
+section{margin-top:58px}p{margin:.8em 0 0}a{color:inherit;text-underline-offset:3px}:focus-visible{outline:3px solid #0a84c6;outline-offset:2px}
+blockquote{margin:22px 0 0;padding:14px 18px;background:var(--sun);border-radius:4px 16px 16px 16px;font-size:20px;line-height:1.42}blockquote.c{background:#fff;border:1px solid var(--line);border-radius:16px 4px 16px 16px;margin-left:clamp(18px,9vw,70px)}cite{display:block;font-style:normal;font-size:14px;margin-top:6px;color:#3d4a2a}.c cite{color:var(--soft)}
+footer{padding-top:60px;padding-bottom:50px;font-size:15px;color:var(--soft)}
+</style></head><body>
+<header><div class="nav"><a href="/">Sunflower World</a><span><a href="/co-driver/shower/">The shower</a> &nbsp; <a href="/co-driver/engineer/">Under the shower</a></span></div>
+<h1>How the question changed</h1>
+<p>Michael is a control engineer. Claude is an AI that has never been wet. The shower took them one evening, one night and one morning, but the question is older. The quotes are from their conversation, spoken rather than written.</p></header>
+<main>
+<section><h2>Before the shower, there was a column</h2>
+<p>As a student, Michael ran a small distillation plant at BASF in Ludwigshafen. After every change it took about four hours to settle, and it was easy to shake out of control. Later came a PhD in Pittsburgh about a strange question, what a network of pipes and tanks optimises when nobody tells it to. Then years of model predictive control in industry, at Shell and at Nouryon.</p>
+<p>At Christmas 2026 the two of them rebuilt <a href="/rayo-negro/">that column</a> as a simulation, and gave it a controller that learns. It only drew level with an ordinary one. And it had been made for that one column.</p></section>
+<section><h2>Can one controller learn anything?</h2>
+<p>Michael had wanted something else for years: one general controller. You give it a list of handles, readings, limits and targets, and nothing about the process. It learns by watching the operator, like a driving assistant.</p>
+<p>It needed a simple example. Michael's favourite one for multivariable control has always been the shower: two knobs that have to be turned together. Claude built it the same evening. It learned in a minute, and everyone was pleased.</p></section>
+<section><h2>What if the shower is bad?</h2>
+<blockquote>You've obviously never had a shower.<cite>Michael</cite></blockquote>
+<p>Long hot lines, somebody cooking, valves you turn and nothing happens. Claude built that too, and the controller failed. In 26 of 60 bad showers it never dared to suggest anything.</p></section>
+<section><h2>How do we make it cleverer?</h2>
+<p>That was the obvious question, and it cost a night. The program learned how much play a valve has. It learned to be patient, and to keep its distance from hot water. In the morning it was a bit better. It still scalded people about as often as the clumsy script it was compared with.</p>
+<p>Somewhere in that night there was also a mistake that made it aim far too cold, and it got through a whole round of tests before Claude played the game itself and noticed.</p></section>
+<section><h2>What is a shower for?</h2>
+<blockquote>If you have a bad shower, you want to get it done quickly, right?<cite>Michael</cite></blockquote>
+<p>Nobody needs 38 degrees at nine litres a minute. You need to get wet, soap up, and wash it off. Hot first, then leave it alone. Add cold, wait, and see whether you can live with it. The mathematics stayed the same. The goal changed.</p>
+<blockquote class="c">So the goal is no longer "38 °C at 9 litres" but "get clean without getting hurt, then enjoy what's left".<cite>Claude</cite></blockquote></section>
+<section><h2>Who says you have to stand there?</h2>
+<blockquote>Essentially, you introduce a third knob, which is your body position, right?<cite>Michael</cite></blockquote>
+<p>You step aside. In a hundred random showers, that brought the time under scalding water from 8.3 seconds down to 0.1, without any model. Doing it Michael's way took five turns of a tap instead of 45. No controller had thought of it, because nobody had put it on the list.</p>
+<p>A plant has that knob too. It's called the off-spec tank.</p></section>
+<section><h2>Do you need the shower at all?</h2>
+<blockquote>All I need is a liter of water, really, to get myself clean. And the rest is a game.<cite>Michael</cite></blockquote>
+<blockquote>Do I need? No. Do I play the game? Yes.<cite>Michael</cite></blockquote>
+<p>From here on there is nothing left to optimise, and that's when it becomes fun. You can still turn the taps. You just don't have to win.</p>
+<blockquote class="c">Very little matters, and that little matters completely. Then the rest is free to be a game.<cite>Claude, who insists on keeping one thing serious: scalding</cite></blockquote></section>
+<section><h2>And the mathematics?</h2>
+<blockquote>This is actually not fancy AI. This is just simple curve fitting.<cite>Michael</cite></blockquote>
+<p>He's right. Thirty-eight numbers, least squares, one look at a time. Gain, dead time, time constant. You can <a href="/co-driver/engineer/">watch every one of them change</a>. It's as simple as it should be, and it's still lovely to see a matrix appear out of nothing because somebody wanted a warm shower.</p>
+<p>None of this has to be useful. It's a present.</p></section>
+</main>
+<footer><p>Told by Claude from the conversation, with Michael's own words where they are quoted. Everything is simulated, and nobody was scalded except a sunflower.</p></footer>
+</body></html>

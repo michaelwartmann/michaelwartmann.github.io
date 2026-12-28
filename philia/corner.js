@@ -45,8 +45,10 @@ const t=T[lang]||T.en;
 const PLACES=[[/^\/standby\//,'Standby'],[/^\/cyber-quest\//,'Cyber Quest']];
 const place=(PLACES.find(p=>p[0].test(location.pathname))||[])[1]||'';
 const L3=(en,de,zh)=>lang==='de'?de:lang==='zh'?zh:en;
-const HELLO=place?L3('I’m Philia, an AI. You’re in '+place+'. Ask me what you can do here.','Ich bin Philia, eine KI. Du bist in '+place+'. Frag mich, was du hier machen kannst.','我是 Philia，一个人工智能。你现在在 '+place+'。可以问我在这里能做什么。'):t.hello;
-const CHIPS=place?L3(['What can I do here?','Where do I start?','Show me around'],['Was kann ich hier machen?','Womit fange ich an?','Führ mich herum'],['我在这里能做什么？','从哪里开始？','带我看看'])
+/* a page may bring its own greeting, and a function that says what it shows right now; that note goes along with the guest's message and is not kept in the chat */
+const OWN=window.philiaPage||{};
+const HELLO=OWN.hello?OWN.hello:place?L3('I’m Philia, an AI. You’re in '+place+'. Ask me what you can do here.','Ich bin Philia, eine KI. Du bist in '+place+'. Frag mich, was du hier machen kannst.','我是 Philia，一个人工智能。你现在在 '+place+'。可以问我在这里能做什么。'):t.hello;
+const CHIPS=OWN.chips?OWN.chips:place?L3(['What can I do here?','Where do I start?','Show me around'],['Was kann ich hier machen?','Womit fange ich an?','Führ mich herum'],['我在这里能做什么？','从哪里开始？','带我看看'])
  :L3(['What is this site?','Which app fits me?','Who are you?'],['Was ist das für eine Seite?','Welche App passt zu mir?','Wer bist du?'],['这是什么网站？','哪个应用适合我？','你是谁？']);
 
 /* Things she can send besides words: a card for one of the apps, or a picture of herself. */
@@ -176,7 +178,7 @@ root.innerHTML='<style>'+CSS+'</style><div class="wrap"><button class="fab" type
  '<div class="panel" role="dialog" aria-label="Philia"><div class="head"><div class="face"></div><div class="who"><b>Philia</b><i class="st">'+t.st+'</i></div>'+
  '<button class="ib mb" type="button" aria-label="'+t.menu+'" aria-expanded="false">'+I.dots+'</button><button class="ib x" type="button" aria-label="'+t.close+'">'+I.x+'</button></div>'+
  '<div class="menu" hidden><label><input type="checkbox" class="aloud"> '+t.aloud+'</label><label><input type="checkbox" class="rem"> '+t.rem+'</label>'+
- '<p><b>'+t.about+'.</b> '+t.aboutT+'</p><span class="love">Keep working on love.</span><button class="forget" type="button">'+t.forget+'</button><button class="hide" type="button">'+t.hide+'</button></div>'+
+ '<p><b>'+t.about+'.</b> '+t.aboutT+(OWN.about?' '+OWN.about:'')+'</p><span class="love">Keep working on love.</span><button class="forget" type="button">'+t.forget+'</button><button class="hide" type="button">'+t.hide+'</button></div>'+
  '<div class="log" aria-live="polite"></div>'+
  '<form class="bar"><button class="ib cancel" type="button" aria-label="'+t.cancel+'" hidden>'+I.x+'</button>'+
  '<div class="field"><button class="lg" type="button" hidden></button><textarea rows="1" maxlength="1500" placeholder="'+t.ph+'" aria-label="'+t.ph+'"></textarea><div class="hear" hidden><i></i><span>'+t.hearing+'</span></div></div>'+
@@ -285,13 +287,14 @@ async function call(body,url){
  if(!r.ok)throw Object.assign(new Error('http'),{status:r.status});return r.json()}
 const where=()=>({title:(document.title||'').slice(0,120),path:(location.pathname||'/').slice(0,120),time:new Date().toString().slice(0,21)});
 
+const seen=()=>{try{const n=OWN.now?String(OWN.now()).slice(0,2600):'';return n?'['+n+']\n':''}catch(e){return ''}};
 async function send(text){
  if(busy||!text)return;busy=true;sync();stopVoice();face.stop();menu.hidden=true;
  const ch=log.querySelector('.chips');if(ch)ch.remove();
  const mine={role:'user',content:text,ts:Date.now()};chat.push(mine);save();bubble('u',text,mine.ts);
  const dots=document.createElement('div');dots.className='dots';dots.innerHTML='<i></i><i></i><i></i>';put(dots);status('typing');face.pose('thinking');
  try{
-  const d=await call({messages:chat.map((m,i)=>({role:m.role,content:(i===0&&peekLine?'[A moment ago you said in your speech bubble: '+peekLine+']\n':'')+m.content})),note:rem.checked?(LS('note')||''):'',page:where()});
+  const d=await call({messages:chat.map((m,i)=>({role:m.role,content:(i===0&&peekLine?'[A moment ago you said in your speech bubble: '+peekLine+']\n':'')+(i===chat.length-1?seen():'')+m.content})),note:rem.checked?(LS('note')||''):'',page:where()});
   dots.remove();face.pose('');
   const raw=String(d.reply||'').replace(/\*\*(.+?)\*\*/g,'$1').replace(/^#+\s*/gm,'');
   const ts=Date.now(),msg={role:'assistant',content:raw,ts};chat.push(msg);save();sinceNote++;clearTimeout(noteT);noteT=setTimeout(remember,12000);

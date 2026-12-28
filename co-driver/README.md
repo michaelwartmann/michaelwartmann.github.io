@@ -11,6 +11,7 @@ Choose the time between looks so that the process reacts within about 5 to 35 lo
 - `shower/`: first process. `shower.js` is the simulator (the controller never sees it), `page.html` the page in both languages, `build.py` writes `index.html` and `de/index.html`.
 - `policy.js`: how a sensible person gets through a process that may be bad (Michael's way): open the difficult handle first and leave it, work with the other, wait, accept a band, stay on the harmless side, and use the third handle, stepping aside. In a plant that is the off-spec tank.
 - `test/job.mjs [first seed] [runs] [ways] [any|old|modern]`: get clean in a random shower. The score is written at the top of the file and was fixed before the policy was tried.
+- `story/`: how the question changed, with Michael's quotes (he agreed). Philia is prepared on the shower and engineer pages (`window.philiaPage`), but only appears when the address ends in `?philia`.
 - `engineer/`: the inside of the controller for someone who can read a model matrix. `handover.txt`: everything in one file for any AI, written by `build_handover.py` (it takes the expected numbers from environment variables A to F and E1; the commands are listed in the file's section 6).
 - `test/steptest.mjs [first seed] [runs] [1 = old house] [troubles]`: a normal MPC after a ten-minute step test. On 4001-4060: modern 68%, taps swapped 34%, old house 20%.
 - `test/run.mjs [first seed] [runs] [print] [help] [troubles] [1 = old house]`: scripted operator against co-driver.
