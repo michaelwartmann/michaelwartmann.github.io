@@ -1,0 +1,115 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>One small Earth | Sunflower World</title>
+<link rel="icon" type="image/png" href="/icons/favicon-64.png">
+<meta name="theme-color" content="#f3eee6">
+<meta name="description" content="Steer a simplified world climate: emissions, methane and a sunshade. The program from the shower watches and learns this too.">
+<link rel="alternate" hreflang="en" href="https://xn--iqru82bwkw.xn--rhqv96g/co-driver/climate/"><link rel="alternate" hreflang="de" href="https://xn--iqru82bwkw.xn--rhqv96g/co-driver/climate/de/">
+<link rel="stylesheet" href="/co-driver/plant/plant.css?v=1">
+</head>
+<body>
+<header>
+  <div class="nav"><span><a href="/co-driver/shower/">The shower</a><a href="/co-driver/plasma/">The plasma</a><a href="/co-driver/column/">The column</a><a href="/co-driver/gtl/">The reactor</a></span><a href="/co-driver/climate/de/" lang="de">Deutsch</a></div>
+  <h1>One small Earth</h1>
+  <p>It is 2026: 1.37 °C warmer than before industry, 428 ppm CO₂ and rising. Set the emissions, the methane and, if you dare, a sunshade. The program from the shower watches, and nobody has told it that this is a planet.</p><div class="bar" id="level" role="group" aria-label="Difficulty"><button data-k="simple">Simple: 3 handles</button><button data-k="hard">Hard: 6 handles</button></div>
+  <div class="bar" id="goals" role="group" aria-label="Goal"><button data-g="half">Hold 1.5 °C</button><button data-g="clean">Clean up, hardly any shade</button><button data-g="shade">Cut less, shade more</button><button data-g="cool">Back to 1 °C</button></div>
+</header>
+<main>
+<div class="stage">
+  <div>
+    <div class="room"><canvas id="scene" role="img" aria-label="A turning globe. Land goes from green to red as it warms, ice shrinks, the sunshade is a golden veil"></canvas></div>
+    <div class="hands" id="handles"></div>
+    <div class="bar"><button id="go">Pause</button><button data-r="1" aria-pressed="false">1×</button><button data-r="3" aria-pressed="true">3×</button><button data-r="10" aria-pressed="false">10×</button><button id="re">Start over</button></div>
+  </div>
+  <div>
+    <div class="st"><ol class="steps" id="steps"><li>Watching</li><li>Suggesting</li><li>Steering</li></ol>
+    <div class="say"><div id="say" aria-live="polite"></div><button id="let" hidden>Let it steer</button><button id="other">Let someone else teach it</button></div></div>
+    <div id="reads"></div>
+    <p class="key">Green band: close enough. Red line: never above. Yellow background: the program was steering. The program looks twice a year. A new goal is approached over 25 years.</p>
+  </div>
+</div>
+<section><h2>Make trouble</h2>
+  <div class="bar" id="ev"><button data-e="0">A huge volcano</button><button data-e="1">Forests burn for ten years</button><button data-e="2" data-k="1">Ice gone, darker poles</button><button data-e="3" data-k="1">A third of the CO₂ plan isn't done</button><button data-e="4" data-k="1">The sunshade stops</button><button data-e="5" data-k="1">Swap two handles</button><button id="fresh">Take the program to a new Earth</button><button data-e="9">Repair everything</button></div>
+  <div class="side" id="moves"></div></section>
+<section><div class="lh"><h2>What it has learned</h2><button id="truth" aria-pressed="false">Show the real Earth</button></div>
+  <p class="key">Its guess of what each reading does in the 18 years after one handle is moved. The wider the yellow, the less sure it is. <span id="kt" hidden>Dashed: what the plant really does from where it is now. The program never sees that.</span></p>
+  <div class="mat" id="mat"></div></section>
+<section class="two"><div><h2>All it is told</h2>
+  <p>This list and two looks a year. One line needed thought. CO₂ is a tank: keep emitting the same and it rises for ever, so there is no level that belongs to a handle. The first try, with the level itself, went badly. Now it is told how fast CO₂ rises, and that target follows from how far the level is from its goal. The program itself wasn't changed.</p>
+  <div style="overflow-x:auto"><table><thead><tr><th></th><th>lowest</th><th>highest</th><th>target</th><th>close enough</th></tr></thead><tbody id="list"></tbody></table></div></div>
+<div><h2>What is real in it</h2>
+  <ul><li>The starting point is real: 43.3 billion tonnes of CO₂ a year and 427.7 ppm (Global Carbon Budget 2026), 1.37 °C (Forster et al. 2026).</li>
+  <li>Burning less also cleans the air, and dirty air cools. So a fast cut in CO₂ warms a little first. In process control that is an inverse response.</li>
+  <li>The sunshade means droplets high in the stratosphere. It works within a year or two, dries the world a little, and is gone a year or two after nobody renews it. It takes no CO₂ out of the air, and the sea stays as acid as before. Whether anyone should ever do this is disputed. Here it is only a handle.</li>
+  <li>On the hard Earth the shade can be put over the north, the tropics or the south. Researchers have steered big climate models with feedback in much this way (Kravitz et al. 2017).</li>
+  <li>Nearly everything else is missing: three bands instead of a map, no weather, no sea level, no countries, no costs. The strengths are plausible, not fitted. This is a toy and forecasts nothing.</li></ul></div></section>
+<section><h2>Does it work?</h2>
+  <p>The program watched a scripted operator on a practice Earth for 250 years. Then it got the handles on another Earth in 2026 that reacts more or less strongly to CO₂, for 187 years with three goals. The same operator ran an identical Earth alone. 20 Earths for each line, none used before. Whenever the program gave the handles back, it was allowed to go on.</p>
+  <div style="max-width:760px;overflow-x:auto"><table><thead><tr><th>Time with every reading near its target</th><th>operator alone</th><th>with the program</th></tr></thead><tbody><tr><th scope="row"><b>Simple</b>, no trouble</th><td>58%</td><td>64%</td></tr>
+  <tr><th scope="row">A huge volcano</th><td>57%</td><td>63%</td></tr>
+  <tr><th scope="row">Forests burn</th><td>59%</td><td>63%</td></tr>
+  <tr><th scope="row">Darker poles</th><td>58%</td><td>64%</td></tr>
+  <tr><th scope="row">A third of the plan isn't done</th><td>55%</td><td>59%</td></tr>
+  <tr><th scope="row">The sunshade stops</th><td>22%</td><td>18%</td></tr>
+  <tr><th scope="row">Two handles swapped</th><td>22%</td><td>34%</td></tr>
+  <tr><th scope="row"><b>Hard</b>, no trouble</th><td>21%</td><td>60%</td></tr>
+  <tr><th scope="row">A huge volcano</th><td>23%</td><td>59%</td></tr>
+  <tr><th scope="row">Forests burn</th><td>21%</td><td>59%</td></tr>
+  <tr><th scope="row">Darker poles</th><td>17%</td><td>60%</td></tr>
+  <tr><th scope="row">A third of the plan isn't done</th><td>19%</td><td>51%</td></tr>
+  <tr><th scope="row">The sunshade stops</th><td>5%</td><td>15%</td></tr>
+  <tr><th scope="row">Two handles swapped</th><td>5%</td><td>24%</td></tr></tbody></table></div>
+  <p>With three handles it hardly beats the operator. With six it clearly does, because he turns one at a time and they all pull on each other.</p>
+  <h3>Where it failed</h3>
+  <ul><li><b>It needs a planet to practise on.</b> Before its first suggestion it watched for about 60 years on the simple Earth and 150 on the hard one, while somebody turned the handles up and down. On the only Earth we have, nobody may do that. That is the real limit, not the arithmetic.</li>
+  <li><b>The practice Earth was a kind one.</b> The new Earth has the same physics and only another sensitivity. A real planet would differ from any practice model in ways nobody thought of.</li>
+  <li><b>When the sunshade stops,</b> the hidden warming comes back within a few years. The goals can't be reached without it, the program can't say so, and it does no better than the operator on the simple Earth.</li>
+  <li><b>CO₂ is the weakest reading.</b> Starting from today's emissions it overshoots every goal for decades, whoever has the handles. After about 30 years the program then says it can't reach the goal and hands back. Let it go on and it usually gets there.</li></ul>
+</section>
+</main>
+<footer><p>Everything runs in your browser and nothing is sent. The plant is simulated and simplified. Idea: Michael Wartmann. Program, simulation and first draft of the text: Claude.</p><p><a href="/">Sunflower World</a></p></footer>
+<script type="module">
+import{Earth,LISTS,LOOK,RAMP,Tank}from'/co-driver/climate/climate.js?v=1';import{Person}from'/co-driver/climate/person.js?v=1';import{GOALS}from'/co-driver/climate/goals.js?v=1';import{run,num}from'/co-driver/plant/plant.js?v=2';
+/* land on a 3° grid, from Natural Earth (public domain) */
+const LAND=atob('AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAgH/wHwAAAAAAAAAAAAAA8Mf/PwALAAAYAAAAAACY9OP/HwAAAATAAQAAAAAYfQP+HwAAQID/LwgAwAPA0x/8BwAwAOz///8B4f///3X8AQD+8+//////wP///z04YAD3//////9/4P//HwwwAMD7//////86AMH/H1wAAETz/////wcCAAD/f/wAAAT5/////wEDAAD+//0BAPr//////w8BAAD4/z8AAPj//////w8AAAD4/z8AAPi/3v///wsAAAD4/x8AALof7v///wkAAAD4/wcAAA7O3///bwAAAAD4/wcAAA7p3///XwQAAADw/wMAAHwA////DwMAAADg/wEAAP4Z////nwAAAACADwEAAP9/7///HwAAAAAADwAAgP//H///DwAAAAAABgIAgP///vj7AwAAAAAAThAAgP//fPB4AQAAAAAAeAAAwP//PXD4EAAAAAAAwAAAwP//D2DgAAAAAAAAgLgAgP//H2CAAAAAAAAAAPwAAP//HwAAIAAAAAAAAPwHAML/DwAQDAAAAAAAAPwHAID/BwBgBwAAAAAAAP4fAID/AwBAFgEAAAAAAP5/AAD/AQBAAA4AAAAAAP7/AAD/AQAAAxwAAAAAAPz/AAD/AQAAAAAAAAAAAPh/AAD/EwAAgAkAAAAAAPB/AAD/GQAA4BsAAAAAAOB/AAD/CAAA8B8AAAAAAOA/AAD+DAAA/D8AAAAAAPAPAAB+AAAA/H8AAAAAAPAPAAB+AAAA/H8AAAAAAPAHAAA8AAAA+H8AAAAAAPADAAAEAAAACDwAAAAAAPgBAAAAAAAAADhAAAAAAHgAAAAAAAAAAABAAAAAADAAAAAAAAAAAAAgAAAAADgAAAAAAAAAAAAQAAAAABgAAAAAAAAAAAAAAAAAABgAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAIAAAAAAAAAAAAAAAAAAACAAAAAA8ID//x8AAAAAAHAAAED3//f///8DAAAI9PIAgP////////8PAPj//x8A+P////////8HQPz//wM4/P////////8DAP7////8//////////8H//v/////////////////////////////////////'),land=(la,lo)=>{const i=Math.min(59,Math.floor((90-la)/3))*120+Math.floor(((lo+540)%360)/3)%120;return LAND.charCodeAt(i>>3)>>(i&7)&1};
+const D=[];for(let i=0;i<3600;i++){const s=1-2*(i+.5)/3600,la=Math.asin(s)*57.2958,lo=(i*137.50776)%360-180,l=land(la,lo);if(l||Math.abs(la)>55)D.push([s,Math.cos(la/57.2958),lo/57.2958,la,l])}
+const PUFF=[...Array(26)].map((_,i)=>[(i*.618034)%1,(i*.754877)%1]),STARS=[...Array(70)].map((_,i)=>[(i*.618034)%1,(i*.569840)%1,.6+(i*.37)%1]);
+const mixc=(a,b,t)=>a.map((v,i)=>Math.round(v+(b[i]-v)*t)),RAMPC=[[92,168,98],[222,196,84],[232,126,52],[190,40,36]],warm=T=>{const v=Math.max(0,Math.min(2.999,T/1.15)),i=Math.floor(v);return`rgb(${mixc(RAMPC[i],RAMPC[i+1],v-i)})`};
+let rot=.4,ph=0;
+function draw(x,w,h,S,dt,y){rot+=dt*.22;ph+=dt;const R=Math.min(w*.31,h*.31),cx=w/2,cy=h*.47,tilt=.32,ct=Math.cos(tilt),st=Math.sin(tilt),ppm=S.ppm(),T=S.T;
+  const txt=(s,a,c,col='#f6edf4',al='left',f='14px')=>{x.font=f+' "DM Sans",sans-serif';x.textAlign=al;x.fillStyle=col;x.fillText(s,a,c)};
+  x.fillStyle='#cbbfd4';for(const[a,b,r]of STARS){x.globalAlpha=.35+.3*r;x.fillRect(a*w,b*h,r*1.3,r*1.3)}x.globalAlpha=1;
+  /* air: the more CO2, the thicker the glow */
+  const gl=Math.max(0,Math.min(1,(ppm-300)/220)),gr=x.createRadialGradient(cx,cy,R*.96,cx,cy,R*(1.14+.16*gl));gr.addColorStop(0,`rgba(${mixc([130,190,255],[255,120,80],gl)},${.45+.35*gl})`);gr.addColorStop(1,'rgba(120,120,200,0)');x.fillStyle=gr;x.beginPath();x.arc(cx,cy,R*1.32,0,7);x.fill();
+  const sea=x.createRadialGradient(cx-R*.35,cy-R*.4,R*.1,cx,cy,R);sea.addColorStop(0,'#3f8fd0');sea.addColorStop(1,'#143a66');x.fillStyle=sea;x.beginPath();x.arc(cx,cy,R,0,7);x.fill();
+  /* land by band, ice by how warm the poles are */
+  const nIce=62+6.5*T[0]+(S.ice?5:0),sIce=-(60+3.2*T[2]+(S.ice?3:0)),col=[warm(T[0]),warm(T[1]),warm(T[2])],q=R*.047;
+  for(const[s,c,lo,la,l]of D){const X=c*Math.sin(lo+rot),Z=c*Math.cos(lo+rot),z=s*st+Z*ct;if(z<.03)continue;const Y=s*ct-Z*st,ice=la>nIce||la<sIce;if(!l&&!ice)continue;x.fillStyle=ice?'#f4f8ff':col[la>30?0:la<-30?2:1];x.globalAlpha=.55+.45*z;const r=q*(.55+.5*z);x.beginPath();x.arc(cx+X*R,cy-Y*R,r,0,7);x.fill()}x.globalAlpha=1;
+  /* sunshade: a golden veil where it hangs */
+  const a=S.act,sh=S.kind=='simple'?[a[2]/3,a[2]/3,a[2]/3]:[a[2],a[3],a[4]],veil=(v,p,l)=>{if(v<.02)return;x.strokeStyle='#ffd257';x.lineWidth=2+7*v;x.globalAlpha=Math.min(.85,.3+.5*v);for(const m of p){x.beginPath();x.arc(cx,cy,R*1.13,m-l,m+l);x.stroke()}x.globalAlpha=1};
+  veil(sh[0],[-Math.PI/2],.98);veil(sh[1],[0,Math.PI],.5);veil(sh[2],[Math.PI/2],.98);
+  if(S.kind=='hard'&&a[5]>.02){x.strokeStyle='#e8f2ff';x.globalAlpha=Math.min(.9,.25+.6*a[5]);x.lineWidth=2;x.setLineDash([3,9]);x.beginPath();x.arc(cx,cy,R*1.22,0,7);x.stroke();x.setLineDash([]);x.globalAlpha=1}
+  if(S.ash>.05){x.fillStyle=`rgba(150,140,150,${Math.min(.55,S.ash*.16)})`;x.beginPath();x.arc(cx,cy,R*1.09,0,7);x.fill()}
+  /* CO2 in or out */
+  const E=a[0],n=Math.round(Math.min(26,Math.abs(E)*.6)),bx=w*.12,b0=h*.80,b1=h*.32;
+  for(let i=0;i<n;i++){const s=(PUFF[i][0]+ph*.16)%1,g=E>0?s:1-s;x.fillStyle=E>0?`rgba(214,160,140,${.75*(1-s)})`:`rgba(120,200,255,${.8*Math.sin(3.14*s)})`;x.beginPath();x.arc(bx+(PUFF[i][1]-.5)*w*.1*(.4+g),b0-(b0-b1)*g,3+6*g,0,7);x.fill()}
+  txt('CO₂ '+(E<-.5?'out':'in'),bx,h-46,'#f6edf4','center');txt((E>0?'+':'')+num(E)+' Gt/yr',bx,h-26,'#ffe9ad','center','bold 15px');
+  const im=S.imbalance();txt('Heat piling up',w/2,h-46,'#f6edf4','center');txt((im>0?'+':'')+num(im,1)+' W/m²',w/2,h-26,'#ffe9ad','center','bold 15px');
+  txt('Sea, pH',w*.88,h-46,'#f6edf4','center');txt(num(8.17-.75*Math.log10(ppm/280),2),w*.88,h-26,'#ffe9ad','center','bold 15px');
+  txt(num(y[0],1)+' °C',w-14,24,'#fff','right','bold 18px')}
+const co2={name:'CO₂, emitted minus removed',unit:'Gt/yr',d:0,step:2,test:-10,less:'less',more:'more'},ch4={name:'Methane',unit:'Mt/yr',d:0,step:10,test:-50,less:'less',more:'more'},sh=(name,test,step)=>({name,unit:'W/m²',d:2,step,test,less:'less',more:'more'});
+const H={simple:[co2,ch4,sh('Sunshade',.5,.1)],hard:[co2,ch4,sh('Shade, north',.3,.05),sh('Shade, tropics',.3,.05),sh('Shade, south',.3,.05),sh('Thinner ice clouds',.3,.05)]};
+const R3=[{name:'Warming',unit:'°C',d:2,view:[.5,2.5],mat:.4},{name:'CO₂ in the air',learned:'CO₂, rise per year',unit:'ppm',d:0,view:[370,480],mat:1.6},{name:'Methane in the air',unit:'ppb',d:0,view:[1200,2100],mat:220}],
+  RD={simple:R3,hard:[...R3,{name:'North minus south',unit:'°C',d:2,view:[-.2,1.8],mat:.5},{name:'Poles minus tropics',unit:'°C',d:2,view:[-.4,1.4],mat:.3},{name:'Rain',unit:'%',d:1,view:[-1,5],mat:1}]};
+const words={ask:w=>'I don\'t understand this one yet: '+w+'. Move it a good bit, then wait about ten years.',other:'A scripted operator is running the Earth. I watch and ask for what I haven\'t understood yet.',steer:'I\'m steering. Touch a handle and the Earth is yours again. Or give me another goal.',follows:'follows the level'};
+let stop=null;
+function start(kind){if(stop)stop();for(const b of document.querySelectorAll('#level button'))b.setAttribute('aria-pressed',b.dataset.k==kind);
+  class World extends Earth{constructor(s){super(s,kind)}}
+  stop=run({Plant:World,LIST:LISTS[kind],LOOK,RAMP,Person,GOALS:GOALS[kind],first:'half',today:true,told:()=>new Tank(),words,draw,handles:H[kind],readings:RD[kind],lost:{},clock:t=>'Year '+Math.floor(2026+t),tick:{every:20,label:t=>String(2026+t)}})}
+document.getElementById('level').onclick=e=>{const b=e.target.closest('button');if(b)start(b.dataset.k)};
+start('simple');
+</script>
+</body></html>

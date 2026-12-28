@@ -102,3 +102,26 @@ Built on seeds 1-12, tested once on 5001-5020. Share of time all readings within
 What the list has to get right: a reading with a wide tolerance is never tested, so the controller never trusts itself (pressure drop 2.5 -> 1 mbar). Before that, 3 of 10 columns were never ready.
 What was changed in the simulated world to make the reactor learnable: larger test moves of the hydrogen handle, half the drift in the fresh gas, a look every 6 instead of 5 minutes. Before that, 3 of 10 were never ready.
 Weak: swapped handles; goals that can no longer be reached (it can't say so); it doesn't see flooding coming.
+
+## The climate: 3 handles, then 6
+
+`controller.js` is unchanged (version 3). `climate/climate.js` is a small Earth: three bands over a deep ocean, CO2 in four stores, methane, dirty air that cools, a sunshade. Calibrated to 2026: 427.7 ppm, 43.3 Gt CO2 a year, 1.37 °C. A look every half year. `person.js` operator and goals, `goals.mjs` writes `goals.js`, page through `plant/build.py`.
+
+- simple: net CO2, methane, shade -> warming, CO2, methane
+- hard: net CO2, methane, shade north / tropics / south, thinner ice clouds -> also north minus south, poles minus tropics, rain
+
+What the list has to get right: CO2 is a tank (integrating), a step-response model can't hold that. `Tank` tells the controller the rise per year instead, with a target that follows from the level. With the level itself: 60% instead of 64% (simple, 5001-5020), 46% instead of 61% (hard, seeds 1-10), ready after 302 instead of 121 looks (simple).
+
+`test/climate.mjs simple|hard [first seed] [runs] [print] [trouble 0-5 or -] [looks watching] [same|new] [1|0 tank]`: watches a practice Earth for 500 looks, then steers a new one with another sensitivity (+-13%), permitted again after every hand-back. Built on 1-10, tested on 5001-5020 (trouble 3 was run a second time there after its code was corrected). Operator / co-driver:
+
+| | simple | hard |
+|---|---|---|
+| no trouble | 58 / 64% | 21 / 60% |
+| volcano | 57 / 63 | 23 / 59 |
+| forests burn | 59 / 63 | 21 / 59 |
+| darker poles | 58 / 64 | 17 / 60 |
+| a third of the CO2 plan not done | 55 / 59 | 19 / 51 |
+| shade stops | 22 / 18 | 5 / 15 |
+| two handles swapped | 22 / 34 | 5 / 24 |
+
+Ready after 121 looks (60 years) and 299 (150 years). Weak: that; CO2 overshoots from today's emissions; it can't say that a goal is out of reach for good.

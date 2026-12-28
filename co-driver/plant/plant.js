@@ -1,5 +1,7 @@
 /* The page around a plant: goals, handles, trends, the learned curves and the talk with the program. The column and the reactor use the same file.
-   run({ Plant, LIST, LOOK, RAMP, Person, GOALS, first, handles:[{name,unit,d,step,less,more,test}], readings:[{name,unit,d,view}], draw, lost }) */
+   run({ Plant, LIST, LOOK, RAMP, Person, GOALS, first, handles:[{name,unit,d,step,less,more,test}], readings:[{name,unit,d,view}], draw, lost })
+   Optional: words (other sentences), clock(t), tick {every, label(t)}, told() (translates list and readings for the controller), today (start from the present readings).
+   Returns a function that stops it. */
 const $ = (i) => document.getElementById(i),
   de = document.documentElement.lang == "de",
   cl = (x, a, b) => Math.max(a, Math.min(b, x));
@@ -22,7 +24,7 @@ export function fit(e, h) {
   x.clearRect(0, 0, w, h);
   return [x, w];
 }
-const T = de
+const WORDS = de
   ? {
       wait: "Bring die Messwerte in ihre grünen Bänder. Ich schaue zu und lerne, was deine Griffe bewirken.",
       ask: (w) => `Das verstehe ich noch nicht: ${w}. Verstell es ein Stück und warte dann, bis nichts mehr passiert.`,
@@ -71,6 +73,8 @@ const T = de
     };
 export function run(C) {
   const { Plant, LIST, LOOK, Person, GOALS, handles: HA, readings: RE } = C,
+    T = { ...WORDS, ...C.words },
+    tick = C.tick || { every: 240, label: (t) => num(t / 60) + " " + T.hours },
     m = HA.length,
     p = RE.length,
     RAMP = C.RAMP || 1,
@@ -117,12 +121,13 @@ export function run(C) {
         else if (local) got({ ...local(q), id: q.id });
       });
     };
-  let S, L, o, P, H, mk, y, goal, from, to, left, why, model, knows, real, truth = false, on = true, rate = 3, acc = 0, prev = 0, n = 0, round = 0, busy = false, down = 0, taught = 0, frames = 0;
+  let S, L, o, P, H, mk, y, goal, from, to, left, why, model, knows, real, truth = false, on = true, rate = 3, acc = 0, prev = 0, n = 0, round = 0, busy = false, down = 0, taught = 0, frames = 0, dead = false, K = null;
+  const told = () => tell({ list: K ? K.list(L, y) : structuredClone(L) });
   $("handles").innerHTML = HA.map((h, i) => `<div class="h"><label for="s${i}">${h.name}</label><output id="v${i}"></output><button data-d="-1" data-i="${i}" aria-label="${h.name}: ${h.less}">−</button><input type="range" id="s${i}" min="${LIST.mvs[i].lo}" max="${LIST.mvs[i].hi}" step="${h.step / 5}"><button data-d="1" data-i="${i}" aria-label="${h.name}: ${h.more}">+</button></div>`).join("");
   $("reads").innerHTML = RE.map((r, i) => `<div class="r"><div><b>${r.name}</b><span id="t${i}"></span><output id="y${i}"></output></div><canvas id="c${i}" role="img" aria-label="${r.name}"></canvas></div>`).join("");
   $("moves").innerHTML = HA.map((r, i) => `<div class="r"><div><b>${r.name}</b></div><canvas id="u${i}" role="img" aria-label="${r.name}"></canvas></div>`).join("");
   $("mat").style.setProperty("--m", m);
-  $("mat").innerHTML = "<span></span>" + HA.map((h) => `<b>${h.name}<small>+${num(h.test, h.d)} ${h.unit}</small></b>`).join("") + RE.map((r, j) => `<b class="rn">${r.name}</b>` + HA.map((h, i) => `<canvas id="m${j}_${i}" aria-hidden="true"></canvas>`).join("")).join("");
+  $("mat").innerHTML = "<span></span>" + HA.map((h) => `<b>${h.name}<small>${h.test > 0 ? "+" : ""}${num(h.test, h.d)} ${h.unit}</small></b>`).join("") + RE.map((r, j) => `<b class="rn">${r.learned || r.name}</b>` + HA.map((h, i) => `<canvas id="m${j}_${i}" aria-hidden="true"></canvas>`).join("")).join("");
   function reset() {
     round++;
     busy = false;
@@ -137,9 +142,11 @@ export function run(C) {
     why = "";
     acc = n = down = left = taught = 0;
     y = S.read();
-    GOALS[C.first].forEach((v, i) => (L.cvs[i].target = v));
+    K = C.told ? C.told() : null;
+    GOALS[C.first].forEach((v, i) => (L.cvs[i].target = C.today ? y[i] : v));
     goal = C.first;
-    tell({ list: structuredClone(L), fresh: true });
+    tell({ list: K ? K.list(L, y) : structuredClone(L), fresh: true });
+    if (C.today) aim(goal);
     marks();
     list();
     for (const b of document.querySelectorAll("[data-e]")) b.classList.remove("on");
@@ -150,7 +157,7 @@ export function run(C) {
     for (const b of $("goals").children) b.setAttribute("aria-pressed", b.dataset.g == goal);
   };
   const list = () =>
-    ($("list").innerHTML = [...L.mvs.map((v, i) => [`${T.handle} ${i + 1}`, v.lo, v.hi, "–", "–"]), ...L.cvs.map((c, i) => [`${T.reading} ${i + 1}`, c.lo, c.hi, num(to ? to[i] : c.target, RE[i].d), "± " + num(c.tol, c.tol % 1 ? (c.tol * 10) % 1 ? 2 : 1 : 0) + (c.max ? `, ${T.never} ${num(c.max, c.max % 1 ? 1 : 0)}` : "")])]
+    ($("list").innerHTML = [...L.mvs.map((v, i) => [`${T.handle} ${i + 1}`, v.lo, v.hi, "–", "–"]), ...(K ? K.list(L, y).cvs : L.cvs).map((c, i) => [`${T.reading} ${i + 1}`, c.lo, c.hi, c.lo != L.cvs[i].lo ? T.follows : num(to ? to[i] : c.target, RE[i].d), "± " + num(c.tol, c.tol % 1 ? (c.tol * 10) % 1 ? 2 : 1 : 0) + (c.max ? `, ${T.never} ${num(c.max, c.max % 1 ? 1 : 0)}` : "")])]
       .map((r) => `<tr><th scope="row">${r[0]}</th>${r.slice(1).map((x) => `<td>${typeof x == "number" ? num(x, x % 1 ? 2 : 0) : x}</td>`).join("")}</tr>`).join(""));
   function aim(k) {
     goal = k;
@@ -166,13 +173,14 @@ export function run(C) {
     if (left) {
       left--;
       L.cvs.forEach((c, i) => (c.target = to[i] + ((from[i] - to[i]) * left) / RAMP));
-      tell({ list: structuredClone(L) });
+      if (!K) told();
     }
     y = S.read();
+    if (K) told();
     const u = [...S.cmd];
     busy = true;
     n++;
-    const a = await look({ y, u, model: n % 4 == 0 || n < 3 });
+    const a = await look({ y: K ? K.read(y) : y, u, model: n % 4 == 0 || n < 3 });
     if (me != round) return;
     busy = false;
     const touched = S.cmd.some((v, i) => v != u[i]);
@@ -205,11 +213,12 @@ export function run(C) {
   function seek() {
     const go = (i) => {
       const q = S.copy(),
+        z = C.told && C.told(),
         r = [];
       q.quiet = true;
       if (i >= 0) q.cmd[i] += HA[i].test;
       for (let t = 0; t <= 36; t++) {
-        r.push(q.read());
+        r.push(z ? z.read(q.read()) : q.read());
         q.run(LOOK);
       }
       return q.lost ? null : r;
@@ -284,7 +293,7 @@ export function run(C) {
     x.textAlign = "right";
     for (const v of [lo, hi]) x.fillText(num(v, d), l - 5, cl(Y(v) + 4, 11, h));
     x.textAlign = "center";
-    for (let t = Math.ceil(a / 240) * 240; t <= now; t += 240) if (t >= 0 && X(t) > l + 14 && X(t) < w - 16) x.fillText(num(t / 60) + " " + T.hours, X(t), h - 3);
+    for (let t = Math.ceil(a / tick.every) * tick.every; t <= now; t += tick.every) if (t >= 0 && X(t) > l + 14 && X(t) < w - 16) x.fillText(tick.label(t), X(t), h - 3);
     x.strokeStyle = "#e8e0d8";
     x.lineWidth = 1;
     x.strokeRect(l, 0.5, w - l - 8, h - 18);
@@ -393,6 +402,7 @@ export function run(C) {
     );
   }
   function frame(t) {
+    if (dead) return;
     const dt = Math.min(0.1, (t - prev) / 1000 || 0);
     prev = t;
     if (on && S.lost) {
@@ -428,7 +438,7 @@ export function run(C) {
     x.textAlign = "left";
     x.fillStyle = "#cbbfd4";
     const min = Math.floor(S.t / 60);
-    x.fillText(`${T.day} ${1 + Math.floor(min / 24)}, ${String(min % 24).padStart(2, "0")}:${String(Math.floor(S.t % 60)).padStart(2, "0")}` + (o.stage == 2 ? " · " + T.steering : ""), 14, 24);
+    x.fillText((C.clock ? C.clock(S.t) : `${T.day} ${1 + Math.floor(min / 24)}, ${String(min % 24).padStart(2, "0")}:${String(Math.floor(S.t % 60)).padStart(2, "0")}`) + (o.stage == 2 ? " · " + T.steering : ""), 14, 24);
     if (++frames % 5 == 0) trends();
     requestAnimationFrame(frame);
   }
@@ -482,9 +492,36 @@ export function run(C) {
     to = null;
     reset();
   };
+  /* the same program, another plant: what it has learned goes along */
+  if ($("fresh"))
+    $("fresh").onclick = () => {
+      round++;
+      busy = false;
+      wait = null;
+      S = new Plant((Math.random() * 1e9) | 0);
+      if (P) P = new Person(S);
+      K = C.told ? C.told() : null;
+      H = [];
+      mk = [];
+      real = null;
+      acc = down = frame.k = 0;
+      y = S.read();
+      o.move = null;
+      o.want = [...S.cmd];
+      L.cvs.forEach((c, i) => (c.target = y[i]));
+      aim(goal);
+      for (const b of document.querySelectorAll("[data-e]")) b.classList.remove("on");
+      show();
+      matrix();
+    };
   document.addEventListener("visibilitychange", () => (prev = performance.now()));
   addEventListener("resize", matrix);
   reset();
   window.co = { get S() { return S; }, get o() { return o; }, get n() { return n; } };
   requestAnimationFrame(frame);
+  return () => {
+    dead = true;
+    removeEventListener("resize", matrix);
+    if (W) W.terminate();
+  };
 }
