@@ -108,9 +108,9 @@ footer{padding-top:40px;padding-bottom:44px;font-size:15px;color:var(--soft)}
   <p>We also gave the same program, unchanged, a list with three handles and three readings of a slow made-up process. In 40 runs it was trusted to steer almost all the time, and once a new target had settled it was off by 0.4 of the allowed deviation on average.</p>
 </section>
 </main>
-<footer><p>Everything runs in your browser. It is a simulated shower, not a measured one. Idea: Michael Wartmann. Program, simulation and first draft of the text: Claude. It grew out of <a href="/rayo-negro/live/">the control room of El Rayo Negro</a>.</p></footer>
+<footer><p>Everything runs in your browser. It is a simulated shower, not a measured one. Idea: Michael Wartmann. Program, simulation and first draft of the text: Claude. It grew out of <a href="/rayo-negro/live/">the control room of El Rayo Negro</a>.</p><p><a href="/co-driver/engineer/">For someone who can read a model matrix: under the shower</a></p></footer>
 <script type="module">
-import{CoDriver}from'/co-driver/controller.js?v=2';import{Shower,LIST,house}from'/co-driver/shower/shower.js?v=4';import{Sensible}from'/co-driver/policy.js?v=1';
+import{CoDriver}from'/co-driver/controller.js?v=3';import{Shower,LIST,house}from'/co-driver/shower/shower.js?v=5';import{Sensible}from'/co-driver/policy.js?v=2';
 const HOW={first:0,second:1,quality:0,amount:1,want:38,band:[30,41],stop:43,flow:8};
 const $=i=>document.getElementById(i),de=document.documentElement.lang=='de',f=(x,n=1)=>{const s=x.toFixed(n).replace('-','−');return de?s.replace('.',','):s},cl=(x,a,b)=>Math.max(a,Math.min(b,x));
 const TAP=['hot tap','cold tap'],TN=['Hot','Cold'],calm=matchMedia('(prefers-reduced-motion:reduce)').matches;
