@@ -85,11 +85,11 @@ Handing back: the smoothed 5-look error stays above 2.5 tol (or 3.75 times the u
 ======================================================================
 Share of time within 1.5 degC and 1 l/min, 60 unseen showers each (seeds 4001-4060):
                             scripted person   learned by watching   10 min step test, model frozen
-    modern bathroom               35 %               51 %                    68 %
-    someone swaps the taps        36 %               39 %                    34 %
+    modern bathroom               35 %               53 %                    63 %
+    someone swaps the taps        36 %               38 %                    32 %
     old house                     14 %               21 %                    20 %
   The rival uses the same optimiser and tuning, never hands back, and was not tuned on its own.
-  In the old house the best fixed taps, known beforehand, reach 36 %, without scalding. Learned by watching has 14 s above 43 degC in 270 s, the person 16 s.
+  In the old house the best fixed taps, known beforehand, reach 36 %, without scalding. Learned by watching has 19 s above 43 degC in 270 s, the person 16 s.
 
 Then the question changed from "hold 38 degC" to "get clean without getting hurt". 100 random showers (seeds 5001-5100), 6 minutes:
                                          clean   after   s above 43 degC   taps turned
@@ -99,7 +99,7 @@ Then the question changed from "hold 38 degC" to "get clean without getting hurt
   Stepping aside is a third handle. In a plant it is called the off-spec tank.
 
 
-The table above is version 2 of the controller. Version 3 (the one in this file) after the plasma, both on 60 other showers (seeds 8001-8060), no help from the person:
+All of this is version 3 of the controller, the one in this file. It was changed for the plasma below. Versions 2 and 3 on 60 other showers (seeds 8001-8060), no help from the person:
                             version 2                       version 3
     modern bathroom          51 %,  0.0 s above 43 degC       55 %,  0.0 s
     taps swapped 4 times     28 %,  2.5 s                     27 %,  4.1 s
