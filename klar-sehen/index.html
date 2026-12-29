@@ -15,11 +15,11 @@
 @font-face{font-family:"DM Sans";src:url(../fonts/dm-sans-regular.woff2) format("woff2");font-weight:400;font-display:swap}
 @font-face{font-family:"DM Sans";src:url(../fonts/dm-sans-bold.woff2) format("woff2");font-weight:500 700;font-display:swap}
 @font-face{font-family:Fraunces;src:url(../fonts/fraunces-regular.woff2) format("woff2");font-weight:400;font-display:swap}
-:root{color-scheme:light dark;--bg:#f7f2e9;--card:#fffcf6;--ink:#232c26;--muted:#5f675f;--line:#ddd5c6;--sun:#e8a317;--leaf:#2f5d47;--stage:#1d2b24;--title:Fraunces,Georgia,serif}
+:root{color-scheme:light dark;--bg:#f7f2e9;--card:#fffcf6;--ink:#232c26;--muted:#5f675f;--line:#ddd5c6;--sun:#e8a317;--leaf:#2f5d47;--stage:#1d2b24;--title:Fraunces,"Noto Serif SC","Songti SC",Georgia,serif}
 @media (prefers-color-scheme:dark){:root{--bg:#141c18;--card:#1c2621;--ink:#f3ede2;--muted:#b3bcb2;--line:#2f3b34;--sun:#f2b52f;--leaf:#9fd9b2;--stage:#0f1713}}
 *{box-sizing:border-box;min-width:0}
 html{-webkit-text-size-adjust:100%}
-body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.55 "DM Sans",system-ui,sans-serif;-webkit-font-smoothing:antialiased;overflow-x:clip}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.55 "DM Sans",system-ui,"PingFang SC","Noto Sans CJK SC","Microsoft YaHei",sans-serif;-webkit-font-smoothing:antialiased;overflow-x:clip}
 main{max-width:640px;margin:0 auto;padding:0 max(16px,env(safe-area-inset-right)) 48px max(16px,env(safe-area-inset-left))}
 button{font:inherit;color:inherit;cursor:pointer}
 [hidden]{display:none!important}
@@ -58,7 +58,7 @@ ol{margin:0;padding-left:1.3em}ol li{margin-bottom:6px}ol li::marker{font-weight
 <body>
 <main>
 <header><a id="up" href="../"><img src="../icons/icon-192.png" alt="" width="40" height="40"></a><h1 id="name">Klar sehen</h1>
-<div class="langs" role="group" aria-label="Sprache / Language"><button type="button" data-lang="de" lang="de">DE</button><button type="button" data-lang="en" lang="en">EN</button></div></header>
+<div class="langs" role="group" aria-label="Sprache / Language / 语言"><button type="button" data-lang="de" lang="de">DE</button><button type="button" data-lang="en" lang="en">EN</button><button type="button" data-lang="zh" lang="zh-Hans">中文</button></div></header>
 
 <section id="home">
   <div class="stage"><h2 id="ask">Sehen, was da ist.</h2><svg id="fl" viewBox="-200 -200 400 400" role="group"></svg><p id="prog" aria-live="polite"></p><button type="button" class="go" id="next"></button></div>
@@ -84,7 +84,7 @@ const KEY='klar-sehen',today=()=>{const d=new Date();return[d.getFullYear(),d.ge
 let last='',armed=0,view=-1;
 try{const o=JSON.parse(localStorage.getItem(KEY)||'{}');done=new Set((o.done||[]).filter(k=>TXT[k]));last=o.last||''}catch(e){}
 try{lang=localStorage.getItem('lang')||(navigator.language||'en').slice(0,2)}catch(e){lang=(navigator.language||'en').slice(0,2)}
-if(lang!=='de')lang='en';
+if(!UI[lang])lang='en';
 const save=()=>{try{localStorage.setItem(KEY,JSON.stringify({done:[...done],last}))}catch(e){}};
 const nextOpen=()=>{const i=E.findIndex(e=>!done.has(e.k));return i<0?0:i};
 /* the flower: one petal per exercise, seeds in the golden angle */
@@ -92,11 +92,11 @@ const PET='M0,-66C34,-104 30,-158 0,-190C-30,-158 -34,-104 0,-66Z';
 $('fl').innerHTML=E.map((e,i)=>{const a=i*22.5,r=a*Math.PI/180;return`<g role="link" tabindex="0" data-i="${i}"><g transform="rotate(${a})"><path d="${PET}" fill="transparent"/><path class="p" d="${PET}"/></g><text x="${(Math.sin(r)*114).toFixed(1)}" y="${(-Math.cos(r)*114).toFixed(1)}">${i+1}</text></g>`}).join('')+'<circle r="70" fill="#5a3517"/>'+Array.from({length:150},(_,i)=>{const q=(i+1)*2.39996,r=5.4*Math.sqrt(i+1);return`<circle class="s" cx="${(Math.cos(q)*r).toFixed(1)}" cy="${(Math.sin(q)*r).toFixed(1)}" r="2.3"/>`}).join('');
 function flower(){const n=done.size,u=UI[lang];document.querySelectorAll('#fl g[data-i]').forEach((g,i)=>{const on=done.has(E[i].k),p=g.querySelector('.p');g.classList.toggle('on',on);p.setAttribute('fill',on?(i%2?'#f2b52f':'#e8a317'):'#33493d');g.querySelector('text').setAttribute('fill',on?'#3a2600':'#e6eee4');g.setAttribute('aria-label',`${u.ex} ${i+1}: ${TXT[E[i].k][lang][0]}${on?', '+u.open:''}`)});
 document.querySelectorAll('#fl .s').forEach((s,i)=>s.setAttribute('fill',i<150*n/16?'#f0b244':'#7d5128'));
-$('prog').textContent=u.prog(n)+(n&&n<16&&last===today()?'. '+u.today:'');$('next').textContent=n&&n<16?u.go(nextOpen()+1):n?u.again:u.start;$('again').hidden=!n||n===16;$('again').textContent=u.again;armed=0}
-function words(){const u=UI[lang];document.documentElement.lang=lang;document.querySelectorAll('.langs button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.lang===lang));
+$('prog').textContent=u.prog(n)+(n&&n<16&&last===today()?(u.stop||'. ')+u.today:'');$('next').textContent=n&&n<16?u.go(nextOpen()+1):n?u.again:u.start;$('again').hidden=!n||n===16;$('again').textContent=u.again;armed=0}
+function words(){const u=UI[lang];document.documentElement.lang=lang==='zh'?'zh-Hans':lang;document.querySelectorAll('.langs button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.lang===lang));
 $('name').textContent=u.name;$('ask').textContent=u.ask;$('in0').textContent=u.intro[0];$('in1').textContent=u.intro[1];$('how').textContent=u.how;$('steps').innerHTML=u.steps.map(s=>`<li>${s}</li>`).join('');$('foot').textContent=u.foot;flower();
 $('up').setAttribute('aria-label',view<0?u.hub:u.back);$('up').href=view<0?'../':'#';$('up').className=view<0?'':'back';document.title=u.name;
-if(view>=0){const e=E[view],x=TXT[e.k][lang];document.title=x[0]+' · '+u.name;$('name').textContent=u.of(view+1);['t','idea','do','day','hint'].forEach((k,i)=>$(k).textContent=x[i]);$('src').textContent=u.src+x[5]+'.';cv.setAttribute('aria-label',x[0]+'. '+x[4]);$('doT').textContent=u.doT;$('dayT').textContent=u.day;$('show').textContent=u.show;$('show').hidden=!!e.noauto;$('ok').textContent=done.has(e.k)?u.ok2+' ✓':u.ok;$('prev').setAttribute('aria-label',u.ex+' '+((view+15)%16+1));$('nxt').setAttribute('aria-label',u.ex+' '+((view+1)%16+1))}}
+if(view>=0){const e=E[view],x=TXT[e.k][lang];document.title=x[0]+' · '+u.name;$('name').textContent=u.of(view+1);['t','idea','do','day','hint'].forEach((k,i)=>$(k).textContent=x[i]);$('src').textContent=u.src+x[5]+(u.stop||'.');cv.setAttribute('aria-label',x[0]+'. '+x[4]);$('doT').textContent=u.doT;$('dayT').textContent=u.day;$('show').textContent=u.show;$('show').hidden=!!e.noauto;$('ok').textContent=done.has(e.k)?u.ok2+' ✓':u.ok;$('prev').setAttribute('aria-label',u.ex+' '+((view+15)%16+1));$('nxt').setAttribute('aria-label',u.ex+' '+((view+1)%16+1))}}
 const fresh=()=>{auto=0;P.on=false;st=W>1&&view>=0?E[view].init():{}};
 const size=()=>{const r=cv.getBoundingClientRect(),w=Math.round(r.width),h=Math.round(r.height);if(w<2||(w===W&&h===H))return;const d=Math.min(2,devicePixelRatio||1);W=w;H=h;cv.width=W*d;cv.height=H*d;c.setTransform(d,0,0,d,0,0);fresh()};
 function route(){const n=+location.hash.slice(1);view=n>=1&&n<=16?n-1:-1;$('home').hidden=view>=0;$('one').hidden=view<0;if(view>=0){size();fresh();cv.style.touchAction=E[view].pan||'pan-y'}words();scrollTo(0,0)}

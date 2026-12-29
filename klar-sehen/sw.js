@@ -1,4 +1,4 @@
-const CACHE = "klar-sehen-v1";
+const CACHE = "klar-sehen-v2";
 const FILES = ["./", "texts.js", "scenes.js", "manifest.webmanifest", "icons/icon-192.png", "icons/favicon-64.png", "../icons/icon-192.png", "../fonts/dm-sans-regular.woff2", "../fonts/dm-sans-bold.woff2", "../fonts/fraunces-regular.woff2"];
 self.addEventListener("install", e => e.waitUntil(caches.open(CACHE).then(c => c.addAll(FILES)).then(() => self.skipWaiting())));
 self.addEventListener("activate", e => e.waitUntil(caches.keys().then(ks => Promise.all(ks.filter(k => k.startsWith("klar-sehen-") && k !== CACHE).map(k => caches.delete(k)))).then(() => self.clients.claim())));
