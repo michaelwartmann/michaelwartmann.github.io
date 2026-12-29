@@ -10,13 +10,13 @@ form{width:min(100%,380px);padding:24px}h1{font-family:Fraunces,Georgia,serif;fo
 input[type=password]{width:100%;min-height:50px;font:inherit;padding:0 14px;border:1px solid var(--line);border-radius:12px;background:var(--card);color:var(--ink)}
 label{display:flex;gap:10px;align-items:center;min-height:44px;margin-top:6px;color:var(--muted)}button{width:100%;min-height:50px;margin-top:8px;font:inherit;font-weight:700;border:0;border-radius:12px;background:var(--sun);color:#2b2620;cursor:pointer}
 #msg{min-height:1.6em;margin-top:12px;color:var(--bad)}a{color:inherit}:focus-visible{outline:3px solid var(--leaf);outline-offset:2px}
-</style></head><body><form id="f"><h1 id="t1">My own work</h1><p id="t2">Book, essays, ideas and science. Please enter the family password.</p>
+</style></head><body><form id="f"><h1 id="t1">My own work</h1><p id="t2">Book, essays, ideas and science. Please enter your password.</p>
 <input id="pw" type="password" autocomplete="current-password" aria-label="Password" required><label><input id="keep" type="checkbox"> <span id="t3">Remember on this device</span></label>
 <button id="t4">Open</button><div id="msg" role="status" aria-live="polite"></div><a href="../" id="t5">← Sunflower World</a></form>
 <script>
-{const WRAPS=["4wt4GJJtxnVUcUQI+Abg1m5L+AtKi4nGs4tweAcV+pdR4UmlSKLwG7nmiQ6ZdC/CQ2Vs8EKE9cFieHLkkudcML8Tv52Hii2WtCWs3g==","TmMrb1vMk3mfGPxfwDqAJCTT1g7PVNAc2VEjnBbOqeZM9gZUL8M1w5AQOgAZV802EZttzCYQMydyZroYHi2HaJ9OGd9MbkcYgRdCjw=="],$=i=>document.getElementById(i);let de;try{de=(localStorage.getItem("lang")||navigator.language||"en").startsWith("de")}catch(e){de=(navigator.language||"").startsWith("de")}
+{const WRAPS=["4wt4GJJtxnVUcUQI+Abg1m5L+AtKi4nGs4tweAcV+pdR4UmlSKLwG7nmiQ6ZdC/CQ2Vs8EKE9cFieHLkkudcML8Tv52Hii2WtCWs3g==","TmMrb1vMk3mfGPxfwDqAJCTT1g7PVNAc2VEjnBbOqeZM9gZUL8M1w5AQOgAZV802EZttzCYQMydyZroYHi2HaJ9OGd9MbkcYgRdCjw==","AvfuhLgfrnCVilRLYLx4Grx8QBXJk7tzPNT7bjb5fW1DUOXUG6jFk9HMWiWhLzi2wJCsNwz7/4Vg/6h9/Ebo4NveniCTIZB1OBsMGg=="],$=i=>document.getElementById(i);let de;try{de=(localStorage.getItem("lang")||navigator.language||"en").startsWith("de")}catch(e){de=(navigator.language||"").startsWith("de")}
 const M=de?["Wird geöffnet …","Das Passwort stimmt nicht.","Die Seite konnte nicht geladen werden. Bitte Internetverbindung prüfen."]:["Opening …","That password is not right.","The page could not be loaded. Please check your connection."];
-if(de){document.documentElement.lang="de";document.title=$("t1").textContent="Meine eigene Arbeit";$("t2").textContent="Buch, Essays, Ideen und Wissenschaft. Bitte das Familienpasswort eingeben.";$("t3").textContent="Auf diesem Gerät merken";$("t4").textContent="Öffnen";$("t5").textContent="← Sonnenblumen-Welt";$("pw").setAttribute("aria-label","Passwort")}
+if(de){document.documentElement.lang="de";document.title=$("t1").textContent="Meine eigene Arbeit";$("t2").textContent="Buch, Essays, Ideen und Wissenschaft. Bitte dein Passwort eingeben.";$("t3").textContent="Auf diesem Gerät merken";$("t4").textContent="Öffnen";$("t5").textContent="← Sonnenblumen-Welt";$("pw").setAttribute("aria-label","Passwort")}
 const u8=s=>Uint8Array.from(atob(s),c=>c.charCodeAt(0)),S=crypto.subtle;
 async function open_(pw,keep,quiet){$("msg").textContent=M[0];let k;
  // first lock: password as typed; second: capitals and spaces do not matter
