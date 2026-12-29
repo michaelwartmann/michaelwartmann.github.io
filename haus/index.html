@@ -26,5 +26,8 @@ async function open_(pw,keep,quiet){$("msg").textContent=M[0];let k;
  try{const r=await fetch("page.bin?v=0a855776ae");if(!r.ok)throw 0;const d=new Uint8Array(await r.arrayBuffer()),h=new TextDecoder().decode(await S.decrypt({name:"AES-GCM",iv:d.slice(0,12)},k,d.slice(12)));
   try{sessionStorage.setItem("haus-pw",pw);if(keep)localStorage.setItem("haus-pw",pw)}catch(e){}document.open();document.write(h);document.close();return true}catch(e){$("msg").textContent=M[2];return true}}
 $("f").onsubmit=e=>{e.preventDefault();open_($("pw").value,$("keep").checked)};
-(async()=>{for(const n of["haus-pw","travel-pw","work-pw","opa-pw","gifts-pw"]){let s;try{s=sessionStorage.getItem(n)||localStorage.getItem(n)}catch(e){}if(s&&await open_(s,false,true))return}})();}
+(async()=>{let h="";try{h=decodeURIComponent(location.hash.slice(1))}catch(e){}
+// a link ending in #password opens the page directly and remembers it on this device
+if(h&&await open_(h,true,true)){try{history.replaceState(null,"",location.pathname)}catch(e){}return}
+for(const n of["haus-pw","travel-pw","work-pw","opa-pw","gifts-pw"]){let s;try{s=sessionStorage.getItem(n)||localStorage.getItem(n)}catch(e){}if(s&&await open_(s,false,true))return}})();}
 </script></body></html>
