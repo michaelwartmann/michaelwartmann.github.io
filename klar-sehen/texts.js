@@ -90,7 +90,7 @@ Object.assign(TXT,INNER);
 Object.assign(ZHW,{'Anger':'怒气','Now you have it.':'现在它是你的了。','It stays there.':'它留在那边。','For you!':'给你！','The space inside is still whole.':'里面的空，还是完整的。','Seams and all.':'带着缝，也好。','And who is seeing this?':'那么，是谁在看？','Where is the sea?':'海在哪里？','Oh.':'哦。'});
 /* koans from the Wumenguan (1228), told in our own words; the Chinese is the original */
 const KOANS=[
-[1,'Ein Mönch fragt: Hat ein Hund Buddha-Natur? Zhaozhou sagt: Nein.','A monk asks: does a dog have Buddha-nature? Zhaozhou says: No.','狗子还有佛性也无？州云：无。'],
+[1,'Ein Mönch fragt: Hat ein Hund Buddha-Natur? Zhaozhou: „Wu!“','A monk asks: does a dog have Buddha-nature? Zhaozhou: “Wu!”','狗子还有佛性也无？州云：无。'],
 [6,'Alle warten auf die Rede des Buddha. Er hält eine Blume hoch. Einer lächelt.','Everyone is waiting for the Buddha to speak. He holds up a flower. One person smiles.','世尊拈花示众。众皆默然，惟迦叶破颜微笑。'],
 [7,'„Ich bin neu hier. Was soll ich lernen?“ – „Hast du gegessen?“ – „Ja.“ – „Dann spül deine Schale.“','“I’m new here. What should I learn?” – “Have you eaten?” – “Yes.” – “Then wash your bowl.”','吃粥了也未？吃粥了也。洗钵盂去。'],
 [12,'Jeden Tag rief Ruiyan sich selbst: „Meister!“ – „Ja!“ – „Bist du wach?“ – „Ja!“ – „Lass dich nicht täuschen!“ – „Nein, nein!“','Every day Ruiyan called to himself: “Master!” – “Yes!” – “Are you awake?” – “Yes!” – “Don’t be fooled!” – “No, no!”','主人公！喏！惺惺着！喏！他时异日，莫受人瞒！喏喏！'],
