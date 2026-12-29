@@ -5,6 +5,7 @@
     new CoDriver({mvs:[{lo,hi,speed}], cvs:[{lo,hi,target,tol,max}]})   // max is optional: never above
     c.look(readings, handles)   // once per look; returns {stage 0|1|2, want, move, why, ask}
     c.permit(true|false)        // only the operator turns steering on
+    c.wait(true|false)          // the operator says: something happened, it will pass. Ends by itself once the readings rest
 
 Choose the time between looks so that the process reacts within about 5 to 35 looks. That is the only hidden assumption about speed.
 
@@ -127,3 +128,29 @@ Built on seeds 1-12, where the exam's goals and the keeper were made more realis
 
 Look every 1 / 2 / 3 / 4 min: 64% (16) / 61% (3) / 56% (3) / 49% (1). The check had said 2 (on 20 other recordings: 2 eleven times, 3 seven times, 1 twice). Known positions, set and left alone: 8%.
 Weak: after the open door it overheats the sauna. The keeper is a weak opponent.
+
+## "Something happened, wait" (version 4 = version 3 + `wait()`)
+
+Without `wait()` the output is identical to version 3 (ten test runs compared, all five systems), so all numbers above still hold.
+Found first: after the open door the sauna is too hot for 54 min (seeds 1-40), but only 2 of them while the program steers. It is surprised, hands back, and the overheating comes under the scripted keeper. It is not wrongly learned handles.
+So `wait()` does one thing: until the readings rest (60 looks at most) a surprise is no reason to give up. Steering, learning and the range limits go on.
+Tried on old seeds and dropped: hands still (no better in the sauna; in the shower a toilet flush gave 8.6 instead of 1.6 s above 43 degC), no learning meanwhile (no clear gain, more hot seconds in the shower), an end after the process's own response time or when `max` is crossed (noise).
+
+Tested once on seeds from 6001 (`WAIT=2`: pressed two looks after the start). Share of time all close, too hot in brackets (sauna min, shower s):
+
+| | without | with |
+|---|---|---|
+| sauna, door open (40 runs) | 42% (44) | 58% (0.5) |
+| sauna, a whole bucket | 54% (20) | 60% (8) |
+| sauna, ten guests / stove fails | 54 / 55% | 54 / 54% |
+| sauna, cables swapped | 18% (25) | 20% (34) |
+| shower, flush / kitchen (60 runs) | 44 / 58% | the same |
+| shower, old house | 12% (25) | 12% (25) |
+| shower, taps swapped | 30% (0.2) | 25% (10.9) |
+| column, water / pump / warm / swapped (20 runs) | 73 / 80 / 81 / 26% | 75 / 80 / 83 / 35% |
+| reactor, three passing troubles | 97 / 100 / 100% | the same |
+| reactor, fresh gas and purge swapped | 43% | 74% |
+| plasma, heat / dust / shove (12 runs) | 86 / 89 / 94% | the same |
+| plasma, cables swapped | 70% | 70% |
+
+Weak: pressed for something that stays, it is worse in sauna and shower. In column and reactor it even helped there, so the program may give up too early in general.

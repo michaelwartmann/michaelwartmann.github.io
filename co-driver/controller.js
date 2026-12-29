@@ -51,6 +51,7 @@ export class CoDriver {
     this.back = null;
     this.opens = [];
     this.turn = 0;
+    this.since = null; /* the look at which the operator said: something happened, wait */
     this.nextFit = 40;
     this.dirty = false;
     this.S = this.fresh(list.mvs.map(() => 0));
@@ -170,6 +171,7 @@ export class CoDriver {
     this.off = off;
     this.G = this.gains();
     this.want = k > 12 ? this.plan(x) : x.slice();
+    if (this.since !== null) this.settle();
     const st = this.judge(off, ok);
     /* from where the handle should really be to where it has to be turned: through the play, and no reversal for next to nothing */
     const out = (t) =>
@@ -193,7 +195,22 @@ export class CoDriver {
         return un(v + clip(d, -s, s), i);
       });
     }
-    return { stage: this.stage, want: out(this.want).map(un), move, why: this.why, ask: this.ask() };
+    return { stage: this.stage, want: out(this.want).map(un), move, why: this.why, ask: this.ask(), waiting: this.since !== null };
+  }
+  /* The operator says: something happened, and it will pass. The program keeps steering and learning, but until the readings
+     have come to rest (60 looks at the latest) it does not take the surprise as a reason to give up.
+     A reading that leaves its range still ends the steering. */
+  wait(on = true) {
+    this.since = on ? this.k : null;
+    if (!on) for (const c of this.cv) c.err = 0;
+  }
+  settle() {
+    const k = this.k - 1,
+      n = k - this.since,
+      m = (a, i) => (this.y[a][i] + this.y[a - 1][i] + this.y[a - 2][i]) / 3,
+      still =
+        n > 7 && this.cv.every((c, i) => Math.abs(m(k, i) - m(k - 5, i)) < (this.list.cvs[i].tol / this.R[i]) * Math.max(0.5, c.usual));
+    if (still || n >= L) this.wait(false);
   }
   /* learn from look k: where the handles really are behind their play, then the Kalman step for every reading */
   step(S, k) {
@@ -430,10 +447,11 @@ export class CoDriver {
         !fresh && this.cv.some((c) => c.err > 2.5 * Math.max(1, 1.5 * c.usual))
           ? this.bad + 1
           : Math.max(0, this.bad - 1);
+      if (this.since !== null) this.bad = 0;
       const y = this.y[this.k - 1],
         hard = y.some((v) => v > 1.02 || v < -0.02) && !fresh;
       if (ok) this.care = Math.min(1, this.care + 0.012);
-      this.long = worst > 1.5 ? (this.long || 0) + 1 : 0;
+      this.long = worst > 1.5 && this.since === null ? (this.long || 0) + 1 : 0;
       if (hard && !this.back) {
         this.stage = 2;
         return this.hand("limit");
