@@ -5,7 +5,7 @@
     new CoDriver({mvs:[{lo,hi,speed}], cvs:[{lo,hi,target,tol,max}]})   // max is optional: never above
     c.look(readings, handles)   // once per look; returns {stage 0|1|2, want, move, why, ask}
     c.permit(true|false)        // only the operator turns steering on
-    c.wait(true|false)          // the operator says: something happened, it will pass. Ends by itself once the readings rest
+    look().report               // why it doubts or hands back
 
 Choose the time between looks so that the process reacts within about 5 to 35 looks. That is the only hidden assumption about speed.
 
@@ -129,31 +129,33 @@ Built on seeds 1-12, where the exam's goals and the keeper were made more realis
 Look every 1 / 2 / 3 / 4 min: 64% (16) / 61% (3) / 56% (3) / 49% (1). The check had said 2 (on 20 other recordings: 2 eleven times, 3 seven times, 1 twice). Known positions, set and left alone: 8%.
 Weak: after the open door it overheats the sauna. The keeper is a weak opponent.
 
-## "Something happened, wait" (version 4 = version 3 + `wait()`)
+## Version 5: don't let go
 
-Without `wait()` the output is identical to version 3 (ten test runs compared, all five systems), so all numbers above still hold.
-Found first: after the open door the sauna is too hot for 54 min (seeds 1-40), but only 2 of them while the program steers. It is surprised, hands back, and the overheating comes under the scripted keeper. It is not wrongly learned handles.
-So `wait()` does one thing: until the readings rest (60 looks at most) a surprise is no reason to give up. Steering, learning and the range limits go on.
-Tried on old seeds and dropped: hands still (no better in the sauna; in the shower a toilet flush gave 8.6 instead of 1.6 s above 43 degC), no learning meanwhile (no clear gain, more hot seconds in the shower), an end after the process's own response time or when `max` is crossed (noise).
+Version 4 had `wait()`, a button for "something happened, it will pass": it only kept the controller from giving up. Michael's rule replaced it, so it is gone again: a good operator doesn't leave because something is odd, only when it gets dangerous, and then he says why.
 
-Tested once on seeds from 6001 (`WAIT=2`: pressed two looks after the start). Share of time all close, too hot in brackets (sauna min, shower s):
+- A surprise no longer hands back. `doubt()` inflates P, cuts the moves to a third and goes on steering. Back only when a reading leaves its range, or the goal stays out of reach.
+- `look().report` (why, readings with offset and slope, handles that now do the opposite or nothing); `why.js` puts it into words for all pages.
+- Without a surprise the output is identical to version 3.
 
-| | without | with |
-|---|---|---|
-| sauna, door open (40 runs) | 42% (44) | 58% (0.5) |
-| sauna, a whole bucket | 54% (20) | 60% (8) |
-| sauna, ten guests / stove fails | 54 / 55% | 54 / 54% |
-| sauna, cables swapped | 18% (25) | 20% (34) |
-| shower, flush / kitchen (60 runs) | 44 / 58% | the same |
-| shower, old house | 12% (25) | 12% (25) |
-| shower, taps swapped | 30% (0.2) | 25% (10.9) |
-| column, water / pump / warm / swapped (20 runs) | 73 / 80 / 81 / 26% | 75 / 80 / 83 / 35% |
-| reactor, three passing troubles | 97 / 100 / 100% | the same |
-| reactor, fresh gas and purge swapped | 43% | 74% |
-| plasma, heat / dust / shove (12 runs) | 86 / 89 / 94% | the same |
-| plasma, cables swapped | 70% | 70% |
+Found first: after the open sauna door it was too hot for 54 min, only 2 of them while the program steered. It gave up, and the rest came under the scripted keeper.
+Tried on old seeds and dropped: hands still or no learning during the trouble, a quench at full speed when a reading runs away (swapped taps: 6 instead of 2 s above 43 degC), quench only when sure of the model, hands still for a period when a reading swings.
 
-Weak: pressed for something that stays, it is worse in sauna and shower. In column and reactor it even helped there, so the program may give up too early in general.
+Tested once on 11001 and up, before / after: sauna door 41 / 56%, too hot 43 / 4 min; bucket 49 / 57%; cables swapped 18 / 18%, too hot 27 / 33 min; shower swapped four times 27 / 40%, hot 0.1 / 1.7 s; column swapped 34 / 57%; reactor swapped 47 / 64%; plasma unchanged.
+The tables on the pages were measured again on their old seeds (5001-5020, shower 4001-4060 and 8001-8060). Operator / co-driver:
+
+| column | | reactor | | sauna (too hot, min) | |
+|---|---|---|---|---|---|
+| no trouble | 63 / 93% | no trouble | 73 / 98% | no trouble | 13 / 61% (3) |
+| water | 42 / 85% | fast ramps | 73 / 94% | ten guests | 12 / 50% (9) |
+| pump | 57 / 85% | lean gas | 62 / 93% | windy night | 11 / 60% (3) |
+| warm water | 57 / 90% | compressor | 73 / 98% | vent sticks | 13 / 56% (3) |
+| draught | 57 / 89% | nitrogen | 66 / 97% | stove fails | 9 / 50% (3) |
+| sticky | 49 / 81% | dirty cooling | 65 / 95% | bucket | 12 / 55% (9) |
+| dirty packing | 58 / 88% | tired catalyst | 23 / 44%, 5 / 2 lost | door | 13 / 52% (4) |
+| swapped | 21 / 55% | swapped | 23 / 68%, 15 / 5 lost | swapped | 6 / 17% (3) |
+
+Climate and plasma: unchanged within a point (plasma swapped 62%). Shower 4001-4060: modern 53% (0.0 s), swapped once 46% (2.3 s), old house 22% (19.8 s).
+Is the "why" right? Swapped taps: 39 of 47 name a tap, median after 38 s. Flush, kitchen, cold boiler, limescale, nothing (60 each): never a wrong accusation.
 
 ## The climate: 3 handles, then 6
 

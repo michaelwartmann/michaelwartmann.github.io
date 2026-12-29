@@ -1,5 +1,4 @@
 /* node sauna.mjs [first seed] [runs] [print every n looks] [trouble 0-6 or -] [minutes between looks] [help 1|0]
-   WAIT=2 in front: two looks after the trouble starts somebody presses "something happened, wait" (also in run, plant and plasma)
    15 hours with a scripted keeper while the co-driver watches, then 14 hours with four new goals; the trouble comes 70 minutes into the second one.
    The same keeper carries on alone in an identical sauna. In a third one the right positions for every goal are known beforehand, set at once and left alone. */
 import { CoDriver } from "../controller.js";
@@ -35,7 +34,6 @@ for (let q = 0; q < +NN; q++) {
       c.setList(structuredClone(l));
     }
     if (EV != "-" && t >= TW + 280 && t < TW + 280 + gap) [A, B, C].forEach((s) => s.event(+EV));
-    if (process.env.WAIT !== undefined && t >= TW + 280 + +process.env.WAIT * gap && t < TW + 280 + (+process.env.WAIT + 1) * gap) c.wait();
     const y = A.read(),
       o = c.look(y, A.cmd);
     if (st.ready === null && o.stage > 0) st.ready = t;

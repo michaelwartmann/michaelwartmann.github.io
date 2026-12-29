@@ -1,5 +1,5 @@
 /* the controller on its own thread: it gets the list, the readings and the magnets, nothing else */
-import { CoDriver } from "../controller.js?v=4";
+import { CoDriver } from "../controller.js?v=6";
 let c, l;
 export function answer(q) {
   if (q.list) {

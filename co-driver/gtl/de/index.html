@@ -53,20 +53,20 @@
   <tr><th scope="row">Der Kreislaufverdichter wird schwach</th><td>73%</td><td>98%</td></tr>
   <tr><th scope="row">Stickstoff kommt mit</th><td>66%</td><td>97%</td></tr>
   <tr><th scope="row">Die Kühlung verschmutzt</th><td>65%</td><td>95%</td></tr>
-  <tr><th scope="row">Der Katalysator wird müde</th><td>23%</td><td>36%</td></tr>
+  <tr><th scope="row">Der Katalysator wird müde</th><td>23%</td><td>44%</td></tr>
   <tr><th scope="row">Klemmende Ventile</th><td>68%</td><td>97%</td></tr>
-  <tr><th scope="row">Frischgas und Abgas vertauscht</th><td>23%</td><td>40%</td></tr></tbody></table></div>
+  <tr><th scope="row">Frischgas und Abgas vertauscht</th><td>23%</td><td>68%</td></tr></tbody></table></div>
   <p>Nach etwa 23 Stunden Anlagenzeit traute es sich den ersten Vorschlag. Der Bediener ist ein einfaches Skript: Er verstellt immer nur einen Griff und wartet. Ihn zu schlagen beweist wenig.</p>
   <h3>Wo es gescheitert ist</h3>
-  <ul><li><b>Ein müder Katalysator.</b> Die alten Ziele lassen sich nicht mehr alle zugleich erreichen. Das kann das Programm nicht sagen. Es zieht weiter und verlor den Reaktor 6-mal in 20 Läufen, der Bediener 5-mal.</li>
-  <li><b>Vertauschte Griffe.</b> Sind Frischgas und Abgas vertauscht, verlor es den Reaktor 6-mal in 20 Läufen, der Bediener 15-mal.</li>
-  <li><b>Schmutzige Kühlung.</b> Es verlor einen Reaktor in 20 Läufen und lag häufiger über der roten Temperaturlinie als der Bediener.</li>
+  <ul><li><b>Ein müder Katalysator.</b> Die alten Ziele lassen sich nicht mehr alle zugleich erreichen. Es zieht weiter und verlor den Reaktor 2-mal in 20 Läufen, der Bediener 5-mal.</li>
+  <li><b>Vertauschte Griffe.</b> Sind Frischgas und Abgas vertauscht, verlor es den Reaktor 5-mal in 20 Läufen, der Bediener 15-mal.</li>
+  <li><b>Schmutzige Kühlung.</b> Es verlor keinen Reaktor, lag aber häufiger über der roten Temperaturlinie als der Bediener.</li>
   <li><b>Es lernt nur, was ihm jemand zeigt.</b> In meiner ersten Fassung bewegte der Bediener den Wasserstoffgriff so wenig, dass die Schwankung der Gasversorgung die Wirkung verdeckte, und das Programm traute sich oft nie etwas zu. Wir haben ihm mutigere Testschritte und dem Gas eine ruhigere Versorgung gegeben. Das Programm ist dieselbe Datei wie auf den anderen Seiten.</li></ul>
 </section>
 </main>
 <footer><p>Alles läuft in deinem Browser, nichts wird verschickt. Die Anlage ist simuliert und vereinfacht. Idee: Michael Wartmann. Programm, Simulation und erster Textentwurf: Claude.</p><p><a href="/">Sunflower World</a></p></footer>
 <script type="module">
-import{Reactor,LIST,LOOK,RAMP}from'/co-driver/gtl/gtl.js?v=1';import{Person}from'/co-driver/gtl/person.js?v=1';import{GOALS}from'/co-driver/gtl/goals.js?v=1';import{run,num}from'/co-driver/plant/plant.js?v=1';
+import{Reactor,LIST,LOOK,RAMP}from'/co-driver/gtl/gtl.js?v=1';import{Person}from'/co-driver/gtl/person.js?v=1';import{GOALS}from'/co-driver/gtl/goals.js?v=1';import{run,num}from'/co-driver/plant/plant.js?v=3';
 let ph=0,tank=.3;
 const KIND=[['#8fd0ff','H₂'],['#ff9d4d','CO'],['#9a8ea6','N₂'],['#d9c7e6','leicht']],dots=[...Array(150)].map((_,i)=>[(i*.618034)%1,(i*.754877)%1,((i*.569840)%1-.5)]);
 function draw(x,w,h,S,dt,y){ph+=dt;const l=w*.2,r=w*.77,t=78,b=h-112,rw=Math.min(74,w*.17),rt=t+34,rb=b-34,N=S.now,sum=S.n.reduce((a,v)=>a+v,0),X=S.n.map(v=>v/sum),lost=!!S.lost;

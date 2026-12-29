@@ -36,18 +36,18 @@ An interactive gas-to-liquids (GTL, Fischer-Tropsch) reactor with recycle to ope
   <tr><th scope="row">{{The recycle compressor weakens||Der Kreislaufverdichter wird schwach}}</th><td>73%</td><td>98%</td></tr>
   <tr><th scope="row">{{Nitrogen slips in||Stickstoff kommt mit}}</th><td>66%</td><td>97%</td></tr>
   <tr><th scope="row">{{The cooling gets dirty||Die Kühlung verschmutzt}}</th><td>65%</td><td>95%</td></tr>
-  <tr><th scope="row">{{The catalyst gets tired||Der Katalysator wird müde}}</th><td>23%</td><td>36%</td></tr>
+  <tr><th scope="row">{{The catalyst gets tired||Der Katalysator wird müde}}</th><td>23%</td><td>44%</td></tr>
   <tr><th scope="row">{{Sticky valves||Klemmende Ventile}}</th><td>68%</td><td>97%</td></tr>
-  <tr><th scope="row">{{Fresh gas and purge swapped||Frischgas und Abgas vertauscht}}</th><td>23%</td><td>40%</td></tr>
+  <tr><th scope="row">{{Fresh gas and purge swapped||Frischgas und Abgas vertauscht}}</th><td>23%</td><td>68%</td></tr>
 <!--after-->
 {{It dared to suggest something after about 23 hours of plant time. The scripted operator is simple: he turns one handle at a time and waits, so beating him proves little.||Nach etwa 23 Stunden Anlagenzeit traute es sich den ersten Vorschlag. Der Bediener ist ein einfaches Skript: Er verstellt immer nur einen Griff und wartet. Ihn zu schlagen beweist wenig.}}
 <!--failed-->
-<li>{{<b>A tired catalyst.</b> The old goals can no longer all be met at once. The program can't say so. It keeps pulling, and it lost the reactor 6 times in 20 runs, the operator 5 times.||<b>Ein müder Katalysator.</b> Die alten Ziele lassen sich nicht mehr alle zugleich erreichen. Das kann das Programm nicht sagen. Es zieht weiter und verlor den Reaktor 6-mal in 20 Läufen, der Bediener 5-mal.}}</li>
-  <li>{{<b>Swapped handles.</b> With fresh gas and purge swapped it lost the reactor 6 times in 20 runs, the operator 15 times.||<b>Vertauschte Griffe.</b> Sind Frischgas und Abgas vertauscht, verlor es den Reaktor 6-mal in 20 Läufen, der Bediener 15-mal.}}</li>
-  <li>{{<b>Dirty cooling.</b> It lost one reactor in 20 runs, and it went above the red temperature line more often than the operator did.||<b>Schmutzige Kühlung.</b> Es verlor einen Reaktor in 20 Läufen und lag häufiger über der roten Temperaturlinie als der Bediener.}}</li>
+<li>{{<b>A tired catalyst.</b> The old goals can no longer all be met at once. It keeps pulling, and it lost the reactor twice in 20 runs, the operator 5 times.||<b>Ein müder Katalysator.</b> Die alten Ziele lassen sich nicht mehr alle zugleich erreichen. Es zieht weiter und verlor den Reaktor 2-mal in 20 Läufen, der Bediener 5-mal.}}</li>
+  <li>{{<b>Swapped handles.</b> With fresh gas and purge swapped it lost the reactor 5 times in 20 runs, the operator 15 times.||<b>Vertauschte Griffe.</b> Sind Frischgas und Abgas vertauscht, verlor es den Reaktor 5-mal in 20 Läufen, der Bediener 15-mal.}}</li>
+  <li>{{<b>Dirty cooling.</b> It lost no reactor, but it went above the red temperature line more often than the operator did.||<b>Schmutzige Kühlung.</b> Es verlor keinen Reaktor, lag aber häufiger über der roten Temperaturlinie als der Bediener.}}</li>
   <li>{{<b>It only learns what someone shows it.</b> In my first version the operator moved the hydrogen handle so little that the gas supply's own drift hid the effect, and the program often never trusted itself. We gave him bolder test moves and the gas a steadier supply. The program is the same file as on the other pages.||<b>Es lernt nur, was ihm jemand zeigt.</b> In meiner ersten Fassung bewegte der Bediener den Wasserstoffgriff so wenig, dass die Schwankung der Gasversorgung die Wirkung verdeckte, und das Programm traute sich oft nie etwas zu. Wir haben ihm mutigere Testschritte und dem Gas eine ruhigere Versorgung gegeben. Das Programm ist dieselbe Datei wie auf den anderen Seiten.}}</li>
 <!--script-->
-import{Reactor,LIST,LOOK,RAMP}from'/co-driver/gtl/gtl.js?v=1';import{Person}from'/co-driver/gtl/person.js?v=1';import{GOALS}from'/co-driver/gtl/goals.js?v=1';import{run,num}from'/co-driver/plant/plant.js?v=1';
+import{Reactor,LIST,LOOK,RAMP}from'/co-driver/gtl/gtl.js?v=1';import{Person}from'/co-driver/gtl/person.js?v=1';import{GOALS}from'/co-driver/gtl/goals.js?v=1';import{run,num}from'/co-driver/plant/plant.js?v=3';
 let ph=0,tank=.3;
 const KIND=[['#8fd0ff','H₂'],['#ff9d4d','CO'],['#9a8ea6','N₂'],['#d9c7e6','{{light||leicht}}']],dots=[...Array(150)].map((_,i)=>[(i*.618034)%1,(i*.754877)%1,((i*.569840)%1-.5)]);
 function draw(x,w,h,S,dt,y){ph+=dt;const l=w*.2,r=w*.77,t=78,b=h-112,rw=Math.min(74,w*.17),rt=t+34,rb=b-34,N=S.now,sum=S.n.reduce((a,v)=>a+v,0),X=S.n.map(v=>v/sum),lost=!!S.lost;

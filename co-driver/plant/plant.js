@@ -2,6 +2,7 @@
    run({ Plant, LIST, LOOK, RAMP, Person, GOALS, first, handles:[{name,unit,d,step,less,more,test}], readings:[{name,unit,d,view}], draw, lost })
    Optional: words (other sentences), clock(t), tick {every, label(t)}, told() (translates list and readings for the controller), today (start from the present readings).
    Returns a function that stops it. */
+import { why as reasons } from "../why.js?v=1";
 const $ = (i) => document.getElementById(i),
   de = document.documentElement.lang == "de",
   cl = (x, a, b) => Math.max(a, Math.min(b, x));
@@ -29,12 +30,9 @@ const WORDS = de
       wait: "Bring die Messwerte in ihre grünen Bänder. Ich schaue zu und lerne, was deine Griffe bewirken.",
       ask: (w) => `Das verstehe ich noch nicht: ${w}. Verstell es ein Stück und warte dann, bis nichts mehr passiert.`,
       watch: "Ich schaue zu.",
-      surprise: "Das habe ich nicht erwartet. Du hast die Griffe wieder, ich lerne neu.",
       other: "Ein Bediener aus dem Skript fährt die Anlage. Ich schaue zu und frage nach dem, was ich noch nicht verstehe.",
       now: "Jetzt",
       steer: "Ich steuere. Fass einen Griff an, und die Anlage gehört wieder dir. Oder gib mir ein anderes Ziel.",
-      limit: "Ein Messwert ist aus seinem Bereich gelaufen, deshalb hast du die Griffe. Ich glaube aber noch zu wissen, wie es geht. ",
-      stuck: "Dieses Ziel erreiche ich nicht. Die Griffe gehören dir. ",
       taught: "Genug gelernt. ",
       want: "Ich würde die Griffe auf die Werte neben den Pfeilen stellen.",
       leave: "Ich würde alles so lassen.",
@@ -52,12 +50,9 @@ const WORDS = de
       wait: "Bring the readings into their green bands. I'm watching to learn what your handles do.",
       ask: (w) => `I don't understand this one yet: ${w}. Move it a little, then wait until nothing changes any more.`,
       watch: "I'm watching.",
-      surprise: "That is not what I expected. You have the handles again, I'm learning anew.",
       other: "A scripted operator is running the plant. I watch and ask for what I haven't understood yet.",
       now: "Now",
       steer: "I'm steering. Touch a handle and the plant is yours again. Or give me another goal.",
-      limit: "A reading went out of its range, so you have the handles. I still think I know how it works. ",
-      stuck: "I can't reach this goal. The handles are yours. ",
       taught: "Learned enough. ",
       want: "I would set the handles to the values beside the arrows.",
       leave: "I would leave everything as it is.",
@@ -88,7 +83,7 @@ export function run(C) {
       w(a);
     }
   };
-  const here = new URL("./worker.js?v=1", import.meta.url);
+  const here = new URL("./worker.js?v=2", import.meta.url);
   async function fall() {
     if (local) return;
     W = null;
@@ -242,6 +237,8 @@ export function run(C) {
     } else why = "";
     show();
   }
+  let because = "";
+  const tale = () => reasons(o.report, HA.map((h) => h.name), RE.map((r) => r.learned || r.name), (i) => num(y[i], RE[i].d) + (RE[i].unit ? " " + RE[i].unit : ""), de);
   const far = (i) => Math.abs(o.want[i] - S.cmd[i]) > HA[i].step * 0.4;
   function show() {
     HA.forEach((h, i) => {
@@ -263,11 +260,13 @@ export function run(C) {
     });
     const w = o.ask >= 0 ? HA[o.ask].name : "";
     let s;
+    if (o.why && o.stage < 2 && o.report && !because) because = tale().hand;
+    if (why != "limit" && why != "stuck") because = "";
     if (S.lost) s = C.lost[S.lost];
     else if (P) s = T.other + (w ? ` ${T.now}: ${w}.` : "");
-    else if (o.stage == 2) s = T.steer;
-    else if (o.stage == 1) s = (T[why] || "") + (HA.some((_, i) => far(i)) ? T.want : T.leave);
-    else s = why == "surprise" ? T.surprise : n < 12 ? T.wait : w ? T.ask(w) : T.watch;
+    else if (o.stage == 2) s = tale().doubt || T.steer;
+    else if (o.stage == 1) s = (because || T[why] || "") + (HA.some((_, i) => far(i)) ? T.want : T.leave);
+    else s = because ? because : n < 12 ? T.wait : w ? T.ask(w) : T.watch;
     if ($("say").textContent != s) $("say").textContent = s;
     $("let").hidden = o.stage != 1 || !!S.lost || !!P;
     $("other").hidden = o.stage > 0 || !!P;

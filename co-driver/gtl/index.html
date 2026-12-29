@@ -53,20 +53,20 @@
   <tr><th scope="row">The recycle compressor weakens</th><td>73%</td><td>98%</td></tr>
   <tr><th scope="row">Nitrogen slips in</th><td>66%</td><td>97%</td></tr>
   <tr><th scope="row">The cooling gets dirty</th><td>65%</td><td>95%</td></tr>
-  <tr><th scope="row">The catalyst gets tired</th><td>23%</td><td>36%</td></tr>
+  <tr><th scope="row">The catalyst gets tired</th><td>23%</td><td>44%</td></tr>
   <tr><th scope="row">Sticky valves</th><td>68%</td><td>97%</td></tr>
-  <tr><th scope="row">Fresh gas and purge swapped</th><td>23%</td><td>40%</td></tr></tbody></table></div>
+  <tr><th scope="row">Fresh gas and purge swapped</th><td>23%</td><td>68%</td></tr></tbody></table></div>
   <p>It dared to suggest something after about 23 hours of plant time. The scripted operator is simple: he turns one handle at a time and waits, so beating him proves little.</p>
   <h3>Where it failed</h3>
-  <ul><li><b>A tired catalyst.</b> The old goals can no longer all be met at once. The program can't say so. It keeps pulling, and it lost the reactor 6 times in 20 runs, the operator 5 times.</li>
-  <li><b>Swapped handles.</b> With fresh gas and purge swapped it lost the reactor 6 times in 20 runs, the operator 15 times.</li>
-  <li><b>Dirty cooling.</b> It lost one reactor in 20 runs, and it went above the red temperature line more often than the operator did.</li>
+  <ul><li><b>A tired catalyst.</b> The old goals can no longer all be met at once. It keeps pulling, and it lost the reactor twice in 20 runs, the operator 5 times.</li>
+  <li><b>Swapped handles.</b> With fresh gas and purge swapped it lost the reactor 5 times in 20 runs, the operator 15 times.</li>
+  <li><b>Dirty cooling.</b> It lost no reactor, but it went above the red temperature line more often than the operator did.</li>
   <li><b>It only learns what someone shows it.</b> In my first version the operator moved the hydrogen handle so little that the gas supply's own drift hid the effect, and the program often never trusted itself. We gave him bolder test moves and the gas a steadier supply. The program is the same file as on the other pages.</li></ul>
 </section>
 </main>
 <footer><p>Everything runs in your browser and nothing is sent. The plant is simulated and simplified. Idea: Michael Wartmann. Program, simulation and first draft of the text: Claude.</p><p><a href="/">Sunflower World</a></p></footer>
 <script type="module">
-import{Reactor,LIST,LOOK,RAMP}from'/co-driver/gtl/gtl.js?v=1';import{Person}from'/co-driver/gtl/person.js?v=1';import{GOALS}from'/co-driver/gtl/goals.js?v=1';import{run,num}from'/co-driver/plant/plant.js?v=1';
+import{Reactor,LIST,LOOK,RAMP}from'/co-driver/gtl/gtl.js?v=1';import{Person}from'/co-driver/gtl/person.js?v=1';import{GOALS}from'/co-driver/gtl/goals.js?v=1';import{run,num}from'/co-driver/plant/plant.js?v=3';
 let ph=0,tank=.3;
 const KIND=[['#8fd0ff','H₂'],['#ff9d4d','CO'],['#9a8ea6','N₂'],['#d9c7e6','light']],dots=[...Array(150)].map((_,i)=>[(i*.618034)%1,(i*.754877)%1,((i*.569840)%1-.5)]);
 function draw(x,w,h,S,dt,y){ph+=dt;const l=w*.2,r=w*.77,t=78,b=h-112,rw=Math.min(74,w*.17),rt=t+34,rb=b-34,N=S.now,sum=S.n.reduce((a,v)=>a+v,0),X=S.n.map(v=>v/sum),lost=!!S.lost;

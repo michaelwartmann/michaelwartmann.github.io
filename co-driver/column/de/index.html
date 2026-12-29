@@ -47,24 +47,24 @@
   <li>Weggelassen: Füllstände, die weglaufen, An- und Abfahren und die Wärme, die im Stahl steckt.</li></ul></div></section>
 <section><h2>Funktioniert es?</h2>
   <p>20 simulierte Bediener haben je 67 Stunden Anlagenzeit eine Kolonne gefahren. Danach bekam das Programm für weitere 67 Stunden die Griffe, mit vier neuen Zielen, während derselbe Bediener mit einer gleichen Kolonne allein weiterfuhr. Keinen dieser Läufe kannte das Programm.</p>
-  <div style="max-width:760px;overflow-x:auto"><table><thead><tr><th>Zeit mit allen Messwerten nah am Ziel</th><th>Bediener allein</th><th>mit dem Programm</th></tr></thead><tbody><tr><th scope="row">Kein Ärger</th><td>63%</td><td>86%</td></tr>
-  <tr><th scope="row">Mehr Wasser im Zulauf</th><td>42%</td><td>76%</td></tr>
-  <tr><th scope="row">Die Zulaufpumpe legt zu</th><td>57%</td><td>77%</td></tr>
-  <tr><th scope="row">Warmes Kühlwasser</th><td>57%</td><td>86%</td></tr>
-  <tr><th scope="row">Kalte Zugluft</th><td>57%</td><td>82%</td></tr>
-  <tr><th scope="row">Klemmende Ventile</th><td>49%</td><td>67%</td></tr>
-  <tr><th scope="row">Verschmutzte Packung</th><td>58%</td><td>82%</td></tr>
-  <tr><th scope="row">Rücklauf und Heizung vertauscht</th><td>21%</td><td>31%</td></tr></tbody></table></div>
+  <div style="max-width:760px;overflow-x:auto"><table><thead><tr><th>Zeit mit allen Messwerten nah am Ziel</th><th>Bediener allein</th><th>mit dem Programm</th></tr></thead><tbody><tr><th scope="row">Kein Ärger</th><td>63%</td><td>93%</td></tr>
+  <tr><th scope="row">Mehr Wasser im Zulauf</th><td>42%</td><td>85%</td></tr>
+  <tr><th scope="row">Die Zulaufpumpe legt zu</th><td>57%</td><td>85%</td></tr>
+  <tr><th scope="row">Warmes Kühlwasser</th><td>57%</td><td>90%</td></tr>
+  <tr><th scope="row">Kalte Zugluft</th><td>57%</td><td>89%</td></tr>
+  <tr><th scope="row">Klemmende Ventile</th><td>49%</td><td>81%</td></tr>
+  <tr><th scope="row">Verschmutzte Packung</th><td>58%</td><td>88%</td></tr>
+  <tr><th scope="row">Rücklauf und Heizung vertauscht</th><td>21%</td><td>55%</td></tr></tbody></table></div>
   <p>Nach etwa 24 Stunden Anlagenzeit traute es sich den ersten Vorschlag. Der Bediener ist ein einfaches Skript: Er verstellt immer nur einen Griff und wartet. Ihn zu schlagen beweist wenig.</p>
   <h3>Wo es gescheitert ist</h3>
-  <ul><li><b>Das Programm ist unverändert, aber meine erste Liste war schlecht.</b> Ich hatte beim Druckverlust eine großzügige Toleranz eingetragen. Keine Verstellung war je groß genug, um seine Vorhersage dort zu prüfen, und so traute es sich oft nie etwas zu. Eine engere Toleranz hat das behoben. Wer die Liste schreibt, muss das immer noch wissen.</li>
-  <li><b>Vertauschte Griffe.</b> Wenn Rücklauf und Heizung die Plätze tauschen, fängt es sich kaum, und der Bediener auch nicht. In vielen Läufen war die Kolonne geflutet, bevor es jemand verstanden hatte.</li>
+  <ul><li><b>Meine erste Liste war schlecht.</b> Ich hatte beim Druckverlust eine großzügige Toleranz eingetragen. Keine Verstellung war je groß genug, um seine Vorhersage dort zu prüfen, und so traute es sich oft nie etwas zu. Eine engere Toleranz hat das behoben. Wer die Liste schreibt, muss das immer noch wissen.</li>
+  <li><b>Vertauschte Griffe.</b> Wenn Rücklauf und Heizung die Plätze tauschen, steuert es erst in die falsche Richtung, und in vielen Läufen flutet die Kolonne. Früher gab es dann auf. Jetzt macht es kleine Schritte, lernt neu und fängt sich öfter als der Bediener, aber nicht immer.</li>
   <li><b>Fluten.</b> Es kennt nur gerade Linien und sieht diese Klippe nicht. Es bleibt unter der roten Linie, und ohne Ärger hat das gereicht. Mit verschmutzter Packung oder zu starker Zulaufpumpe kam es in manchen Läufen trotzdem darüber, kürzer als der Bediener.</li></ul>
 </section>
 </main>
 <footer><p>Alles läuft in deinem Browser, nichts wird verschickt. Die Anlage ist simuliert und vereinfacht. Idee: Michael Wartmann. Programm, Simulation und erster Textentwurf: Claude.</p><p><a href="/">Sunflower World</a></p></footer>
 <script type="module">
-import{Column,LIST,LOOK}from'/co-driver/column/column.js?v=1';import{Person}from'/co-driver/column/person.js?v=1';import{GOALS}from'/co-driver/column/goals.js?v=1';import{run,num}from'/co-driver/plant/plant.js?v=1';
+import{Column,LIST,LOOK}from'/co-driver/column/column.js?v=1';import{Person}from'/co-driver/column/person.js?v=1';import{GOALS}from'/co-driver/column/goals.js?v=1';import{run,num}from'/co-driver/plant/plant.js?v=3';
 let ph=0;
 const mix=(a,b,t)=>a.map((v,i)=>Math.round(v+(b[i]-v)*t)),rgb=(c,a=1)=>`rgba(${c.join(',')},${a})`,WATER=[56,132,214],METH=[246,156,58],tone=x=>mix(WATER,METH,Math.max(0,Math.min(1,x)));
 const drop=[...Array(46)].map((_,i)=>[(i*.618)%1,(i*.377)%1,.7+(i*.23)%.6]);

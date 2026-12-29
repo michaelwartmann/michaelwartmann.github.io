@@ -47,24 +47,24 @@
   <li>Left out: levels that run away, start-up and shutdown, and heat stored in the steel.</li></ul></div></section>
 <section><h2>Does it work?</h2>
   <p>20 simulated operators each ran a column for 67 hours of plant time. Then the program got the handles for another 67, with four new goals, while the same operator carried on alone with an identical column. The program had never seen any of these runs.</p>
-  <div style="max-width:760px;overflow-x:auto"><table><thead><tr><th>Time with every reading near its target</th><th>operator alone</th><th>with the program</th></tr></thead><tbody><tr><th scope="row">No trouble</th><td>63%</td><td>86%</td></tr>
-  <tr><th scope="row">More water in the feed</th><td>42%</td><td>76%</td></tr>
-  <tr><th scope="row">The feed pump surges</th><td>57%</td><td>77%</td></tr>
-  <tr><th scope="row">Warm cooling water</th><td>57%</td><td>86%</td></tr>
-  <tr><th scope="row">A cold draught</th><td>57%</td><td>82%</td></tr>
-  <tr><th scope="row">Sticky valves</th><td>49%</td><td>67%</td></tr>
-  <tr><th scope="row">Dirty packing</th><td>58%</td><td>82%</td></tr>
-  <tr><th scope="row">Reflux and heat swapped</th><td>21%</td><td>31%</td></tr></tbody></table></div>
+  <div style="max-width:760px;overflow-x:auto"><table><thead><tr><th>Time with every reading near its target</th><th>operator alone</th><th>with the program</th></tr></thead><tbody><tr><th scope="row">No trouble</th><td>63%</td><td>93%</td></tr>
+  <tr><th scope="row">More water in the feed</th><td>42%</td><td>85%</td></tr>
+  <tr><th scope="row">The feed pump surges</th><td>57%</td><td>85%</td></tr>
+  <tr><th scope="row">Warm cooling water</th><td>57%</td><td>90%</td></tr>
+  <tr><th scope="row">A cold draught</th><td>57%</td><td>89%</td></tr>
+  <tr><th scope="row">Sticky valves</th><td>49%</td><td>81%</td></tr>
+  <tr><th scope="row">Dirty packing</th><td>58%</td><td>88%</td></tr>
+  <tr><th scope="row">Reflux and heat swapped</th><td>21%</td><td>55%</td></tr></tbody></table></div>
   <p>It dared to suggest something after about 24 hours of plant time. The scripted operator is simple: he turns one handle at a time and waits, so beating him proves little.</p>
   <h3>Where it failed</h3>
-  <ul><li><b>The program is unchanged, but my first list was bad.</b> I had written a generous tolerance for the pressure drop. No move was ever big enough to test the program's prediction there, so it often never trusted itself. A tighter tolerance fixed it. Whoever writes the list still needs to know that.</li>
-  <li><b>Swapped handles.</b> When reflux and heat change places it hardly recovers, and neither does the operator. In many runs the column flooded before anyone had understood.</li>
+  <ul><li><b>My first list was bad.</b> I had written a generous tolerance for the pressure drop. No move was ever big enough to test the program's prediction there, so it often never trusted itself. A tighter tolerance fixed it. Whoever writes the list still needs to know that.</li>
+  <li><b>Swapped handles.</b> When reflux and heat change places, it first drives the wrong way, and in many runs the column floods. It used to give up then. Now it keeps small moves, learns anew and gets it back more often than the operator, but not always.</li>
   <li><b>Flooding.</b> It only knows straight lines, so it doesn't see this cliff. It keeps below the red line, and without trouble that was enough. With dirty packing or a surging feed pump it still went over the line in some runs, for less time than the operator.</li></ul>
 </section>
 </main>
 <footer><p>Everything runs in your browser and nothing is sent. The plant is simulated and simplified. Idea: Michael Wartmann. Program, simulation and first draft of the text: Claude.</p><p><a href="/">Sunflower World</a></p></footer>
 <script type="module">
-import{Column,LIST,LOOK}from'/co-driver/column/column.js?v=1';import{Person}from'/co-driver/column/person.js?v=1';import{GOALS}from'/co-driver/column/goals.js?v=1';import{run,num}from'/co-driver/plant/plant.js?v=1';
+import{Column,LIST,LOOK}from'/co-driver/column/column.js?v=1';import{Person}from'/co-driver/column/person.js?v=1';import{GOALS}from'/co-driver/column/goals.js?v=1';import{run,num}from'/co-driver/plant/plant.js?v=3';
 let ph=0;
 const mix=(a,b,t)=>a.map((v,i)=>Math.round(v+(b[i]-v)*t)),rgb=(c,a=1)=>`rgba(${c.join(',')},${a})`,WATER=[56,132,214],METH=[246,156,58],tone=x=>mix(WATER,METH,Math.max(0,Math.min(1,x)));
 const drop=[...Array(46)].map((_,i)=>[(i*.618)%1,(i*.377)%1,.7+(i*.23)%.6]);

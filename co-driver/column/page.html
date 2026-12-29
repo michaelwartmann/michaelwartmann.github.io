@@ -30,22 +30,22 @@ An interactive distillation column to operate: set reflux, heat and cooling, wat
 <!--test-->
 {{20 simulated operators each ran a column for 67 hours of plant time. Then the program got the handles for another 67, with four new goals, while the same operator carried on alone with an identical column. The program had never seen any of these runs.||20 simulierte Bediener haben je 67 Stunden Anlagenzeit eine Kolonne gefahren. Danach bekam das Programm für weitere 67 Stunden die Griffe, mit vier neuen Zielen, während derselbe Bediener mit einer gleichen Kolonne allein weiterfuhr. Keinen dieser Läufe kannte das Programm.}}
 <!--table-->
-<tr><th scope="row">{{No trouble||Kein Ärger}}</th><td>63%</td><td>86%</td></tr>
-  <tr><th scope="row">{{More water in the feed||Mehr Wasser im Zulauf}}</th><td>42%</td><td>76%</td></tr>
-  <tr><th scope="row">{{The feed pump surges||Die Zulaufpumpe legt zu}}</th><td>57%</td><td>77%</td></tr>
-  <tr><th scope="row">{{Warm cooling water||Warmes Kühlwasser}}</th><td>57%</td><td>86%</td></tr>
-  <tr><th scope="row">{{A cold draught||Kalte Zugluft}}</th><td>57%</td><td>82%</td></tr>
-  <tr><th scope="row">{{Sticky valves||Klemmende Ventile}}</th><td>49%</td><td>67%</td></tr>
-  <tr><th scope="row">{{Dirty packing||Verschmutzte Packung}}</th><td>58%</td><td>82%</td></tr>
-  <tr><th scope="row">{{Reflux and heat swapped||Rücklauf und Heizung vertauscht}}</th><td>21%</td><td>31%</td></tr>
+<tr><th scope="row">{{No trouble||Kein Ärger}}</th><td>63%</td><td>93%</td></tr>
+  <tr><th scope="row">{{More water in the feed||Mehr Wasser im Zulauf}}</th><td>42%</td><td>85%</td></tr>
+  <tr><th scope="row">{{The feed pump surges||Die Zulaufpumpe legt zu}}</th><td>57%</td><td>85%</td></tr>
+  <tr><th scope="row">{{Warm cooling water||Warmes Kühlwasser}}</th><td>57%</td><td>90%</td></tr>
+  <tr><th scope="row">{{A cold draught||Kalte Zugluft}}</th><td>57%</td><td>89%</td></tr>
+  <tr><th scope="row">{{Sticky valves||Klemmende Ventile}}</th><td>49%</td><td>81%</td></tr>
+  <tr><th scope="row">{{Dirty packing||Verschmutzte Packung}}</th><td>58%</td><td>88%</td></tr>
+  <tr><th scope="row">{{Reflux and heat swapped||Rücklauf und Heizung vertauscht}}</th><td>21%</td><td>55%</td></tr>
 <!--after-->
 {{It dared to suggest something after about 24 hours of plant time. The scripted operator is simple: he turns one handle at a time and waits, so beating him proves little.||Nach etwa 24 Stunden Anlagenzeit traute es sich den ersten Vorschlag. Der Bediener ist ein einfaches Skript: Er verstellt immer nur einen Griff und wartet. Ihn zu schlagen beweist wenig.}}
 <!--failed-->
-<li>{{<b>The program is unchanged, but my first list was bad.</b> I had written a generous tolerance for the pressure drop. No move was ever big enough to test the program's prediction there, so it often never trusted itself. A tighter tolerance fixed it. Whoever writes the list still needs to know that.||<b>Das Programm ist unverändert, aber meine erste Liste war schlecht.</b> Ich hatte beim Druckverlust eine großzügige Toleranz eingetragen. Keine Verstellung war je groß genug, um seine Vorhersage dort zu prüfen, und so traute es sich oft nie etwas zu. Eine engere Toleranz hat das behoben. Wer die Liste schreibt, muss das immer noch wissen.}}</li>
-  <li>{{<b>Swapped handles.</b> When reflux and heat change places it hardly recovers, and neither does the operator. In many runs the column flooded before anyone had understood.||<b>Vertauschte Griffe.</b> Wenn Rücklauf und Heizung die Plätze tauschen, fängt es sich kaum, und der Bediener auch nicht. In vielen Läufen war die Kolonne geflutet, bevor es jemand verstanden hatte.}}</li>
+<li>{{<b>My first list was bad.</b> I had written a generous tolerance for the pressure drop. No move was ever big enough to test the program's prediction there, so it often never trusted itself. A tighter tolerance fixed it. Whoever writes the list still needs to know that.||<b>Meine erste Liste war schlecht.</b> Ich hatte beim Druckverlust eine großzügige Toleranz eingetragen. Keine Verstellung war je groß genug, um seine Vorhersage dort zu prüfen, und so traute es sich oft nie etwas zu. Eine engere Toleranz hat das behoben. Wer die Liste schreibt, muss das immer noch wissen.}}</li>
+  <li>{{<b>Swapped handles.</b> When reflux and heat change places, it first drives the wrong way, and in many runs the column floods. It used to give up then. Now it keeps small moves, learns anew and gets it back more often than the operator, but not always.||<b>Vertauschte Griffe.</b> Wenn Rücklauf und Heizung die Plätze tauschen, steuert es erst in die falsche Richtung, und in vielen Läufen flutet die Kolonne. Früher gab es dann auf. Jetzt macht es kleine Schritte, lernt neu und fängt sich öfter als der Bediener, aber nicht immer.}}</li>
   <li>{{<b>Flooding.</b> It only knows straight lines, so it doesn't see this cliff. It keeps below the red line, and without trouble that was enough. With dirty packing or a surging feed pump it still went over the line in some runs, for less time than the operator.||<b>Fluten.</b> Es kennt nur gerade Linien und sieht diese Klippe nicht. Es bleibt unter der roten Linie, und ohne Ärger hat das gereicht. Mit verschmutzter Packung oder zu starker Zulaufpumpe kam es in manchen Läufen trotzdem darüber, kürzer als der Bediener.}}</li>
 <!--script-->
-import{Column,LIST,LOOK}from'/co-driver/column/column.js?v=1';import{Person}from'/co-driver/column/person.js?v=1';import{GOALS}from'/co-driver/column/goals.js?v=1';import{run,num}from'/co-driver/plant/plant.js?v=1';
+import{Column,LIST,LOOK}from'/co-driver/column/column.js?v=1';import{Person}from'/co-driver/column/person.js?v=1';import{GOALS}from'/co-driver/column/goals.js?v=1';import{run,num}from'/co-driver/plant/plant.js?v=3';
 let ph=0;
 const mix=(a,b,t)=>a.map((v,i)=>Math.round(v+(b[i]-v)*t)),rgb=(c,a=1)=>`rgba(${c.join(',')},${a})`,WATER=[56,132,214],METH=[246,156,58],tone=x=>mix(WATER,METH,Math.max(0,Math.min(1,x)));
 const drop=[...Array(46)].map((_,i)=>[(i*.618)%1,(i*.377)%1,.7+(i*.23)%.6]);

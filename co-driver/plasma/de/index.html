@@ -96,15 +96,16 @@ ul{padding-left:1.1em;max-width:62ch;margin:.6em 0 0}li{margin:.35em 0}footer{pa
 </main>
 <footer><p>Alles läuft in deinem Browser, nichts wird verschickt. Das Plasma ist simuliert und vereinfacht. Idee: Michael Wartmann. Programm, Simulation und erster Textentwurf: Claude. Zuerst kam <a href="/co-driver/shower/de/">die Dusche</a>.</p><p><a href="/">Sunflower World</a></p></footer>
 <script type="module">
+import{why as reasons}from'/co-driver/why.js?v=1';
 import{Plasma,LIST,START,MAG,NG,NR,wall}from'/co-driver/plasma/plasma.js?v=1';import{SHAPES}from'/co-driver/plasma/shapes.js?v=1';import{Person}from'/co-driver/plasma/person.js?v=1';
 const $=i=>document.getElementById(i),de=document.documentElement.lang=='de',cl=(x,a,b)=>Math.max(a,Math.min(b,x)),f=(x,n=0)=>{let s=x.toFixed(n);if(+s==0)s=s.replace('-','');s=s.replace('-','−');return de?s.replace('.',','):s},sg=x=>(Math.round(x)>0?'+':'')+f(x);
 const NAME=['oben','oben rechts','rechts','unten rechts','unten','unten links','links','oben links'],Up=s=>s[0].toUpperCase()+s.slice(1),calm=matchMedia('(prefers-reduced-motion:reduce)').matches;
 /* the program on its own thread, or on this one if that is not allowed */
 let W=null,local=null,id=0,wait=null;
 const got=a=>{if(a&&a.id===id&&wait){const w=wait;wait=null;w(a)}};
-try{W=new Worker('/co-driver/plasma/worker.js?v=1',{type:'module'});W.onmessage=e=>got(e.data);W.onerror=()=>fall()}catch(e){fall()}
+try{W=new Worker('/co-driver/plasma/worker.js?v=2',{type:'module'});W.onmessage=e=>got(e.data);W.onerror=()=>fall()}catch(e){fall()}
 let past=[];
-async function fall(){if(local)return;W=null;local=(await import('/co-driver/plasma/worker.js?v=1')).answer;for(const m of past)local(m);past=[];if(wait&&last){const a=local(last);a.id=last.id;got(a)}}
+async function fall(){if(local)return;W=null;local=(await import('/co-driver/plasma/worker.js?v=2')).answer;for(const m of past)local(m);past=[];if(wait&&last){const a=local(last);a.id=last.id;got(a)}}
 let last=null;function tell(m){if(W){past.push(m);if(past.length>20)past.shift();W.postMessage(m)}else if(local)local(m);else past.push(m)}
 function look(m){m.id=++id;last=m;return new Promise(r=>{wait=r;if(W)W.postMessage(m);else if(local){const a=local(m);a.id=m.id;got(a)}})}
 let S,L,o,P=null,H,mk,sel=0,on=true,rate=3,acc=0,prev=0,n=0,run=0,busy=false,shape='tall',why='',truth=false,real=null,model=null,knows=null,down=0,losses=0,taught=0;
@@ -115,11 +116,12 @@ function reset(){run++;busy=false;wait=null;S=new Plasma((Math.random()*1e9)|0);
 function aim(k,fresh){shape=k;SHAPES[k].gaps.forEach((g,i)=>L.cvs[i].target=g);tell({list:structuredClone(L),fresh:!!fresh});for(const b of $('shapes').children)b.setAttribute('aria-pressed',b.dataset.s==k);
   $('list').innerHTML=[[`8 Stellgrößen`,L.mvs[0].lo,L.mvs[0].hi,'–','–'],...L.cvs.map((c,i)=>[`Messwert ${i+1}`,c.lo,c.hi,f(c.target,1),'± '+f(c.tol,c.tol%1?1:0)])].map(r=>`<tr><th scope="row">${r[0]}</th>${r.slice(1).map(x=>`<td>${typeof x=='number'?f(x):x}</td>`).join('')}</tr>`).join('')}
 /* one look a second */
-async function see(){const me=run,y=S.read(),u=[...S.cmd];busy=true;n++;const a=await look({y,u,model:n%4==0||n<3});if(me!=run)return;busy=false;const was=o.stage;o=a;if(a.model){model=a.model;knows=a.knows;eight()}if(o.why&&o.stage<2)why=o.why;if(o.stage==2)why='';
+async function see(){const me=run,y=S.read(),u=[...S.cmd];busy=true;n++;const a=await look({y,u,model:n%4==0||n<3});if(me!=run)return;busy=false;const was=o.stage;o=a;if(a.model){model=a.model;knows=a.knows;eight()}if(o.why&&o.stage<2){why=o.why;told=told||tale(y).hand}if(o.stage==2)why='';if(why!='limit'&&why!='stuck')told='';
   if(o.move){S.cmd=o.move}else if(P){P.act(y,L,o.ask);if(++taught%130==0&&o.stage==0){const k=Object.keys(SHAPES);aim(k[(k.indexOf(shape)+1)%k.length])}if(o.stage==1){P=null;why='taught'}}
   const e=y.slice(0,NG).map((v,i)=>Math.abs(v-L.cvs[i].target));H.push([S.t,Math.max(...e),e.reduce((s,v)=>s+v,0)/NG,y[8],y[9],...S.cmd,o.stage==2]);if(H.length>320)H.shift();if(truth&&n%6==0)seek();hands();panel()}
 function seek(){const r=(d,i)=>{const p=S.copy();p.quiet=true;if(d)p.cmd[i]+=d;for(let t=0;t<300;t++)p.step(.1);return p.lost?null:p.read()},b=r(0);if(!b)return;real=NAME.map((_,i)=>{const d=S.cmd[i]>20?-10:10,q=r(d,i);return q&&q.map((v,j)=>(v-b[j])*10/d)});eight()}
-function mine(i,v){if(S.lost)return;if(P){P=null}S.cmd[i]=cl(v,-30,30);if(o.stage==2){tell({permit:false});o.stage=1;why='you'}else if(why&&why!='you')why='';hands();panel()}
+let told='';const tale=y=>reasons(o.report,NAME.map(s=>'Magnet '+s),L.cvs.map((_,i)=>i<NG?'Rand '+(i+1):'Schneller Regler'),i=>y?f(y[i],1):'',document.documentElement.lang=='de');
+function mine(i,v){told='';if(S.lost)return;if(P){P=null}S.cmd[i]=cl(v,-30,30);if(o.stage==2){tell({permit:false});o.stage=1;why='you'}else if(why&&why!='you')why='';hands();panel()}
 function hands(){mags.forEach((b,i)=>{b.firstChild.textContent=sg(S.cmd[i]);const d=o.want[i]-S.cmd[i];b.lastChild.textContent=o.stage==1&&!P&&Math.abs(d)>1.5?'→ '+sg(o.want[i]):'';b.setAttribute('aria-pressed',i==sel);b.classList.toggle('ask',o.stage==0&&o.ask==i&&n>10);if(i!=sel)b.style.color=S.cmd[i]>.5?'#ffb27a':S.cmd[i]<-.5?'#9ccbff':'#fff';else b.style.color=''});
   $('hn').textContent=`Magnet ${NAME[sel]}: ${sg(S.cmd[sel])}`;$('sl').value=S.cmd[sel];$('sl').setAttribute('aria-label',`Magnet ${NAME[sel]}, %`)}
 function panel(){[...$('steps').children].forEach((x,i)=>{x.classList.toggle('on',i<=o.stage);if(i==o.stage)x.setAttribute('aria-current','step');else x.removeAttribute('aria-current')});
@@ -127,9 +129,10 @@ function panel(){[...$('steps').children].forEach((x,i)=>{x.classList.toggle('on
   const w=o.ask>=0?NAME[o.ask]:'',big=o.want.some((v,i)=>Math.abs(v-S.cmd[i])>1.5);let s;
   if(S.lost)s={wall:'Das Plasma hat die Wand berührt und ist aus. Gleich kommt ein neues.',open:'Der Rand ist aufgerissen, das Plasma ist weg. Gleich kommt ein neues.',drift:'Der schnelle Regler konnte es nicht halten. Gleich kommt ein neues Plasma.'}[S.lost];
   else if(P)s=`Ein Bediener aus dem Skript dreht die Magnete. Ich schaue zu und frage nach dem, was ich noch nicht verstehe.`+(w?` Jetzt: ${w}.`:'');
+  else if(o.stage==2&&tale().doubt)s=tale().doubt;
   else if(o.stage==2)s='Ich steuere. Fass einen Magneten an, und er gehört wieder dir. Oder gib mir eine andere Form.';
-  else if(o.stage==1)s=(why=='limit'?'Das ist aus seinem Bereich gelaufen. ':why=='stuck'?'Diese Form erreiche ich nicht. ':why=='taught'?'Genug gelernt. ':'')+(big?'Ich würde die Magnete auf die kleinen Zahlen neben den Pfeilen stellen.':'Ich würde alles so lassen.');
-  else s=why=='surprise'?'Das habe ich nicht erwartet. Du hast die Magnete, ich lerne neu.':n<12?'Wähl einen Magneten und drück oder zieh den Rand zur gestrichelten Linie. Ich schaue zu.':w?`Den verstehe ich noch nicht: ${w}. Beweg ihn um 5 bis 10 Punkte und warte kurz.`:'Ich schaue zu.';
+  else if(o.stage==1)s=(told?told:why=='taught'?'Genug gelernt. ':'')+(big?'Ich würde die Magnete auf die kleinen Zahlen neben den Pfeilen stellen.':'Ich würde alles so lassen.');
+  else s=told?told:n<12?'Wähl einen Magneten und drück oder zieh den Rand zur gestrichelten Linie. Ich schaue zu.':w?`Den verstehe ich noch nicht: ${w}. Beweg ihn um 5 bis 10 Punkte und warte kurz.`:'Ich schaue zu.';
   if($('say').textContent!=s)$('say').textContent=s;$('let').hidden=o.stage!=1||!!S.lost||!!P;$('show').hidden=o.stage>0||!!P}
 /* drawing */
 function fit(e,h){const r=Math.min(3,devicePixelRatio||1),w=e.clientWidth;if(e.width!=Math.round(w*r)||e.height!=Math.round(h*r)){e.width=Math.round(w*r);e.height=Math.round(h*r)}const x=e.getContext('2d');x.setTransform(r,0,0,r,0,0);x.clearRect(0,0,w,h);return[x,w]}

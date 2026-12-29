@@ -29,7 +29,7 @@ The person in front of you may know far more about control than you do. Then:
 ======================================================================
 1. WHAT IT IS
 ======================================================================
-controller.js   the general controller. It gets a list of handles (MVs) and readings (CVs) and learns by watching. It suggests, steers if allowed, and hands back when surprised.
+controller.js   the general controller. It gets a list of handles (MVs) and readings (CVs) and learns by watching. It suggests, steers if allowed, learns again when surprised, and hands back when a reading leaves its range or the goal is out of reach.
 policy.js       how a sensible person gets through a process that may be bad: difficult handle first, then hands off, work with the other one, wait, accept a band, step aside.
 shower.js       the plant. Two taps, two readings. Modern, old, or random. The controller never sees this file.
 test/           scripted people, a second made-up process (3 handles, 3 readings), a step-tested rival, the best fixed taps.
@@ -38,7 +38,7 @@ The interface:
     c = new CoDriver({{mvs:[{{lo,hi,speed}}], cvs:[{{lo,hi,target,tol,max}}]}})
     c.look(readings, handles)   once per look. Returns stage (0 watches, 1 suggests, 2 steers), want, move, why, ask
     c.permit(true)              only the operator may turn steering on
-    c.wait()                    the operator says: something happened, it will pass. Until the readings rest, a surprise is no reason to hand back
+    look().report               why it hands back or doubts: readings running away, handles that do the opposite of before
 tol is the equal concern error, max an optional constraint. Choose the time between looks so that the process reacts within about 5 to 35 looks. That is the one thing it silently assumes.
 
 
@@ -77,8 +77,8 @@ Moving: horizon 36 looks (checked at 1 2 3 4 6 8 11 15 20 27 36), two moves per 
   usual_c is the typical 5-look change that no move explains, in units of tol. So it corrects less, and stays further from a constraint, when a reading swings by itself.
   The Var(G) term makes it cautious along directions it has not learned. Bounds: the range it has seen, plus 6 to 13 %. Solved by coordinate descent. The first move is rate limited and starts slowly.
 
-Handing back: the smoothed 5-look error stays above 2.5 tol (or 3.75 times the usual) for about a dozen looks, or a reading leaves its range, or the target can't be reached (then it first walks back to the last good place).
-  Leaving the range or not reaching the target keeps the model. After a surprise P is inflated, trust is reset, and it watches again.
+Doubt: when the smoothed 5-look error stays above 2.5 tol (or 3.75 times the usual) for about a dozen looks, P is inflated and the moves are cut to a third. It keeps steering and learns again.
+Handing back: a reading leaves its range, or the target can't be reached (then it first walks back to the last good place). The model is kept.
 
 
 ======================================================================
@@ -87,10 +87,10 @@ Handing back: the smoothed 5-look error stays above 2.5 tol (or 3.75 times the u
 Share of time within 1.5 degC and 1 l/min, 60 unseen showers each (seeds 4001-4060):
                             scripted person   learned by watching   10 min step test, model frozen
     modern bathroom               35 %               53 %                    63 %
-    someone swaps the taps        36 %               38 %                    32 %
-    old house                     14 %               21 %                    20 %
+    someone swaps the taps        36 %               46 %                    32 %
+    old house                     14 %               22 %                    20 %
   The rival uses the same optimiser and tuning, never hands back, and was not tuned on its own.
-  In the old house the best fixed taps, known beforehand, reach 36 %, without scalding. Learned by watching has 19 s above 43 degC in 270 s, the person 16 s.
+  In the old house the best fixed taps, known beforehand, reach 36 %, without scalding. Learned by watching has 20 s above 43 degC in 270 s, the person 16 s.
 
 Then the question changed from "hold 38 degC" to "get clean without getting hurt". 100 random showers (seeds 5001-5100), 6 minutes:
                                          clean   after   s above 43 degC   taps turned
@@ -102,11 +102,12 @@ Then the question changed from "hold 38 degC" to "get clean without getting hurt
   Stepping aside is a third handle. In a plant it is called the off-spec tank.
 
 
-All of this is version 3 of the controller. The one in this file is version 4: the same plus c.wait(), and without that call it behaves the same. Version 3 was made for the plasma below. Versions 2 and 3 on 60 other showers (seeds 8001-8060), no help from the person:
-                            version 2                       version 3
-    modern bathroom          51 %,  0.0 s above 43 degC       55 %,  0.0 s
-    taps swapped 4 times     28 %,  2.5 s                     27 %,  4.1 s
-    old house                16 %, 14.2 s                     17 %, 16.8 s
+The controller in this file is version 5. Versions 2 and 3 were made for the shower and the plasma below. Version 5 doesn't let go when it is surprised (see section 4). Before and after that change, 60 other showers (seeds 8001-8060), no help from the person:
+                            before                          version 5
+    modern bathroom          55 %,  0.0 s above 43 degC       55 %,  0.0 s
+    taps swapped 4 times     29 %,  0.1 s                     41 %,  2.0 s
+    old house                24 %, 14.9 s                     24 %, 16.5 s
+  Other simulated processes, 20 unseen runs each, share of time with all readings close, before and after: distillation column 86 -> 93 %, with two handles swapped 31 -> 55 %; reactor with recycle and two handles swapped 40 -> 68 %; sauna with the door left open 41 -> 52 %, too hot for 4 instead of 54 min. Worse: sauna with ten more guests, too hot for 9 instead of 3 min.
   A simplified slow-motion plasma, 8 magnets, 10 readings, 20 unseen runs (seeds 5001-5020), share of time with all ten within 1.5 tol:
                             scripted person   version 3
     no trouble                    73 %           95 %       (version 2: 68 %, ready after 14 min instead of 6)
@@ -130,6 +131,8 @@ Then Michael gave this file to ChatGPT and let the two AIs argue until neither h
 test/third.mjs: four switches without names, one takes you out of the water. A table of averages found the right one in 4, 67, 100 and 100 of 100 trials after 3, 10, 30 and 100 showers of trying. In new showers harm fell by 1, 32, 82 and 93 % (the goal set beforehand was 90). With the switch disconnected it picked none.
 So a learner can find out which switch prevents harm. That harm can be avoided at all, that being clean is the point, and whether a shower is needed, came from people.
 
+The last step was Michael's again. The controller gave up whenever it was surprised. He knows control rooms: a good operator doesn't walk away because something is odd. He takes small steps, watches, and hands over when it gets dangerous and his own actions make no sense. And then he says what he sees. That is version 5, and it was the biggest improvement since the play.
+
 
 ======================================================================
 5. WHAT DOES NOT WORK
@@ -140,7 +143,7 @@ So a learner can find out which switch prevents harm. That harm can be avoided a
       hot tap:  no extra disturbance 1.24 / 1.25,  slow one of 2 degC 1.23 / 1.18,  of 4 degC 1.27 / 1.05
   So the bias from feedback grows with the unexplained disturbance, and even without it a large error remains. Small moves for no reason helped in the undisturbed shower.
 - A larger random walk on the gains looked like the repair: in the modern shower better coverage and more time on target. On the plasma it never came to steering, so it was not taken over.
-- It gives up too easily when something passes by. In a simulated sauna with the door left open, handing back led to 44 min too hot; with c.wait() under 1 (40 unseen runs). Pressed for something that stays, like swapped taps, it can do harm: 11 instead of 0.2 s above 43 degC in the shower.
+- Not letting go has a price. With swapped taps the water is above 43 degC for about 2 s, where handing back gave almost none. A hard quench at full speed made that worse, because then it quenches with the wrong tap. Holding still while a reading swings brought nothing here.
 - The play it finds is rough, often 2 to 3.5 % where 5 % is true.
 - It makes no test moves of its own. It asks the operator.
 - No integrating readings, no measured disturbances, no steady-state economics.

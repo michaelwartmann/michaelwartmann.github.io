@@ -84,7 +84,6 @@ for (let q = 0; q < NN; q++) {
         A.event(x[1]);
         B.event(x[1]);
       }
-    if (process.env.WAIT !== undefined && ev.some((x) => t == x[0] + +process.env.WAIT)) c.wait();
     const ya = A.read(),
       yb = B.read(),
       full = t % EV_S == 0,
