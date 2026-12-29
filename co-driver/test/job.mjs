@@ -61,6 +61,8 @@ export function run(seed, way, kind, trace) {
     lux = 0,
     ever = false,
     turns = 0,
+    till = 0,
+    tillOuch = 0,
     mv = [0, 0];
   for (let t = 0; t < 360; t++) {
     const y = S.read();
@@ -86,6 +88,7 @@ export function run(seed, way, kind, trace) {
       const d = Math.sign(S.cmd[i] - u0[i]);
       if (d && d != mv[i]) turns++;
       else if (d && !way.startsWith("sensible") && !way.startsWith("codriver")) turns++;
+      if (clean === null && d && d != mv[i]) till++;
       mv[i] = d;
     }
     if (want) ever = true;
@@ -106,7 +109,10 @@ export function run(seed, way, kind, trace) {
       const T = S.out,
         ok = T > 30 && T < 41 && S.f > 3;
       if (inn) {
-        if (T > 43 && S.f > 0.5) ouch += 0.1;
+        if (T > 43 && S.f > 0.5) {
+          ouch += 0.1;
+          if (clean === null) tillOuch += 0.1;
+        }
         if (wet < 3) {
           if (ok) wet += 0.1;
         } else if (soap >= 15 && rinse < 10) {
@@ -118,7 +124,7 @@ export function run(seed, way, kind, trace) {
     }
     inn = want;
   }
-  return { clean, ouch, lux, turns };
+  return { clean, ouch, lux, turns, till, tillOuch };
 }
 if (process.argv[1].endsWith("job.mjs")) {
   if (NN == "1") {
@@ -146,6 +152,10 @@ if (process.argv[1].endsWith("job.mjs")) {
         "s, taps turned",
         m("turns"),
         "times",
+        " | until clean, one rule for all: ouch",
+        m("tillOuch"),
+        "s, taps turned",
+        m("till"),
       );
     }
 }
