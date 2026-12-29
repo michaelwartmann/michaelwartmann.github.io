@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Klar sehen</title>
-<meta name="description" content="Sechzehn kleine Übungen, um zu sehen, was da ist. Sixteen small exercises for seeing what’s there.">
+<meta name="description" content="Einundzwanzig kleine Übungen, um zu sehen, was da ist. Twenty-one small exercises for seeing what’s there.">
 <meta name="theme-color" content="#f7f2e9">
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="icon" type="image/png" href="icons/favicon-64.png">
@@ -35,9 +35,10 @@ header h1{font:400 1.4rem/1.1 var(--title);margin:0;flex:1}
 .stage{border-radius:24px;background:var(--stage);color:#fff4e4;padding:26px 18px 18px;text-align:center;overflow:hidden}
 .stage h2{font:400 clamp(2.1rem,10vw,3rem)/1.05 var(--title);margin:0}
 #fl{display:block;width:min(100%,420px);margin:4px auto 0;overflow:visible}
-#fl g[role]{cursor:pointer;outline:0}#fl .p{transition:fill .6s,transform .9s cubic-bezier(.2,1.5,.4,1);transform:scale(.72)}#fl .on .p{transform:none}#fl g:focus-visible .p{stroke:#fff;stroke-width:4}
+#fl g[role]{cursor:pointer;outline:0}#fl .p{transition:fill .6s,transform .9s cubic-bezier(.2,1.5,.4,1);transform:translateY(-26px) scale(.72)}#fl .in .p{transform:translateY(-12px) scale(.82)}#mid{cursor:pointer}#fl #mid:focus-visible circle:first-child{stroke:#fff;stroke-width:4}#fl .on .p,#fl .in.on .p{transform:none}#fl g:focus-visible .p{stroke:#fff;stroke-width:4}
 #fl text{font:700 13px "DM Sans",sans-serif;text-anchor:middle;dominant-baseline:central;pointer-events:none}
-#prog{margin:0 0 14px;color:#c9d2c8}
+#prog{margin:0 0 4px;font-weight:700}#inner{margin:0 0 14px;color:#c9d2c8;font-size:.95rem;line-height:1.4;text-wrap:balance}
+#kd{border:0;border-radius:24px;padding:26px 20px 18px;width:min(92vw,460px);background:#1d2b24;color:#fff4e4;text-align:center}#kd::backdrop{background:#000b}#kq{font:400 1.55rem/1.35 var(--title);margin:14px 0 18px;text-wrap:balance}#ks{color:#c9d2c8;font-size:.88rem;margin:0 0 18px}#kd h2{font-size:.95rem;margin:0;color:#f2b52f}#kd div{display:grid;grid-template-columns:1fr 1fr;gap:10px}#kd .quiet{background:none;border-color:#ffffff55}#kd .go{min-height:48px;font-size:1rem;border-radius:12px}
 .lead{font:400 1.4rem/1.35 var(--title);margin:28px 0 12px;text-wrap:pretty}
 h3{font:400 1.4rem/1.2 var(--title);margin:28px 0 8px}
 ol{margin:0;padding-left:1.3em}ol li{margin-bottom:6px}ol li::marker{font-weight:700;color:var(--leaf)}
@@ -61,7 +62,7 @@ ol{margin:0;padding-left:1.3em}ol li{margin-bottom:6px}ol li::marker{font-weight
 <div class="langs" role="group" aria-label="Sprache / Language / 语言"><button type="button" data-lang="de" lang="de">DE</button><button type="button" data-lang="en" lang="en">EN</button><button type="button" data-lang="zh" lang="zh-Hans">中文</button></div></header>
 
 <section id="home">
-  <div class="stage"><h2 id="ask">Sehen, was da ist.</h2><svg id="fl" viewBox="-200 -200 400 400" role="group"></svg><p id="prog" aria-live="polite"></p><button type="button" class="go" id="next"></button></div>
+  <div class="stage"><h2 id="ask">Sehen, was da ist.</h2><svg id="fl" viewBox="-200 -200 400 400" role="group"></svg><p id="prog" aria-live="polite"></p><p id="inner"></p><button type="button" class="go" id="next"></button></div>
   <p class="lead" id="in0"></p><p id="in1"></p>
   <h3 id="how"></h3><ol id="steps"></ol>
   <p class="fine" id="foot"></p><button type="button" class="quiet" id="again"></button>
@@ -77,6 +78,7 @@ ol{margin:0;padding-left:1.3em}ol li{margin-bottom:6px}ol li::marker{font-weight
   <p id="src"></p>
 </section>
 </main>
+<dialog id="kd" aria-labelledby="kt"><h2 id="kt"></h2><p id="kq" aria-live="polite"></p><p id="ks"></p><div><button type="button" class="quiet" id="kc"></button><button type="button" class="go" id="kn"></button></div></dialog>
 <script src="texts.js"></script>
 <script src="scenes.js"></script>
 <script>
@@ -88,24 +90,26 @@ if(!UI[lang])lang='en';
 const save=()=>{try{localStorage.setItem(KEY,JSON.stringify({done:[...done],last}))}catch(e){}};
 const nextOpen=()=>{const i=E.findIndex(e=>!done.has(e.k));return i<0?0:i};
 /* the flower: one petal per exercise, seeds in the golden angle */
-const PET='M0,-66C34,-104 30,-158 0,-190C-30,-158 -34,-104 0,-66Z';
-$('fl').innerHTML=E.map((e,i)=>{const a=i*22.5,r=a*Math.PI/180;return`<g role="link" tabindex="0" data-i="${i}"><g transform="rotate(${a})"><path d="${PET}" fill="transparent"/><path class="p" d="${PET}"/></g><text x="${(Math.sin(r)*114).toFixed(1)}" y="${(-Math.cos(r)*114).toFixed(1)}">${i+1}</text></g>`}).join('')+'<circle r="70" fill="#5a3517"/>'+Array.from({length:150},(_,i)=>{const q=(i+1)*2.39996,r=5.4*Math.sqrt(i+1);return`<circle class="s" cx="${(Math.cos(q)*r).toFixed(1)}" cy="${(Math.sin(q)*r).toFixed(1)}" r="2.3"/>`}).join('');
-function flower(){const n=done.size,u=UI[lang];document.querySelectorAll('#fl g[data-i]').forEach((g,i)=>{const on=done.has(E[i].k),p=g.querySelector('.p');g.classList.toggle('on',on);p.setAttribute('fill',on?(i%2?'#f2b52f':'#e8a317'):'#33493d');g.querySelector('text').setAttribute('fill',on?'#3a2600':'#e6eee4');g.setAttribute('aria-label',`${u.ex} ${i+1}: ${TXT[E[i].k][lang][0]}${on?', '+u.open:''}`)});
-document.querySelectorAll('#fl .s').forEach((s,i)=>s.setAttribute('fill',i<150*n/16?'#f0b244':'#7d5128'));
-$('prog').textContent=u.prog(n)+(n&&n<16&&last===today()?(u.stop||'. ')+u.today:'');$('next').textContent=n&&n<16?u.go(nextOpen()+1):n?u.again:u.start;$('again').hidden=!n||n===16;$('again').textContent=u.again;armed=0}
+const PET='M0,-88C31,-114 30,-164 0,-194C-30,-164 -31,-114 0,-88Z',PIN='M0,-42C34,-50 33,-78 0,-98C-33,-78 -34,-50 0,-42Z',N=E.length,OUT=16;
+const petal=(i,a,d,q)=>{const r=a*Math.PI/180;return`<g role="link" tabindex="0" data-i="${i}" class="${i<OUT?'':'in'}"><g transform="rotate(${a})"><path d="${d}" fill="transparent"/><path class="p" d="${d}"/></g><text x="${(Math.sin(r)*q).toFixed(1)}" y="${(-Math.cos(r)*q).toFixed(1)}">${i+1}</text></g>`};
+$('fl').innerHTML=E.slice(0,OUT).map((e,i)=>petal(i,i*22.5,PET,128)).join('')+'<circle r="94" fill="#3a2110"/>'+E.slice(OUT).map((e,i)=>petal(OUT+i,i*72,PIN,68)).join('')+'<g role="button" tabindex="0" id="mid"><circle r="42" fill="#5a3517"/>'+Array.from({length:60},(_,i)=>{const q=(i+1)*2.39996,r=5*Math.sqrt(i+1);return`<circle class="s" cx="${(Math.cos(q)*r).toFixed(1)}" cy="${(Math.sin(q)*r).toFixed(1)}" r="2.2"/>`}).join('')+'</g>';
+function flower(){const n=done.size,u=UI[lang];document.querySelectorAll('#fl g[data-i]').forEach((g,i)=>{const on=done.has(E[i].k),p=g.querySelector('.p');g.classList.toggle('on',on);p.setAttribute('fill',on?(i<OUT?(i%2?'#f2b52f':'#e8a317'):(i%2?'#ff9d5c':'#f58442')):i<OUT?'#33493d':'#6b4527');g.querySelector('text').setAttribute('fill',on?'#3a2600':'#e6eee4');g.setAttribute('aria-label',`${u.ex} ${i+1}: ${TXT[E[i].k][lang][0]}${on?', '+u.open:''}`)});
+document.querySelectorAll('#fl .s').forEach((s,i)=>s.setAttribute('fill',i<60*n/N?'#f0b244':'#7d5128'));
+$('prog').textContent=u.prog(n)+(n&&n<N&&last===today()?(u.stop||'. ')+u.today:'');$('next').textContent=n&&n<N?u.go(nextOpen()+1):n?u.again:u.start;$('again').hidden=!n||n===N;$('again').textContent=u.again;armed=0;$('mid').setAttribute('aria-label',u.koan);$('inner').textContent=u.inner}
 function words(){const u=UI[lang];document.documentElement.lang=lang==='zh'?'zh-Hans':lang;document.querySelectorAll('.langs button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.lang===lang));
 $('name').textContent=u.name;$('ask').textContent=u.ask;$('in0').textContent=u.intro[0];$('in1').textContent=u.intro[1];$('how').textContent=u.how;$('steps').innerHTML=u.steps.map(s=>`<li>${s}</li>`).join('');$('foot').textContent=u.foot;flower();
 $('up').setAttribute('aria-label',view<0?u.hub:u.back);$('up').href=view<0?'../':'#';$('up').className=view<0?'':'back';document.title=u.name;
-if(view>=0){const e=E[view],x=TXT[e.k][lang];document.title=x[0]+' · '+u.name;$('name').textContent=u.of(view+1);['t','idea','do','day','hint'].forEach((k,i)=>$(k).textContent=x[i]);$('src').textContent=u.src+x[5]+(u.stop||'.');cv.setAttribute('aria-label',x[0]+'. '+x[4]);$('doT').textContent=u.doT;$('dayT').textContent=u.day;$('show').textContent=u.show;$('show').hidden=!!e.noauto;$('ok').textContent=done.has(e.k)?u.ok2+' ✓':u.ok;$('prev').setAttribute('aria-label',u.ex+' '+((view+15)%16+1));$('nxt').setAttribute('aria-label',u.ex+' '+((view+1)%16+1))}}
+if(view>=0){const e=E[view],x=TXT[e.k][lang];document.title=x[0]+' · '+u.name;$('name').textContent=u.of(view+1);['t','idea','do','day','hint'].forEach((k,i)=>$(k).textContent=x[i]);$('src').textContent=u.src+x[5]+(u.stop||'.');cv.setAttribute('aria-label',x[0]+'. '+x[4]);$('doT').textContent=u.doT;$('dayT').textContent=u.day;$('show').textContent=u.show;$('show').hidden=!!e.noauto;$('ok').textContent=done.has(e.k)?u.ok2+' ✓':u.ok;$('prev').setAttribute('aria-label',u.ex+' '+((view+N-1)%N+1));$('nxt').setAttribute('aria-label',u.ex+' '+((view+1)%N+1))}}
 const fresh=()=>{auto=0;P.on=false;st=W>1&&view>=0?E[view].init():{}};
 const size=()=>{const r=cv.getBoundingClientRect(),w=Math.round(r.width),h=Math.round(r.height);if(w<2||(w===W&&h===H))return;const d=Math.min(2,devicePixelRatio||1);W=w;H=h;cv.width=W*d;cv.height=H*d;c.setTransform(d,0,0,d,0,0);fresh()};
-function route(){const n=+location.hash.slice(1);view=n>=1&&n<=16?n-1:-1;$('home').hidden=view>=0;$('one').hidden=view<0;if(view>=0){size();fresh();cv.style.touchAction=E[view].pan||'pan-y'}words();scrollTo(0,0)}
+function route(){const n=+location.hash.slice(1);view=n>=1&&n<=N?n-1:-1;$('home').hidden=view>=0;$('one').hidden=view<0;if(view>=0){size();fresh();cv.style.touchAction=E[view].pan||'pan-y'}words();scrollTo(0,0)}
 addEventListener('hashchange',route);
 $('up').onclick=e=>{if(view>=0){e.preventDefault();location.hash=''}};
-$('fl').onclick=e=>{const g=e.target.closest('g[data-i]');if(g)location.hash=+g.dataset.i+1};$('fl').onkeydown=e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();e.target.closest('g[data-i]')?.dispatchEvent(new MouseEvent('click',{bubbles:true}))}};
+let kb=[];const koan=()=>{if(!kb.length)kb=KOANS.map(k=>[Math.random(),k]).sort((a,b)=>a[0]-b[0]).map(k=>k[1]);const k=kb.pop(),u=UI[lang];$('kt').textContent=u.koan;$('kq').textContent=k[lang==='de'?1:lang==='zh'?3:2];$('ks').textContent=u.kfoot(k[0]);$('kc').textContent=u.close;$('kn').textContent=u.more;if(!$('kd').open)$('kd').showModal()};$('kn').onclick=koan;$('kc').onclick=()=>$('kd').close();$('kd').onclick=e=>{if(e.target===$('kd'))$('kd').close()};
+$('fl').onclick=e=>{if(e.target.closest('#mid'))return koan();const g=e.target.closest('g[data-i]');if(g)location.hash=+g.dataset.i+1};$('fl').onkeydown=e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();e.target.closest('g[data-i],#mid')?.dispatchEvent(new MouseEvent('click',{bubbles:true}))}};
 const reset=b=>{if(!armed){armed=1;b.textContent=UI[lang].sure;return}done.clear();last='';save();flower();scrollTo(0,0)};
-$('next').onclick=()=>done.size===16?reset($('next')):location.hash=nextOpen()+1;$('again').onclick=()=>reset($('again'));
-$('prev').onclick=()=>location.hash=(view+15)%16+1;$('nxt').onclick=()=>location.hash=(view+1)%16+1;
+$('next').onclick=()=>done.size===N?reset($('next')):location.hash=nextOpen()+1;$('again').onclick=()=>reset($('again'));
+$('prev').onclick=()=>location.hash=(view+N-1)%N+1;$('nxt').onclick=()=>location.hash=(view+1)%N+1;
 $('ok').onclick=()=>{const k=E[view].k,was=done.has(k);location.hash='';if(!was)setTimeout(()=>{done.add(k);last=today();save();flower()},450)};
 $('show').onclick=()=>{fresh();auto=1;E[view].demo?.()};
 document.querySelectorAll('.langs button').forEach(b=>b.onclick=()=>{lang=b.dataset.lang;try{localStorage.setItem('lang',lang)}catch(e){}words()});
