@@ -42,6 +42,8 @@ section{margin-top:40px}.bar{display:flex;flex-wrap:wrap;gap:8px;align-items:cen
 ul{padding-left:1.1em;max-width:62ch;margin:.6em 0 0}li{margin:.35em 0}.steps li{margin:0}
 footer{padding-top:40px;padding-bottom:44px;font-size:15px;color:var(--soft)}
 @media(max-width:820px){.two{grid-template-columns:minmax(0,1fr)}.stage{display:flex;flex-direction:column;gap:12px;align-items:stretch}.stage>div{display:contents}.st{order:-1}.steps{margin-bottom:8px}.learn{margin-top:14px}.taps,.body{margin-top:-12px}.body{padding:8px 10px}#house{flex-wrap:nowrap;gap:6px}#house button{padding:4px 10px;font-size:14px;flex:auto}#scene{height:164px;background:var(--tile)}.room{background:var(--white);border:1px solid var(--line);border-bottom:0}.tg{position:static;display:flex;justify-content:space-between;padding:6px 8px;gap:4px;border-bottom:1px solid var(--line)}.tg output{min-width:3.9em;font-size:15px}.tg button{width:40px}.read b{font-size:28px}header p{font-size:16px}.tap{padding:10px 10px 12px}.tap svg{width:84px}.tap .hint{min-height:1.4em}.tap .row button{width:44px}.tap input{display:none}.tap .row{justify-content:center;gap:12px}.say{min-height:190px;font-size:16px;padding:10px 14px}.body>div{min-height:92px}.cv p{min-height:3.9em}h1{font-size:28px}header{padding-top:10px;padding-bottom:10px}#house{margin-top:8px}.nav{margin-bottom:8px}section{margin-top:32px}}
+/* room for Philia, who waits at the bottom right */
+@media(max-width:600px){.tap{padding-left:54px;padding-right:6px}.tap+.tap{padding-left:6px;padding-right:54px}.tap .row{gap:6px}}
 </style>
 </head>
 <body>
@@ -79,7 +81,7 @@ footer{padding-top:40px;padding-bottom:44px;font-size:15px;color:var(--soft)}
     <h3>Taps, % open: hot in red, cold in blue</h3><canvas id="c2" height="130" role="img" aria-label="Both taps over the last three minutes"></canvas></div>
   <p class="key" id="tip">Green band: close enough to the target. Yellow background: the program was steering. Dashed on the right: what it expects next if nobody touches the taps. Move over a curve to read it.</p>
   <div class="bar"><button id="go">Pause</button><button data-r="1" aria-pressed="true">Real time</button><button data-r="3" aria-pressed="false">3 times faster</button><button id="re">Start over</button><button id="copy">Copy my showers</button></div>
-  <p class="key">Your last three showers are kept in this browser, even if you close the page. <span data-sent="What you write to Philia is sent, with a note about your shower.">Nothing is sent anywhere.</span></p>
+  <p class="key">Your last three showers are kept in this browser, even if you close the page. What you write to Philia is sent, with a note about your shower.</p>
 </section>
 <section class="two"><div><h2>All it is told</h2>
   <p>The program gets this list and one look a second. It doesn't know which tap is hot, that the hose takes a few seconds, or that each tap changes both readings.</p>
@@ -223,8 +225,7 @@ Shower: ${['modern bathroom','old house: long hot line, small swinging gas heate
 ${P?'A scripted demonstration of a sensible person is showering now.':`The program is ${st}. It would set hot ${o.want[0].toFixed(0)}, cold ${o.want[1].toFixed(0)}.`} Its message on the page: "${$('say').textContent}". Effect it believes in for 10 more points: hot tap ${G[0][0]} °C and ${G[1][0]} l/min; cold tap ${G[0][1]} °C and ${G[1][1]} l/min. Play it believes in: hot plus/minus ${(C.play(0)*100).toFixed(0)}, cold plus/minus ${(C.play(1)*100).toFixed(0)}. Trust ${(C.t||0).toFixed(2)} of 1; it suggests above 0.7.`}};
 window.co={get S(){return S},get C(){return C},get o(){return o}};requestAnimationFrame(frame);
 </script>
-<!-- Philia is ready but stays out unless the address ends in ?philia -->
-<script type="module">if(new URLSearchParams(location.search).has('philia')){const s=document.createElement('script');s.src='/philia/corner.js?v=co2';document.body.append(s);for(const e of document.querySelectorAll('[data-sent]'))e.textContent=e.dataset.sent}</script>
+<script src="/philia/corner.js?v=co2" defer></script>
 <script>
 {const b=document.getElementById('radio'),r=document.querySelector('.room');let a;
 const show=()=>{const on=!!a&&!a.paused;b.setAttribute('aria-pressed',on);r.classList.toggle('radio',on)};
