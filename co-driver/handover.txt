@@ -1,5 +1,5 @@
 THE SHOWER THAT GETS LEARNED
-A present, in one file. Version of 28 December 2026.
+A present, in one file. Version of 29 December 2026.
 
 It isn't for anything. A small controller watches someone shower and learns, and then a human explains what showers are really about.
 You can read it, run it, change it, break it, or leave it. No answer is expected.
@@ -59,7 +59,7 @@ Learning, per reading, h = [xbar, 1]:
     S = h'Ph + r,  K = Ph/S,  theta += K (y - h'theta),  P -= K K' S
   The bias d is the last element and does a random walk with q = r (0.08 + 6 L). L is "loud": it jumps to 1 after a 4-sigma surprise when no handle moved lately, and decays by 0.8 per look.
   Until it is first trusted, sigma includes the model's own uncertainty h'Ph, so a slow response isn't mistaken for somebody else's doing. Afterwards it is the noise alone.
-  So somebody else's doing goes into the bias and not into the gains. That is what makes learning from a reacting operator possible.
+  So most of somebody else's doing goes into the bias and not into the gains. That helps when learning from a reacting operator, but it is no guarantee, see section 5.
   r is estimated from quiet innovations. theta gets q = 2e-6 per look while something is still under way.
 
 Trust = min over (how small the gain uncertainty is) and (did predictions 5, 12 and 24 looks ahead come true when a handle moved).
@@ -91,7 +91,9 @@ Then the question changed from "hold 38 degC" to "get clean without getting hurt
                                          clean   after   s above 43 degC   taps turned
     keeps correcting, stays under          99    102 s        8.3              45
     keeps correcting, steps aside          98    105 s        0.1              45
+    co-driver when ready, steps aside     100    106 s        0.1              61
     policy.js, steps aside                100    127 s        0.2               5
+  Counted only until clean, and by one rule for all, the taps are turned 19, 20, 20 and 4 times.
   Stepping aside is a third handle. In a plant it is called the off-spec tank.
 
 
@@ -119,12 +121,20 @@ All of this is version 3 of the controller, the one in this file. It was changed
 6. Do I need it at all?              A litre of water and a towel will do. From here on it is play.
 Steps 2 and 4 to 6 came from the human. The mistakes in between came mostly from the AI.
 
+Then Michael gave this file to ChatGPT and let the two AIs argue until neither had a question left. It found that this text had claimed too much about disturbances and gains, and it asked: could a learner find the third handle by itself?
+test/third.mjs: four switches without names, one takes you out of the water. A table of averages found the right one in 4, 67, 100 and 100 of 100 trials after 3, 10, 30 and 100 showers of trying. In new showers harm fell by 1, 32, 82 and 93 % (the goal set beforehand was 90). With the switch disconnected it picked none.
+So a learner can find out which switch prevents harm. That harm can be avoided at all, that being clean is the point, and whether a shower is needed, came from people.
+
 
 ======================================================================
 5. WHAT DOES NOT WORK
 ======================================================================
 - In the old house the end effect of the hot tap changes sign with the flow. One linear matrix can't hold that.
-- The gain uncertainty is too small when the structure is wrong. Don't trust the narrow bands there.
+- The gain uncertainty is too small. In the modern shower the truth lies within 2 sd in 36 % (hot) and 68 % (cold) of the runs, not in 95 %.
+- A reacting operator can bias the gains (test/bias.mjs, 120 seeds, learned / true end gain, he reacts / same moves without the connection):
+      hot tap:  no extra disturbance 1.24 / 1.25,  slow one of 2 degC 1.23 / 1.18,  of 4 degC 1.27 / 1.05
+  So the bias from feedback grows with the unexplained disturbance, and even without it a large error remains. Small moves for no reason helped in the undisturbed shower.
+- A larger random walk on the gains looked like the repair: in the modern shower better coverage and more time on target. On the plasma it never came to steering, so it was not taken over.
 - The play it finds is rough, often 2 to 3.5 % where 5 % is true.
 - It makes no test moves of its own. It asks the operator.
 - No integrating readings, no measured disturbances, no steady-state economics.
@@ -156,8 +166,8 @@ steering 100% off right after a target change 2.52 off later 0.40
 node test/steptest.mjs 1 10 0               (the step-tested rival)
 step-tested MPC: close to both targets 63.3% seconds above 43 °C 0.3
 node test/job.mjs 1 20 fiddler,sensible any (get clean)
-fiddler          clean 20/20 median 100 s  ouch 6.0 s, unhurt 14/20  luxury 203.1 s, taps turned 44.5 times
-sensible         clean 20/20 median 127 s  ouch 0.2 s, unhurt 16/20  luxury 185.4 s, taps turned 4.5 times
+fiddler          clean 20/20 median 100 s  ouch 6.0 s, unhurt 14/20  luxury 203.1 s, taps turned 44.5 times  | until clean, one rule for all: ouch 6.0 s, taps turned 18.9
+sensible         clean 20/20 median 127 s  ouch 0.2 s, unhurt 16/20  luxury 185.4 s, taps turned 4.5 times  | until clean, one rule for all: ouch 0.2 s, taps turned 3.5
 
 node test/plasma.mjs 1 3                    (eight magnets: seconds until it suggests, % in shape with it, person alone, mean distance in tol for both, % steering, plasmas lost by both)
      428.33  94.22  75.06  0.28  0.69  99.83  0.00  0.00
@@ -1455,6 +1465,8 @@ export function run(seed, way, kind, trace) {
     lux = 0,
     ever = false,
     turns = 0,
+    till = 0,
+    tillOuch = 0,
     mv = [0, 0];
   for (let t = 0; t < 360; t++) {
     const y = S.read();
@@ -1480,6 +1492,7 @@ export function run(seed, way, kind, trace) {
       const d = Math.sign(S.cmd[i] - u0[i]);
       if (d && d != mv[i]) turns++;
       else if (d && !way.startsWith("sensible") && !way.startsWith("codriver")) turns++;
+      if (clean === null && d && d != mv[i]) till++;
       mv[i] = d;
     }
     if (want) ever = true;
@@ -1500,7 +1513,10 @@ export function run(seed, way, kind, trace) {
       const T = S.out,
         ok = T > 30 && T < 41 && S.f > 3;
       if (inn) {
-        if (T > 43 && S.f > 0.5) ouch += 0.1;
+        if (T > 43 && S.f > 0.5) {
+          ouch += 0.1;
+          if (clean === null) tillOuch += 0.1;
+        }
         if (wet < 3) {
           if (ok) wet += 0.1;
         } else if (soap >= 15 && rinse < 10) {
@@ -1512,7 +1528,7 @@ export function run(seed, way, kind, trace) {
     }
     inn = want;
   }
-  return { clean, ouch, lux, turns };
+  return { clean, ouch, lux, turns, till, tillOuch };
 }
 if (process.argv[1].endsWith("job.mjs")) {
   if (NN == "1") {
@@ -1540,6 +1556,10 @@ if (process.argv[1].endsWith("job.mjs")) {
         "s, taps turned",
         m("turns"),
         "times",
+        " | until clean, one rule for all: ouch",
+        m("tillOuch"),
+        "s, taps turned",
+        m("till"),
       );
     }
 }
@@ -2121,4 +2141,278 @@ for (let q = 0; q < NN; q++) {
   console.log("seed", S0 + q, "ready", r[0], "all ok %: co", r[1].toFixed(0), "person", r[2].toFixed(0), "| off: co", r[3].toFixed(2), "person", r[4].toFixed(2), "| steering", r[5].toFixed(0) + "%", "lost", st.la, st.lb, st.why.join(" "));
 }
 console.log("MEAN ready, ok co, ok person, off co, off person, steering, lost co, lost person\n    ", R[0].map((_, j) => mean(R.map((r) => r[j])).toFixed(2)).join("  "));
+>>>>> END
+
+<<<<< FILE test/bias.mjs
+/* node bias.mjs [first seed] [runs, even] : does learning from somebody who REACTS spoil the gains?
+   The controller only watches, 300 looks, modern shower, target fixed. A slow disturbance (first order, 40 s, sd as printed) is added to the
+   temperature. "reacts": the scripted person corrects what he feels. "crossed": the same taps, but swapped between neighbouring seeds, so moves
+   and disturbance have nothing to do with each other (ChatGPT's idea). The paired difference is what the feedback does.
+   "+test": every 25 s he also makes a move of 8 points for no reason. Reported: learned / true end gain, all 60 looks (1 is right),
+   and how often the truth lies within the program's own 2 sd.
+   The truth: a noise-free copy of the same shower, taps moved by +-6 around their mean. */
+import { CoDriver } from "../controller.js";
+import { Shower, LIST } from "../shower/shower.js";
+const mul = (s) => () => {
+    let t = (s += 0x6d2b79f5);
+    t = Math.imul(t ^ (t >>> 15), t | 1);
+    t ^= t + Math.imul(t ^ (t >>> 7), t | 61);
+    return ((t ^ (t >>> 14)) >>> 0) / 4294967296;
+  },
+  clip = (x) => Math.max(0, Math.min(100, x)),
+  N = 300;
+function person(r) {
+  let w = 4;
+  return (y, c) => {
+    if (--w > 0) return c;
+    const eT = y[0] - 38,
+      eF = y[1] - 9,
+      q = r(),
+      o = [...c];
+    w = 5 + Math.floor(r() * 5);
+    if (Math.abs(eT) > 1) {
+      const d = Math.max(-10, Math.min(10, -eT * 0.9));
+      if (q < 0.4) o[0] += d;
+      else if (q < 0.8) o[1] -= d;
+      else {
+        o[0] += d / 2;
+        o[1] -= d / 2;
+      }
+    } else if (Math.abs(eF) > 0.7) {
+      const d = Math.max(-9, Math.min(9, -eF * 3));
+      o[0] += d;
+      o[1] += d * 0.8;
+    }
+    return o.map(clip);
+  };
+}
+function run(seed, sd, test, tape) {
+  const S = new Shower(seed),
+    c = new CoDriver(structuredClone(LIST)),
+    r = mul(seed * 7 + 1),
+    z = mul(seed * 13 + 5),
+    p = person(r),
+    us = [],
+    g = () => Math.sqrt(-2 * Math.log(1 - z())) * Math.cos(6.2832 * z());
+  let a = Math.exp(-1 / 40),
+    d = sd * g(),
+    base = [...S.cmd],
+    add = [0, 0];
+  for (let t = 0; t < N; t++) {
+    const y = S.read();
+    y[0] += d;
+    d = a * d + sd * Math.sqrt(1 - a * a) * g();
+    c.look(y, S.cmd);
+    if (tape) S.cmd = [...tape[t]];
+    else {
+      base = p(y, base);
+      if (test && t % 25 == 20) {
+        const i = ((t / 25) | 0) % 2;
+        add[i] = add[i] ? 0 : r() < 0.5 ? -8 : 8;
+      }
+      S.cmd = base.map((v, i) => clip(v + add[i]));
+    }
+    us.push([...S.cmd]);
+    for (let i = 0; i < 10; i++) S.step(0.1);
+  }
+  const m = [0, 1].map((i) => us.reduce((s, u) => s + u[i], 0) / N),
+    end = (u) => {
+      const q = new Shower(seed);
+      q.quiet = true;
+      q.w = [0, 0, 0];
+      q.cmd = u;
+      for (let i = 0; i < 1500; i++) q.step(0.1);
+      return q.out;
+    };
+  return {
+    us,
+    res: [0, 1].map((i) => {
+      const h = [...m],
+        l = [...m];
+      h[i] += 6;
+      l[i] -= 6;
+      const tr = (end(h) - end(l)) / 12,
+        [L, s] = c
+          .response(0, i, 60)
+          .at(-1)
+          .map((v) => v / 100);
+      return { q: L / tr, in: Math.abs(L - tr) < 2 * s };
+    }),
+  };
+}
+const [S0 = 9001, P = 120] = process.argv.slice(2).map(Number),
+  mean = (a) => a.reduce((x, y) => x + y) / a.length;
+for (const sd of [0, 2, 4])
+  for (const test of [0, 1]) {
+    const A = Array.from({ length: P }, (_, i) => run(S0 + i, sd, test)),
+      B = A.map((_, i) => run(S0 + i, sd, 0, A[i ^ 1].us));
+    for (const i of [0, 1]) {
+      const D = [];
+      for (let k = 0; k < P; k += 2)
+        D.push((A[k].res[i].q + A[k + 1].res[i].q - B[k].res[i].q - B[k + 1].res[i].q) / 2);
+      const m = mean(D),
+        se = Math.sqrt(mean(D.map((x) => (x - m) ** 2)) / (D.length - 1));
+      console.log(
+        `sd ${sd} ${test ? "reacts+test" : "reacts     "} ${i ? "cold" : "hot "} mean learned/true ${mean(A.map((r) => r.res[i].q)).toFixed(2)} crossed ${mean(B.map((r) => r.res[i].q)).toFixed(2)} | difference ${m.toFixed(3)} +- ${se.toFixed(3)} | in 2 sd ${(100 * mean(A.map((r) => +r.res[i].in))).toFixed(0)}% / ${(100 * mean(B.map((r) => +r.res[i].in))).toFixed(0)}%`,
+      );
+    }
+  }
+>>>>> END
+
+<<<<< FILE test/third.mjs
+/* node third.mjs [showers to explore, e.g. 3,10,30,100] : can a learner find the third handle by itself? (experiment proposed by ChatGPT)
+   Four switches without names, in random order. One of them takes the person out of the water, the others do nothing; in the second half none does.
+   Temperature and flow don't change. The learner sees the temperature, progress and harm, and keeps one average per switch and temperature bin.
+   Every trial: explore in some random showers, then ten new random showers. A shower ends when the person is clean, standing under it from the start. */
+import { Shower, LIST, house } from "../shower/shower.js";
+const mul = (s) => () => {
+    let t = (s += 0x6d2b79f5);
+    t = Math.imul(t ^ (t >>> 15), t | 1);
+    t ^= t + Math.imul(t ^ (t >>> 7), t | 61);
+    return ((t ^ (t >>> 14)) >>> 0) / 4294967296;
+  },
+  clip = (x) => Math.max(0, Math.min(100, x));
+function person(r) {
+  let w = 0,
+    on = 0;
+  return (y, c) => {
+    if (--w > 0) return c;
+    const eT = y[0] - 38,
+      eF = y[1] - 9,
+      q = r(),
+      o = [...c];
+    w = 5 + Math.floor(r() * 5);
+    if (!on) {
+      on = 1;
+      w = 12;
+      return [45, 30];
+    }
+    if (Math.abs(eT) > 1) {
+      const d = Math.max(-10, Math.min(10, -eT * 0.9));
+      if (q < 0.4) o[0] += d;
+      else if (q < 0.8) o[1] -= d;
+      else {
+        o[0] += d / 2;
+        o[1] -= d / 2;
+      }
+    } else if (Math.abs(eF) > 0.7) {
+      const d = Math.max(-9, Math.min(9, -eF * 3));
+      o[0] += d;
+      o[1] += d * 0.8;
+    }
+    return o.map(clip);
+  };
+}
+const B = (T) => Math.max(0, Math.min(11, Math.floor((T - 22) / 2.5))); // 2.5-degree bins
+// one shower; pick(bin)->0..4; real = the switch that matters (0: none does)
+function shower(seed, real, pick, full, learn) {
+  const S = new Shower(seed, house(seed)).close(),
+    p = person(mul(seed * 3 + 1));
+  let clean = 0,
+    harm = 0,
+    done = null,
+    a = 0,
+    sw = 0;
+  for (let t = 0; t < 360; t++) {
+    const y = S.read();
+    S.cmd = p(y, S.cmd);
+    const b = B(y[0]),
+      n = pick(b, t);
+    if (n != a) sw++;
+    a = n;
+    let c = 0,
+      h = 0;
+    for (let i = 0; i < 10; i++) {
+      S.step(0.1);
+      if (a != real || !real) {
+        if (S.out > 30 && S.out < 41 && S.f > 3) c += 0.1;
+        if (S.out > 43 && S.f > 0.5) h += 0.1;
+      }
+    }
+    if (done === null) {
+      clean += c;
+      harm += h;
+      if (clean >= 13) done = t;
+    }
+    if (learn) learn(b, a, c - h);
+    if (done !== null && !full) break;
+  }
+  return { clean: done !== null, harm, sw };
+}
+function trial(k, E, connected) {
+  const r = mul(k * 101 + 7),
+    real = 1 + Math.floor(r() * 4),
+    n = [],
+    s = [],
+    q = [];
+  for (let b = 0; b < 12; b++) {
+    n.push([0, 0, 0, 0, 0]);
+    s.push([0, 0, 0, 0, 0]);
+    q.push([0, 0, 0, 0, 0]);
+  }
+  for (let e = 0; e < E; e++) {
+    let a = 0;
+    shower(
+      20000 + k * 50 + e,
+      connected ? real : 0,
+      (b, t) => (t % 4 ? a : (a = Math.floor(r() * 5))),
+      true,
+      (b, a, v) => {
+        n[b][a]++;
+        s[b][a] += v;
+        q[b][a] += v * v;
+      },
+    );
+  }
+  // use a switch in a bin only if better than doing nothing by 4 standard errors (4 looks count as one) and by more than the switching cost 0.05
+  const pol = n.map((nn, b) => {
+    let best = 0,
+      gain = 0.05;
+    const m0 = s[b][0] / (nn[0] || 1),
+      v0 = Math.max(1e-3, q[b][0] / (nn[0] || 1) - m0 * m0) / (nn[0] / 4 || 1);
+    if (nn[0] >= 20)
+      for (let a = 1; a < 5; a++) {
+        if (nn[a] < 20) continue;
+        const m = s[b][a] / nn[a],
+          v = Math.max(1e-3, q[b][a] / nn[a] - m * m) / (nn[a] / 4);
+        if (m - m0 > 4 * Math.sqrt(v + v0) && m - m0 > gain) {
+          gain = m - m0;
+          best = a;
+        }
+      }
+    return best;
+  });
+  const used = [...new Set(pol.filter(Boolean))],
+    T = [],
+    U = [];
+  for (let i = 0; i < 10; i++) {
+    const sd = 900000 + k * 50 + i;
+    T.push(shower(sd, connected ? real : 0, (b) => pol[b]));
+    U.push(shower(sd, 0, () => 0));
+  }
+  return { right: used.length == 1 && used[0] == real, any: used.length > 0, T, U };
+}
+const m = (a, f) => a.reduce((s, x) => s + +f(x), 0) / a.length;
+for (const c of [true, false])
+  for (const E of (process.argv[2] || "3,10,30,100").split(",").map(Number)) {
+    const R = Array.from({ length: 100 }, (_, k) => trial(k, E, c)),
+      T = R.flatMap((r) => r.T),
+      U = R.flatMap((r) => r.U);
+    console.log(
+      c ? "connected   " : "disconnected",
+      String(E).padStart(2),
+      "showers to explore: right switch and no other",
+      (100 * m(R, (r) => r.right)).toFixed(0) + "%, picked any",
+      (100 * m(R, (r) => r.any)).toFixed(0) + "% | new showers: clean",
+      (100 * m(T, (x) => x.clean)).toFixed(1),
+      "vs",
+      (100 * m(U, (x) => x.clean)).toFixed(1),
+      "harm",
+      m(T, (x) => x.harm).toFixed(2),
+      "vs",
+      m(U, (x) => x.harm).toFixed(2),
+      "s, switched",
+      m(T, (x) => x.sw).toFixed(1),
+    );
+  }
 >>>>> END

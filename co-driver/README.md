@@ -14,6 +14,7 @@ Choose the time between looks so that the process reacts within about 5 to 35 lo
 - `story/`: how the question changed, with Michael's quotes (he agreed). Philia is prepared on the shower and engineer pages (`window.philiaPage`), but only appears when the address ends in `?philia`.
 - `engineer/`: the inside of the controller for someone who can read a model matrix. `handover.txt`: everything in one file for any AI, written by `build_handover.py` (it takes the expected numbers from environment variables A to G and E1; the commands are listed in the file's section 6).
 - `test/steptest.mjs [first seed] [runs] [1 = old house] [troubles]`: a normal MPC after a ten-minute step test. On 4001-4060 with version 3: modern 63%, taps swapped (`0 0,4,0,1`) 32%, old house (`1 9,9,9,9`) 20%. With version 2: 68, 34, 20%.
+- `test/bias.mjs`: does a reacting operator bias the gains (yes, with strong disturbances). `test/third.mjs`: can a learner find the third handle among four unnamed switches. Both came out of a discussion with ChatGPT on 29 Dec 2026. Tried and rejected there: a larger random walk on the gains (1e-5 instead of 2e-6). Modern shower 55 -> 61%, but the plasma and `other.mjs` never got to steering.
 - `test/run.mjs [first seed] [runs] [print] [help] [troubles] [1 = old house]`: scripted operator against co-driver.
 - `test/other.mjs [runs] [learning looks] [first seed]`: a different process, 3 handles and 3 readings, same controller file.
 - `test/limit.mjs [first seed] [runs] [1 = old house]`: what the best fixed taps would reach.
