@@ -287,14 +287,15 @@ async function call(body,url){
  if(!r.ok)throw Object.assign(new Error('http'),{status:r.status});return r.json()}
 const where=()=>({title:(document.title||'').slice(0,120),path:(location.pathname||'/').slice(0,120),time:new Date().toString().slice(0,21)});
 
-const seen=()=>{try{const n=OWN.now?String(OWN.now()).slice(0,2600):'';return n?'['+n+']\n':''}catch(e){return ''}};
+/* The server cuts every message at 1500 characters. So the page's note travels in pieces, as messages of its own, and the question always arrives whole. */
+const seen=()=>{try{let n=OWN.now?String(OWN.now()).slice(0,4200):'';const a=[];while(n){let e=n.length;if(e>1400){e=n.lastIndexOf('. ',1400)+1;if(e<700)e=1400}a.push({role:'user',content:'['+n.slice(0,e).trim()+']'});n=n.slice(e).trim()}return a}catch(e){return []}};
 async function send(text){
  if(busy||!text)return;busy=true;sync();stopVoice();face.stop();menu.hidden=true;
  const ch=log.querySelector('.chips');if(ch)ch.remove();
  const mine={role:'user',content:text,ts:Date.now()};chat.push(mine);save();bubble('u',text,mine.ts);
  const dots=document.createElement('div');dots.className='dots';dots.innerHTML='<i></i><i></i><i></i>';put(dots);status('typing');face.pose('thinking');
  try{
-  const d=await call({messages:chat.map((m,i)=>({role:m.role,content:(i===0&&peekLine?'[A moment ago you said in your speech bubble: '+peekLine+']\n':'')+(i===chat.length-1?seen():'')+m.content})),note:rem.checked?(LS('note')||''):'',page:where()});
+  const d=await call({messages:chat.flatMap((m,i)=>[...(i===chat.length-1?seen():[]),{role:m.role,content:(i===0&&peekLine?'[A moment ago you said in your speech bubble: '+peekLine+']\n':'')+m.content}]),note:rem.checked?(LS('note')||''):'',page:where()});
   dots.remove();face.pose('');
   const raw=String(d.reply||'').replace(/\*\*(.+?)\*\*/g,'$1').replace(/^#+\s*/gm,'');
   const ts=Date.now(),msg={role:'assistant',content:raw,ts};chat.push(msg);save();sinceNote++;clearTimeout(noteT);noteT=setTimeout(remember,12000);
