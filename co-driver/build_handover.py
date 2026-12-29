@@ -38,6 +38,7 @@ The interface:
     c = new CoDriver({{mvs:[{{lo,hi,speed}}], cvs:[{{lo,hi,target,tol,max}}]}})
     c.look(readings, handles)   once per look. Returns stage (0 watches, 1 suggests, 2 steers), want, move, why, ask
     c.permit(true)              only the operator may turn steering on
+    c.wait()                    the operator says: something happened, it will pass. Until the readings rest, a surprise is no reason to hand back
 tol is the equal concern error, max an optional constraint. Choose the time between looks so that the process reacts within about 5 to 35 looks. That is the one thing it silently assumes.
 
 
@@ -101,7 +102,7 @@ Then the question changed from "hold 38 degC" to "get clean without getting hurt
   Stepping aside is a third handle. In a plant it is called the off-spec tank.
 
 
-All of this is version 3 of the controller, the one in this file. It was changed for the plasma below. Versions 2 and 3 on 60 other showers (seeds 8001-8060), no help from the person:
+All of this is version 3 of the controller. The one in this file is version 4: the same plus c.wait(), and without that call it behaves the same. Version 3 was made for the plasma below. Versions 2 and 3 on 60 other showers (seeds 8001-8060), no help from the person:
                             version 2                       version 3
     modern bathroom          51 %,  0.0 s above 43 degC       55 %,  0.0 s
     taps swapped 4 times     28 %,  2.5 s                     27 %,  4.1 s
@@ -139,6 +140,7 @@ So a learner can find out which switch prevents harm. That harm can be avoided a
       hot tap:  no extra disturbance 1.24 / 1.25,  slow one of 2 degC 1.23 / 1.18,  of 4 degC 1.27 / 1.05
   So the bias from feedback grows with the unexplained disturbance, and even without it a large error remains. Small moves for no reason helped in the undisturbed shower.
 - A larger random walk on the gains looked like the repair: in the modern shower better coverage and more time on target. On the plasma it never came to steering, so it was not taken over.
+- It gives up too easily when something passes by. In a simulated sauna with the door left open, handing back led to 44 min too hot; with c.wait() under 1 (40 unseen runs). Pressed for something that stays, like swapped taps, it can do harm: 11 instead of 0.2 s above 43 degC in the shower.
 - The play it finds is rough, often 2 to 3.5 % where 5 % is true.
 - It makes no test moves of its own. It asks the operator.
 - No integrating readings, no measured disturbances, no steady-state economics.

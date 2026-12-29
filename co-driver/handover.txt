@@ -34,6 +34,7 @@ The interface:
     c = new CoDriver({mvs:[{lo,hi,speed}], cvs:[{lo,hi,target,tol,max}]})
     c.look(readings, handles)   once per look. Returns stage (0 watches, 1 suggests, 2 steers), want, move, why, ask
     c.permit(true)              only the operator may turn steering on
+    c.wait()                    the operator says: something happened, it will pass. Until the readings rest, a surprise is no reason to hand back
 tol is the equal concern error, max an optional constraint. Choose the time between looks so that the process reacts within about 5 to 35 looks. That is the one thing it silently assumes.
 
 
@@ -97,7 +98,7 @@ Then the question changed from "hold 38 degC" to "get clean without getting hurt
   Stepping aside is a third handle. In a plant it is called the off-spec tank.
 
 
-All of this is version 3 of the controller, the one in this file. It was changed for the plasma below. Versions 2 and 3 on 60 other showers (seeds 8001-8060), no help from the person:
+All of this is version 3 of the controller. The one in this file is version 4: the same plus c.wait(), and without that call it behaves the same. Version 3 was made for the plasma below. Versions 2 and 3 on 60 other showers (seeds 8001-8060), no help from the person:
                             version 2                       version 3
     modern bathroom          51 %,  0.0 s above 43 degC       55 %,  0.0 s
     taps swapped 4 times     28 %,  2.5 s                     27 %,  4.1 s
@@ -135,6 +136,7 @@ So a learner can find out which switch prevents harm. That harm can be avoided a
       hot tap:  no extra disturbance 1.24 / 1.25,  slow one of 2 degC 1.23 / 1.18,  of 4 degC 1.27 / 1.05
   So the bias from feedback grows with the unexplained disturbance, and even without it a large error remains. Small moves for no reason helped in the undisturbed shower.
 - A larger random walk on the gains looked like the repair: in the modern shower better coverage and more time on target. On the plasma it never came to steering, so it was not taken over.
+- It gives up too easily when something passes by. In a simulated sauna with the door left open, handing back led to 44 min too hot; with c.wait() under 1 (40 unseen runs). Pressed for something that stays, like swapped taps, it can do harm: 11 instead of 0.2 s above 43 degC in the shower.
 - The play it finds is rough, often 2 to 3.5 % where 5 % is true.
 - It makes no test moves of its own. It asks the operator.
 - No integrating readings, no measured disturbances, no steady-state economics.
@@ -237,6 +239,7 @@ export class CoDriver {
     this.back = null;
     this.opens = [];
     this.turn = 0;
+    this.since = null; /* the look at which the operator said: something happened, wait */
     this.nextFit = 40;
     this.dirty = false;
     this.S = this.fresh(list.mvs.map(() => 0));
@@ -356,6 +359,7 @@ export class CoDriver {
     this.off = off;
     this.G = this.gains();
     this.want = k > 12 ? this.plan(x) : x.slice();
+    if (this.since !== null) this.settle();
     const st = this.judge(off, ok);
     /* from where the handle should really be to where it has to be turned: through the play, and no reversal for next to nothing */
     const out = (t) =>
@@ -379,7 +383,22 @@ export class CoDriver {
         return un(v + clip(d, -s, s), i);
       });
     }
-    return { stage: this.stage, want: out(this.want).map(un), move, why: this.why, ask: this.ask() };
+    return { stage: this.stage, want: out(this.want).map(un), move, why: this.why, ask: this.ask(), waiting: this.since !== null };
+  }
+  /* The operator says: something happened, and it will pass. The program keeps steering and learning, but until the readings
+     have come to rest (60 looks at the latest) it does not take the surprise as a reason to give up.
+     A reading that leaves its range still ends the steering. */
+  wait(on = true) {
+    this.since = on ? this.k : null;
+    if (!on) for (const c of this.cv) c.err = 0;
+  }
+  settle() {
+    const k = this.k - 1,
+      n = k - this.since,
+      m = (a, i) => (this.y[a][i] + this.y[a - 1][i] + this.y[a - 2][i]) / 3,
+      still =
+        n > 7 && this.cv.every((c, i) => Math.abs(m(k, i) - m(k - 5, i)) < (this.list.cvs[i].tol / this.R[i]) * Math.max(0.5, c.usual));
+    if (still || n >= L) this.wait(false);
   }
   /* learn from look k: where the handles really are behind their play, then the Kalman step for every reading */
   step(S, k) {
@@ -616,10 +635,11 @@ export class CoDriver {
         !fresh && this.cv.some((c) => c.err > 2.5 * Math.max(1, 1.5 * c.usual))
           ? this.bad + 1
           : Math.max(0, this.bad - 1);
+      if (this.since !== null) this.bad = 0;
       const y = this.y[this.k - 1],
         hard = y.some((v) => v > 1.02 || v < -0.02) && !fresh;
       if (ok) this.care = Math.min(1, this.care + 0.012);
-      this.long = worst > 1.5 ? (this.long || 0) + 1 : 0;
+      this.long = worst > 1.5 && this.since === null ? (this.long || 0) + 1 : 0;
       if (hard && !this.back) {
         this.stage = 2;
         return this.hand("limit");
@@ -1211,6 +1231,7 @@ for (let q = 0; q < NN; q++) {
         A.event(x[1]);
         B.event(x[1]);
       }
+    if (process.env.WAIT !== undefined && ev.some((x) => t == x[0] + +process.env.WAIT)) c.wait();
     const ya = A.read(),
       yb = B.read(),
       full = t % EV_S == 0,
@@ -2104,6 +2125,7 @@ for (let q = 0; q < NN; q++) {
     };
     let o = null;
     if (!run(A, 0)) {
+      if (EV != "-" && process.env.WAIT !== undefined && t == TW + 225 + +process.env.WAIT) c.wait();
       const y = A.read();
       o = c.look(y, A.cmd);
       if (st.ready === null && o.stage > 0) st.ready = t;
