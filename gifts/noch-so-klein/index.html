@@ -1,0 +1,49 @@
+<!doctype html>
+<html lang="de"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex,nofollow"><title>Für die Familie</title><meta name="theme-color" content="#f6ead0"><link rel="icon" type="image/png" href="../../icons/favicon-64.png">
+<style>
+@font-face{font-family:"DM Sans";src:url(../../fonts/dm-sans-regular.woff2) format("woff2");font-weight:400}@font-face{font-family:"DM Sans";src:url(../../fonts/dm-sans-bold.woff2) format("woff2");font-weight:500 700}@font-face{font-family:Fraunces;src:url(../../fonts/fraunces-regular.woff2) format("woff2")}
+:root{color-scheme:light;--paper:#f6ead0;--ink:#33291c;--soft:#675739;--line:#8f7b55;--sun:#f0b429;--bad:#a3321d}
+*{box-sizing:border-box}[hidden]{display:none!important}
+body{margin:0;background:var(--paper);color:var(--ink);font:17px/1.5 "DM Sans",system-ui,sans-serif}
+a{color:inherit}button,input{font:inherit}:focus-visible{outline:3px solid #2f6f8f;outline-offset:3px}
+#lock{min-height:100svh;display:grid;place-items:center}form{width:min(100%,380px);padding:24px}
+h1{font:400 2.1rem/1.15 Fraunces,Georgia,serif;margin:0 0 8px;text-wrap:balance}form p{color:var(--soft);margin:0 0 20px}
+input[type=password]{width:100%;min-height:50px;padding:0 14px;border:1px solid var(--line);border-radius:12px;background:#fffdf8;color:var(--ink)}
+label{display:flex;gap:10px;align-items:center;min-height:44px;margin-top:6px;color:var(--soft)}
+#go{width:100%;min-height:50px;margin:8px 0 0;font-weight:700;border:0;border-radius:12px;background:var(--sun);color:var(--ink);cursor:pointer}
+#msg{min-height:1.6em;margin-top:12px;color:var(--bad)}
+main{max-width:960px;margin:0 auto;padding:12px 16px 72px}
+.top a{min-height:44px;display:inline-flex;align-items:center}
+header{text-align:center;margin:12px 0 20px}header p{margin:0;color:var(--soft);font:400 1.15rem/1.4 Fraunces,Georgia,serif}
+img{display:block;width:100%;height:auto;border-radius:6px}
+section{margin:0 0 56px}section>img{margin-top:16px}
+video{display:block;width:100%;aspect-ratio:16/9;background:#000;border-radius:14px}
+#read h1{text-align:center;margin:8px 0 6px}#read .by{text-align:center;color:var(--soft);margin:0 0 20px}
+.words{font:400 1.2rem/1.6 Fraunces,Georgia,serif;text-align:center;margin:32px auto 0;max-width:30em}.words p{margin:0 0 1.2em}
+</style></head><body>
+<div id="lock"><form id="f"><h1>Ein kleiner Film für die Familie</h1><p>Bitte das Familienpasswort eingeben.</p>
+<input id="pw" type="password" autocomplete="current-password" aria-label="Passwort" required><label><input id="keep" type="checkbox"> <span>Auf diesem Gerät merken</span></label>
+<button id="go">Öffnen</button><div id="msg" role="status" aria-live="polite"></div></form></div>
+<main id="book" hidden><div class="top"><a href="../">← Zurück</a></div><div id="read"></div></main>
+<script>
+const SALT="RtLlQYiHjaYjiIqLiz9z8w==",ALT=["5En9Fi7yXdM5gJjAwNDNI+//x7jHEjG5MDT1+Ar+OVjfkUoZVb/BoxUaCvUxjAWqv2JHNzWVGpvJ0/zaCmI/xsjoA5o31stXnqxxDg==","VOCRKWoYiYZiQJevr1Jpi0BDE7HO2GLYJegA+zUmxumdMQRiOiDBEw9Jcg9HDdiupzW0+kAD0G4Y1Rvx9kv4muzACluGvT8Aj6gtKg=="],V="?v=9cecf923226e",$=i=>document.getElementById(i),S=crypto.subtle,u8=s=>Uint8Array.from(atob(s),c=>c.charCodeAt(0));
+let K;const dec=(k,d)=>S.decrypt({name:"AES-GCM",iv:d.slice(0,12)},k,d.slice(12));
+const raw=async f=>{const r=await fetch(f+V);if(!r.ok)throw 0;return new Uint8Array(await r.arrayBuffer())};
+async function open_(pw,keep,quiet){$("msg").textContent="Wird geöffnet …";let d;
+ try{d=await raw("page.bin")}catch(e){$("msg").textContent="Das konnte nicht geladen werden. Bitte Internetverbindung prüfen.";return}
+ try{const b=await S.importKey("raw",new TextEncoder().encode(pw.trim().toLowerCase().replace(/\s+/g,"")),"PBKDF2",false,["deriveKey"]);
+  const der=s=>S.deriveKey({name:"PBKDF2",salt:s,iterations:250000,hash:"SHA-256"},b,{name:"AES-GCM",length:256},false,["decrypt"]);let h;
+  try{K=await der(u8(SALT));h=await dec(K,d)}catch(e){h=null}
+  if(!h)for(const a of ALT){try{const w=u8(a),g=await der(w.slice(0,16));K=await S.importKey("raw",await S.decrypt({name:"AES-GCM",iv:w.slice(16,28)},g,w.slice(28)),"AES-GCM",false,["decrypt"]);h=await dec(K,d);break}catch(e){h=null}}
+  if(!h)throw 0;$("read").innerHTML=new TextDecoder().decode(h)}catch(e){$("msg").textContent=quiet?"":"Das Passwort stimmt nicht.";return}
+ if(keep)try{localStorage.setItem("gifts-pw",pw)}catch(e){}
+ document.title="Noch so klein und schon so groß";$("lock").hidden=true;$("book").hidden=false;
+ const v=$("v"),by=document.querySelector(".by"),t=by.textContent;by.textContent="Der Film wird geladen …";
+ const blob=async(f,type)=>URL.createObjectURL(new Blob([await dec(K,await raw(f))],{type}));
+ blob("poster.bin","image/jpeg").then(u=>v.poster=u).catch(()=>{});
+ try{v.src=await blob("film.bin","video/mp4");by.textContent=t}catch(e){by.textContent="Der Film konnte nicht geladen werden. Bitte die Seite neu öffnen."}}
+$("f").onsubmit=e=>{e.preventDefault();open_($("pw").value,$("keep").checked)};
+const L=decodeURIComponent(location.hash.slice(1));
+if(L){history.replaceState(null,"",location.pathname);open_(L,true)}else try{const s=localStorage.getItem("gifts-pw");if(s)open_(s,false,true)}catch(e){}
+</script></body></html>
