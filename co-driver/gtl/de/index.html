@@ -66,7 +66,7 @@
 </main>
 <footer><p>Alles läuft in deinem Browser, nichts wird verschickt. Die Anlage ist simuliert und vereinfacht. Idee: Michael Wartmann. Programm, Simulation und erster Textentwurf: Claude.</p><p><a href="/">Sunflower World</a></p></footer>
 <script type="module">
-import{Reactor,LIST,LOOK,RAMP}from'/co-driver/gtl/gtl.js?v=1';import{Person}from'/co-driver/gtl/person.js?v=1';import{GOALS}from'/co-driver/gtl/goals.js?v=1';import{run,num}from'/co-driver/plant/plant.js?v=3';
+import{Reactor,LIST,LOOK,RAMP}from'/co-driver/gtl/gtl.js?v=1';import{Person}from'/co-driver/gtl/person.js?v=1';import{GOALS}from'/co-driver/gtl/goals.js?v=1';import{run,num}from'/co-driver/plant/plant.js?v=4';
 let ph=0,tank=.3;
 const KIND=[['#8fd0ff','H₂'],['#ff9d4d','CO'],['#9a8ea6','N₂'],['#d9c7e6','leicht']],dots=[...Array(150)].map((_,i)=>[(i*.618034)%1,(i*.754877)%1,((i*.569840)%1-.5)]);
 function draw(x,w,h,S,dt,y){ph+=dt;const l=w*.2,r=w*.77,t=78,b=h-112,rw=Math.min(74,w*.17),rt=t+34,rb=b-34,N=S.now,sum=S.n.reduce((a,v)=>a+v,0),X=S.n.map(v=>v/sum),lost=!!S.lost;

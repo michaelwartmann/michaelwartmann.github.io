@@ -30,6 +30,8 @@ const WORDS = de
       wait: "Bring die Messwerte in ihre grünen Bänder. Ich schaue zu und lerne, was deine Griffe bewirken.",
       ask: (w) => `Das verstehe ich noch nicht: ${w}. Verstell es ein Stück und warte dann, bis nichts mehr passiert.`,
       watch: "Ich schaue zu.",
+      sure: (a, b) => ` Verstanden: ${a} von ${b} Griffen.`,
+      idle: "Der Bediener kommt nicht weiter und bewegt nichts mehr. So kann ich nichts lernen. Drück „Von vorn“ und mach den Ärger erst, wenn ich steuere.",
       other: "Ein Bediener aus dem Skript fährt die Anlage. Ich schaue zu und frage nach dem, was ich noch nicht verstehe.",
       now: "Jetzt",
       steer: "Ich steuere. Fass einen Griff an, und die Anlage gehört wieder dir. Oder gib mir ein anderes Ziel.",
@@ -50,6 +52,8 @@ const WORDS = de
       wait: "Bring the readings into their green bands. I'm watching to learn what your handles do.",
       ask: (w) => `I don't understand this one yet: ${w}. Move it a little, then wait until nothing changes any more.`,
       watch: "I'm watching.",
+      sure: (a, b) => ` Understood: ${a} of ${b} handles.`,
+      idle: "The operator is stuck and moves nothing any more. I can't learn from that. Press “Start over”, and make trouble only once I'm steering.",
       other: "A scripted operator is running the plant. I watch and ask for what I haven't understood yet.",
       now: "Now",
       steer: "I'm steering. Touch a handle and the plant is yours again. Or give me another goal.",
@@ -135,7 +139,7 @@ export function run(C) {
     o = { stage: 0, ask: 0, want: [...S.cmd] };
     model = knows = real = null;
     why = "";
-    acc = n = down = left = taught = 0;
+    acc = n = down = left = taught = moved = 0;
     y = S.read();
     K = C.told ? C.told() : null;
     GOALS[C.first].forEach((v, i) => (L.cvs[i].target = C.today ? y[i] : v));
@@ -190,6 +194,7 @@ export function run(C) {
     if (o.move && !touched) S.cmd = o.move;
     else if (P) {
       P.act(y, L, o.ask);
+      if (S.cmd.some((v, i) => v != u[i])) moved = n;
       if (++taught % 125 == 0 && o.stage == 0) {
         const k = Object.keys(GOALS);
         aim(k[(k.indexOf(goal) + 1) % k.length]);
@@ -237,7 +242,8 @@ export function run(C) {
     } else why = "";
     show();
   }
-  let because = "";
+  let because = "",
+    moved = 0;
   const tale = () => reasons(o.report, HA.map((h) => h.name), RE.map((r) => r.learned || r.name), (i) => num(y[i], RE[i].d) + (RE[i].unit ? " " + RE[i].unit : ""), de);
   const far = (i) => Math.abs(o.want[i] - S.cmd[i]) > HA[i].step * 0.4;
   function show() {
@@ -263,7 +269,7 @@ export function run(C) {
     if (o.why && o.stage < 2 && o.report && !because) because = tale().hand;
     if (why != "limit" && why != "stuck") because = "";
     if (S.lost) s = C.lost[S.lost];
-    else if (P) s = T.other + (w ? ` ${T.now}: ${w}.` : "");
+    else if (P) s = n - moved > 60 ? T.idle : T.other + (w ? ` ${T.now}: ${w}.` : "") + (knows ? T.sure(knows.filter((v) => v > 0.7).length, HA.length) : "");
     else if (o.stage == 2) s = tale().doubt || T.steer;
     else if (o.stage == 1) s = (because || T[why] || "") + (HA.some((_, i) => far(i)) ? T.want : T.leave);
     else s = because ? because : n < 12 ? T.wait : w ? T.ask(w) : T.watch;
@@ -463,6 +469,7 @@ export function run(C) {
   $("other").onclick = () => {
     P = new Person(S);
     taught = 0;
+    moved = n;
     speed(10);
     show();
   };
