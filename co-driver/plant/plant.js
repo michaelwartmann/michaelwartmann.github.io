@@ -1,8 +1,9 @@
 /* The page around a plant: goals, handles, trends, the learned curves and the talk with the program. The column and the reactor use the same file.
    run({ Plant, LIST, LOOK, RAMP, Person, GOALS, first, handles:[{name,unit,d,step,less,more,test}], readings:[{name,unit,d,view}], draw, lost })
-   Optional: words (other sentences), clock(t), tick {every, label(t)}, told() (translates list and readings for the controller), today (start from the present readings).
+   Optional: words (other sentences), clock(t), tick {every, label(t)}, told() (translates list and readings for the controller), today (start from the present readings), philia {name, chips, facts} (she can be asked about the page).
    Returns a function that stops it. */
 import { why as reasons } from "../why.js?v=1";
+import { philia, troubles } from "../philia.js?v=1";
 const $ = (i) => document.getElementById(i),
   de = document.documentElement.lang == "de",
   cl = (x, a, b) => Math.max(a, Math.min(b, x));
@@ -524,6 +525,27 @@ export function run(C) {
   addEventListener("resize", matrix);
   reset();
   window.co = { get S() { return S; }, get o() { return o; }, get n() { return n; } };
+  if (C.philia)
+    philia({
+      ...C.philia,
+      state: () => ({
+        time: `hour ${num(S.t / 60, 1)} of plant time`,
+        stage: o.stage,
+        scripted: !!P,
+        lost: S.lost,
+        say: $("say").textContent,
+        goal: document.querySelector("#goals [aria-pressed=true]")?.textContent || goal,
+        trouble: troubles((b) => b.classList.contains("on")),
+        hands: HA.map((h, i) => ({ name: h.name, value: `${num(S.cmd[i], h.d)} ${h.unit}`, want: num(o.want[i], h.d), knows: knows ? knows[i] : 0 })),
+        reads: RE.map((q, i) => ({ name: q.name, value: `${num(y[i], q.d)} ${q.unit}`.trim(), target: num(L.cvs[i].target, q.d), tol: num(L.cvs[i].tol, 2), max: L.cvs[i].max && num(L.cvs[i].max, 1) })),
+        effects: model
+          ? HA.map((h, i) => {
+              const k = h.test / (LIST.mvs[i].hi - LIST.mvs[i].lo);
+              return `${h.name} ${h.test > 0 ? "+" : ""}${num(h.test, h.d)} ${h.unit}: ` + RE.map((q, j) => `${q.name} ${num(model[j][i][36][0] * k, 2)} give or take ${num(Math.abs(model[j][i][36][1] * k), 2)}`).join(", ");
+            })
+          : [],
+      }),
+    });
   requestAnimationFrame(frame);
   return () => {
     dead = true;

@@ -62,9 +62,9 @@
   <li><b>Fluten.</b> Es kennt nur gerade Linien und sieht diese Klippe nicht. Es bleibt unter der roten Linie, und ohne Ärger hat das gereicht. Mit verschmutzter Packung oder zu starker Zulaufpumpe kam es in manchen Läufen trotzdem darüber, kürzer als der Bediener.</li></ul>
 </section>
 </main>
-<footer><p>Alles läuft in deinem Browser, nichts wird verschickt. Die Anlage ist simuliert und vereinfacht. Idee: Michael Wartmann. Programm, Simulation und erster Textentwurf: Claude.</p><p><a href="/">Sunflower World</a></p></footer>
+<footer><p>Alles läuft in deinem Browser. Was du Philia schreibst, wird mit einer Notiz über das, was du siehst, verschickt. Die Anlage ist simuliert und vereinfacht. Idee: Michael Wartmann. Programm, Simulation und erster Textentwurf: Claude.</p><p><a href="/">Sunflower World</a></p></footer>
 <script type="module">
-import{Column,LIST,LOOK}from'/co-driver/column/column.js?v=1';import{Person}from'/co-driver/column/person.js?v=1';import{GOALS}from'/co-driver/column/goals.js?v=1';import{run,num}from'/co-driver/plant/plant.js?v=4';
+import{Column,LIST,LOOK}from'/co-driver/column/column.js?v=1';import{Person}from'/co-driver/column/person.js?v=1';import{GOALS}from'/co-driver/column/goals.js?v=1';import{run,num}from'/co-driver/plant/plant.js?v=5';
 let ph=0;
 const mix=(a,b,t)=>a.map((v,i)=>Math.round(v+(b[i]-v)*t)),rgb=(c,a=1)=>`rgba(${c.join(',')},${a})`,WATER=[56,132,214],METH=[246,156,58],tone=x=>mix(WATER,METH,Math.max(0,Math.min(1,x)));
 const drop=[...Array(46)].map((_,i)=>[(i*.618)%1,(i*.377)%1,.7+(i*.23)%.6]);
@@ -98,6 +98,8 @@ function draw(x,w,h,S,dt,y){ph+=dt;const F=S.flows,cx=w*.42,W=Math.min(92,w*.2),
   for(let i=0;i<7;i++){const a=cx-39+i*13,s=5+10*Math.max(.05,q)+2.4*Math.sin(ph*9+i*2);x.fillStyle=i%2?'#ffb02e':'#ff7a3c';x.beginPath();x.moveTo(a-5,by+62);x.quadraticCurveTo(a-4,by+56,a,by+61-s);x.quadraticCurveTo(a+4,by+56,a+5,by+62);x.fill()}
   const wy=Math.min(by-24,h-90);flow([[cx+52,by+26],[right-52,by+26],[right-52,wy+30],[right-30,wy+30]],cB,F.B,1.5+F.B*.5);tank(right,wy,cB,'Wasser',num(lab[1],1)+' % Methanol')}
 run({Plant:Column,LIST,LOOK,Person,GOALS,first:'normal',draw,lost:{},
+  philia:{name:['the column','die Kolonne'],chips:[['What is going on right now?','Why does this take so long?','Would you trust this program?'],['Was passiert hier gerade?','Warum dauert das so lange?','Würdest du dem Programm trauen?']],
+   facts:'The plant: a small simulated distillation column, methanol up, water down, ten stages, published boiling data. Handles: reflux, heat, cooling. After a change it takes about four hours to settle; heat works in minutes at the top and in hours at the bottom. Too much heat and reflux together flood the packing: the pressure drop jumps, and it only drains when you go back well below that point. The program does not know this cliff. It looks every 8 minutes of plant time and usually needs about 24 plant hours of watching. Michael once ran a column like this as a student at BASF. Test, 20 unseen runs of 67 hours, time with all readings near target, scripted operator alone against with the program: no trouble 63 and 93 percent, more water in the feed 42 and 85, feed pump surges 57 and 85, warm cooling water 57 and 90, sticky valves 49 and 81, dirty packing 58 and 88, reflux and heat swapped 21 and 55. The operator is a simple script, so beating him proves little. It failed: with swapped handles it often floods the column first.'},
   handles:[{name:'Rücklauf',unit:'%',d:0,step:1,test:4,less:'weniger',more:'mehr'},{name:'Heizung',unit:'kW',d:2,step:.05,test:.2,less:'weniger',more:'mehr'},{name:'Kühlung',unit:'%',d:0,step:1,test:3,less:'weniger',more:'mehr'}],
   readings:[{name:'Temperatur oben',unit:'°C',d:1,view:[62,74],mat:1.6},{name:'Temperatur unten',unit:'°C',d:1,view:[66,98],mat:6},{name:'Druck',unit:'mbar',d:0,view:[900,1100],mat:50},{name:'Druckverlust',unit:'mbar',d:1,view:[0,16],mat:1.2}]});
 </script>

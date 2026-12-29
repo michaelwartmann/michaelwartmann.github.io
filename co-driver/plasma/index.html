@@ -94,9 +94,9 @@ ul{padding-left:1.1em;max-width:62ch;margin:.6em 0 0}li{margin:.35em 0}footer{pa
   <li><b>It wastes current.</b> All eight magnets can drift up or down together without changing the shape much. Nobody told it to care, so it doesn't.</li></ul>
 </section>
 </main>
-<footer><p>Everything runs in your browser and nothing is sent. The plasma is simulated and simplified. Idea: Michael Wartmann. Program, simulation and first draft of the text: Claude. First came <a href="/co-driver/shower/">the shower</a>.</p><p><a href="/">Sunflower World</a></p></footer>
+<footer><p>Everything runs in your browser. What you write to Philia is sent, with a note about what you see. The plasma is simulated and simplified. Idea: Michael Wartmann. Program, simulation and first draft of the text: Claude. First came <a href="/co-driver/shower/">the shower</a>.</p><p><a href="/">Sunflower World</a></p></footer>
 <script type="module">
-import{why as reasons}from'/co-driver/why.js?v=1';
+import{why as reasons}from'/co-driver/why.js?v=1';import{philia,troubles}from'/co-driver/philia.js?v=1';
 import{Plasma,LIST,START,MAG,NG,NR,wall}from'/co-driver/plasma/plasma.js?v=1';import{SHAPES}from'/co-driver/plasma/shapes.js?v=1';import{Person}from'/co-driver/plasma/person.js?v=1';
 const $=i=>document.getElementById(i),de=document.documentElement.lang=='de',cl=(x,a,b)=>Math.max(a,Math.min(b,x)),f=(x,n=0)=>{let s=x.toFixed(n);if(+s==0)s=s.replace('-','');s=s.replace('-','−');return de?s.replace('.',','):s},sg=x=>(Math.round(x)>0?'+':'')+f(x);
 const NAME=['top','top right','right','bottom right','bottom','bottom left','left','top left'],Up=s=>s[0].toUpperCase()+s.slice(1),calm=matchMedia('(prefers-reduced-motion:reduce)').matches;
@@ -176,6 +176,12 @@ $('ev').onclick=e=>{const b=e.target.closest('[data-e]');if(!b||S.lost)return;S.
 function setRate(r){rate=r;document.querySelectorAll('[data-r]').forEach(q=>q.setAttribute('aria-pressed',+q.dataset.r==r))}
 document.querySelectorAll('[data-r]').forEach(b=>b.onclick=()=>setRate(+b.dataset.r));$('go').onclick=()=>{on=!on;$('go').textContent=on?'Pause':'Go on'};$('re').onclick=()=>{setRate(3);reset()};
 document.addEventListener('visibilitychange',()=>prev=performance.now());addEventListener('resize',eight);
-reset();window.co={get S(){return S},get o(){return o}};requestAnimationFrame(frame);
+reset();window.co={get S(){return S},get o(){return o}};
+philia({name:['the plasma','das Plasma'],chips:[['What is going on right now?','Why eight magnets?','Is this like a real fusion machine?'],['Was passiert hier gerade?','Warum acht Magnete?','Ist das wie in einer echten Fusionsanlage?']],
+ facts:'The plant: a simulated plasma in slow motion, held by eight magnets around it. The edge is a true magnetic field line computed from the plasma current and the magnets. When it opens or touches the wall, the plasma is gone and a new one comes. A tall plasma wants to fall up or down; a separate fast loop, 50 corrections a second, holds the middle, and the magnets should take the load off it. Every magnet moves the whole edge, and its field arrives late through a metal wall. Left out: the ring is flat, the current has no structure, no turbulence; a real plasma does all this thousands of times faster. The program looks once a second and usually needs about six minutes of watching. Test, 20 unseen runs of ten minutes, time with all ten readings near target, scripted operator alone against the program: no trouble 73 and 95 percent, burst of heat 66 and 87, dust 68 and 90, a shove 72 and 95, top magnet dies 51 and 93, two cables swapped 25 and 62. The operator is a simple script that turns one magnet at a time, so beating him proves little. It failed: with swapped cables it lost the plasma in 5 of 20 runs, the operator in 6. It also wastes current, because nobody told it to care.',
+ state:()=>{const e=H.length?H[H.length-1]:[0,0,0,0,0];return{time:`minute ${f(S.t/60,1)}, plasmas lost so far ${losses}`,stage:o.stage,scripted:!!P,lost:S.lost,say:$('say').textContent,goal:document.querySelector('#shapes [aria-pressed=true]').textContent,trouble:troubles(b=>b.style.borderColor),
+  hands:NAME.map((s,i)=>({name:'Magnet '+s,value:sg(S.cmd[i])+' %',want:sg(o.want[i]),knows:knows?knows[i]:0})),reads:[{name:'Edge, worst place',value:f(e[1],1)+' cm',target:0,tol:1.5},{name:'Edge, average',value:f(e[2],1)+' cm',target:0,tol:1.5},{name:'Load sideways',value:f(e[3])+' %',target:0,tol:15},{name:'Load up and down',value:f(e[4])+' %',target:0,tol:15}],
+  effects:model?NAME.map((s,i)=>{const m=model[i].slice(0,NG),j=m.reduce((a,v,k)=>Math.abs(v[0])>Math.abs(m[a][0])?k:a,0);return`Magnet ${s} +10 %: strongest at the edge on the side ${NAME[j]}, ${f(m[j][0],1)} cm give or take ${f(m[j][1],1)}`}):[]}}});
+requestAnimationFrame(frame);
 </script>
 </body></html>

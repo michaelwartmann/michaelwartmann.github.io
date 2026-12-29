@@ -288,7 +288,7 @@ async function call(body,url){
 const where=()=>({title:(document.title||'').slice(0,120),path:(location.pathname||'/').slice(0,120),time:new Date().toString().slice(0,21)});
 
 /* The server cuts every message at 1500 characters. So the page's note travels in pieces, as messages of its own, and the question always arrives whole. */
-const seen=()=>{try{let n=OWN.now?String(OWN.now()).slice(0,4200):'';const a=[];while(n){let e=n.length;if(e>1400){e=n.lastIndexOf('. ',1400)+1;if(e<700)e=1400}a.push({role:'user',content:'['+n.slice(0,e).trim()+']'});n=n.slice(e).trim()}return a}catch(e){return []}};
+const seen=()=>{try{let n=OWN.now?String(OWN.now()).slice(0,6500):'';const a=[];while(n){let e=n.length;if(e>1400){e=n.lastIndexOf('. ',1400)+1;if(e<700)e=1400}a.push({role:'user',content:'['+n.slice(0,e).trim()+']'});n=n.slice(e).trim()}return a}catch(e){return []}};
 async function send(text){
  if(busy||!text)return;busy=true;sync();stopVoice();face.stop();menu.hidden=true;
  const ch=log.querySelector('.chips');if(ch)ch.remove();

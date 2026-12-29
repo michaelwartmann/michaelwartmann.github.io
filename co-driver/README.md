@@ -183,3 +183,7 @@ Ready after 121 looks (60 years) and 299 (150 years). Weak: that; CO2 overshoots
 ## Nobody at the wheel
 
 `villages/world.js`: 100 villages of 83 million people on the small Earth, no controller. Each grows to its basics and comfort, tires of luxury, copies neighbours, goes clean, adapts and gets hurt. Eight tendencies from 0 to 1 (`TEND`). `give` (from Popely): no pot; villages propose projects, others pledge effort taken from their own, building starts at a threshold. `w.table` (need seen from everywhere) and `w.stage` (givers share know-how) can be switched off for comparison. AI multiplies everything, coal and luxury included. Both changed after ChatGPT's critique, 29 Dec 2026. Start values are roughly real, all rules are invented. `villages/page.html` holds both languages, `villages/build.py` writes the pages. `test/villages.mjs [runs] [first seed]`: each tendency alone, all, all but one; `test/villages-all.mjs 4 5001`: all 256 combinations, the page's first table.
+
+## Philia
+
+`philia.js` puts Philia in the corner of the sauna, plasma, column and reactor pages: `philia({name, chips, facts, state})`. With every message she gets a note about what the page shows. Column and reactor pass `philia` to `run()` in `plant/plant.js`; a page that doesn't (climate) stays without her. The shower, the maths page and the story have their own `window.philiaPage`. When numbers on a page change, change them in its `facts` too.
