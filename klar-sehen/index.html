@@ -1,0 +1,121 @@
+<!doctype html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Klar sehen</title>
+<meta name="description" content="Sechzehn kleine Übungen, um zu sehen, was da ist. Sixteen small exercises for seeing what’s there.">
+<meta name="theme-color" content="#f7f2e9">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" type="image/png" href="icons/favicon-64.png">
+<link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
+<meta property="og:title" content="Klar sehen · Seeing clearly">
+<meta property="og:image" content="https://xn--iqru82bwkw.xn--rhqv96g/klar-sehen/icons/icon-512.png">
+<style>
+@font-face{font-family:"DM Sans";src:url(../fonts/dm-sans-regular.woff2) format("woff2");font-weight:400;font-display:swap}
+@font-face{font-family:"DM Sans";src:url(../fonts/dm-sans-bold.woff2) format("woff2");font-weight:500 700;font-display:swap}
+@font-face{font-family:Fraunces;src:url(../fonts/fraunces-regular.woff2) format("woff2");font-weight:400;font-display:swap}
+:root{color-scheme:light dark;--bg:#f7f2e9;--card:#fffcf6;--ink:#232c26;--muted:#5f675f;--line:#ddd5c6;--sun:#e8a317;--leaf:#2f5d47;--stage:#1d2b24;--title:Fraunces,Georgia,serif}
+@media (prefers-color-scheme:dark){:root{--bg:#141c18;--card:#1c2621;--ink:#f3ede2;--muted:#b3bcb2;--line:#2f3b34;--sun:#f2b52f;--leaf:#9fd9b2;--stage:#0f1713}}
+*{box-sizing:border-box;min-width:0}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.55 "DM Sans",system-ui,sans-serif;-webkit-font-smoothing:antialiased;overflow-x:clip}
+main{max-width:640px;margin:0 auto;padding:0 max(16px,env(safe-area-inset-right)) 48px max(16px,env(safe-area-inset-left))}
+button{font:inherit;color:inherit;cursor:pointer}
+[hidden]{display:none!important}
+:focus-visible{outline:3px solid var(--leaf);outline-offset:2px}
+header{display:flex;align-items:center;gap:10px;min-height:64px;padding:8px 0}
+header a{flex:none;display:flex;align-items:center;gap:8px;min-height:44px;color:inherit;text-decoration:none}.back::before{content:"";width:11px;height:11px;border-left:2.5px solid;border-bottom:2.5px solid;transform:rotate(45deg);margin-left:4px}header img{width:40px;height:40px;border-radius:10px;display:block}
+header h1{font:400 1.4rem/1.1 var(--title);margin:0;flex:1}
+.langs{display:flex;border:1px solid var(--line);border-radius:12px;overflow:hidden;background:var(--card);flex:none}
+.langs button{all:unset;cursor:pointer;min-width:44px;min-height:42px;display:grid;place-items:center;font-size:.85rem;font-weight:700;color:var(--muted)}
+.langs button[aria-pressed=true]{background:var(--sun);color:#2b2620}.langs button:focus-visible{outline:3px solid var(--leaf);outline-offset:-3px}
+.go{display:flex;align-items:center;justify-content:center;width:100%;min-height:58px;border:0;border-radius:16px;background:var(--sun);color:#2b2620;font-weight:700;font-size:1.1rem}
+/* home: the flower on the evening stage, like the front page */
+.stage{border-radius:24px;background:var(--stage);color:#fff4e4;padding:26px 18px 18px;text-align:center;overflow:hidden}
+.stage h2{font:400 clamp(2.1rem,10vw,3rem)/1.05 var(--title);margin:0}
+#fl{display:block;width:min(100%,420px);margin:4px auto 0;overflow:visible}
+#fl g[role]{cursor:pointer;outline:0}#fl .p{transition:fill .6s,transform .9s cubic-bezier(.2,1.5,.4,1);transform:scale(.72)}#fl .on .p{transform:none}#fl g:focus-visible .p{stroke:#fff;stroke-width:4}
+#fl text{font:700 13px "DM Sans",sans-serif;text-anchor:middle;dominant-baseline:central;pointer-events:none}
+#prog{margin:0 0 14px;color:#c9d2c8}
+.lead{font:400 1.4rem/1.35 var(--title);margin:28px 0 12px;text-wrap:pretty}
+h3{font:400 1.4rem/1.2 var(--title);margin:28px 0 8px}
+ol{margin:0;padding-left:1.3em}ol li{margin-bottom:6px}ol li::marker{font-weight:700;color:var(--leaf)}
+.fine{margin:28px 0 14px;padding-top:16px;border-top:1px solid var(--line);color:var(--muted);font-size:.92rem}
+.quiet{min-height:46px;padding:6px 16px;border-radius:12px;border:1px solid var(--line);background:var(--card);font-weight:700}
+/* one exercise */
+#pic{position:relative;margin:0 -16px}canvas{display:block;width:100%;height:min(54vh,520px);height:min(54svh,520px);min-height:320px;border-radius:0 0 28px 28px;touch-action:pan-y;user-select:none;-webkit-user-select:none;-webkit-touch-callout:none;cursor:pointer}
+@media (min-width:680px){#pic{margin:0}canvas{border-radius:28px}}
+.hint{display:flex;gap:12px;align-items:center;justify-content:space-between;margin:12px 0 0;color:var(--muted);line-height:1.35}.hint button{flex:none;color:var(--ink)}
+#t{font:400 clamp(2rem,9vw,2.8rem)/1.08 var(--title);margin:20px 0 10px;text-wrap:balance}
+#idea{font-size:1.1rem;margin:0 0 16px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:14px 16px;margin:0 0 10px}.card b{display:block;font-size:.88rem;color:var(--leaf)}.card p{margin:2px 0 0;font-size:1.1rem}.card #day{font:400 1.45rem/1.25 var(--title)}
+#src{font-size:.88rem;color:var(--muted);margin:12px 0 0}
+.act{display:grid;grid-template-columns:58px minmax(0,1fr) 58px;gap:10px;margin:18px 0 0}.act .quiet{padding:0;min-height:58px;font-size:1.3rem}
+@media (prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+</head>
+<body>
+<main>
+<header><a id="up" href="../"><img src="../icons/icon-192.png" alt="" width="40" height="40"></a><h1 id="name">Klar sehen</h1>
+<div class="langs" role="group" aria-label="Sprache / Language"><button type="button" data-lang="de" lang="de">DE</button><button type="button" data-lang="en" lang="en">EN</button></div></header>
+
+<section id="home">
+  <div class="stage"><h2 id="ask">Sehen, was da ist.</h2><svg id="fl" viewBox="-200 -200 400 400" role="group"></svg><p id="prog" aria-live="polite"></p><button type="button" class="go" id="next"></button></div>
+  <p class="lead" id="in0"></p><p id="in1"></p>
+  <h3 id="how"></h3><ol id="steps"></ol>
+  <p class="fine" id="foot"></p><button type="button" class="quiet" id="again"></button>
+</section>
+
+<section id="one" hidden>
+  <div id="pic"><canvas id="cv" role="img"></canvas></div>
+  <div class="hint"><span id="hint"></span><button type="button" class="quiet" id="show"></button></div>
+  <h2 id="t" tabindex="-1"></h2><p id="idea"></p>
+  <div class="card"><b id="doT"></b><p id="do"></p></div>
+  <div class="card"><b id="dayT"></b><p id="day"></p></div>
+  <div class="act"><button type="button" class="quiet" id="prev">←</button><button type="button" class="go" id="ok"></button><button type="button" class="quiet" id="nxt">→</button></div>
+  <p id="src"></p>
+</section>
+</main>
+<script src="texts.js"></script>
+<script src="scenes.js"></script>
+<script>
+const KEY='klar-sehen',today=()=>{const d=new Date();return[d.getFullYear(),d.getMonth()+1,d.getDate()].join('-')};
+let last='',armed=0,view=-1;
+try{const o=JSON.parse(localStorage.getItem(KEY)||'{}');done=new Set((o.done||[]).filter(k=>TXT[k]));last=o.last||''}catch(e){}
+try{lang=localStorage.getItem('lang')||(navigator.language||'en').slice(0,2)}catch(e){lang=(navigator.language||'en').slice(0,2)}
+if(lang!=='de')lang='en';
+const save=()=>{try{localStorage.setItem(KEY,JSON.stringify({done:[...done],last}))}catch(e){}};
+const nextOpen=()=>{const i=E.findIndex(e=>!done.has(e.k));return i<0?0:i};
+/* the flower: one petal per exercise, seeds in the golden angle */
+const PET='M0,-66C34,-104 30,-158 0,-190C-30,-158 -34,-104 0,-66Z';
+$('fl').innerHTML=E.map((e,i)=>{const a=i*22.5,r=a*Math.PI/180;return`<g role="link" tabindex="0" data-i="${i}"><g transform="rotate(${a})"><path d="${PET}" fill="transparent"/><path class="p" d="${PET}"/></g><text x="${(Math.sin(r)*114).toFixed(1)}" y="${(-Math.cos(r)*114).toFixed(1)}">${i+1}</text></g>`}).join('')+'<circle r="70" fill="#5a3517"/>'+Array.from({length:150},(_,i)=>{const q=(i+1)*2.39996,r=5.4*Math.sqrt(i+1);return`<circle class="s" cx="${(Math.cos(q)*r).toFixed(1)}" cy="${(Math.sin(q)*r).toFixed(1)}" r="2.3"/>`}).join('');
+function flower(){const n=done.size,u=UI[lang];document.querySelectorAll('#fl g[data-i]').forEach((g,i)=>{const on=done.has(E[i].k),p=g.querySelector('.p');g.classList.toggle('on',on);p.setAttribute('fill',on?(i%2?'#f2b52f':'#e8a317'):'#33493d');g.querySelector('text').setAttribute('fill',on?'#3a2600':'#e6eee4');g.setAttribute('aria-label',`${u.ex} ${i+1}: ${TXT[E[i].k][lang][0]}${on?', '+u.open:''}`)});
+document.querySelectorAll('#fl .s').forEach((s,i)=>s.setAttribute('fill',i<150*n/16?'#f0b244':'#7d5128'));
+$('prog').textContent=u.prog(n)+(n&&n<16&&last===today()?'. '+u.today:'');$('next').textContent=n&&n<16?u.go(nextOpen()+1):n?u.again:u.start;$('again').hidden=!n||n===16;$('again').textContent=u.again;armed=0}
+function words(){const u=UI[lang];document.documentElement.lang=lang;document.querySelectorAll('.langs button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.lang===lang));
+$('name').textContent=u.name;$('ask').textContent=u.ask;$('in0').textContent=u.intro[0];$('in1').textContent=u.intro[1];$('how').textContent=u.how;$('steps').innerHTML=u.steps.map(s=>`<li>${s}</li>`).join('');$('foot').textContent=u.foot;flower();
+$('up').setAttribute('aria-label',view<0?u.hub:u.back);$('up').href=view<0?'../':'#';$('up').className=view<0?'':'back';document.title=u.name;
+if(view>=0){const e=E[view],x=TXT[e.k][lang];document.title=x[0]+' · '+u.name;$('name').textContent=u.of(view+1);['t','idea','do','day','hint'].forEach((k,i)=>$(k).textContent=x[i]);$('src').textContent=u.src+x[5]+'.';cv.setAttribute('aria-label',x[0]+'. '+x[4]);$('doT').textContent=u.doT;$('dayT').textContent=u.day;$('show').textContent=u.show;$('show').hidden=!!e.noauto;$('ok').textContent=done.has(e.k)?u.ok2+' ✓':u.ok;$('prev').setAttribute('aria-label',u.ex+' '+((view+15)%16+1));$('nxt').setAttribute('aria-label',u.ex+' '+((view+1)%16+1))}}
+const fresh=()=>{auto=0;P.on=false;st=W>1&&view>=0?E[view].init():{}};
+const size=()=>{const r=cv.getBoundingClientRect(),w=Math.round(r.width),h=Math.round(r.height);if(w<2||(w===W&&h===H))return;const d=Math.min(2,devicePixelRatio||1);W=w;H=h;cv.width=W*d;cv.height=H*d;c.setTransform(d,0,0,d,0,0);fresh()};
+function route(){const n=+location.hash.slice(1);view=n>=1&&n<=16?n-1:-1;$('home').hidden=view>=0;$('one').hidden=view<0;if(view>=0){size();fresh();cv.style.touchAction=E[view].pan||'pan-y'}words();scrollTo(0,0)}
+addEventListener('hashchange',route);
+$('up').onclick=e=>{if(view>=0){e.preventDefault();location.hash=''}};
+$('fl').onclick=e=>{const g=e.target.closest('g[data-i]');if(g)location.hash=+g.dataset.i+1};$('fl').onkeydown=e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();e.target.closest('g[data-i]')?.dispatchEvent(new MouseEvent('click',{bubbles:true}))}};
+const reset=b=>{if(!armed){armed=1;b.textContent=UI[lang].sure;return}done.clear();last='';save();flower();scrollTo(0,0)};
+$('next').onclick=()=>done.size===16?reset($('next')):location.hash=nextOpen()+1;$('again').onclick=()=>reset($('again'));
+$('prev').onclick=()=>location.hash=(view+15)%16+1;$('nxt').onclick=()=>location.hash=(view+1)%16+1;
+$('ok').onclick=()=>{const k=E[view].k,was=done.has(k);location.hash='';if(!was)setTimeout(()=>{done.add(k);last=today();save();flower()},450)};
+$('show').onclick=()=>{fresh();auto=1;E[view].demo?.()};
+document.querySelectorAll('.langs button').forEach(b=>b.onclick=()=>{lang=b.dataset.lang;try{localStorage.setItem('lang',lang)}catch(e){}words()});
+const at=e=>{const r=cv.getBoundingClientRect();return[e.clientX-r.left,e.clientY-r.top]};
+cv.addEventListener('pointerdown',e=>{const[x,y]=at(e);Object.assign(P,{x,y,px:x,py:y,on:true});try{cv.setPointerCapture(e.pointerId)}catch(_){}E[view].down?.(x,y)});
+cv.addEventListener('pointermove',e=>{if(!P.on)return;const[x,y]=at(e);E[view].move?.(x,y);P.px=x;P.py=y});
+for(const n of['pointerup','pointercancel'])cv.addEventListener(n,()=>{P.on=false});cv.addEventListener('contextmenu',e=>e.preventDefault());
+new ResizeObserver(size).observe(cv);route();
+let old=0;const tick=n=>{const dt=Math.min(.05,(n-old)/1000||0);old=n;if(view>=0&&W>1){if(!calm)time+=dt;E[view].draw(time,dt)}requestAnimationFrame(tick)};requestAnimationFrame(tick);
+if('serviceWorker'in navigator)navigator.serviceWorker.register('sw.js').catch(()=>{});
+</script>
+</body>
+</html>
