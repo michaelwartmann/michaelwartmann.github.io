@@ -125,3 +125,7 @@ What the list has to get right: CO2 is a tank (integrating), a step-response mod
 | two handles swapped | 22 / 34 | 5 / 24 |
 
 Ready after 121 looks (60 years) and 299 (150 years). Weak: that; CO2 overshoots from today's emissions; it can't say that a goal is out of reach for good.
+
+## Nobody at the wheel
+
+`villages/world.js`: 100 villages of 83 million people on the small Earth, no controller. Each grows to its basics and comfort, tires of luxury, copies neighbours, goes clean, adapts and gets hurt. Seven tendencies from 0 to 1 (`TEND`). Start values are roughly real, all rules are invented. `villages/index.html` is the page (English only so far). `test/villages.mjs [runs] [first seed]`: each tendency alone, all, all but one; the page's table is `20 5001`.

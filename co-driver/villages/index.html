@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><title>Nobody at the wheel</title>
+<meta name="claude:search" content="An interactive simulation of the world as 100 villages on a small Earth, with no central controller. Set tendencies such as AI help, new energy, less waste, boredom with luxury, a sunshade and CO2 storage, then watch a world map, warming, emissions, basics, comfort and nature until 2150. An agent-based climate and society toy.">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<style>
+@font-face{font-family:"DM Sans";src:url(/fonts/dm-sans-regular.woff2) format("woff2");font-weight:400 500}
+@font-face{font-family:"DM Sans";src:url(/fonts/dm-sans-bold.woff2) format("woff2");font-weight:700}
+@font-face{font-family:Fraunces;src:url(/fonts/fraunces-regular.woff2) format("woff2")}
+:root{color-scheme:light;--bg:#f3eee6;--ink:#2a1f33;--soft:#65586e;--sun:#ffc629;--line:#d8cfc6;--ok:#2f6d2a}
+*{box-sizing:border-box;min-width:0}body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.5 "DM Sans",system-ui,sans-serif;overflow-x:clip}
+header,main,footer{max-width:1160px;margin:0 auto;padding:0 16px}header{padding-top:18px}
+h1,h2{font-family:Fraunces,Georgia,serif;font-weight:400;line-height:1.1;margin:0;text-wrap:balance}h1{font-size:clamp(30px,5vw,50px)}h2{font-size:clamp(23px,2.6vw,30px)}
+p{margin:.5em 0 0;max-width:64ch}.key{font-size:14px;color:var(--soft)}
+button{font:inherit;color:inherit;cursor:pointer;border:1px solid var(--line);background:#fff;border-radius:10px;min-height:44px;padding:6px 14px;line-height:1.2}button:hover{border-color:var(--ink)}button[aria-pressed=true]{background:var(--ink);color:#fff;border-color:var(--ink)}:focus-visible{outline:3px solid #0a84c6;outline-offset:2px}
+.bar{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}
+.room{background:#1d1526;border-radius:16px;overflow:hidden;margin-top:14px}#map{display:block;width:100%;aspect-ratio:2/1;min-height:230px}
+.say{background:var(--sun);border-radius:4px 16px 16px 16px;padding:12px 16px;margin-top:12px;height:5.6em;line-height:1.4;display:flex;align-items:center;overflow:hidden}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:24px 32px;margin-top:26px;align-items:start}
+.t{display:grid;grid-template-columns:1fr auto;padding:8px 0 2px;border-top:1px solid var(--line)}.t label{font-weight:700}.t output{font-variant-numeric:tabular-nums;color:var(--soft)}.t small{grid-column:1/3;color:var(--soft);line-height:1.3;font-size:14px}.t input{grid-column:1/3;width:100%;height:40px;margin:0;accent-color:var(--ink)}
+.g{margin-top:12px}.g div{display:flex;justify-content:space-between;gap:10px;align-items:baseline}.g b{flex:none;font-size:18px;font-variant-numeric:tabular-nums}.g i{display:block;height:14px;background:#e4dcd2;border-radius:7px;overflow:hidden;margin-top:3px}.g i u{display:block;height:100%;background:var(--ok);width:0}.g small{color:var(--soft);font-size:14px}
+canvas.c{width:100%;height:120px;display:block;background:#fff;border-radius:6px;margin-top:3px}.r{margin-top:12px}.r div{display:flex;justify-content:space-between}.r b{font-variant-numeric:tabular-nums}
+table{border-collapse:collapse;width:100%;max-width:760px;margin-top:10px;font-variant-numeric:tabular-nums}th,td{text-align:right;padding:8px 6px 8px 0;border-bottom:1px solid var(--line);font-weight:400}th:first-child{text-align:left}thead th{font-size:14px;color:var(--soft);line-height:1.25;vertical-align:bottom}
+section{margin-top:38px}ul{padding-left:1.1em;max-width:66ch}li{margin:.4em 0}footer{padding:36px 16px 44px;font-size:15px;color:var(--soft)}
+@media(max-width:820px){.two{grid-template-columns:minmax(0,1fr)}body{font-size:16px}table{font-size:15px}.say{height:6.6em}}
+</style></head><body>
+<header><h1>Nobody at the wheel</h1>
+<p>The world as 100 villages. Nobody is in charge. Each one looks after itself, copies its neighbours and gets bored of its luxuries. You can't give orders, only decide what happens more by itself.</p>
+<div class="bar" id="pre"><button data-p="now">As today</button><button data-p="ai">AI and new energy</button><button data-p="half">A bit of everything</button><button data-p="all">Everything</button></div></header>
+<main>
+<div class="room"><canvas id="map" role="img" aria-label="World map with 100 villages. Big means it uses much, brown means dirty, blue-green means clean, a red ring means trouble"></canvas></div>
+<p class="key">Each dot is 83 million people. Bigger: uses more. Brown: dirty, blue-green: clean. Red ring: heat, water or storms are hurting it. Tap one.</p>
+<div class="say"><div id="say" aria-live="polite"></div></div>
+<div class="bar"><button id="go">Pause</button><button data-r="2" aria-pressed="false">Slow</button><button data-r="6" aria-pressed="true">Fast</button><button id="re">A new world</button><button id="vol">A huge volcano</button></div>
+<div class="two"><div><h2>What happens by itself</h2><div id="tend"></div></div>
+<div><h2>What really matters</h2><p class="key">Like the shower: first the bucket and the towel, then the warm water.</p><div id="goals"></div>
+<div class="r"><div><span>Warming</span><b id="n0"></b></div><canvas class="c" id="c0"></canvas></div>
+<div class="r"><div><span>CO₂ into the air, billion tonnes a year</span><b id="n1"></b></div><canvas class="c" id="c1"></canvas></div>
+<p class="key">Dashed: a twin of this world where everything goes on as today.</p></div></div>
+<section><h2>Which one counts most?</h2>
+<p>Every tendency at full strength, then one taken away. The average of 20 random worlds until 2150.</p>
+<div style="overflow-x:auto"><table><thead><tr><th></th><th>warmest</th><th>CO₂ at zero</th><th>nature, 2100</th></tr></thead><tbody id="tab"></tbody></table></div>
+<p>No single one saves it or ruins it: taking one away costs at most about 0.1 °C, having none costs 0.7 °C. Less nonsense and storage in rock count most, in this toy. The sunshade was never needed when everything else worked.</p></section>
+<section><h2>What to believe</h2><ul>
+<li><b>The start is real,</b> roughly: 1.37 °C, 428 ppm, 43 billion tonnes, and who uses how much in which part of the world.</li>
+<li><b>The rules are invented.</b> How fast villages copy, get bored or go clean is my guess. Put in optimism and you get optimism out. Read it as "if this, then that", never as a forecast.</li>
+<li><b>AI is counted as pure help here.</b> War, unemployment and AI built for nonsense are missing.</li>
+<li><b>Trouble isn't shared fairly.</b> As today, the poorer half suffers about half as much again as the richest quarter, which caused most of it.</li>
+<li><b>Nature is one number.</b> It gets used to about 0.12 °C in ten years, and suffers when it warms faster. Coral reefs don't recover because an average does.</li></ul></section>
+</main>
+<footer><p>Everything runs in your browser. Idea: Michael Wartmann. Simulation and text: Claude.</p></footer>
+<script type="module">
+import{World,TEND,COMFORT}from'./world.js';
+const $=i=>document.getElementById(i),calm=matchMedia('(prefers-reduced-motion:reduce)').matches,num=(x,d=0)=>x.toFixed(d).replace('-','−');
+const LAND=atob('AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAgH/wHwAAAAAAAAAAAAAA8Mf/PwALAAAYAAAAAACY9OP/HwAAAATAAQAAAAAYfQP+HwAAQID/LwgAwAPA0x/8BwAwAOz///8B4f///3X8AQD+8+//////wP///z04YAD3//////9/4P//HwwwAMD7//////86AMH/H1wAAETz/////wcCAAD/f/wAAAT5/////wEDAAD+//0BAPr//////w8BAAD4/z8AAPj//////w8AAAD4/z8AAPi/3v///wsAAAD4/x8AALof7v///wkAAAD4/wcAAA7O3///bwAAAAD4/wcAAA7p3///XwQAAADw/wMAAHwA////DwMAAADg/wEAAP4Z////nwAAAACADwEAAP9/7///HwAAAAAADwAAgP//H///DwAAAAAABgIAgP///vj7AwAAAAAAThAAgP//fPB4AQAAAAAAeAAAwP//PXD4EAAAAAAAwAAAwP//D2DgAAAAAAAAgLgAgP//H2CAAAAAAAAAAPwAAP//HwAAIAAAAAAAAPwHAML/DwAQDAAAAAAAAPwHAID/BwBgBwAAAAAAAP4fAID/AwBAFgEAAAAAAP5/AAD/AQBAAA4AAAAAAP7/AAD/AQAAAxwAAAAAAPz/AAD/AQAAAAAAAAAAAPh/AAD/EwAAgAkAAAAAAPB/AAD/GQAA4BsAAAAAAOB/AAD/CAAA8B8AAAAAAOA/AAD+DAAA/D8AAAAAAPAPAAB+AAAA/H8AAAAAAPAPAAB+AAAA/H8AAAAAAPAHAAA8AAAA+H8AAAAAAPADAAAEAAAACDwAAAAAAPgBAAAAAAAAADhAAAAAAHgAAAAAAAAAAABAAAAAADAAAAAAAAAAAAAgAAAAADgAAAAAAAAAAAAQAAAAABgAAAAAAAAAAAAAAAAAABgAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAIAAAAAAAAAAAAAAAAAAACAAAAAA8ID//x8AAAAAAHAAAED3//f///8DAAAI9PIAgP////////8PAPj//x8A+P////////8HQPz//wM4/P////////8DAP7////8//////////8H//v/////////////////////////////////////'),land=(la,lo)=>{const i=Math.min(59,Math.max(0,Math.floor((90-la)/3)))*120+Math.floor(((lo+540)%360)/3)%120;return LAND.charCodeAt(i>>3)>>(i&7)&1};
+const TX={ai:['AI takes over work','Poor villages catch up faster, clean things get built faster'],energy:['New energy: sun, geothermal, fusion','Clean gets cheap, and steel and cement can go clean too'],waste:['Less nonsense','Food in the bin, leaking gas, felled forests. Spreads by copying'],bored:['Bored of luxury','The yacht has been tried. What next?'],rich:['Billionaires build something useful','Their money and drive go into things everyone needs'],shade:['A sunshade, if it hurts','Those who suffer most start it, and stop when it is better'],rock:['CO₂ into rock and underground','Starts tiny: a few million tonnes a year today']};
+const PRE={now:{},ai:{ai:1,energy:1},half:Object.fromEntries(TEND.map(k=>[k,.5])),all:Object.fromEntries(TEND.map(k=>[k,1]))};
+const GO=[['The bucket','villages with enough food, water and energy',w=>w.basics],['The house still stands','living nature',w=>w.nature],['Warm water','villages with a comfortable life',w=>w.comfort]];
+let W,G,H,on=true,rate=6,acc=0,last=0,sel=-1,tend={},seed;
+$('tend').innerHTML=TEND.map(k=>`<div class="t"><label for="s_${k}">${TX[k][0]}</label><output id="o_${k}"></output><small>${TX[k][1]}</small><input type="range" min="0" max="1" step=".05" id="s_${k}" data-k="${k}"></div>`).join('');
+$('goals').innerHTML=GO.map((g,i)=>`<div class="g"><div><span>${g[0]} <small>${g[1]}</small></span><b id="g${i}"></b></div><i><u id="u${i}"></u></i></div>`).join('');
+$('tab').innerHTML=[["Everything", "1.89", "around 2065", "80"], ["without AI", "1.93", "around 2080", "80"], ["without new energy", "1.98", "around 2090", "80"], ["without less nonsense", "2.01", "around 2070", "74"], ["without boredom", "1.91", "around 2070", "80"], ["without the billionaires", "1.91", "around 2070", "80"], ["without a sunshade", "1.89", "around 2065", "80"], ["without rock and storage", "2.01", "around 2135", "80"], ["Only as today", "2.56", "never", "73"]].map(r=>`<tr><th scope="row">${r[0]}</th><td>${r[1]} °C</td><td>${r[2]}</td><td>${r[3]}%</td></tr>`).join('');
+function sync(){for(const k of TEND){$('s_'+k).value=tend[k]||0;const v=tend[k]||0;$('o_'+k).textContent=v==0?'as today':v<.35?'a little':v<.7?'some':v<.95?'much':'full'}
+  for(const b of $('pre').children){const p=PRE[b.dataset.p];b.setAttribute('aria-pressed',TEND.every(k=>Math.abs((p[k]||0)-(tend[k]||0))<.01))}if(W)Object.assign(W.tend,Object.fromEntries(TEND.map(k=>[k,tend[k]||0])))}
+function start(s=(Math.random()*1e9)|0){seed=s;W=new World(s,tend,land);G=new World(s,{},land);H=[];acc=0;sel=-1;on=true;$('go').textContent='Pause';put();show()}
+const put=()=>H.push([W.t,W.warm,W.gt,G.warm,G.gt]);
+const area=v=>v.la>0?v.lo<-30?'in the north of the Americas':v.lo<60?v.la>36?'in Europe or nearby':'in Africa or the Middle East':'in Asia':v.lo<-30?'in South America':v.lo<60?'in Africa':'in the southeast';
+function say(){const y=2026+W.t|0,dw=G.warm-W.warm;if(sel>=0){const v=W.v[sel];return`A village ${area(v)}: ${num(v.out,1)} tonnes of CO₂ a person, ${num(100*v.clean)}% clean, ${v.use<2?'still short of the basics':v.use<COMFORT*.75?'getting by':v.use<COMFORT*1.5?'living comfortably':'living in luxury'}. ${v.hurt>.4?'It is in trouble right now.':v.hurt>.15?'It feels the change.':'It is doing fine.'}`}
+  if(W.t>=124)return`2150. It is ${num(W.warm,1)} °C warmer, the twin world ${num(G.warm,1)} °C. ${num(100*W.basics)}% have the basics, and nature is at ${num(100*W.nature)}%. ${W.gt<2?'The tank no longer fills.':'The tank is still filling.'}`;
+  if(W.t<6)return'2026. Everyone goes about their business. Turn something up, or just watch.';
+  if(W.e.ash>.5)return'The volcano throws a veil around the Earth. It gets cooler for two or three years, then the veil is gone.';
+  if(W.shade>.1)return`${y}. Villages that suffer have started a sunshade: ${num(W.shade,1)} W/m². Nobody asked everyone.`;
+  if(W.gt<0)return`${y}. More CO₂ goes into the ground than into the air. Nobody ordered that.`;
+  if(W.gt<2)return`${y}. Hardly any CO₂ is added any more. The tank stops filling.`;
+  if(dw>.15)return`${y}. Already ${num(dw,1)} °C cooler than the twin world, and nobody gave an order.`;
+  if(W.hurtLow>.2)return`${y}. Trouble is growing, mostly where people have little and did least to cause it.`;
+  return`${y}. ${num(100*W.share)}% of energy is clean. Neighbours copy from neighbours.`}
+function show(){GO.forEach((g,i)=>{const v=100*g[2](W);$('g'+i).textContent=num(v)+'%';$('u'+i).style.width=v+'%'});$('n0').textContent=num(W.warm,2)+' °C';$('n1').textContent=num(W.gt);const s=say();if($('say').textContent!=s)$('say').textContent=s;chart('c0',1,3,[1,3],1);chart('c1',-15,45,[2,4],0)}
+function fit(e){const r=Math.min(3,devicePixelRatio||1),w=e.clientWidth,h=e.clientHeight;if(e.width!=Math.round(w*r)||e.height!=Math.round(h*r)){e.width=Math.round(w*r);e.height=Math.round(h*r)}const x=e.getContext('2d');x.setTransform(r,0,0,r,0,0);x.clearRect(0,0,w,h);return[x,w,h]}
+function chart(id,lo,hi,c,d){const[x,w,h]=fit($(id)),X=t=>38+t/124*(w-48),Y=v=>6+(hi-Math.max(lo,Math.min(hi,v)))/(hi-lo)*(h-28);x.font='12px "DM Sans",sans-serif';x.fillStyle='#65586e';x.textAlign='right';for(const v of[lo,hi])x.fillText(num(v,d),32,Y(v)+4);x.strokeStyle='#d8cfc6';if(lo<0){x.fillText('0',32,Y(0)+4);x.beginPath();x.moveTo(38,Y(0));x.lineTo(w-10,Y(0));x.stroke()}x.textAlign='center';for(const y of[2050,2100,2150])x.fillText(y,Math.min(w-16,X(y-2026)),h-5);
+  [[c[1],[4,4],'#8d7f98',1.5],[c[0],[],'#c8357f',2.5]].forEach(([k,ds,col,lw])=>{x.beginPath();H.forEach((q,i)=>x[i?'lineTo':'moveTo'](X(q[0]),Y(q[k])));x.setLineDash(ds);x.strokeStyle=col;x.lineWidth=lw;x.stroke()});x.setLineDash([])}
+const PX=(lo,w)=>(lo+170)/355*w,PY=(la,h)=>(80-la)/137*h;
+function map(t){const[x,w,h]=fit($('map')),q=w/120*.42;x.fillStyle='#4a3b58';for(let r=3;r<49;r++)for(let c=0;c<120;c++){const la=88.5-3*r,lo=-178.5+3*c;if(land(la,lo)){x.beginPath();x.arc(PX(lo,w),PY(la,h),q,0,7);x.fill()}}
+  if(W.shade>.02){x.fillStyle=`rgba(255,210,87,${Math.min(.35,W.shade*.3)})`;x.fillRect(0,0,w,h)}if(W.e.ash>.05){x.fillStyle=`rgba(160,150,160,${Math.min(.45,W.e.ash*.12)})`;x.fillRect(0,0,w,h)}
+  const k=Math.max(.75,Math.min(1.25,w/700));W.v.forEach((v,i)=>{const a=PX(v.lo,w),b=PY(v.la,h),r=k*(2.5+1.75*Math.sqrt(v.use)),c=v.clean,d=[214,138,84],e=[84,205,196];if(v.hurt>.12){x.strokeStyle=`rgba(255,72,60,${Math.min(1,v.hurt*1.5)})`;x.lineWidth=2+1.5*Math.min(1,v.hurt);x.beginPath();x.arc(a,b,r+3+(calm?0:Math.sin(t/300+i)),0,7);x.stroke()}x.fillStyle=`rgb(${d.map((z,j)=>Math.round(z+(e[j]-z)*Math.min(1,Math.max(0,(c-.12)/.8))))})`;x.globalAlpha=.9;x.beginPath();x.arc(a,b,r,0,7);x.fill();x.globalAlpha=1;if(i==sel){x.strokeStyle='#fff';x.lineWidth=2;x.beginPath();x.arc(a,b,r+7,0,7);x.stroke()}});
+  x.font='bold 18px "DM Sans",sans-serif';x.fillStyle='#fff';x.textAlign='left';x.fillText(2026+Math.floor(W.t),12,h-14)}
+let f=0;function frame(t){const dt=Math.min(.1,(t-last)/1000||0);last=t;if(on&&W.t<124){acc+=dt*rate;let n=0;while(acc>=.25&&W.t<124){W.step();G.step();acc-=.25;n++;if(W.t%1==0)put()}if(n&&(++f%3==0||W.t>=124))show()}map(t);requestAnimationFrame(frame)}
+$('tend').oninput=e=>{tend[e.target.dataset.k]=+e.target.value;sync()};
+$('pre').onclick=e=>{const b=e.target.closest('button');if(!b)return;tend={...PRE[b.dataset.p]};sync();start(seed)};
+$('go').onclick=()=>{on=!on;$('go').textContent=on?'Pause':'Go on'};$('re').onclick=()=>start();$('vol').onclick=()=>{W.e.event(0);G.e.event(0)};
+document.querySelectorAll('[data-r]').forEach(b=>b.onclick=()=>{rate=+b.dataset.r;document.querySelectorAll('[data-r]').forEach(q=>q.setAttribute('aria-pressed',q==b))});
+$('map').onclick=e=>{const r=$('map').getBoundingClientRect(),a=e.clientX-r.left,b=e.clientY-r.top;let m=24,j=-1;W.v.forEach((v,i)=>{const d=Math.hypot(PX(v.lo,r.width)-a,PY(v.la,r.height)-b);if(d<m){m=d;j=i}});sel=j==sel?-1:j;show()};
+addEventListener('resize',()=>W&&show());
+tend={...PRE.half};sync();start();window.vw={get W(){return W},get G(){return G}};requestAnimationFrame(frame);
+</script></body></html>
