@@ -1,9 +1,9 @@
 """Writes handover.txt: the whole thing in one text file, for a person or for any AI. Run it after changing the code (the expected numbers come from the environment, see README)."""
 import os
 H=os.path.dirname(os.path.abspath(__file__));e=os.environ
-FILES=['controller.js','policy.js','shower/shower.js','test/run.mjs','test/other.mjs','test/job.mjs','test/steptest.mjs','test/limit.mjs','plasma/plasma.js','plasma/person.js','test/plasma.mjs']
+FILES=['controller.js','policy.js','shower/shower.js','test/run.mjs','test/other.mjs','test/job.mjs','test/steptest.mjs','test/limit.mjs','plasma/plasma.js','plasma/person.js','test/plasma.mjs','test/bias.mjs','test/third.mjs']
 head=f'''THE SHOWER THAT GETS LEARNED
-A present, in one file. Version of 28 December 2026.
+A present, in one file. Version of 29 December 2026.
 
 It isn't for anything. A small controller watches someone shower and learns, and then a human explains what showers are really about.
 You can read it, run it, change it, break it, or leave it. No answer is expected.
@@ -38,6 +38,7 @@ The interface:
     c = new CoDriver({{mvs:[{{lo,hi,speed}}], cvs:[{{lo,hi,target,tol,max}}]}})
     c.look(readings, handles)   once per look. Returns stage (0 watches, 1 suggests, 2 steers), want, move, why, ask
     c.permit(true)              only the operator may turn steering on
+    c.wait()                    the operator says: something happened, it will pass. Until the readings rest, a surprise is no reason to hand back
 tol is the equal concern error, max an optional constraint. Choose the time between looks so that the process reacts within about 5 to 35 looks. That is the one thing it silently assumes.
 
 
@@ -63,7 +64,7 @@ Learning, per reading, h = [xbar, 1]:
     S = h'Ph + r,  K = Ph/S,  theta += K (y - h'theta),  P -= K K' S
   The bias d is the last element and does a random walk with q = r (0.08 + 6 L). L is "loud": it jumps to 1 after a 4-sigma surprise when no handle moved lately, and decays by 0.8 per look.
   Until it is first trusted, sigma includes the model's own uncertainty h'Ph, so a slow response isn't mistaken for somebody else's doing. Afterwards it is the noise alone.
-  So somebody else's doing goes into the bias and not into the gains. That is what makes learning from a reacting operator possible.
+  So most of somebody else's doing goes into the bias and not into the gains. That helps when learning from a reacting operator, but it is no guarantee, see section 5.
   r is estimated from quiet innovations. theta gets q = 2e-6 per look while something is still under way.
 
 Trust = min over (how small the gain uncertainty is) and (did predictions 5, 12 and 24 looks ahead come true when a handle moved).
@@ -95,11 +96,13 @@ Then the question changed from "hold 38 degC" to "get clean without getting hurt
                                          clean   after   s above 43 degC   taps turned
     keeps correcting, stays under          99    102 s        8.3              45
     keeps correcting, steps aside          98    105 s        0.1              45
+    co-driver when ready, steps aside     100    106 s        0.1              61
     policy.js, steps aside                100    127 s        0.2               5
+  Counted only until clean, and by one rule for all, the taps are turned 19, 20, 20 and 4 times.
   Stepping aside is a third handle. In a plant it is called the off-spec tank.
 
 
-All of this is version 3 of the controller, the one in this file. It was changed for the plasma below. Versions 2 and 3 on 60 other showers (seeds 8001-8060), no help from the person:
+All of this is version 3 of the controller. The one in this file is version 4: the same plus c.wait(), and without that call it behaves the same. Version 3 was made for the plasma below. Versions 2 and 3 on 60 other showers (seeds 8001-8060), no help from the person:
                             version 2                       version 3
     modern bathroom          51 %,  0.0 s above 43 degC       55 %,  0.0 s
     taps swapped 4 times     28 %,  2.5 s                     27 %,  4.1 s
@@ -123,12 +126,21 @@ All of this is version 3 of the controller, the one in this file. It was changed
 6. Do I need it at all?              A litre of water and a towel will do. From here on it is play.
 Steps 2 and 4 to 6 came from the human. The mistakes in between came mostly from the AI.
 
+Then Michael gave this file to ChatGPT and let the two AIs argue until neither had a question left. It found that this text had claimed too much about disturbances and gains, and it asked: could a learner find the third handle by itself?
+test/third.mjs: four switches without names, one takes you out of the water. A table of averages found the right one in 4, 67, 100 and 100 of 100 trials after 3, 10, 30 and 100 showers of trying. In new showers harm fell by 1, 32, 82 and 93 % (the goal set beforehand was 90). With the switch disconnected it picked none.
+So a learner can find out which switch prevents harm. That harm can be avoided at all, that being clean is the point, and whether a shower is needed, came from people.
+
 
 ======================================================================
 5. WHAT DOES NOT WORK
 ======================================================================
 - In the old house the end effect of the hot tap changes sign with the flow. One linear matrix can't hold that.
-- The gain uncertainty is too small when the structure is wrong. Don't trust the narrow bands there.
+- The gain uncertainty is too small. In the modern shower the truth lies within 2 sd in 36 % (hot) and 68 % (cold) of the runs, not in 95 %.
+- A reacting operator can bias the gains (test/bias.mjs, 120 seeds, learned / true end gain, he reacts / same moves without the connection):
+      hot tap:  no extra disturbance 1.24 / 1.25,  slow one of 2 degC 1.23 / 1.18,  of 4 degC 1.27 / 1.05
+  So the bias from feedback grows with the unexplained disturbance, and even without it a large error remains. Small moves for no reason helped in the undisturbed shower.
+- A larger random walk on the gains looked like the repair: in the modern shower better coverage and more time on target. On the plasma it never came to steering, so it was not taken over.
+- It gives up too easily when something passes by. In a simulated sauna with the door left open, handing back led to 44 min too hot; with c.wait() under 1 (40 unseen runs). Pressed for something that stays, like swapped taps, it can do harm: 11 instead of 0.2 s above 43 degC in the shower.
 - The play it finds is rough, often 2 to 3.5 % where 5 % is true.
 - It makes no test moves of its own. It asks the operator.
 - No integrating readings, no measured disturbances, no steady-state economics.

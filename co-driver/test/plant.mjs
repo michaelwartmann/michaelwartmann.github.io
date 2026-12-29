@@ -57,6 +57,7 @@ for (let q = 0; q < NN; q++) {
       B.run(LOOK);
     }
     if (gone(A, 0)) continue;
+    if (EV != "-" && process.env.WAIT !== undefined && t == TW + LEN + 40 + +process.env.WAIT) c.wait();
     const y = A.read(),
       o = c.look(y, A.cmd);
     if (st.ready === null && o.stage > 0) st.ready = t;

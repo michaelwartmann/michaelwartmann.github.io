@@ -5,6 +5,7 @@
     new CoDriver({mvs:[{lo,hi,speed}], cvs:[{lo,hi,target,tol,max}]})   // max is optional: never above
     c.look(readings, handles)   // once per look; returns {stage 0|1|2, want, move, why, ask}
     c.permit(true|false)        // only the operator turns steering on
+    c.wait(true|false)          // the operator says: something happened, it will pass. Ends by itself once the readings rest
 
 Choose the time between looks so that the process reacts within about 5 to 35 looks. That is the only hidden assumption about speed.
 
@@ -14,6 +15,7 @@ Choose the time between looks so that the process reacts within about 5 to 35 lo
 - `story/`: how the question changed, with Michael's quotes (he agreed). Philia is prepared on the shower and engineer pages (`window.philiaPage`), but only appears when the address ends in `?philia`.
 - `engineer/`: the inside of the controller for someone who can read a model matrix. `handover.txt`: everything in one file for any AI, written by `build_handover.py` (it takes the expected numbers from environment variables A to G and E1; the commands are listed in the file's section 6).
 - `test/steptest.mjs [first seed] [runs] [1 = old house] [troubles]`: a normal MPC after a ten-minute step test. On 4001-4060 with version 3: modern 63%, taps swapped (`0 0,4,0,1`) 32%, old house (`1 9,9,9,9`) 20%. With version 2: 68, 34, 20%.
+- `test/bias.mjs`: does a reacting operator bias the gains (yes, with strong disturbances). `test/third.mjs`: can a learner find the third handle among four unnamed switches. Both came out of a discussion with ChatGPT on 29 Dec 2026. Tried and rejected there: a larger random walk on the gains (1e-5 instead of 2e-6). Modern shower 55 -> 61%, but the plasma and `other.mjs` never got to steering.
 - `test/run.mjs [first seed] [runs] [print] [help] [troubles] [1 = old house]`: scripted operator against co-driver.
 - `test/other.mjs [runs] [learning looks] [first seed]`: a different process, 3 handles and 3 readings, same controller file.
 - `test/limit.mjs [first seed] [runs] [1 = old house]`: what the best fixed taps would reach.
@@ -103,6 +105,56 @@ What the list has to get right: a reading with a wide tolerance is never tested,
 What was changed in the simulated world to make the reactor learnable: larger test moves of the hydrogen handle, half the drift in the fresh gas, a look every 6 instead of 5 minutes. Before that, 3 of 10 were never ready.
 Weak: swapped handles; goals that can no longer be reached (it can't say so); it doesn't see flooding coming.
 
+## Is the list any good? `check.js`
+
+`check(list, recording, rhythms)` lets the controller learn from a recording of moves at different rhythms and says what stands in the way of trust: rhythm, tolerances nobody can test or hold, goals out of reach, handles not understood, play, twins. It knows nothing about the process. `exercise()` makes such a recording. `test/check.mjs` tries it on shower and plasma with good and spoiled lists. The controller file stays as it is.
+
+## Sauna: the first process with a frozen controller
+
+`sauna/`: `sauna.js` the simulator and the list (written before anything was tried, not changed since), `person.js` the scripted keeper, `goals.mjs` writes `goals.js`, `page.html` + `build.py`. `test/sauna.mjs [first seed] [runs] [print] [trouble 0-6 or -] [minutes between looks]`. `controller.js` is version 3, untouched.
+
+Built on seeds 1-12, where the exam's goals and the keeper were made more realistic after a first try. Tested once on 5001-5020. All three readings within 1.5 tol; minutes too hot of 840 in brackets.
+
+| | keeper | co-driver |
+|---|---|---|
+| no trouble | 13% (13) | 61% (3) |
+| ten more guests | 12% (18) | 51% (3) |
+| icy, windy night | 11% (44) | 60% (3) |
+| vent sticks | 13% (12) | 56% (3) |
+| part of the stove fails | 9% (13) | 50% (3) |
+| a whole bucket | 12% (22) | 49% (32) |
+| door left open 8 min | 13% (19) | 41% (54) |
+| stove and vent swapped | 6% (7) | 17% (3) |
+
+Look every 1 / 2 / 3 / 4 min: 64% (16) / 61% (3) / 56% (3) / 49% (1). The check had said 2 (on 20 other recordings: 2 eleven times, 3 seven times, 1 twice). Known positions, set and left alone: 8%.
+Weak: after the open door it overheats the sauna. The keeper is a weak opponent.
+
+## "Something happened, wait" (version 4 = version 3 + `wait()`)
+
+Without `wait()` the output is identical to version 3 (ten test runs compared, all five systems), so all numbers above still hold.
+Found first: after the open door the sauna is too hot for 54 min (seeds 1-40), but only 2 of them while the program steers. It is surprised, hands back, and the overheating comes under the scripted keeper. It is not wrongly learned handles.
+So `wait()` does one thing: until the readings rest (60 looks at most) a surprise is no reason to give up. Steering, learning and the range limits go on.
+Tried on old seeds and dropped: hands still (no better in the sauna; in the shower a toilet flush gave 8.6 instead of 1.6 s above 43 degC), no learning meanwhile (no clear gain, more hot seconds in the shower), an end after the process's own response time or when `max` is crossed (noise).
+
+Tested once on seeds from 6001 (`WAIT=2`: pressed two looks after the start). Share of time all close, too hot in brackets (sauna min, shower s):
+
+| | without | with |
+|---|---|---|
+| sauna, door open (40 runs) | 42% (44) | 58% (0.5) |
+| sauna, a whole bucket | 54% (20) | 60% (8) |
+| sauna, ten guests / stove fails | 54 / 55% | 54 / 54% |
+| sauna, cables swapped | 18% (25) | 20% (34) |
+| shower, flush / kitchen (60 runs) | 44 / 58% | the same |
+| shower, old house | 12% (25) | 12% (25) |
+| shower, taps swapped | 30% (0.2) | 25% (10.9) |
+| column, water / pump / warm / swapped (20 runs) | 73 / 80 / 81 / 26% | 75 / 80 / 83 / 35% |
+| reactor, three passing troubles | 97 / 100 / 100% | the same |
+| reactor, fresh gas and purge swapped | 43% | 74% |
+| plasma, heat / dust / shove (12 runs) | 86 / 89 / 94% | the same |
+| plasma, cables swapped | 70% | 70% |
+
+Weak: pressed for something that stays, it is worse in sauna and shower. In column and reactor it even helped there, so the program may give up too early in general.
+
 ## The climate: 3 handles, then 6
 
 `controller.js` is unchanged (version 3). `climate/climate.js` is a small Earth: three bands over a deep ocean, CO2 in four stores, methane, dirty air that cools, a sunshade. Calibrated to 2026: 427.7 ppm, 43.3 Gt CO2 a year, 1.37 °C. A look every half year. `person.js` operator and goals, `goals.mjs` writes `goals.js`, page through `plant/build.py`.
@@ -128,4 +180,4 @@ Ready after 121 looks (60 years) and 299 (150 years). Weak: that; CO2 overshoots
 
 ## Nobody at the wheel
 
-`villages/world.js`: 100 villages of 83 million people on the small Earth, no controller. Each grows to its basics and comfort, tires of luxury, copies neighbours, goes clean, adapts and gets hurt. Eight tendencies from 0 to 1 (`TEND`). `give` (from Popely): no pot; villages propose projects, others pledge effort taken from their own, building starts at a threshold. `w.table` (need seen from everywhere) and `w.stage` (givers share know-how) can be switched off for comparison. AI multiplies everything, coal and luxury included. Both changed after ChatGPT's critique, 29 Dec 2026. Start values are roughly real, all rules are invented. `villages/index.html` is the page (English only so far). `test/villages.mjs [runs] [first seed]`: each tendency alone, all, all but one; `test/villages-all.mjs 4 5001`: all 256 combinations, the page's first table.
+`villages/world.js`: 100 villages of 83 million people on the small Earth, no controller. Each grows to its basics and comfort, tires of luxury, copies neighbours, goes clean, adapts and gets hurt. Eight tendencies from 0 to 1 (`TEND`). `give` (from Popely): no pot; villages propose projects, others pledge effort taken from their own, building starts at a threshold. `w.table` (need seen from everywhere) and `w.stage` (givers share know-how) can be switched off for comparison. AI multiplies everything, coal and luxury included. Both changed after ChatGPT's critique, 29 Dec 2026. Start values are roughly real, all rules are invented. `villages/page.html` holds both languages, `villages/build.py` writes the pages. `test/villages.mjs [runs] [first seed]`: each tendency alone, all, all but one; `test/villages-all.mjs 4 5001`: all 256 combinations, the page's first table.
