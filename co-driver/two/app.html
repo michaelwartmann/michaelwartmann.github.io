@@ -35,10 +35,11 @@ button{font:inherit;font-weight:700;color:var(--white);background:var(--ink);bor
 <script>{
 /*TWO*/
 /*CAST*/
+/*PEOPLE*/
 TOL[0]=2.4;TOL[1]=1.9; /* kinder than in the bet: this is played with a thumb */
 const T={title:["You are a shower","Du bist eine Dusche"],intro:["And a sunflower. Strangers come by. You give them water and feel theirs.","Und eine Sonnenblume. Fremde kommen vorbei. Du gibst ihnen Wasser und spürst ihres."],
 like:["How do you like it yourself?","Wie magst du es selbst?"],ice:["Ice cold","Eiskalt"],cool:["Cool","Kühl"],warm:["Warm","Warm"],hot:["Hot","Heiß"],two:["Two people, one phone","Zu zweit an einem Handy"],
-comes:["{n} comes up to you.","{n} kommt auf dich zu."],how:["Drag the white knob: sideways for colder or warmer, up for more water. Your water needs a moment to arrive. Watch the face: red is too hot, blue too cold. Drooping petals mean too little water, splashes too much. If yours feels wrong, say so: your face alone tells them only a little.","Zieh den weißen Knopf: zur Seite kälter oder wärmer, nach oben mehr Wasser. Dein Wasser braucht einen Moment, bis es ankommt. Schau aufs Gesicht: Rot ist zu heiß, blau zu kalt. Hängende Blätter heißen zu wenig Wasser, Spritzer zu viel. Wenn sich deins falsch anfühlt, sag es: Dein Gesicht allein verrät nur wenig."],
+comes:["{n} from {f} comes up to you.","{n} aus {f} kommt auf dich zu."],mixed:["Where they come from and how they are was drawn separately. You couldn't have told their water from their name.","Woher jemand kommt und wie jemand ist, wurde getrennt ausgelost. Am Namen konntest du das Wasser nicht erkennen."],how:["Drag the white knob and watch the face. Your water needs a moment to arrive. Red: too hot. Blue: too cold. Drooping petals: too little. Splashes: too much. If yours feels wrong, say so.","Zieh den weißen Knopf und schau aufs Gesicht. Dein Wasser braucht einen Moment. Rot: zu heiß. Blau: zu kalt. Hängende Blätter: zu wenig. Spritzer: zu viel. Fühlt sich deins falsch an, sag es."],
 hello:["Hello","Hallo"],leave:["Step aside","Zur Seite gehen"],stop:["Stop","Aufhören"],colder:["colder","kälter"],warmer:["warmer","wärmer"],more:["more water","mehr Wasser"],you:["you","du"],
 youleft:["You stepped aside. That's always allowed.","Du bist zur Seite gegangen. Das darfst du immer."],itleft:["{n} stepped aside.","{n} ist zur Seite gegangen."],
 ask:["Would you like {n} in your garden?","Möchtest du {n} in deinem Garten?"],yes:["Yes","Ja"],no:["Rather not","Lieber nicht"],
@@ -59,30 +60,31 @@ const FOUND=[`<p>Michael and Claude bet that being steady matters more than liki
 const $=(i)=>document.getElementById(i),RATE=2.5,LEN=225,store={get(k){try{return JSON.parse(localStorage.getItem("two."+k))}catch(e){return null}},set(k,v){try{localStorage.setItem("two."+k,JSON.stringify(v))}catch(e){}}};
 let L=store.get("lang");if(/^#(de|en)$/.test(location.hash))L=location.hash=="#de"?1:0;else if(L!==0&&L!==1)L=/^de/.test(navigator.language||"")?1:0;
 const t=(k,o={})=>T[k][L].replace(/\{(\w)\}/g,(_,q)=>o[q]);
-let view=()=>{},mode="menu",mine=37,mineF=8.5,P=null,H=null,who=null,order=[],at=0,time=0,st=null,drops=[],aside=[0,0],bub=null,round=0,res=[],garden=(store.get("garden")||[]).filter((g)=>CAST.some((c)=>c.id==g)),end=null;
-const obj=()=>L&&who.id=="stein"?"Herrn Stein":who.name;
+const grow=(g)=>{const[p,c]=String(g).split(":"),a=PEOPLE.find((x)=>x.id==p),b=CAST.find((x)=>x.id==c);return a&&b?{name:a.name,petal:b.petal}:null},mix=(a)=>{for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};
+let view=()=>{},mode="menu",mine=37,mineF=8.5,P=null,H=null,who=null,order=[],at=0,time=0,st=null,drops=[],aside=[0,0],bub=null,round=0,res=[],folk=[],garden=(store.get("garden")||[]).filter((g)=>grow(g)),end=null;
+const obj=()=>who.name;
 const say1=(q)=>L?`„${q}“`:`“${q}”`;
 const btn=(id,k,cls="")=>`<button id="${id}" class="${cls}">${t(k)}</button>`;
 function panel(html,on){view=()=>{$("panel").innerHTML=html();for(const[i,f]of Object.entries(on))$(i).onclick=f};show(false);view()}
 function show(play){const d=mode=="duo";$("game").classList.toggle("duo",d&&play);$("panel").hidden=play;$("pad").hidden=$("under").hidden=!play;$("top").hidden=$("meT").hidden=$("meB").hidden=!(play&&d);$("mine").hidden=!play||d}
-const names=()=>garden.map((g)=>CAST.find((c)=>c.id==g).name).join(", ");
+const names=()=>garden.map((g)=>grow(g).name).join(", ");
 function menu(){mode="menu";P=null;drops=[];panel(()=>`<h1>${t("title")}</h1><p>${t("intro")}</p><p><b>${t("like")}</b></p><div class="r">${btn("m0","ice")}${btn("m1","cool")}${btn("m2","warm")}${btn("m3","hot")}${btn("m4","two","q")}</div>`,{m0:()=>much(21),m1:()=>much(28),m2:()=>much(37),m3:()=>much(41),m4:duoIntro})}
 function much(x){panel(()=>`<h2>${t("much")}</h2><div class="r">${btn("f0","little")}${btn("f1","mid")}${btn("f2","lot")}${btn("bk","back","q")}</div>`,{f0:()=>solo(x,5),f1:()=>solo(x,8.5),f2:()=>solo(x,13),bk:menu})}
-function solo(x,f){mine=x;mineF=f;garden=[];store.set("garden",garden);order=CAST.map((_,i)=>i);for(let i=order.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[order[i],order[j]]=[order[j],order[i]]}at=0;come()}
+function solo(x,f){mine=x;mineF=f;garden=[];store.set("garden",garden);order=mix(CAST.map((_,i)=>i));folk=mix([...PEOPLE]);at=0;come()}
 function pair(a,b){P=new Pair(a,b,{seed:Math.floor(Math.random()*1e8)});time=0;drops=[];aside=[0,0];bub=myb=null;end=null}
-function come(){who=CAST[order[at]];mode="solo";pair({taste:[mine,mineF]},{taste:[who.T,who.F],wob:who.wob,tau:who.tau,patience:who.patience,hurt:1});
+function come(){who={...CAST[order[at]],me:folk[at],name:folk[at].name};mode="solo";pair({taste:[mine,mineF]},{taste:[who.T,who.F],wob:who.wob,tau:who.tau,patience:who.patience,hurt:1});
  H=new Person(P,1,{how:who.how||"signed",step:who.step?.6:.22,wait:who.wait||9});knobs[0].set(mine,mineF);
  st={theirs:0,ours:0,n:0,first:null,hasty:0,path:0,after:0,said:0,last:0,dir:0};
- panel(()=>`<h2>${t("comes",{n:who.name})}</h2><p>${say1(who.hi[L])}</p>${at<2?`<p>${t("how")}</p>`:""}<div class="r">${btn("go","hello")}</div>`,{go:()=>{mode="solo";show(true);labels();running=true}})}
+ panel(()=>`<h2>${t("comes",{n:who.name,f:who.me.from[L]})}</h2><p>${say1(who.me.way[L]+" "+who.hi[L])}</p>${at<1?`<p>${t("how")}</p>`:""}<div class="r">${btn("go","hello")}</div>`,{go:()=>{mode="solo";show(true);labels();running=true}})}
 let running=false;
 function finish(why){running=false;end=why;const n=who.name,a=Math.round(100*st.theirs/Math.max(1,st.n)),b=Math.round(100*st.ours/Math.max(1,st.n)),liked=st.late>.5&&P.f[1].sore<1.2;
  const say=()=>{const s=[t("sum",{n:obj(),a,b})];if(b<40&&!st.said&&st.n>60)s.push(t("quiet"));else if(st.said>3)s.push(t("said",{k:st.said}));if(st.hasty>=3)s.push(t("hasty",{k:st.hasty}));else if(st.path<.15)s.push(t("still"));if(st.first===null||a<5)s.push(t("never",{n:obj()}));else if(st.first>RATE*4)s.push(t("found",{n:obj(),k:Math.round(st.first/RATE)})+(st.after<.35&&st.path>=.15?" "+t("held"):""));return`<p>${s.slice(0,4).join(" ")}</p>`},next={nx:()=>{at++;at<order.length?come():over()}},nb=()=>`<div class="r">${btn("nx","next")}</div>`;
  if(why=="you")return panel(()=>`<h2>${t("youleft")}</h2>${say()}${nb()}`,next);
  if(why=="it")return panel(()=>`<h2>${t("itleft",{n})}</h2><p>${say1(who.no[L])}</p>${say()}${nb()}`,next);
  if(why=="off")return panel(()=>`<h2>${t("itleft",{n})}</h2><p>${say1(who.bye[L])}</p>${say()}${nb()}`,next);
- const answer=(y)=>{const stay=liked&&!who.alone;if(y&&stay){garden.push(who.id);store.set("garden",garden)}else end="part";panel(()=>`<h2>${t(y&&stay?"both":y?liked?"onlyyou":"goes":"nboth",{n})}</h2><p>${say1(who[liked?"yes":"no"][L])}</p>${nb()}`,next)};
+ const answer=(y)=>{const stay=liked&&!who.alone;if(y&&stay){garden.push(who.me.id+":"+who.id);store.set("garden",garden)}else end="part";panel(()=>`<h2>${t(y&&stay?"both":y?liked?"onlyyou":"goes":"nboth",{n})}</h2><p>${say1(who[liked?"yes":"no"][L])}</p>${nb()}`,next)};
  panel(()=>`<h2>${t("ask",{n:obj()})}</h2>${say()}<div class="r">${btn("y","yes")}${btn("no","no","q")}</div>`,{y:()=>answer(true),no:()=>answer(false)})}
-function over(){mode="garden";P=null;panel(()=>`<h2>${t("end")}</h2><p>${garden.length?t("garden",{g:names()}):t("empty")}</p><div class="r">${btn("ag","again")}</div>`,{ag:menu})}
+function over(){mode="garden";P=null;panel(()=>`<h2>${t("end")}</h2><p>${garden.length?t("garden",{g:names()}):t("empty")}</p><p>${t("mixed")}</p><div class="r">${btn("ag","again")}</div>`,{ag:menu})}
 function duoIntro(){mode="duo";round=0;res=[];deal();panel(()=>`<h2>${t("dt")}</h2><p>${t("dx")}</p><div class="r">${btn("go","on")}${btn("bk","back","q")}</div>`,{go:duoGo,bk:menu})}
 function deal(){let a,b;do{a=20+Math.random()*21;b=20+Math.random()*21}while(Math.abs(a-b)<6);pair({taste:[a,6+Math.random()*5]},{taste:[b,6+Math.random()*5]});H=null;knobs.forEach((k)=>k.set(31,8.5));P.f.forEach((f)=>{f.cmd=taps([31,8.5]);f.line.fill(water(f.cmd));f.out=water(f.cmd)});st={both:0,n:0}}
 function duoGo(){show(true);labels();running=true}
@@ -122,7 +124,7 @@ function flower(g,x,y,R,o={}){const{petal="#ffc629",off=[0,0],show=1,s=1,head=1,
 function bubble(g,x,y,s,w){g.font='700 16px "DM Sans",sans-serif';const max=Math.min(230,mode=="solo"?w*.5:w-24),ls=[""];for(const q of s.split(" ")){const c=(ls.at(-1)+" "+q).trim();if(g.measureText(c).width>max-20&&ls.at(-1))ls.push(q);else ls[ls.length-1]=c}const bw=Math.max(...ls.map((l)=>g.measureText(l).width))+20,bh=ls.length*20+12,bx=Math.max(8,Math.min(w-bw-8,x-bw/2));g.fillStyle="#fff";g.beginPath();g.rect(bx,y,bw,bh);g.fill();g.beginPath();g.moveTo(x-7,y+bh-1);g.lineTo(x+7,y+bh-1);g.lineTo(x,y+bh+9);g.fill();g.fillStyle="#17353a";g.textAlign="center";ls.forEach((l,i)=>g.fillText(l,bx+bw/2,y+21+i*20))}
 function draw(dt){const c=$("c"),d=Math.min(2,devicePixelRatio||1),w=c.clientWidth,h=c.clientHeight;if(!w||!h)return;if(c.width!=Math.round(w*d)||c.height!=Math.round(h*d)){c.width=Math.round(w*d);c.height=Math.round(h*d)}const g=c.getContext("2d");g.setTransform(d,0,0,d,0,0);g.clearRect(0,0,w,h);
  g.strokeStyle="#ffffff70";g.lineWidth=1;for(let x=w/2%48;x<w;x+=48){g.beginPath();g.moveTo(x,0);g.lineTo(x,h);g.stroke()}for(let y=h%48;y<h;y+=48){g.beginPath();g.moveTo(0,y);g.lineTo(w,y);g.stroke()}
- if(mode=="menu"||mode=="garden"){const l=mode=="menu"?[null]:[null,...garden],R=Math.min(h/6.2,mode=="menu"?58:Math.min(46,w/l.length/2.3));g.fillStyle="#7fb069";g.fillRect(0,h-R*.7,w,R*.7);l.forEach((q,i)=>{const p=q&&CAST.find((x)=>x.id==q),x=w*(i+.5)/l.length;flower(g,x,h-R*3.4,R,{petal:p?p.petal:"#ffc629",s:i%2?-1:1,foot:R*2.9});if(p||l.length>1){g.fillStyle="#17353a";g.font='700 14px "DM Sans",sans-serif';g.textAlign="center";g.fillText(p?p.name.replace("Herr ",""):t("you"),x,h-R*.2)}});return}
+ if(mode=="menu"||mode=="garden"){const l=mode=="menu"?[null]:[null,...garden],R=Math.min(h/6.2,mode=="menu"?58:Math.min(46,w/l.length/2.3));g.fillStyle="#7fb069";g.fillRect(0,h-R*.7,w,R*.7);l.forEach((q,i)=>{const p=q&&grow(q),x=w*(i+.5)/l.length;flower(g,x,h-R*3.4,R,{petal:p?p.petal:"#ffc629",s:i%2?-1:1,foot:R*2.9});if(p||l.length>1){g.fillStyle="#17353a";g.font='700 14px "DM Sans",sans-serif';g.textAlign="center";g.fillText(p?p.name:t("you"),x,h-R*.2)}});return}
  if(!P)return;const duo=mode=="duo",R=duo?Math.min(h/9,w/9,40):Math.min(h/6.6,w/7.2,62),X=duo?[w*.3,w*.7]:[w/2-Math.min(w*.25,150),w/2+Math.min(w*.25,150)],y=h-R*3.3;
  const gone=[end=="you",end=="it"||end=="off"||end=="part"];
  if(!duo){g.fillStyle="#17353a1f";g.fillRect(0,h-R*.55,w,R*.55)}
