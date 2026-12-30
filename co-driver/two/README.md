@@ -5,4 +5,5 @@
 - Added for the app: `hurt` in two.js (who gets hurt gives worse for a while). It is 0 in the bet; results.txt was reproduced exactly after the change. The app uses wider tolerances (2.4 degC, 1.9 l/min).
 - Speaking up: buttons tell the stranger a direction, not a number (`speak` in app.html, `hear` and `ack` in cast.js). The face alone corrects only 22% of the error per look.
 - The strangers use the simple Person rule, not controller.js.
-- Open: test the bet with hurt, the group of eight.
+- `BET2.md`, `memory.mjs`, `results2.txt`: people come back, remember and may be guarded (`trust` in two.js, off in the first bet). 1.25 was added after practice, before the test. In the app: healing 0.0014, hurting 0.007.
+- The group of eight became its own page: `../cloth/`.

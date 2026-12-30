@@ -1,0 +1,36 @@
+strangers, both unsteady 0.2                     both open 100%  both closed   0%  A open 100%  fine on last visit  99  trust A by visit 0.85 1.00 1.00 1.00
+strangers, both unsteady 0.75                    both open 100%  both closed   0%  A open 100%  fine on last visit  52  trust A by visit 0.76 1.00 1.00 1.00
+strangers, both unsteady 1                       both open 100%  both closed   0%  A open 100%  fine on last visit  28  trust A by visit 0.69 1.00 1.00 1.00
+strangers, both unsteady 1.25                    both open 100%  both closed   0%  A open 100%  fine on last visit  15  trust A by visit 0.61 0.84 0.98 0.99
+strangers, both unsteady 1.5                     both open  23%  both closed  40%  A open  45%  fine on last visit   7  trust A by visit 0.51 0.53 0.52 0.45
+strangers, both unsteady 2                       both open   0%  both closed 100%  A open   0%  fine on last visit   0  trust A by visit 0.22 0.00 0.00 0.00
+A hurt, B unsteady 0.2 passes it on, heal 0.0012 both open 100%  both closed   0%  A open 100%  fine on last visit  99  trust A by visit 0.40 1.00 1.00 1.00
+A hurt, B unsteady 0.2 doesn't, heal 0.0012      both open 100%  both closed   0%  A open 100%  fine on last visit  99  trust A by visit 0.40 1.00 1.00 1.00
+A hurt, B unsteady 0.75 passes it on, heal 0.0012 both open 100%  both closed   0%  A open 100%  fine on last visit  70  trust A by visit 0.31 0.84 1.00 1.00
+A hurt, B unsteady 0.75 doesn't, heal 0.0012     both open 100%  both closed   0%  A open 100%  fine on last visit  70  trust A by visit 0.31 0.84 1.00 1.00
+A hurt, B unsteady 1 passes it on, heal 0.0012   both open 100%  both closed   0%  A open 100%  fine on last visit  51  trust A by visit 0.24 0.62 1.00 1.00
+A hurt, B unsteady 1 doesn't, heal 0.0012        both open 100%  both closed   0%  A open 100%  fine on last visit  51  trust A by visit 0.24 0.62 1.00 1.00
+A hurt, B unsteady 1.25 passes it on, heal 0.0012 both open  95%  both closed   5%  A open  95%  fine on last visit  35  trust A by visit 0.16 0.38 0.67 0.93
+A hurt, B unsteady 1.25 doesn't, heal 0.0012     both open 100%  both closed   0%  A open 100%  fine on last visit  37  trust A by visit 0.16 0.39 0.70 0.98
+A hurt, B unsteady 1.5 passes it on, heal 0.0012 both open   0%  both closed  88%  A open   0%  fine on last visit   2  trust A by visit 0.06 0.05 0.04 0.04
+A hurt, B unsteady 1.5 doesn't, heal 0.0012      both open   8%  both closed  33%  A open   8%  fine on last visit  15  trust A by visit 0.07 0.12 0.16 0.21
+A hurt, B unsteady 0.2 passes it on, heal 0.0006 both open 100%  both closed   0%  A open 100%  fine on last visit  99  trust A by visit 0.23 0.59 1.00 1.00
+A hurt, B unsteady 0.2 doesn't, heal 0.0006      both open 100%  both closed   0%  A open 100%  fine on last visit  99  trust A by visit 0.23 0.59 1.00 1.00
+A hurt, B unsteady 0.75 passes it on, heal 0.0006 both open 100%  both closed   0%  A open 100%  fine on last visit  70  trust A by visit 0.18 0.45 0.84 1.00
+A hurt, B unsteady 0.75 doesn't, heal 0.0006     both open 100%  both closed   0%  A open 100%  fine on last visit  70  trust A by visit 0.18 0.45 0.84 1.00
+A hurt, B unsteady 1 passes it on, heal 0.0006   both open 100%  both closed   0%  A open 100%  fine on last visit  51  trust A by visit 0.14 0.33 0.60 0.99
+A hurt, B unsteady 1 doesn't, heal 0.0006        both open 100%  both closed   0%  A open 100%  fine on last visit  51  trust A by visit 0.14 0.33 0.60 1.00
+A hurt, B unsteady 1.25 passes it on, heal 0.0006 both open  43%  both closed  20%  A open  43%  fine on last visit  29  trust A by visit 0.09 0.16 0.24 0.42
+A hurt, B unsteady 1.25 doesn't, heal 0.0006     both open  50%  both closed   8%  A open  50%  fine on last visit  36  trust A by visit 0.09 0.19 0.28 0.49
+A hurt, B unsteady 1.5 passes it on, heal 0.0006 both open   0%  both closed 100%  A open   0%  fine on last visit   0  trust A by visit 0.02 0.00 0.00 0.00
+A hurt, B unsteady 1.5 doesn't, heal 0.0006      both open   0%  both closed 100%  A open   0%  fine on last visit   0  trust A by visit 0.03 0.03 0.03 0.02
+A hurt, B unsteady 0.2 passes it on, heal 0.0024 both open 100%  both closed   0%  A open 100%  fine on last visit  99  trust A by visit 0.76 1.00 1.00 1.00
+A hurt, B unsteady 0.2 doesn't, heal 0.0024      both open 100%  both closed   0%  A open 100%  fine on last visit  99  trust A by visit 0.76 1.00 1.00 1.00
+A hurt, B unsteady 0.75 passes it on, heal 0.0024 both open 100%  both closed   0%  A open 100%  fine on last visit  70  trust A by visit 0.58 1.00 1.00 1.00
+A hurt, B unsteady 0.75 doesn't, heal 0.0024     both open 100%  both closed   0%  A open 100%  fine on last visit  70  trust A by visit 0.58 1.00 1.00 1.00
+A hurt, B unsteady 1 passes it on, heal 0.0024   both open 100%  both closed   0%  A open 100%  fine on last visit  51  trust A by visit 0.43 1.00 1.00 1.00
+A hurt, B unsteady 1 doesn't, heal 0.0024        both open 100%  both closed   0%  A open 100%  fine on last visit  51  trust A by visit 0.43 1.00 1.00 1.00
+A hurt, B unsteady 1.25 passes it on, heal 0.0024 both open 100%  both closed   0%  A open 100%  fine on last visit  37  trust A by visit 0.30 0.81 0.99 0.99
+A hurt, B unsteady 1.25 doesn't, heal 0.0024     both open 100%  both closed   0%  A open 100%  fine on last visit  37  trust A by visit 0.30 0.81 0.99 0.99
+A hurt, B unsteady 1.5 passes it on, heal 0.0024 both open  73%  both closed  25%  A open  73%  fine on last visit  20  trust A by visit 0.15 0.30 0.54 0.70
+A hurt, B unsteady 1.5 doesn't, heal 0.0024      both open  95%  both closed   0%  A open  95%  fine on last visit  28  trust A by visit 0.17 0.41 0.71 0.92

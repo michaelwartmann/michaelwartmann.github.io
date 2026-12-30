@@ -14,14 +14,17 @@ export const taps = ([T, F]) => { F = clip(F, 1, 20); const x = clip((T - COLD) 
 /* taste [T,F], wob: rms in tolerances, tau: how long a mood lasts (s) */
 export class Flower {
   constructor(p, d) {
-    Object.assign(this, { taste: [38, 9], wob: 0, tau: 20, patience: Infinity, hurt: 0 }, p);
+    Object.assign(this, { taste: [38, 9], wob: 0, tau: 20, patience: Infinity, hurt: 0, trust: null, passes: true, heal: .0012, harm: .006 }, p);
     this.d = d; this.mood = [d.g(), d.g()]; this.cmd = taps(this.taste); /* gives at first what it likes itself */
     this.out = water(this.cmd); this.line = Array(DELAY).fill(this.out); this.strain = 0; this.sore = 0; this.gone = false; this.felt = null;
   }
+  /* trust: null in the first bet. Below .5 one is guarded: 0 open .. 1 closed. passes: false gives as before, whatever comes back */
+  guard() { return this.trust === null || !this.passes ? 0 : clip(1 - this.trust / .5, 0, 1); }
   give() {
     const a = Math.exp(-1 / this.tau), b = Math.sqrt(1 - a * a);
     this.mood = this.mood.map((m) => a * m + b * this.d.g());
-    this.line.push(water(this.cmd));
+    const q = water(this.cmd), g = this.guard(); if (g) q[1] = Math.min(q[1], 13.5 - 9 * g);
+    this.line.push(q);
     const w = this.line.shift();
     this.out = this.out.map((o, i) => o + (w[i] - o) / 3);
     /* hurt: who gets hurt gives worse for a while. 0 in the bet */
@@ -31,7 +34,7 @@ export class Flower {
   off() { return this.felt.map((v, i) => (v - this.taste[i]) / TOL[i]); }
   feel(w) {
     this.felt = w; const e = Math.max(...this.off().map(Math.abs));
-    this.ok = e < 1; this.sore = clip(this.sore * .96 + (e > 3 ? .12 : 0), 0, 2.5); this.strain = Math.max(0, this.strain + clip(e - 1, -.5, 3));
+    this.ok = e < 1; if (this.trust !== null) this.trust = clip(this.trust + (this.ok ? this.heal : e > 3 ? -this.harm : 0), 0, 1); this.sore = clip(this.sore * .96 + (e > 3 ? .12 : 0), 0, 2.5); this.strain = Math.max(0, this.strain + clip(e - 1, -.5, 3));
     if (this.strain > this.patience) this.gone = true;
   }
 }
@@ -65,7 +68,7 @@ export class Person {
     if (--this.n > 0) return;
     const e = this.sum.map((v) => v / Math.max(1, this.cnt)); this.sum = [0, 0]; this.cnt = 0; this.n = this.wait;
     if (this.how != "smile") {
-      e.forEach((v, j) => { if (Math.abs(v) > .3) this.want[j] -= clip(this.step * v, -3, 3) * TOL[j]; });
+      e.forEach((v, j) => { if (Math.abs(v) > .3) this.want[j] -= clip(this.step * (1 - .6 * this.f.guard()) * v, -3, 3) * TOL[j]; });
       return this.set();
     }
     /* only a smile: try something small, keep it if the smile got bigger, else go back and try the other way */

@@ -188,6 +188,8 @@ Ready after 121 looks (60 years) and 299 (150 years). Weak: that; CO2 overshoots
 
 `two/`: two people as two showers, the bet, and the mini app. See `two/README.md`. `controller.js` unchanged.
 
+`cloth/`: eight people carry a cloth full of water, a group that gets tired. See `cloth/README.md`.
+
 ## Philia
 
 `philia.js` puts Philia in the corner of the sauna, plasma, column and reactor pages: `philia({name, chips, facts, state})`. With every message she gets a note about what the page shows. Column and reactor pass `philia` to `run()` in `plant/plant.js`; a page that doesn't (climate) stays without her. The shower, the maths page and the story have their own `window.philiaPage`. When numbers on a page change, change them in its `facts` too.

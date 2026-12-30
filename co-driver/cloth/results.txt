@@ -1,0 +1,42 @@
+nobody tires                  nothing happens           water 100%  worst 100%  time 121 s  exhausted 0.0  neighbours 0.0 /2  opposite 0.0
+nobody tires                  one lets go               water  91%  worst  87%  time 145 s  exhausted 0.0  neighbours 0.0 /2  opposite 0.0
+nobody tires                  one pulls the wrong way   water  95%  worst  88%  time 132 s  exhausted 0.0  neighbours 0.0 /2  opposite 0.0
+nobody tires                  two gone, side by side    water  48%  worst  46%  time 176 s  exhausted 0.0  neighbours 0.0 /2  opposite 0.0
+nobody tires                  two gone, opposite        water  97%  worst  94%  time 183 s  exhausted 0.0  neighbours 0.0 /2  opposite 0.0
+nobody tires                  three gone, spread        water  85%  worst  75%  time 239 s  exhausted 0.0  neighbours 0.0 /2  opposite 0.0
+nobody tires, own edge only   nothing happens           water 100%  worst 100%  time 121 s  exhausted 0.0  neighbours 0.0 /2  opposite 0.0
+nobody tires, own edge only   one lets go               water  80%  worst  76%  time 156 s  exhausted 0.0  neighbours 0.0 /2  opposite 0.0
+nobody tires, own edge only   one pulls the wrong way   water  89%  worst  77%  time 138 s  exhausted 0.0  neighbours 0.0 /2  opposite 0.0
+nobody tires, own edge only   two gone, side by side    water  41%  worst  39%  time 189 s  exhausted 0.0  neighbours 0.0 /2  opposite 0.0
+nobody tires, own edge only   two gone, opposite        water  83%  worst  80%  time 222 s  exhausted 0.0  neighbours 0.0 /2  opposite 0.0
+nobody tires, own edge only   three gone, spread        water  64%  worst  58%  time 299 s  exhausted 0.0  neighbours 0.0 /2  opposite 0.0
+tiring                        nothing happens           water 100%  worst 100%  time 121 s  exhausted 0.0  neighbours 0.0 /2  opposite 0.0
+tiring                        one lets go               water  72%  worst  71%  time 159 s  exhausted 2.0  neighbours 2.0 /2  opposite 0.0
+tiring                        one pulls the wrong way   water  78%  worst  71%  time 144 s  exhausted 1.7  neighbours 1.7 /2  opposite 0.0
+tiring                        two gone, side by side    water  48%  worst  46%  time 176 s  exhausted 0.2  neighbours 0.1 /2  opposite 0.0
+tiring                        two gone, opposite        water  70%  worst  68%  time 210 s  exhausted 5.8  neighbours 2.0 /2  opposite 0.0
+tiring                        three gone, spread        water  59%  worst  58%  time 252 s  exhausted 3.0  neighbours 0.0 /2  opposite 1.0
+tiring, own edge only         nothing happens           water 100%  worst 100%  time 121 s  exhausted 0.0  neighbours 0.0 /2  opposite 0.0
+tiring, own edge only         one lets go               water  70%  worst  70%  time 164 s  exhausted 2.0  neighbours 2.0 /2  opposite 0.0
+tiring, own edge only         one pulls the wrong way   water  76%  worst  70%  time 150 s  exhausted 1.9  neighbours 1.9 /2  opposite 0.0
+tiring, own edge only         two gone, side by side    water  41%  worst  39%  time 189 s  exhausted 0.0  neighbours 0.0 /2  opposite 0.0
+tiring, own edge only         two gone, opposite        water  71%  worst  70%  time 249 s  exhausted 4.2  neighbours 2.0 /2  opposite 0.0
+tiring, own edge only         three gone, spread        water  56%  worst  55%  time 290 s  exhausted 1.4  neighbours 0.0 /2  opposite 1.0
+tiring, sets down             nothing happens           water 100%  worst 100%  time 121 s  exhausted 0.0  neighbours 0.0 /2  opposite 0.0
+tiring, sets down             one lets go               water  92%  worst  87%  time 200 s  exhausted 0.0  neighbours 0.0 /2  opposite 0.0
+tiring, sets down             one pulls the wrong way   water  97%  worst  91%  time 142 s  exhausted 0.0  neighbours 0.0 /2  opposite 0.0
+tiring, sets down             two gone, side by side    water  48%  worst  46%  time 179 s  exhausted 0.0  neighbours 0.0 /2  opposite 0.0
+tiring, sets down             two gone, opposite        water  97%  worst  94%  time 255 s  exhausted 0.0  neighbours 0.0 /2  opposite 0.0
+tiring, sets down             three gone, spread        water  84%  worst  75%  time 406 s  exhausted 0.0  neighbours 0.0 /2  opposite 0.0
+tiring, long walk 240 s       nothing happens           water 100%  worst 100%  time 242 s  exhausted 0.0  neighbours 0.0 /2  opposite 0.0
+tiring, long walk 240 s       one lets go               water  71%  worst  71%  time 315 s  exhausted 2.0  neighbours 2.0 /2  opposite 0.0
+tiring, long walk 240 s       one pulls the wrong way   water  71%  worst  71%  time 302 s  exhausted 2.0  neighbours 2.0 /2  opposite 0.0
+tiring, long walk 240 s       two gone, side by side    water  47%  worst  45%  time 348 s  exhausted 0.1  neighbours 0.1 /2  opposite 0.0
+tiring, long walk 240 s       two gone, opposite        water  70%  worst  68%  time 398 s  exhausted 4.5  neighbours 2.0 /2  opposite 0.0
+tiring, long walk 240 s       three gone, spread        water  59%  worst  58%  time 506 s  exhausted 3.0  neighbours 0.0 /2  opposite 1.0
+long walk, sets down          nothing happens           water 100%  worst 100%  time 242 s  exhausted 0.0  neighbours 0.0 /2  opposite 0.0
+long walk, sets down          one lets go               water  90%  worst  85%  time 408 s  exhausted 0.0  neighbours 0.0 /2  opposite 0.0
+long walk, sets down          one pulls the wrong way   water  94%  worst  89%  time 293 s  exhausted 0.0  neighbours 0.0 /2  opposite 0.0
+long walk, sets down          two gone, side by side    water  47%  worst  45%  time 351 s  exhausted 0.0  neighbours 0.0 /2  opposite 0.0
+long walk, sets down          two gone, opposite        water  96%  worst  93%  time 533 s  exhausted 0.0  neighbours 0.0 /2  opposite 0.0
+long walk, sets down          three gone, spread        water  84%  worst  74%  time 600 s  exhausted 0.0  neighbours 0.0 /2  opposite 0.0
