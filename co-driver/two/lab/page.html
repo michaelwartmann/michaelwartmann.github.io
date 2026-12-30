@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Two showers meet</title>
+<meta name="claude:search" content="A playful simulation of two sunflowers that are also showers: each gives water and feels the other's. Set taste, unsteadiness, shared water and whether they adapt, and watch who gets comfortable and who steps aside. Below: how a bet about steadiness against same taste turned out.">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;700&family=Fraunces:wght@400;600&display=swap">
+<style>
+:root{color-scheme:light;--tile:#bfe0da;--ink:#17353a;--sun:#ffc629;--hot:#c4351f;--cold:#1f6fb2;--white:#fff}
+*{box-sizing:border-box;min-width:0}body{margin:0;background:var(--white);color:var(--ink);font:17px/1.5 "DM Sans",system-ui,sans-serif;overflow-x:clip}
+h1,h2{font-family:Fraunces,Georgia,serif;font-weight:600;line-height:1.05;margin:0;text-wrap:balance}h1{font-size:clamp(34px,6vw,52px)}h2{font-size:clamp(26px,4vw,36px)}
+p{margin:.6em 0 0;max-width:62ch}.w{max-width:1080px;margin:0 auto;padding:0 16px}section{padding:36px 0}
+button{font:inherit;font-weight:700;color:var(--white);background:var(--ink);border:0;border-radius:10px;min-height:46px;padding:8px 16px;cursor:pointer}:focus-visible{outline:3px solid var(--hot);outline-offset:2px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style></head><body>
+<style>.top{background:var(--tile);padding:20px 0 24px}#scene{display:block;width:100%;height:290px}#say{font-weight:700;min-height:3em;margin:0}
+.ctl{display:grid;grid-template-columns:1fr 1fr;gap:12px 24px;margin-top:8px}.ctl label{display:block;font-size:15px}.ctl output{float:right;font-weight:700;font-variant-numeric:tabular-nums}.ctl input[type=range]{width:100%;height:36px;margin:0;accent-color:var(--ink);display:block}
+.row{display:flex;flex-wrap:wrap;gap:10px 18px;align-items:center;margin-top:12px}.row label{display:flex;gap:8px;align-items:center;min-height:44px}.row input{width:22px;height:22px;accent-color:var(--ink)}#trace{display:block;width:100%;height:130px;background:var(--white);border-radius:8px;margin-top:6px}small{font-size:14px}</style>
+<div class="top"><div class="w"><p style="margin:0 0 10px;font-size:15px"><a href="/" style="color:inherit">Sunflower World</a> &nbsp; <a href="/co-driver/two/" style="color:inherit">You are a shower</a></p><h1>Two showers meet</h1><p>Each gives water and feels the other's. Each starts by giving what it likes itself.</p>
+<canvas id="scene" role="img" aria-label="Two sunflowers showering each other"></canvas>
+<p id="say" aria-live="polite"></p>
+<div class="ctl">
+<label>Left likes <output id="o_ta"></output><input id="ta" type="range" min="20" max="42" value="39"></label><label>Right likes <output id="o_tb"></output><input id="tb" type="range" min="20" max="42" value="31"></label>
+<label>Left is <output id="o_wa"></output><input id="wa" type="range" min="0" max="4" step=".25" value="0.25"></label><label>Right is <output id="o_wb"></output><input id="wb" type="range" min="0" max="4" step=".25" value="0.25"></label>
+<label>Own water on me <output id="o_sp"></output><input id="sp" type="range" min="0" max="50" step="5" value="0"></label><label>Patience <output id="o_pa"></output><input id="pa" type="range" min="1" max="20" value="5"></label></div>
+<div class="row"><label><input id="ad" type="checkbox" checked>They look at each other and adapt</label><button id="go">Meet again</button></div>
+<canvas id="trace" role="img" aria-label="How far each is from comfortable, last five minutes"></canvas><small>Too warm above, too cold below. In the green band it is comfortable. Eight times faster than life.</small>
+</div></div>
+<style>.bet{background:var(--sun)}.bars{display:grid;gap:18px;margin-top:20px}.b h3{font-size:17px;margin:0 0 4px;display:flex;justify-content:space-between;gap:10px}.b h3 span{font-weight:400;white-space:nowrap}.b div{display:grid;grid-template-columns:8.2em 1fr 2.4em;gap:8px;align-items:center;font-size:15px}.b i{display:block;height:16px;border-radius:3px;background:var(--ink)}.b div+div i{background:var(--hot)}.b b{text-align:right}</style>
+<section class="bet"><div class="w"><h2>The bet: steadiness matters more than the same taste</h2><p>We tried to lose it. Both were made the same size: 3 °C and 2.4 l/min apart, or wandering by as much. The bars show how much shared comfortable time that costs, in percentage points. 40 pairs each, unseen before.</p><div class="bars" id="bars"></div></div></section>
+<style>.four{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin-top:18px}.four div{border-top:6px solid var(--sun);padding-top:8px}.four b{display:block;font:600 44px/1 Fraunces,serif}@media(max-width:600px){.four{grid-template-columns:1fr 1fr}}li{margin:.4em 0;max-width:62ch}</style>
+<section><div class="w"><h2>When they may leave</h2><p>4000 random couples, one hour. Share still together at the end:</p>
+<div class="four"><div><b>63%</b>similar taste, steady</div><div><b>43%</b>different taste, steady</div><div><b>30%</b>similar taste, unsteady</div><div><b>15%</b>different taste, unsteady</div></div>
+<p>The strongest one wasn't in the bet. If neither is stubborn, 52% stay. If at least one never adapts, 4%.</p></div></section>
+<section style="background:var(--tile)"><div class="w"><h2>Where the picture breaks</h2><ul>
+<li>Part of the result is built in. A different taste stays put, so it can be learned. A quick mood is gone before anyone can answer it.</li>
+<li>The rules are invented. No people were measured, and the 63 and 30% depend on which couples we made up.</li>
+<li>Hurt doesn't make anyone give worse here. Between people it often does.</li>
+<li>Nobody's taste changes, and nobody enjoys a surprise.</li>
+<li>Stepping aside is always allowed. It isn't a failure of the shower.</li></ul></div></section>
+<script>{
+/*TWO*/
+const $=(i)=>document.getElementById(i),ids=["ta","tb","wa","wb","sp","pa"];
+$("bars").innerHTML=[["They adapt","won",2,97],["They see only a smile, not what's wrong","won",26,99],["Moods last 3 minutes","won",2,54],["Moods last 15 minutes","won, just",2,4],["Nobody adapts","lost",100,98],["Almost the same water","lost",99,74],["Exactly the same water","lost",100,68]].map(([n,r,a,b])=>`<div class="b"><h3>${n}<span>${r}</span></h3><div>different taste<i style="width:${a}%"></i><b>${a}</b></div><div>unsteady<i style="width:${b}%"></i><b>${b}</b></div></div>`).join("");
+let P,H,log=[],seed=Math.floor(Math.random()*1e6),okN=0,drops=[],aside=[0,0];
+const v=(i)=>+$(i).value,word=(x)=>x<.5?"steady":x<1.25?"a bit moody":x<2.5?"moody":"all over the place";
+function labels(){$("o_ta").textContent=v("ta")+" °C";$("o_tb").textContent=v("tb")+" °C";$("o_wa").textContent=word(v("wa"));$("o_wb").textContent=word(v("wb"));$("o_sp").textContent=v("sp")+"%";$("o_pa").textContent=v("pa")+" min"}
+function live(){labels();P.splash=v("sp")/100;P.f.forEach((f,i)=>{f.taste[0]=v(i?"tb":"ta");f.wob=v(i?"wb":"wa");f.patience=v("pa")*60;H[i].how=$("ad").checked?"signed":"stubborn"})}
+function meet(){seed++;const q=(i)=>({taste:[v(i?"tb":"ta"),8.5],wob:v(i?"wb":"wa"),tau:20,patience:v("pa")*60});P=new Pair(q(0),q(1),{splash:v("sp")/100,seed});H=[0,1].map((i)=>new Person(P,i,{}));log=[];okN=0;drops=[];live()}
+ids.forEach((i)=>$(i).addEventListener("input",live));$("ad").addEventListener("change",live);$("go").addEventListener("click",meet);
+const fit=(c)=>{const d=Math.min(2,devicePixelRatio||1),w=c.clientWidth,h=c.clientHeight;if(c.width!=Math.round(w*d)||c.height!=Math.round(h*d)){c.width=Math.round(w*d);c.height=Math.round(h*d)}const g=c.getContext("2d");g.setTransform(d,0,0,d,0,0);g.clearRect(0,0,w,h);return[g,w,h]};
+const heat=(T)=>{const x=Math.max(0,Math.min(1,(T-18)/27));return`rgb(${31+165*x|0},${111-58*x|0},${178-147*x|0})`};
+function scene(dt){const[g,w,h]=fit($("scene")),gone=P.f.some((f)=>f.gone),k=Math.min(1,w/520),X=[w/2-125*k,w/2+125*k],Y=150;
+ P.f.forEach((f,i)=>{aside[i]+=((f.gone?1:0)-aside[i])*Math.min(1,dt*3)});
+ const px=(i)=>X[i]+(i?1:-1)*aside[i]*55*k;
+ if(!gone&&!still)for(const i of[0,1])for(let n=0;n<Math.min(4,P.f[i].out[1]*dt*7+Math.random());n++){const own=Math.random()<P.splash,s=i?-1:1;drops.push({x:px(i)+s*34*k,y:62,tx:px(own?i:1-i)+(Math.random()-.5)*56*k,p:0,T:P.w[i][0],s})}
+ drops=drops.filter((d)=>(d.p+=dt*1.5)<1.15);
+ g.fillStyle="#17353a";g.globalAlpha=.12;g.fillRect(0,h-28,w,28);g.globalAlpha=1;
+ P.f.forEach((f,i)=>{const x=px(i),s=i?-1:1,o=f.off(),e=Math.max(...o.map(Math.abs)),R=36*k+6;
+  g.strokeStyle="#3d7a35";g.lineWidth=8;g.lineCap="round";g.beginPath();g.moveTo(x,h-28);g.quadraticCurveTo(x-s*10,h-60,x,Y);g.stroke();
+  g.fillStyle="#4f9443";for(const q of[-1,1]){g.beginPath();g.ellipse(x+q*20,h-62-q*8,20,9,q*-.5,0,7);g.fill()}
+  g.strokeStyle="#7d9296";g.lineWidth=6;g.beginPath();g.moveTo(x-s*4,Y-30);g.quadraticCurveTo(x-s*6,34,x+s*30*k,44);g.stroke();
+  g.fillStyle="#5d7377";g.save();g.translate(x+s*34*k,50);g.rotate(s*-.45);g.beginPath();g.roundRect(-17,-6,34,13,5);g.fill();g.restore();
+  g.fillStyle="#ffc629";g.strokeStyle="#d99a00";g.lineWidth=1.5;for(let a=0;a<14;a++){g.save();g.translate(x,Y);g.rotate(a*Math.PI/7);g.beginPath();g.ellipse(0,-R,8*k+3,17*k+3,0,0,7);g.fill();g.stroke();g.restore()}
+  g.fillStyle="#7a4a1e";g.beginPath();g.arc(x,Y,R*.8,0,7);g.fill();
+  if(e>1&&Math.abs(o[0])>1){g.globalAlpha=Math.min(.7,Math.abs(o[0])/6);g.fillStyle=o[0]>0?"#e2452c":"#3b8fdc";g.beginPath();g.arc(x,Y,R*.8,0,7);g.fill();g.globalAlpha=1}
+  g.fillStyle="#fff";for(const q of[-1,1]){g.beginPath();g.arc(x+q*R*.28,Y-R*.15,4.5,0,7);g.fill()}
+  const m=Math.max(-1,1.2-e*.6)*9;g.strokeStyle="#fff";g.lineWidth=3;g.beginPath();g.moveTo(x-R*.3,Y+R*.3);g.quadraticCurveTo(x,Y+R*.3+m,x+R*.3,Y+R*.3);g.stroke();
+  g.fillStyle="#17353a";g.font='700 16px "DM Sans",sans-serif';g.textAlign="center";g.fillText(f.gone?"stepped aside":gone?"dry":"feels "+f.felt[0].toFixed(0)+" °C",x,h-8)});
+ for(const d of drops){const q=d.p,x=d.x+(d.tx-d.x)*q,y=d.y-34*4*q*(1-q)*.6+(150-d.y)*q*q+q*20;g.fillStyle=heat(d.T);g.beginPath();g.ellipse(x,y,2.6,4.6,0,0,7);g.fill()}}
+function trace(){const[g,w,h]=fit($("trace")),y=(e)=>h/2-Math.max(-5,Math.min(5,e))*h/11;g.fillStyle="#cfe8c4";g.fillRect(0,y(1),w,y(-1)-y(1));
+ [["#17353a","left"],["#c4351f","right"]].forEach(([c,n],i)=>{g.strokeStyle=c;g.lineWidth=2;g.beginPath();log.forEach((r,j)=>g[j?"lineTo":"moveTo"](j*w/300,y(r[i])));g.stroke();g.fillStyle=c;g.font='700 14px "DM Sans",sans-serif';g.textAlign="left";g.fillText(n,8+i*44,18)})}
+function tell(){const f=P.f,m=Math.floor(P.t/60),q=f.findIndex((x)=>x.gone);let s;
+ if(q>=0)s=(q?"The right":"The left")+" one stepped aside after "+Math.max(1,m)+" min. That is allowed.";
+ else{const r=log.slice(-60),c=r.filter((x)=>x[2]).length/Math.max(1,r.length);s=P.t<25?"Hello. Is this how you like it?":c>.9?"Both comfortable.":c>.4?"Mostly fine, now and then a shock.":$("ad").checked?(v("sp")>=40&&Math.abs(v("ta")-v("tb"))>4?"They stand in nearly the same water and want different things.":"They keep correcting, but it isn't settling."):"Each goes on giving what it likes itself."}
+ $("say").textContent=s}
+const still=matchMedia("(prefers-reduced-motion:reduce)").matches;let last=0,acc=0;
+function frame(t){const dt=Math.min(.1,(t-last)/1000||0);last=t;acc+=dt*8;
+ while(acc>=1){acc--;if(P.f.some((f)=>f.gone))continue;H.forEach((x)=>x.act());P.step();log.push([P.f[0].off()[0],P.f[1].off()[0],P.f[0].ok&&P.f[1].ok]);if(log.length>300)log.shift();tell()}
+ scene(dt);trace();requestAnimationFrame(frame)}
+const start=(d)=>{if(d&&d.v){ids.forEach((i,j)=>($(i).value=d.v[j]));$("ad").checked=d.a}meet();tell();requestAnimationFrame(frame)},hot=window.claude&&window.claude.hot;
+if(hot&&hot.snapshot)hot.snapshot(()=>({v:ids.map((i)=>$(i).value),a:$("ad").checked}));
+if(hot&&hot.ready)hot.ready(start);else start(hot&&hot.data);
+}</script></body></html>

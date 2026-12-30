@@ -1,0 +1,247 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>You are a shower | Sunflower World</title>
+<!--SITE--><link rel="icon" type="image/png" href="/icons/favicon-64.png"><meta name="theme-color" content="#bfe0da"><meta name="description" content="You are a sunflower and a shower. Strangers come by, each with a mind of their own. / Du bist Sonnenblume und Dusche zugleich."><!--/SITE-->
+<meta name="claude:search" content="A small touch game in English and German. You are a sunflower that is also a shower: strangers come by, you give water with one control, read their face and feel theirs. Either may step aside. Also for two people on one phone, first without talking, then with.">
+<style>@font-face{font-family:"DM Sans";src:url(/fonts/dm-sans-regular.woff2) format("woff2");font-weight:400 500;font-display:swap}@font-face{font-family:"DM Sans";src:url(/fonts/dm-sans-bold.woff2) format("woff2");font-weight:700;font-display:swap}@font-face{font-family:"Fraunces";src:url(/fonts/fraunces-regular.woff2) format("woff2");font-weight:400 600;font-display:swap}</style>
+<style>
+:root{color-scheme:light;--tile:#bfe0da;--ink:#17353a;--sun:#ffc629;--white:#fff}
+*{box-sizing:border-box;min-width:0}[hidden]{display:none!important}body{margin:0;background:var(--tile);color:var(--ink);font:17px/1.45 "DM Sans",system-ui,sans-serif;overflow-x:clip}
+h1,h2{font-family:Fraunces,Georgia,serif;font-weight:600;line-height:1.08;margin:0;text-wrap:balance}p{margin:.5em 0 0;max-width:58ch}
+button{font:inherit;font-weight:700;color:var(--white);background:var(--ink);border:2px solid var(--ink);border-radius:12px;min-height:48px;padding:8px 16px;cursor:pointer}button.q{background:none;color:var(--ink)}button.l{background:none;border:0;color:var(--ink);text-decoration:underline;padding:4px 8px;min-height:44px;font-weight:400;font-size:15px}:focus-visible{outline:3px solid #c4351f;outline-offset:2px}
+#game{height:100vh;height:100dvh;min-height:640px;max-height:900px;max-width:760px;margin:0 auto;display:flex;flex-direction:column;position:relative}
+#bar{display:flex;justify-content:space-between;align-items:center;padding:4px 10px;min-height:48px}#bar a{color:inherit;font-size:15px}
+#c{flex:1;min-height:0;width:100%;display:block}
+#panel{padding:4px 16px 18px;min-height:262px}#panel h1{font-size:34px}#panel h2{font-size:27px}.r{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px}.r>button{flex:1 1 40%}
+.pad{position:relative;margin:0 12px;height:146px;border-radius:16px;touch-action:none;cursor:grab;background:linear-gradient(90deg,#1f6fb2,#7fb9d8 38%,#f3c9a8 62%,#c4351f);user-select:none;-webkit-user-select:none;overflow:hidden}
+.pad i{position:absolute;width:58px;height:58px;margin:-29px;border-radius:50%;background:var(--white);border:5px solid var(--ink);pointer-events:none}.pad span{position:absolute;font-size:14px;font-weight:700;color:var(--ink);background:#ffffffd9;border-radius:6px;padding:1px 7px;pointer-events:none}
+.pad .a{left:8px;bottom:8px}.pad .b{right:8px;bottom:8px}.pad .d{left:50%;top:6px;transform:translateX(-50%)}
+#under{display:flex;justify-content:space-between;align-items:center;padding:6px 12px 12px;gap:10px}#clock{flex:1;height:8px;border-radius:4px;background:#17353a26;overflow:hidden}#clock b{display:block;height:100%;background:var(--ink)}
+.cap{font-size:15px;font-weight:700;margin:6px 12px 4px}.g{display:grid;grid-template-columns:5.6em 1fr 5.6em;gap:10px;align-items:center;margin:0 12px 6px}.g button{min-height:44px;padding:4px;font-size:15px;background:var(--white);color:var(--ink)}.g button:active{background:var(--sun)}
+.g div{position:relative;height:18px;border-radius:9px;background:#ffffff90}.g div::before{content:"";position:absolute;left:39%;width:22%;top:0;bottom:0;background:#6fb35a}.g i{position:absolute;top:-5px;width:10px;height:28px;margin-left:-5px;border-radius:5px;background:var(--ink)}
+.duo .pad{height:150px}.duo #top{transform:rotate(180deg);margin-top:8px}.me{text-align:center;font-weight:700;min-height:1.6em;padding:2px}#meT{transform:rotate(180deg)}
+.duo #under{padding:4px 12px 8px}
+#found{background:var(--sun)}#found details{max-width:760px;margin:0 auto;padding:14px 16px 26px}#found a{color:inherit}#found summary{font-weight:700;min-height:44px;display:flex;align-items:center;cursor:pointer}#found summary::before{content:"+";font-size:24px;margin-right:10px}#found details[open] summary::before{content:"–"}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style></head><body>
+<div id="game"><div id="bar"><a href="/">Sunflower World</a><button class="l" id="lang"></button></div>
+<div class="pad" id="top" hidden></div><div class="me" id="meT" hidden></div>
+<canvas id="c" role="img"></canvas>
+<div class="me" id="meB" hidden></div><div id="mine" hidden><p class="cap" id="cf"></p><div class="g"><button id="s0"></button><div><i id="g0"></i></div><button id="s1"></button></div><div class="g"><button id="s2"></button><div><i id="g1"></i></div><button id="s3"></button></div><p class="cap" id="cg"></p></div>
+<div class="pad" id="pad" hidden></div>
+<div id="under" hidden><div id="clock"><b></b></div><button class="q" id="leave"></button></div>
+<div id="panel" aria-live="polite"></div></div>
+<div id="found"><details><summary></summary><div id="ftext"></div></details></div>
+<script>{
+/* Two showers meet. Each is a shower and a sunflower: gives water, feels the other's.
+   One step is one second. Temperature in degC, flow in l/min. All rules are invented.
+   splash: the share of my own water that lands on me. 0: I feel only yours. 0.5: we stand in the same water. */
+const TOL = [1.5, 1.2], HOT = 58, COLD = 10, DELAY = 4;
+const clip = (x, a, b) => Math.max(a, Math.min(b, x));
+function dice(seed) {
+  let s = seed >>> 0;
+  const u = () => { let t = (s += 0x6d2b79f5); t = Math.imul(t ^ (t >>> 15), t | 1); t ^= t + Math.imul(t ^ (t >>> 7), t | 61); return ((t ^ (t >>> 14)) >>> 0) / 4294967296; };
+  return { u, g: () => Math.sqrt(-2 * Math.log(1 - u())) * Math.cos(6.2832 * u()) };
+}
+/* taps are 0..100 %, hot and cold, each up to 12 l/min */
+const water = ([h, c]) => { const a = h * .12, b = c * .12, f = a + b; return [f > .01 ? (a * HOT + b * COLD) / f : 20, f]; };
+const taps = ([T, F]) => { F = clip(F, 1, 20); const x = clip((T - COLD) / (HOT - COLD), 0, 1); return [clip(F * x / .12, 0, 100), clip(F * (1 - x) / .12, 0, 100)]; };
+/* taste [T,F], wob: rms in tolerances, tau: how long a mood lasts (s) */
+class Flower {
+  constructor(p, d) {
+    Object.assign(this, { taste: [38, 9], wob: 0, tau: 20, patience: Infinity, hurt: 0 }, p);
+    this.d = d; this.mood = [d.g(), d.g()]; this.cmd = taps(this.taste); /* gives at first what it likes itself */
+    this.out = water(this.cmd); this.line = Array(DELAY).fill(this.out); this.strain = 0; this.sore = 0; this.gone = false; this.felt = null;
+  }
+  give() {
+    const a = Math.exp(-1 / this.tau), b = Math.sqrt(1 - a * a);
+    this.mood = this.mood.map((m) => a * m + b * this.d.g());
+    this.line.push(water(this.cmd));
+    const w = this.line.shift();
+    this.out = this.out.map((o, i) => o + (w[i] - o) / 3);
+    /* hurt: who gets hurt gives worse for a while. 0 in the bet */
+    const z = this.wob + this.hurt * this.sore;
+    return [this.out[0] + this.mood[0] * z * TOL[0], Math.max(.3, this.out[1] + this.mood[1] * z * TOL[1])];
+  }
+  off() { return this.felt.map((v, i) => (v - this.taste[i]) / TOL[i]); }
+  feel(w) {
+    this.felt = w; const e = Math.max(...this.off().map(Math.abs));
+    this.ok = e < 1; this.sore = clip(this.sore * .96 + (e > 3 ? .12 : 0), 0, 2.5); this.strain = Math.max(0, this.strain + clip(e - 1, -.5, 3));
+    if (this.strain > this.patience) this.gone = true;
+  }
+}
+class Pair {
+  constructor(a, b, { splash = 0, seed = 1 } = {}) {
+    this.f = [new Flower(a, dice(seed * 2 + 1)), new Flower(b, dice(seed * 2 + 7e6))]; this.d = dice(seed + 3e6); this.splash = splash; this.t = 0; this.step();
+  }
+  step() {
+    const w = (this.w = this.f.map((f) => f.give())), s = this.splash; this.t++;
+    this.f.forEach((f, i) => { const m = w[i], y = w[1 - i], q = s * m[1] + (1 - s) * y[1]; f.feel([(s * m[1] * m[0] + (1 - s) * y[1] * y[0]) / q, q]); });
+  }
+  /* what i sees in the other's face: too hot / too cold, too much / too little, in tolerances */
+  face(i) { return this.f[1 - i].off().map((v) => clip(v, -12, 12) + .15 * this.d.g()); }
+  self(i) { return this.f[i].off().map((v) => clip(v, -12, 12)); }
+}
+/* A person at the taps. step: how much of the error is corrected at once, wait: seconds until the next look.
+   how: stubborn (never adapts), signed (sees too hot / too cold), smile (sees only how content the other is), told (knows the taste, then signed) */
+class Person {
+  constructor(pair, i, { how = "signed", step = .6, wait = 9, care = 1 } = {}) {
+    Object.assign(this, { pair, i, how, step, wait, care, k: 0, n: 3 + i * 4, best: null, try: null });
+    this.f = pair.f[i]; this.want = [...this.f.taste];
+    if (how == "told") this.want = [...pair.f[1 - i].taste];
+    this.set(); this.sum = [0, 0]; this.cnt = 0;
+  }
+  set() { this.want = [clip(this.want[0], 12, 55), clip(this.want[1], 1.5, 18)]; this.f.cmd = taps(this.want); }
+  act() {
+    if (this.how == "stubborn") return;
+    const y = this.pair.face(this.i), z = this.pair.self(this.i);
+    if (this.n <= 3) { if (this.how == "smile") this.sum[0] += Math.hypot(...y); /* no sign: only how content */
+      else y.forEach((v, j) => (this.sum[j] += this.care * v + (1 - this.care) * z[j])); this.cnt++; }
+    if (--this.n > 0) return;
+    const e = this.sum.map((v) => v / Math.max(1, this.cnt)); this.sum = [0, 0]; this.cnt = 0; this.n = this.wait;
+    if (this.how != "smile") {
+      e.forEach((v, j) => { if (Math.abs(v) > .3) this.want[j] -= clip(this.step * v, -3, 3) * TOL[j]; });
+      return this.set();
+    }
+    /* only a smile: try something small, keep it if the smile got bigger, else go back and try the other way */
+    const bad = Math.hypot(...e), D = this.pair.d;
+    if (this.try && bad > this.was + .1) { this.want[this.try.j] -= this.try.s * TOL[this.try.j]; this.next = this.try.back ? null : { j: this.try.j, s: -this.try.s, back: true }; this.try = null; this.was = (this.was + bad) / 2; this.set(); return; }
+    this.was = bad;
+    if (bad < .7) { this.try = null; return; }
+    const s = clip(.5 * bad, .5, 2);
+    this.try = this.next || (this.try && !this.try.stale ? { ...this.try, back: false } : { j: +(D.u() < .5), s: D.u() < .5 ? s : -s });
+    if (D.u() < .3) this.try = { j: +(D.u() < .5), s: D.u() < .5 ? s : -s };
+    this.next = null; this.want[this.try.j] += this.try.s * TOL[this.try.j]; this.set();
+  }
+}
+
+/* Whoever comes by. Nobody is a puzzle: each has a taste, a way of giving and a mind of its own. T in degC, F in l/min, times in simulated seconds (2.5 per real second).
+   shows: how much of it one can see in the face. hear: how much of what you say arrives (1: a step). ack/nack: the answer. turn: at this moment it wants something else. off: it goes then, however nice it was. alone: likes you and still prefers to stand alone. */
+const CAST = [
+  { id: "ilse", name: "Ilse", T: 38, F: 9, wob: .15, tau: 20, patience: 400, petal: "#ffc629",
+    hi: ["I'm in no hurry. Let's see.", "Ich hab's nicht eilig. Schauen wir mal."], hot: ["A little hot, dear.", "Bisschen heiß, du."], cold: ["Fresh!", "Frisch!"], good: ["That's nice.", "So ist's schön."], yes: ["I'll stay for a while.", "Ich bleib noch ein bisschen."], no: ["It wasn't my water. Take care.", "Es war nicht mein Wasser. Mach's gut."] },
+  { id: "bo", ack: ["You bet!", "Klar!"], name: "Bo", T: 23, F: 11, wob: .3, tau: 20, patience: 330, petal: "#ff9f43",
+    hi: ["I swim in the lake in January.", "Ich schwimm im Januar im See."], hot: ["Are you cooking me?", "Willst du mich kochen?"], cold: ["Even for me that's cold!", "Sogar mir zu kalt!"], good: ["Haa! Yes!", "Haa! Ja!"], yes: ["Next time in the lake?", "Nächstes Mal im See?"], no: ["Too warm in here for me. I'm off to the lake.", "Mir ist's hier nichts. Ich geh in den See."] },
+  { id: "mira", ack: ["I'll try.", "Ich versuch's."], name: "Mira", T: 35, F: 8, wob: 1.9, tau: 30, patience: 330, petal: "#ff7a6b",
+    hi: ["Today I don't know myself.", "Heute kenn ich mich selbst nicht."], hot: ["Hot, hot!", "Heiß, heiß!"], cold: ["Hey, cold!", "He, kalt!"], good: ["You're holding still. That helps.", "Du bleibst ruhig. Das hilft."], yes: ["I'm not easy. I'd still like to stay.", "Ich bin nicht einfach. Ich würd trotzdem gern bleiben."], no: ["Not today. It isn't only you.", "Heute nicht. Es liegt nicht nur an dir."] },
+  { id: "stein", nack: ["This is good water.", "Das ist gutes Wasser."], ack: ["Fine. A little.", "Na gut. Ein bisschen."], name: "Herr Stein", T: 41, F: 6, wob: .1, tau: 20, patience: 500, how: "stubborn", petal: "#e0b04a",
+    hi: ["I've always showered like this.", "Ich dusche schon immer so."], hot: ["Hm. Hot.", "Hm. Heiß."], cold: ["Cold. In my day it was warm.", "Kalt. Früher war's warm."], good: ["Proper water.", "Ordentliches Wasser."], yes: ["You may stand next to me.", "Du darfst dich neben mich stellen."], no: ["No. Good day.", "Nein. Guten Tag."] },
+  { id: "fen", ack: ["…", "…"], name: "Fen", T: 32, F: 5, wob: .2, tau: 20, patience: 420, shows: .22, petal: "#ffe08a",
+    hi: ["…", "…"], hot: ["…", "…"], cold: ["…", "…"], good: ["…!", "…!"], yes: ["You looked. Thank you.", "Du hast hingeschaut. Danke."], no: ["I should have said something.", "Ich hätte was sagen sollen."] },
+  { id: "juno", name: "Juno", T: 39, F: 9, wob: .3, tau: 20, patience: 380, turn: { at: 115, T: 27 }, petal: "#ffb3c1",
+    hi: ["Nice and warm, please. For now.", "Schön warm, bitte. Fürs Erste."], hot: ["Now that's too warm.", "Jetzt ist's mir zu warm."], cold: ["Warmer!", "Wärmer!"], good: ["Just right. Right now.", "Genau richtig. Gerade."], yes: ["I changed my mind and you came along.", "Ich wollte was anderes, und du bist mitgegangen."], no: ["You were still showering who I was.", "Du hast noch die geduscht, die ich war."] },
+  { id: "kit", name: "Kit", T: 30, F: 12, wob: .3, tau: 15, patience: 330, off: 125, petal: "#ffd84d",
+    hi: ["Just a quick one!", "Nur ganz kurz!"], hot: ["Whoa, hot!", "Uh, heiß!"], cold: ["Brr!", "Brr!"], good: ["Lovely!", "Herrlich!"], yes: ["", ""], no: ["Bye!", "Tschüss!"], bye: ["Clean! I have to go. It isn't about you.", "Sauber! Ich muss los. Liegt nicht an dir."] },
+  { id: "tove", hear: 1.8, ack: ["Sorry! Like this? Or more?", "Oh, sorry! So? Oder mehr?"], name: "Tove", T: 36, F: 10, wob: .2, tau: 20, patience: 380, step: .9, wait: 4, petal: "#f7c948",
+    hi: ["Is it good? Is it good now? And now?", "Ist es gut? Jetzt? Und jetzt?"], hot: ["Hot! But don't mind me!", "Heiß! Aber kümmer dich nicht um mich!"], cold: ["Cold! It's fine! Is yours good?", "Kalt! Macht nichts! Ist deins gut?"], good: ["Oh. I can just stand here?", "Oh. Ich darf einfach dastehen?"], yes: ["I'd like to stay. Is that all right?", "Ich würd gern bleiben. Ist das okay?"], no: ["Sorry. I tried so hard.", "Tut mir leid. Ich hab mich so bemüht."] },
+  { id: "oda", ack: ["Good that you say so.", "Gut, dass du's sagst."], name: "Oda", T: 34, F: 8, wob: .1, tau: 20, patience: 420, alone: true, petal: "#f5deb3",
+    hi: ["I usually stand alone.", "Ich steh meistens allein."], hot: ["Cooler.", "Kühler."], cold: ["Warmer.", "Wärmer."], good: ["Good water.", "Gutes Wasser."], yes: ["It was good. And I like standing alone.", "Es war gut. Und ich steh gern allein."], no: ["I'll go back to my spot.", "Ich geh wieder an meinen Platz."] },
+];
+
+TOL[0]=2.4;TOL[1]=1.9; /* kinder than in the bet: this is played with a thumb */
+const T={title:["You are a shower","Du bist eine Dusche"],intro:["And a sunflower. Strangers come by. You give them water and feel theirs.","Und eine Sonnenblume. Fremde kommen vorbei. Du gibst ihnen Wasser und spürst ihres."],
+like:["How do you like it yourself?","Wie magst du es selbst?"],ice:["Ice cold","Eiskalt"],cool:["Cool","Kühl"],warm:["Warm","Warm"],hot:["Hot","Heiß"],two:["Two people, one phone","Zu zweit an einem Handy"],
+comes:["{n} comes up to you.","{n} kommt auf dich zu."],how:["Drag the white knob: sideways for colder or warmer, up for more water. Your water needs a moment to arrive. Watch the face: red is too hot, blue too cold. Drooping petals mean too little water, splashes too much. If yours feels wrong, say so: your face alone tells them only a little.","Zieh den weißen Knopf: zur Seite kälter oder wärmer, nach oben mehr Wasser. Dein Wasser braucht einen Moment, bis es ankommt. Schau aufs Gesicht: Rot ist zu heiß, blau zu kalt. Hängende Blätter heißen zu wenig Wasser, Spritzer zu viel. Wenn sich deins falsch anfühlt, sag es: Dein Gesicht allein verrät nur wenig."],
+hello:["Hello","Hallo"],leave:["Step aside","Zur Seite gehen"],stop:["Stop","Aufhören"],colder:["colder","kälter"],warmer:["warmer","wärmer"],more:["more water","mehr Wasser"],you:["you","du"],
+youleft:["You stepped aside. That's always allowed.","Du bist zur Seite gegangen. Das darfst du immer."],itleft:["{n} stepped aside.","{n} ist zur Seite gegangen."],
+ask:["Would you like {n} in your garden?","Möchtest du {n} in deinem Garten?"],yes:["Yes","Ja"],no:["Rather not","Lieber nicht"],
+both:["You both want to. {n} stands in your garden now.","Ihr wollt es beide. {n} steht jetzt in deinem Garten."],nboth:["Then you go your own ways.","Dann geht jeder seinen Weg."],goes:["{n} goes on.","{n} zieht weiter."],lots:["So much water!","So viel Wasser!"],bit:["A bit more, please.","Bisschen mehr, bitte."],onlyyou:["{n} goes on. That's a mind of its own, not a mistake of yours.","{n} zieht weiter. Das ist ein eigener Sinn und kein Fehler von dir."],
+much:["And how much water?","Und wie viel Wasser?"],little:["A little","Wenig"],mid:["Medium","Mittel"],lot:["A lot","Viel"],
+cf:["What you feel. Tap to say what you want:","Was du spürst. Tippe, um zu sagen, was du willst:"],cg:["What you give {n}:","Was du {n} gibst:"],b0:["Colder","Kälter"],b1:["Warmer","Wärmer"],b2:["Less","Weniger"],b3:["More","Mehr"],
+i0:["Colder, please.","Kälter, bitte."],i1:["Warmer, please.","Wärmer, bitte."],i2:["Less, please.","Weniger, bitte."],i3:["More, please.","Mehr, bitte."],ok:["All right.","Alles klar."],
+quiet:["You weren't comfortable and said nothing.","Dir ging es nicht gut, und du hast nichts gesagt."],said:["You spoke up {k} times.","Du hast {k} Mal etwas gesagt."],
+next:["Who's next?","Wer kommt als Nächstes?"],end:["Everyone has been here","Alle waren da"],garden:["In your garden: {g}.","In deinem Garten: {g}."],empty:["Your garden is empty. It's quiet there, too.","Dein Garten ist leer. Ruhig ist es da auch."],again:["Start again","Von vorn"],on:["Go on","Weiter"],
+hasty:["You turned back {k} times before your water had even arrived.","Du hast {k} Mal zurückgedreht, bevor dein Wasser überhaupt da war."],found:["After {k} seconds {n} was comfortable for the first time.","Nach {k} Sekunden ging es {n} zum ersten Mal gut."],held:["Then you mostly held still.","Danach hast du meistens stillgehalten."],never:["{n} was never really comfortable.","{n} ging es nie richtig gut."],still:["You hardly touched the knob.","Du hast den Knopf kaum angefasst."],
+sum:["{n} was comfortable {a}% of the time, you {b}%.","{n} ging es {a} % der Zeit gut, dir {b} %."],
+dt:["Lay the phone between you","Legt das Handy zwischen euch"],dx:["Each has one end. Your end tells you how the other's water feels to you. Don't read theirs, it's upside down on purpose. First round: no talking. Faces are allowed.","Jeder hat ein Ende. Dein Ende sagt dir, wie sich das Wasser des anderen anfühlt. Lest nicht beim anderen, das steht mit Absicht auf dem Kopf. Erste Runde: nicht reden. Gesichter machen ist erlaubt."],
+d2:["Round two: now you may talk","Runde zwei: Jetzt dürft ihr reden"],d1r:["Without a word you were both comfortable for {a} of 75 seconds. New tastes now.","Ohne ein Wort ging es euch beiden {a} von 75 Sekunden gut. Jetzt mit neuem Geschmack."],dr:["{a} seconds without a word, {b} with","{a} Sekunden ohne Worte, {b} mit"],drx:["That's how long you were both comfortable. One round each proves nothing, but you were there.","So lange ging es euch beiden gut. Je eine Runde beweist nichts, aber ihr wart dabei."],
+fine:["Mmm. Just right.","Mmm. Genau richtig."],th:["too hot","zu heiß"],tc:["too cold","zu kalt"],tm:["too much","zu viel"],tl:["too little","zu wenig"],back:["Back","Zurück"],
+sf:["What we found","Was wir gefunden haben"]};
+const FOUND=[`<p>Michael and Claude bet that being steady matters more than liking the same water. Then we tried to prove ourselves wrong, with simulated pairs.</p><p>When both adapt, a different taste hardly matters: it stays put, so it can be learned. A quick mood is gone before anyone can answer it. When nobody adapts, or both stand in the same water, we lost the bet.</p><p>Of 4000 random couples who were free to leave, 52% stayed together when neither was stubborn, and 4% when at least one never adapted.</p><p>All of it is invented: the rules, the couples and everyone you meet here. No people were measured. In this game, whoever gets hurt gives worse for a while. That wasn't in the bet yet.</p><p><a href="/co-driver/two/lab/">The bet with all its numbers, and sliders to play with</a>. The story began with <a href="/co-driver/shower/">one shower</a>. Idea: Michael Wartmann. Program and first draft of the text: Claude.</p>`,
+`<p>Michael und Claude haben gewettet: Beständig sein zählt mehr als derselbe Geschmack. Dann haben wir versucht, uns zu widerlegen, mit simulierten Paaren.</p><p>Wenn sich beide anpassen, macht ein anderer Geschmack kaum etwas aus: Er bleibt, wie er ist, also kann man ihn lernen. Eine schnelle Laune ist vorbei, bevor jemand darauf antworten kann. Wenn sich niemand anpasst oder beide im selben Wasser stehen, haben wir die Wette verloren.</p><p>Von 4000 zufälligen Paaren, die jederzeit gehen durften, blieben 52 % zusammen, wenn keiner stur war, und 4 %, wenn sich mindestens einer nie anpasste.</p><p>Alles ist erfunden: die Regeln, die Paare und alle, die du hier triffst. Es wurden keine Menschen gemessen. Wer hier im Spiel verletzt wird, gibt eine Weile schlechter. Das war in der Wette noch nicht dabei.</p><p><a href="/co-driver/two/lab/">Die Wette mit allen Zahlen und Reglern zum Spielen</a> (Englisch). Angefangen hat es mit <a href="/co-driver/shower/de/">einer Dusche</a>. Idee: Michael Wartmann. Programm und erster Textentwurf: Claude.</p>`];
+const $=(i)=>document.getElementById(i),RATE=2.5,LEN=225,store={get(k){try{return JSON.parse(localStorage.getItem("two."+k))}catch(e){return null}},set(k,v){try{localStorage.setItem("two."+k,JSON.stringify(v))}catch(e){}}};
+let L=store.get("lang");if(/^#(de|en)$/.test(location.hash))L=location.hash=="#de"?1:0;else if(L!==0&&L!==1)L=/^de/.test(navigator.language||"")?1:0;
+const t=(k,o={})=>T[k][L].replace(/\{(\w)\}/g,(_,q)=>o[q]);
+let view=()=>{},mode="menu",mine=37,mineF=8.5,P=null,H=null,who=null,order=[],at=0,time=0,st=null,drops=[],aside=[0,0],bub=null,round=0,res=[],garden=(store.get("garden")||[]).filter((g)=>CAST.some((c)=>c.id==g)),end=null;
+const obj=()=>L&&who.id=="stein"?"Herrn Stein":who.name;
+const say1=(q)=>L?`„${q}“`:`“${q}”`;
+const btn=(id,k,cls="")=>`<button id="${id}" class="${cls}">${t(k)}</button>`;
+function panel(html,on){view=()=>{$("panel").innerHTML=html();for(const[i,f]of Object.entries(on))$(i).onclick=f};show(false);view()}
+function show(play){const d=mode=="duo";$("game").classList.toggle("duo",d&&play);$("panel").hidden=play;$("pad").hidden=$("under").hidden=!play;$("top").hidden=$("meT").hidden=$("meB").hidden=!(play&&d);$("mine").hidden=!play||d}
+const names=()=>garden.map((g)=>CAST.find((c)=>c.id==g).name).join(", ");
+function menu(){mode="menu";P=null;drops=[];panel(()=>`<h1>${t("title")}</h1><p>${t("intro")}</p><p><b>${t("like")}</b></p><div class="r">${btn("m0","ice")}${btn("m1","cool")}${btn("m2","warm")}${btn("m3","hot")}${btn("m4","two","q")}</div>`,{m0:()=>much(21),m1:()=>much(28),m2:()=>much(37),m3:()=>much(41),m4:duoIntro})}
+function much(x){panel(()=>`<h2>${t("much")}</h2><div class="r">${btn("f0","little")}${btn("f1","mid")}${btn("f2","lot")}${btn("bk","back","q")}</div>`,{f0:()=>solo(x,5),f1:()=>solo(x,8.5),f2:()=>solo(x,13),bk:menu})}
+function solo(x,f){mine=x;mineF=f;garden=[];store.set("garden",garden);order=CAST.map((_,i)=>i);for(let i=order.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[order[i],order[j]]=[order[j],order[i]]}at=0;come()}
+function pair(a,b){P=new Pair(a,b,{seed:Math.floor(Math.random()*1e8)});time=0;drops=[];aside=[0,0];bub=myb=null;end=null}
+function come(){who=CAST[order[at]];mode="solo";pair({taste:[mine,mineF]},{taste:[who.T,who.F],wob:who.wob,tau:who.tau,patience:who.patience,hurt:1});
+ H=new Person(P,1,{how:who.how||"signed",step:who.step?.6:.22,wait:who.wait||9});knobs[0].set(mine,mineF);
+ st={theirs:0,ours:0,n:0,first:null,hasty:0,path:0,after:0,said:0,last:0,dir:0};
+ panel(()=>`<h2>${t("comes",{n:who.name})}</h2><p>${say1(who.hi[L])}</p>${at<2?`<p>${t("how")}</p>`:""}<div class="r">${btn("go","hello")}</div>`,{go:()=>{mode="solo";show(true);labels();running=true}})}
+let running=false;
+function finish(why){running=false;end=why;const n=who.name,a=Math.round(100*st.theirs/Math.max(1,st.n)),b=Math.round(100*st.ours/Math.max(1,st.n)),liked=st.late>.5&&P.f[1].sore<1.2;
+ const say=()=>{const s=[t("sum",{n:obj(),a,b})];if(b<40&&!st.said&&st.n>60)s.push(t("quiet"));else if(st.said>3)s.push(t("said",{k:st.said}));if(st.hasty>=3)s.push(t("hasty",{k:st.hasty}));else if(st.path<.15)s.push(t("still"));if(st.first===null||a<5)s.push(t("never",{n:obj()}));else if(st.first>RATE*4)s.push(t("found",{n:obj(),k:Math.round(st.first/RATE)})+(st.after<.35&&st.path>=.15?" "+t("held"):""));return`<p>${s.slice(0,4).join(" ")}</p>`},next={nx:()=>{at++;at<order.length?come():over()}},nb=()=>`<div class="r">${btn("nx","next")}</div>`;
+ if(why=="you")return panel(()=>`<h2>${t("youleft")}</h2>${say()}${nb()}`,next);
+ if(why=="it")return panel(()=>`<h2>${t("itleft",{n})}</h2><p>${say1(who.no[L])}</p>${say()}${nb()}`,next);
+ if(why=="off")return panel(()=>`<h2>${t("itleft",{n})}</h2><p>${say1(who.bye[L])}</p>${say()}${nb()}`,next);
+ const answer=(y)=>{const stay=liked&&!who.alone;if(y&&stay){garden.push(who.id);store.set("garden",garden)}else end="part";panel(()=>`<h2>${t(y&&stay?"both":y?liked?"onlyyou":"goes":"nboth",{n})}</h2><p>${say1(who[liked?"yes":"no"][L])}</p>${nb()}`,next)};
+ panel(()=>`<h2>${t("ask",{n:obj()})}</h2>${say()}<div class="r">${btn("y","yes")}${btn("no","no","q")}</div>`,{y:()=>answer(true),no:()=>answer(false)})}
+function over(){mode="garden";P=null;panel(()=>`<h2>${t("end")}</h2><p>${garden.length?t("garden",{g:names()}):t("empty")}</p><div class="r">${btn("ag","again")}</div>`,{ag:menu})}
+function duoIntro(){mode="duo";round=0;res=[];deal();panel(()=>`<h2>${t("dt")}</h2><p>${t("dx")}</p><div class="r">${btn("go","on")}${btn("bk","back","q")}</div>`,{go:duoGo,bk:menu})}
+function deal(){let a,b;do{a=20+Math.random()*21;b=20+Math.random()*21}while(Math.abs(a-b)<6);pair({taste:[a,6+Math.random()*5]},{taste:[b,6+Math.random()*5]});H=null;knobs.forEach((k)=>k.set(31,8.5));P.f.forEach((f)=>{f.cmd=taps([31,8.5]);f.line.fill(water(f.cmd));f.out=water(f.cmd)});st={both:0,n:0}}
+function duoGo(){show(true);labels();running=true}
+function duoEnd(){running=false;res.push(Math.round(st.both/RATE));round++;if(round==1){deal();panel(()=>`<h2>${t("d2")}</h2><p>${t("d1r",{a:res[0]})}</p><div class="r">${btn("go","on")}</div>`,{go:duoGo})}
+ else panel(()=>`<h2>${t("dr",{a:res[0],b:res[1]})}</h2><p>${t("drx")}</p><div class="r">${btn("ag","again")}${btn("bk","back","q")}</div>`,{ag:duoIntro,bk:menu})}
+/* the one control: sideways temperature 14..50, up flow 2..16 */
+const knobs=[["pad",0],["top",1]].map(([id,i])=>{const e=$(id);e.innerHTML='<span class="a"></span><span class="b"></span><span class="d"></span><i></i>';e.tabIndex=0;e.setAttribute("role","group");const k={T:31,F:8.5,e,set(T0,F0){k.T=Math.max(14,Math.min(50,T0));k.F=Math.max(2,Math.min(16,F0));const s=e.lastChild.style;s.left=8+84*(k.T-14)/36+"%";s.top=84-66*(k.F-2)/14+"%"}};
+ const use=(a,b)=>{const o=k.T;k.set(a,b);if(P&&running)P.f[i].cmd=taps([k.T,k.F]);if(i==0&&mode=="solo"&&running)note(k.T-o)};
+ const mv=(v)=>{const r=e.getBoundingClientRect();let x=(v.clientX-r.left)/r.width,y=(v.clientY-r.top)/r.height;if(i){x=1-x;y=1-y}use(14+36*(x-.08)/.84,2+14*(.84-y)/.66)};
+ e.addEventListener("pointerdown",(v)=>{e.setPointerCapture(v.pointerId);mv(v)});e.addEventListener("pointermove",(v)=>{if(e.hasPointerCapture(v.pointerId))mv(v)});
+ e.addEventListener("keydown",(v)=>{const d={ArrowLeft:[-1,0],ArrowRight:[1,0],ArrowUp:[0,.5],ArrowDown:[0,-.5]}[v.key];if(d){v.preventDefault();use(k.T+d[0],k.F+d[1])}});return k});
+/* what you did: way travelled, and turning back before the last turn (over 1.5 degC) had arrived */
+function note(d){if(!d)return;st.path+=Math.abs(d)/36;if(st.first!==null&&P.t>st.first)st.after+=Math.abs(d)/36;const s=Math.sign(d);if(s==st.dir)st.run+=Math.abs(d);else{if(st.run>1.5&&P.t-st.last<7){st.pend=true}st.dir=s;st.run=Math.abs(d)}if(st.run>1.5){if(st.pend){st.hasty++;st.pend=false}st.last=P.t}}
+function labels(){$("cf").textContent=t("cf");$("cg").textContent=who?t("cg",{n:who.name}):"";for(let i=0;i<4;i++)$("s"+i).textContent=t("b"+i);knobs.forEach((k)=>{const s=k.e.querySelectorAll("span");s[0].textContent=t("colder");s[1].textContent=t("warmer");s[2].textContent=t("more");k.e.setAttribute("aria-label",t("colder")+" / "+t("warmer")+" / "+t("more"))});$("leave").textContent=t(mode=="duo"?"stop":"leave");$("lang").textContent=L?"English":"Deutsch";$("found").querySelector("summary").textContent=t("sf");$("ftext").innerHTML=FOUND[L];document.documentElement.lang=L?"de":"en";$("c").setAttribute("aria-label",t("intro"))}
+$("lang").onclick=()=>{L=1-L;store.set("lang",L);labels();if(!running)view()};
+$("leave").onclick=()=>{if(mode=="duo"){running=false;menu()}else{aside[0]=.01;finish("you")}};
+const feel=(o)=>{const j=Math.abs(o[0])>=Math.abs(o[1])?0:1;return Math.max(...o.map(Math.abs))<1?"fine":j?o[1]>0?"tm":"tl":o[0]>0?"th":"tc"};
+let myb=null;
+/* you say a direction, not a number. hear: how much of it arrives. Herr Stein gives way a little, every third time */
+function speak(j,s){if(!running||mode!="solo")return;st.said++;myb={k:"i"+(j*2+(s>0)),t:P.t};const h=who.how=="stubborn"?st.said%3?0:.6:who.hear||1;if(h){H.want[j]+=s*h*[3.2,2][j];H.set();H.sum=[0,0];H.cnt=0;H.n=H.wait}
+ const a=h?who.ack:who.nack;setTimeout(()=>{if(running)bub={say:a?a[L]:t("ok"),k:"ack",t:P.t}},700)}
+[[0,-1],[0,1],[1,-1],[1,1]].forEach(([j,v],i)=>$("s"+i).onclick=()=>speak(j,v));
+function tick(){if(mode=="solo"&&who.turn&&P.t>=who.turn.at)P.f[1].taste[0]=who.turn.T;if(H)H.act();P.step();st.n++;const[a,b]=P.f;
+ if(mode=="duo"){st.both+=a.ok&&b.ok;if(P.t>=75*RATE)duoEnd();return}
+ st.ours+=a.ok;st.theirs+=b.ok;if(b.ok&&st.first===null)st.first=P.t;st.late=(st.late??0)*.985+(b.ok?.015:0);
+ const o=b.off(),k=b.ok?"good":Math.abs(o[0])>1.6?o[0]>0?"hot":"cold":Math.abs(o[1])>1.3?o[1]>0?"lots":"bit":null;if(k&&(!bub||P.t-bub.t>14||(bub.k!=k&&P.t-bub.t>6))){if(!(bub&&bub.k==k&&k=="good"&&P.t-bub.t<60))bub={k,t:P.t}}
+ if(who.off&&P.t>=who.off){b.gone=true;return finish(b.ok||st.late>.3?"off":"it")}if(b.gone)return finish("it");if(P.t>=LEN)finish("time")}
+/* drawing */
+const calm=matchMedia("(prefers-reduced-motion:reduce)").matches,heat=(x)=>{x=Math.max(0,Math.min(1,(x-18)/25));return`rgb(${31+165*x|0},${111-58*x|0},${178-147*x|0})`};
+function flower(g,x,y,R,o={}){const{petal="#ffc629",off=[0,0],show=1,s=1,head=1,foot=R*3.1,sign=true}=o,e=Math.max(...off.map(Math.abs));g.lineCap="round";
+ g.strokeStyle="#3d7a35";g.lineWidth=R*.2;g.beginPath();g.moveTo(x,y+foot);g.quadraticCurveTo(x-s*R*.3,y+foot*.6,x,y);g.stroke();g.fillStyle="#4f9443";for(const q of[-1,1]){g.beginPath();g.ellipse(x+q*R*.55,y+foot*.68-q*R*.15,R*.52,R*.22,q*-.5,0,7);g.fill()}
+ if(head){g.strokeStyle="#7d9296";g.lineWidth=R*.14;g.beginPath();g.moveTo(x-s*R*.1,y-R*.6);g.quadraticCurveTo(x-s*R*.2,y-R*2.5,x+s*R*.7,y-R*2.35);g.stroke();g.save();g.translate(x+s*R*.85,y-R*2.2);g.rotate(s*-.45);g.fillStyle="#5d7377";g.beginPath();g.rect(-R*.42,-R*.14,R*.84,R*.3);g.fill();g.restore()}
+ g.strokeStyle="#0003";g.lineWidth=1.2;g.fillStyle=petal;const dry=sign?Math.min(1,Math.max(0,-off[1]-1)/2.5)*show:0,wet=sign?Math.min(1,Math.max(0,off[1]-1)/2.5)*show:0;for(let a=0;a<14;a++){const q=a*Math.PI/7;g.save();g.translate(x,y);g.rotate(q+dry*.55*Math.sin(q));g.beginPath();g.ellipse(0,-R*(.92-.08*dry),R*(.22-.09*dry),R*(.45-.05*dry),0,0,7);g.fill();g.stroke();g.restore()}
+ g.fillStyle="#7a4a1e";g.beginPath();g.arc(x,y,R*.72,0,7);g.fill();if(sign&&Math.abs(off[0])>1){g.globalAlpha=Math.min(.75,Math.abs(off[0])/6)*show;g.fillStyle=off[0]>0?"#e2452c":"#3b8fdc";g.beginPath();g.arc(x,y,R*.72,0,7);g.fill();g.globalAlpha=1}
+ if(wet>.02){g.fillStyle="#fff";for(let a=0;a<12;a++){const q=a*.5236+.26,z=R*(1.45+.28*wet*((a*7+Math.floor(performance.now()/110))%4)/3);g.globalAlpha=.4+.6*wet;g.beginPath();g.ellipse(x+Math.sin(q)*z,y-Math.cos(q)*z,R*.05+R*.06*wet,R*.09+R*.07*wet,q,0,7);g.fill()}g.globalAlpha=1}
+ const bad=Math.min(1,e/5)*show;g.fillStyle="#fff";for(const q of[-1,1]){g.beginPath();g.ellipse(x+q*R*.27,y-R*.13,R*.09,R*.1*(1-bad*.45),0,0,7);g.fill()}g.strokeStyle="#fff";g.lineWidth=R*.07;const m=Math.max(-1,1.15-e*.55)*R*.24*(show<1?show+.12:1);g.beginPath();g.moveTo(x-R*.28,y+R*.28);g.quadraticCurveTo(x,y+R*.28+m*1.3,x+R*.28,y+R*.28);g.stroke()}
+function bubble(g,x,y,s,w){g.font='700 16px "DM Sans",sans-serif';const max=Math.min(230,mode=="solo"?w*.5:w-24),ls=[""];for(const q of s.split(" ")){const c=(ls.at(-1)+" "+q).trim();if(g.measureText(c).width>max-20&&ls.at(-1))ls.push(q);else ls[ls.length-1]=c}const bw=Math.max(...ls.map((l)=>g.measureText(l).width))+20,bh=ls.length*20+12,bx=Math.max(8,Math.min(w-bw-8,x-bw/2));g.fillStyle="#fff";g.beginPath();g.rect(bx,y,bw,bh);g.fill();g.beginPath();g.moveTo(x-7,y+bh-1);g.lineTo(x+7,y+bh-1);g.lineTo(x,y+bh+9);g.fill();g.fillStyle="#17353a";g.textAlign="center";ls.forEach((l,i)=>g.fillText(l,bx+bw/2,y+21+i*20))}
+function draw(dt){const c=$("c"),d=Math.min(2,devicePixelRatio||1),w=c.clientWidth,h=c.clientHeight;if(!w||!h)return;if(c.width!=Math.round(w*d)||c.height!=Math.round(h*d)){c.width=Math.round(w*d);c.height=Math.round(h*d)}const g=c.getContext("2d");g.setTransform(d,0,0,d,0,0);g.clearRect(0,0,w,h);
+ g.strokeStyle="#ffffff70";g.lineWidth=1;for(let x=w/2%48;x<w;x+=48){g.beginPath();g.moveTo(x,0);g.lineTo(x,h);g.stroke()}for(let y=h%48;y<h;y+=48){g.beginPath();g.moveTo(0,y);g.lineTo(w,y);g.stroke()}
+ if(mode=="menu"||mode=="garden"){const l=mode=="menu"?[null]:[null,...garden],R=Math.min(h/6.2,mode=="menu"?58:Math.min(46,w/l.length/2.3));g.fillStyle="#7fb069";g.fillRect(0,h-R*.7,w,R*.7);l.forEach((q,i)=>{const p=q&&CAST.find((x)=>x.id==q),x=w*(i+.5)/l.length;flower(g,x,h-R*3.4,R,{petal:p?p.petal:"#ffc629",s:i%2?-1:1,foot:R*2.9});if(p||l.length>1){g.fillStyle="#17353a";g.font='700 14px "DM Sans",sans-serif';g.textAlign="center";g.fillText(p?p.name.replace("Herr ",""):t("you"),x,h-R*.2)}});return}
+ if(!P)return;const duo=mode=="duo",R=duo?Math.min(h/9,w/9,40):Math.min(h/6.6,w/7.2,62),X=duo?[w*.3,w*.7]:[w/2-Math.min(w*.25,150),w/2+Math.min(w*.25,150)],y=h-R*3.3;
+ const gone=[end=="you",end=="it"||end=="off"||end=="part"];
+ if(!duo){g.fillStyle="#17353a1f";g.fillRect(0,h-R*.55,w,R*.55)}
+ gone.forEach((q,i)=>aside[i]+=((q?1:0)-aside[i])*Math.min(1,dt*2.5));
+ /* two people: one sunflower at each end, each upright for its owner */
+ const place=duo?[[w/2,h-R*2.1,0],[w/2,R*2.1,Math.PI]]:[[X[0]-aside[0]*w*.05,y,0],[X[1]+aside[1]*w*.05,y,0]];
+ if(running&&!calm)for(const i of[0,1])for(let n=P.f[i].out[1]*dt*6+Math.random();n>=1;n--){const a=place[i],b=place[1-i],s=i?-1:1;drops.push({x:duo?a[0]+(Math.random()-.5)*R:a[0]+s*R*.95,y:duo?a[1]+(i?1:-1)*R*1.1:a[1]-R*2,tx:b[0]+(Math.random()-.5)*R*1.3+(duo?(i?R*.4:-R*.4):0),ty:b[1]+(duo?0:R*.2),p:0,T:P.w[i][0]})}
+ drops=drops.filter((q)=>(q.p+=dt*1.3)<1.05);
+ place.forEach(([x,yy,rot],i)=>{const f=P.f[i],p=i&&who&&!duo?who:{};g.save();g.translate(x,yy);g.rotate(rot);flower(g,0,0,R,{petal:p.petal,off:f.off(),show:p.shows||1,s:i&&!duo?-1:1,foot:duo?R*2:R*2.75,head:!duo,sign:!duo});g.restore();if(!duo){g.fillStyle="#17353a";g.font='700 15px "DM Sans",sans-serif';g.textAlign="center";g.fillText(i?who.name:t("you"),x,h-R*.16)}});
+ for(const q of drops){const k=q.p,xx=q.x+(q.tx-q.x)*k,yy=duo?q.y+(q.ty-q.y)*k:q.y-R*1.1*4*k*(1-k)*.35+(q.ty-q.y)*k*k;g.fillStyle=heat(q.T);g.beginPath();g.ellipse(xx,yy,2.6,4.6,0,0,7);g.fill()}
+ if(duo&&running)[["meB",0],["meT",1]].forEach(([id,i])=>{const s=t(feel(P.f[i].off()));if($(id).textContent!=s)$(id).textContent=s});
+ if(!duo&&running&&bub&&P.t-bub.t<11)bubble(g,place[1][0],Math.max(4,y-R*3.6),bub.say?bub.say:who.shows&&bub.k!="good"?"…":who[bub.k]?who[bub.k][L]:t(bub.k),w);
+ if(!duo&&running&&myb&&P.t-myb.t<6)bubble(g,place[0][0],Math.max(4,y-R*3.6),t(myb.k),w);
+ if(!duo){const o=P.f[0].off();[0,1].forEach((j)=>{const v=Math.max(-4.5,Math.min(4.5,o[j]));$("g"+j).style.left=50+v*11+"%"})}
+ $("clock").firstChild.style.width=100*Math.min(1,P.t/(duo?75*RATE:LEN))+"%"}
+let last=0,acc=0;
+function frame(n){const dt=Math.min(.1,Math.max(0,(n-last)/1000));last=n;if(running){acc+=dt*RATE;while(acc>=1&&running){acc--;tick()}}draw(dt);requestAnimationFrame(frame)}
+labels();menu();requestAnimationFrame(frame);
+}</script></body></html>

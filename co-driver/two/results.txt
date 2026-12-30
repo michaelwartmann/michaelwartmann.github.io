@@ -1,0 +1,39 @@
+they adapt, 15 min                both fine 100   | 0.5: taste -0 unsteady -11 WON | 1: taste -1 unsteady -71 WON | 2: taste -2 unsteady -97 WON | 4: taste -2 unsteady -100 WON
+two controllers, 30 min, last 15  both fine 100  steer 100  | 0.5: taste -0 unsteady -4 WON | 1: taste -0 unsteady -53 WON | 2: taste -0 unsteady -95 WON | 4: taste -0 unsteady -100 WON
+two persons, 30 min, last 15      both fine 100   | 0.5: taste -0 unsteady -11 WON | 1: taste -0 unsteady -71 WON | 2: taste -0 unsteady -97 WON | 4: taste -0 unsteady -100 WON
+nobody adapts                     both fine 100   | 0.5: taste -0 unsteady -17 WON | 1: taste -100 unsteady -78 LOST | 2: taste -100 unsteady -98 LOST | 4: taste -100 unsteady -100 LOST
+first minute only                 both fine 100   | 0.5: taste -0 unsteady -11 WON | 1: taste -15 unsteady -70 WON | 2: taste -24 unsteady -97 WON | 4: taste -34 unsteady -100 WON
+quick moods 5 s                   both fine 100   | 0.5: taste -0 unsteady -28 WON | 1: taste -1 unsteady -84 WON | 2: taste -2 unsteady -99 WON | 4: taste -2 unsteady -100 WON
+slow moods 3 min                  both fine 100   | 0.5: taste -0 unsteady -0 WON | 1: taste -1 unsteady -5 WON | 2: taste -2 unsteady -54 WON | 4: taste -2 unsteady -93 WON
+very slow moods 15 min            both fine 100   | 0.5: taste -0 unsteady -0 WON | 1: taste -1 unsteady -1 tie | 2: taste -2 unsteady -4 WON | 4: taste -2 unsteady -51 WON
+splash 0.2                        both fine 100   | 0.5: taste -0 unsteady -4 WON | 1: taste -0 unsteady -52 WON | 2: taste -2 unsteady -92 WON | 4: taste -5 unsteady -99 WON
+splash 0.35                       both fine 100   | 0.5: taste -0 unsteady -1 WON | 1: taste -0 unsteady -35 WON | 2: taste -2 unsteady -83 WON | 4: taste -100 unsteady -98 LOST
+splash 0.45                       both fine 100   | 0.5: taste -0 unsteady -1 WON | 1: taste -0 unsteady -26 WON | 2: taste -99 unsteady -74 LOST | 4: taste -100 unsteady -94 LOST
+splash 0.5                        both fine 100   | 0.5: taste -0 unsteady -0 WON | 1: taste -38 unsteady -22 LOST | 2: taste -100 unsteady -68 LOST | 4: taste -100 unsteady -91 LOST
+only a smile                      both fine 100   | 0.5: taste -1 unsteady -54 WON | 1: taste -14 unsteady -92 WON | 2: taste -26 unsteady -99 WON | 4: taste -29 unsteady -100 WON
+only a smile, an hour             both fine 100   | 0.5: taste -1 unsteady -59 WON | 1: taste -4 unsteady -93 WON | 2: taste -7 unsteady -99 WON | 4: taste -7 unsteady -100 WON
+taste told first                  both fine 100   | 0.5: taste -0 unsteady -11 WON | 1: taste -0 unsteady -71 WON | 2: taste -1 unsteady -97 WON | 4: taste -3 unsteady -100 WON
+
+care 1 splash 0          | step 1 wait 2: ok 0 wild 95 | step 1 wait 5: ok 85 wild 0 | step 1 wait 12: ok 100 wild 0 | step 0.3 wait 2: ok 100 wild 0 | step 0.3 wait 5: ok 100 wild 0 | step 0.3 wait 12: ok 100 wild 0
+care 1 splash 0.2        | step 1 wait 2: ok 1 wild 82 | step 1 wait 5: ok 98 wild 0 | step 1 wait 12: ok 100 wild 0 | step 0.3 wait 2: ok 100 wild 0 | step 0.3 wait 5: ok 100 wild 0 | step 0.3 wait 12: ok 100 wild 0
+care 1 splash 0.35       | step 1 wait 2: ok 0 wild 82 | step 1 wait 5: ok 91 wild 0 | step 1 wait 12: ok 100 wild 0 | step 0.3 wait 2: ok 100 wild 0 | step 0.3 wait 5: ok 100 wild 0 | step 0.3 wait 12: ok 100 wild 0
+care 1 splash 0.45       | step 1 wait 2: ok 1 wild 65 | step 1 wait 5: ok 11 wild 0 | step 1 wait 12: ok 8 wild 0 | step 0.3 wait 2: ok 8 wild 0 | step 0.3 wait 5: ok 8 wild 0 | step 0.3 wait 12: ok 9 wild 0
+care 1 splash 0.6        | step 1 wait 2: ok 0 wild 69 | step 1 wait 5: ok 0 wild 7 | step 1 wait 12: ok 0 wild 2 | step 0.3 wait 2: ok 0 wild 2 | step 0.3 wait 5: ok 0 wild 1 | step 0.3 wait 12: ok 0 wild 1
+care 0.5 splash 0        | step 1 wait 2: ok 0 wild 92 | step 1 wait 5: ok 0 wild 0 | step 1 wait 12: ok 0 wild 0 | step 0.3 wait 2: ok 0 wild 0 | step 0.3 wait 5: ok 0 wild 0 | step 0.3 wait 12: ok 0 wild 0
+care 0.5 splash 0.2      | step 1 wait 2: ok 0 wild 91 | step 1 wait 5: ok 0 wild 0 | step 1 wait 12: ok 0 wild 0 | step 0.3 wait 2: ok 0 wild 0 | step 0.3 wait 5: ok 0 wild 0 | step 0.3 wait 12: ok 0 wild 0
+care 0.5 splash 0.35     | step 1 wait 2: ok 0 wild 90 | step 1 wait 5: ok 0 wild 0 | step 1 wait 12: ok 0 wild 0 | step 0.3 wait 2: ok 0 wild 0 | step 0.3 wait 5: ok 0 wild 0 | step 0.3 wait 12: ok 0 wild 0
+care 0.5 splash 0.45     | step 1 wait 2: ok 0 wild 89 | step 1 wait 5: ok 0 wild 0 | step 1 wait 12: ok 0 wild 0 | step 0.3 wait 2: ok 0 wild 0 | step 0.3 wait 5: ok 0 wild 0 | step 0.3 wait 12: ok 0 wild 0
+care 0.5 splash 0.6      | step 1 wait 2: ok 0 wild 88 | step 1 wait 5: ok 24 wild 0 | step 1 wait 12: ok 33 wild 0 | step 0.3 wait 2: ok 37 wild 0 | step 0.3 wait 5: ok 39 wild 0 | step 0.3 wait 12: ok 39 wild 0
+care 0 splash 0          | step 1 wait 2: ok 0 wild 100 | step 1 wait 5: ok 0 wild 100 | step 1 wait 12: ok 0 wild 100 | step 0.3 wait 2: ok 0 wild 100 | step 0.3 wait 5: ok 0 wild 100 | step 0.3 wait 12: ok 0 wild 100
+care 0 splash 0.2        | step 1 wait 2: ok 0 wild 100 | step 1 wait 5: ok 0 wild 100 | step 1 wait 12: ok 0 wild 100 | step 0.3 wait 2: ok 0 wild 100 | step 0.3 wait 5: ok 0 wild 100 | step 0.3 wait 12: ok 0 wild 100
+care 0 splash 0.35       | step 1 wait 2: ok 0 wild 86 | step 1 wait 5: ok 0 wild 77 | step 1 wait 12: ok 0 wild 75 | step 0.3 wait 2: ok 0 wild 75 | step 0.3 wait 5: ok 0 wild 75 | step 0.3 wait 12: ok 0 wild 76
+care 0 splash 0.45       | step 1 wait 2: ok 0 wild 67 | step 1 wait 5: ok 0 wild 0 | step 1 wait 12: ok 0 wild 0 | step 0.3 wait 2: ok 0 wild 0 | step 0.3 wait 5: ok 0 wild 0 | step 0.3 wait 12: ok 0 wild 0
+care 0 splash 0.6        | step 1 wait 2: ok 0 wild 82 | step 1 wait 5: ok 72 wild 0 | step 1 wait 12: ok 92 wild 0 | step 0.3 wait 2: ok 93 wild 0 | step 0.3 wait 5: ok 94 wild 0 | step 0.3 wait 12: ok 95 wild 0
+
+4000 couples, stayed 38% median gap 2.5 median unsteadiness of the worse one 1.18
+gap            lowest third stay  49%  highest third stay  26%   both fine 42 -> 22
+unsteady       lowest third stay  56%  highest third stay  19%   both fine 52 -> 15
+shorttempered  lowest third stay  42%  highest third stay  33%   both fine 35 -> 29
+splash         lowest third stay  40%  highest third stay  28%   both fine 35 -> 23
+stubborn       lowest third stay  52%  highest third stay   4%   both fine 45 -> 3
+stay: same taste + steady 63% of 994 | different + steady 43% of 1007 | same + unsteady 30% of 1007 | different + unsteady 15% of 992
