@@ -11,7 +11,7 @@ const TRI={ // bottom to top
 
 const UI={
 en:{name:'Yijing',hub:'Back to Sunflower World',back:'Back',
-ask:'What’s on your mind?',lead:'The Book of Changes, the I Ching, is about 3,000 years old. You bring a question, chance picks one of 64 pictures, and the picture helps you look at your question from a side you hadn’t thought of.',
+ask:'What’s on your mind?',lead:'The Book of Changes, the I Ching, is almost 3,000 years old. You bring a question, chance picks one of 64 pictures, and the picture helps you look at your question from a side you hadn’t thought of.',
 q:'Your question',ph:'What should I pay attention to in …?',qh:'Open questions work best: “What …?” or “How …?” rather than yes or no. It stays on this phone.',
 go:'Throw the coins',book:'All 64 pictures',notes:'My readings',how:'How it works',
 steps:['<b>Ask.</b> Think of something that is really on your mind.','<b>Throw three coins, six times.</b> The sun side counts 3, the moon side 2. Each throw gives one line, from the bottom up.','<b>Look at the picture.</b> Three lines make one picture from nature, six make two: fire under a mountain, wind over a lake.','<b>Read the lines that move.</b> A throw of 6 or 9 is a line about to turn into its opposite. Its text speaks most directly to you.','<b>See where it goes.</b> When those lines turn, a second picture appears: a direction, not a fate.'],
@@ -29,7 +29,7 @@ you:'A question back to you',note:'What does this have to do with your question?
 old:'The old Chinese text',line:['First line, at the bottom','Second line','Third line','Fourth line','Fifth line','Sixth line, at the top'],all:'When all six lines move',
 again:'Ask something new',del:'Delete this reading',sure:'Really delete? Tap again',noq:'Without a question',empty:'Nothing here yet. Your readings are kept here, so you can look back later and see what came of them.',lines:'The six lines',bookT:'Leaf through the book, no coins needed.',open:'Open this picture'},
 de:{name:'Yijing',hub:'Zurück zu Sunflower World',back:'Zurück',
-ask:'Was beschäftigt dich?',lead:'Das Buch der Wandlungen, das I Ging, ist etwa 3000 Jahre alt. Du bringst eine Frage mit, der Zufall wählt eines von 64 Bildern, und das Bild hilft dir, deine Frage von einer Seite anzusehen, an die du nicht gedacht hast.',
+ask:'Was beschäftigt dich?',lead:'Das Buch der Wandlungen, das I Ging, ist fast 3000 Jahre alt. Du bringst eine Frage mit, der Zufall wählt eines von 64 Bildern, und das Bild hilft dir, deine Frage von einer Seite anzusehen, an die du nicht gedacht hast.',
 q:'Deine Frage',ph:'Worauf sollte ich achten bei …?',qh:'Am besten gehen offene Fragen: „Was …?“ oder „Wie …?“ statt Ja oder Nein. Sie bleibt auf diesem Handy.',
 go:'Münzen werfen',book:'Alle 64 Bilder',notes:'Meine Befragungen',how:'So geht es',
 steps:['<b>Frag.</b> Denk an etwas, das dich wirklich beschäftigt.','<b>Wirf drei Münzen, sechsmal.</b> Die Sonnenseite zählt 3, die Mondseite 2. Jeder Wurf ergibt eine Linie, von unten nach oben.','<b>Schau das Bild an.</b> Drei Linien sind ein Bild aus der Natur, sechs sind zwei: Feuer unter dem Berg, Wind über dem See.','<b>Lies die Linien, die sich bewegen.</b> Ein Wurf von 6 oder 9 ist eine Linie, die gerade in ihr Gegenteil kippt. Ihr Text spricht am direktesten zu dir.','<b>Schau, wohin es geht.</b> Wenn diese Linien kippen, erscheint ein zweites Bild: eine Richtung, kein Schicksal.'],
@@ -47,7 +47,7 @@ you:'Eine Frage zurück an dich',note:'Was hat das mit deiner Frage zu tun?',nph
 old:'Der alte chinesische Text',line:['Erste Linie, ganz unten','Zweite Linie','Dritte Linie','Vierte Linie','Fünfte Linie','Sechste Linie, ganz oben'],all:'Wenn alle sechs Linien sich bewegen',
 again:'Etwas Neues fragen',del:'Diese Befragung löschen',sure:'Wirklich löschen? Nochmal tippen',noq:'Ohne Frage',empty:'Noch nichts da. Hier bleiben deine Befragungen, damit du später nachsehen kannst, was daraus geworden ist.',lines:'Die sechs Linien',bookT:'Blättere im Buch, ganz ohne Münzen.',open:'Dieses Bild öffnen'},
 zh:{name:'易经',hub:'回到向日葵世界',back:'返回',
-ask:'你心里在想什么？',lead:'《易经》大约有三千年的历史。你带来一个问题，偶然选出六十四幅图景中的一幅，这幅图景帮你从没想到的角度看自己的问题。',
+ask:'你心里在想什么？',lead:'《易经》有将近三千年的历史。你带来一个问题，偶然选出六十四幅图景中的一幅，这幅图景帮你从没想到的角度看自己的问题。',
 q:'你的问题',ph:'关于……，我应该注意什么？',qh:'开放的问题最合适：问“什么”或“怎样”，不问是或否。问题只留在这部手机上。',
 go:'抛硬币',book:'全部六十四卦',notes:'我的记录',how:'怎么用',
 steps:['<b>提问。</b>想一件你真正放在心上的事。','<b>三枚硬币，抛六次。</b>太阳面算3，月亮面算2。每次得到一爻，从下往上画。','<b>看图景。</b>三爻是一幅自然的图景，六爻是两幅：山下有火，湖上有风。','<b>读动的爻。</b>得到6或9，这一爻正要变成它的反面。它的话对你说得最直接。','<b>看它往哪里去。</b>动爻变了，就出现第二幅图景：是方向，不是命运。'],

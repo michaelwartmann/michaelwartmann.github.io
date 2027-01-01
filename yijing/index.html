@@ -75,6 +75,9 @@ dl.gl{display:grid;grid-template-columns:auto 1fr;gap:8px 16px;margin:0}dl.gl dt
 details{margin:0 0 12px}summary{cursor:pointer;min-height:44px;display:flex;align-items:center;color:var(--leaf);font-weight:700}summary::before{content:"+";width:1.1em;font-size:1.25rem}details[open]>summary::before{content:"–"}summary::-webkit-details-marker{display:none}
 .back2{border-radius:24px;background:var(--stage);color:#fff4e4;padding:20px 18px;margin:30px 0 20px}.back2 b{color:#f2b52f;font-size:.95rem}.back2 p{font:400 1.5rem/1.3 var(--title);margin:6px 0 0;text-wrap:balance}
 .lb{display:block;font-weight:700;margin:0 0 6px}.sv{color:var(--muted);font-size:.9rem;margin:6px 0 18px}
+/* history */
+.hb{display:grid;grid-template-columns:64px 1fr 12px;gap:14px;align-items:center;margin:26px 0 0;padding:12px 18px 12px 12px;border-radius:20px;border:1px solid var(--line);background:var(--card);color:inherit;text-decoration:none}.hb svg{display:block;width:64px;height:64px;border-radius:14px}.hb b{display:block;font:400 1.3rem/1.15 var(--title)}.hb span span{color:var(--muted);font-size:.95rem}.hb::after{content:"";width:10px;height:10px;border-right:2.5px solid;border-top:2.5px solid;transform:rotate(45deg)}
+.tl{list-style:none;margin:22px 0 0;padding:0}.tl li{position:relative;display:grid;grid-template-columns:64px 1fr;gap:16px;padding-bottom:30px}.tl li:not(:last-child)::before{content:"";position:absolute;left:31px;top:64px;bottom:0;width:2px;background:var(--line)}.tl svg{display:block;width:64px;height:64px;border-radius:16px}.tl time{display:block;font-weight:700;font-size:.9rem;color:var(--leaf)}.tl h3{margin:1px 0 6px;font-size:1.35rem}.tl p{margin:0}
 /* lists */
 .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(96px,1fr));gap:10px}.grid a{display:flex;flex-direction:column;align-items:center;gap:7px;text-align:center;padding:12px 6px 10px;border-radius:16px;border:1px solid var(--line);background:var(--card);color:inherit;text-decoration:none;font-size:.85rem;line-height:1.2;hyphens:auto;overflow-wrap:break-word}.grid svg{width:44px;height:44px;color:var(--ink)}.grid b{font:400 1.15rem/1 var(--han)}
 .ls a{display:flex;gap:14px;align-items:center;padding:14px;margin:0 0 10px;border-radius:16px;border:1px solid var(--line);background:var(--card);color:inherit;text-decoration:none}.ls svg{flex:none;width:40px;height:40px}.ls b{display:block;overflow-wrap:anywhere;line-height:1.3}.ls span{color:var(--muted);font-size:.9rem}
@@ -89,6 +92,7 @@ details{margin:0 0 12px}summary{cursor:pointer;min-height:44px;display:flex;alig
 </main>
 <script src="hexagrams.js"></script>
 <script src="ui.js"></script>
+<script src="history.js"></script>
 <script>
 const $=i=>document.getElementById(i),KEY='yijing',LI={en:1,de:2,zh:3};
 let lang,log=[],q='',cur=[],own=false,busy=false,flip=false;
@@ -114,9 +118,11 @@ const SUN=`<svg viewBox="0 0 80 80" aria-hidden="true"><circle cx="40" cy="40" r
 MOON=`<svg viewBox="0 0 80 80" aria-hidden="true"><circle cx="40" cy="40" r="39" fill="#8b98a5"/><circle cx="40" cy="40" r="34" fill="none" stroke="#4c5965" stroke-width="2"/><path d="M50 17a24 24 0 1 0 0 46 19 19 0 1 1 0-46Z" fill="#f4f7fa"/></svg>`;
 const coin3=()=>{const a=new Uint8Array(3);crypto.getRandomValues(a);return[...a].map(x=>x&1?3:2)};
 
+const hp=i=>`<svg viewBox="0 0 80 80" aria-hidden="true"><rect width="80" height="80" fill="${HP[i][0]}"/>${HP[i][1]}</svg>`;
 const V={
+history(){const x=HIST[lang];return`<h2 class="lead" style="font-size:clamp(1.9rem,8vw,2.4rem);line-height:1.1;margin-bottom:8px" tabindex="-1">${x.t}</h2><p>${x.lead}</p><ol class="tl">${x.l.map((s,i)=>`<li>${hp(i)}<div><time>${s[0]}</time><h3>${s[1]}</h3><p>${s[2]}</p></div></li>`).join('')}</ol><button type="button" class="go" data-go="">${x.go}</button><p class="fine">${x.f}</p>`},
 home(){const u=UI[lang];return`<div class="stage"><h2 tabindex="-1">${u.ask}</h2><label for="q">${u.q}</label><textarea id="q" rows="3" maxlength="400" placeholder="${u.ph}">${esc(q)}</textarea><p class="s">${u.qh}</p><button type="button" class="go" id="go">${u.go}</button><div class="two"><button type="button" class="quiet" data-go="book">${u.book}</button><button type="button" class="quiet" data-go="log">${u.notes}</button></div></div>
-<p class="lead">${u.lead}</p><h3>${u.how}</h3><ol class="st">${u.steps.map(s=>`<li>${s}</li>`).join('')}</ol>
+<p class="lead">${u.lead}</p><a class="hb" href="#history">${hp(2)}<span><b>${HIST[lang].b}</b><span>${HIST[lang].s}</span></span></a><h3>${u.how}</h3><ol class="st">${u.steps.map(s=>`<li>${s}</li>`).join('')}</ol>
 <h3>${u.sums}</h3><ul class="sums">${[6,7,8,9].map(n=>`<li><b>${n}</b>${ln(n%2,n===6||n===9)}<span>${u.sum[n]}</span></li>`).join('')}</ul>
 <h3>${u.eight}</h3><div class="tri">${['111','000','100','010','001','011','101','110'].map(b=>[b,TRI[b]]).map(([b,t])=>`<figure><svg viewBox="0 0 360 150" aria-hidden="true">${PIC[t.k]}<rect x="118" y="20" width="124" height="110" rx="12" fill="#0b1511" opacity=".5"/>${[...b].map((c,i)=>{const y=102-i*31;return c==='1'?`<rect x="132" y="${y}" width="96" height="14" rx="3" fill="#fff4e4"/>`:`<rect x="132" y="${y}" width="40" height="14" rx="3" fill="#fff4e4"/><rect x="188" y="${y}" width="40" height="14" rx="3" fill="#fff4e4"/>`}).join('')}</svg><figcaption><b>${t[lang]} <span lang="zh-Hans">${t.z}</span></b>${t.w[lang]}</figcaption></figure>`).join('')}</div>
 <h3>${u.words}</h3><dl class="gl">${u.gl.map(g=>`<dt lang="zh-Hans">${g[0]}<small>${g[1]}</small></dt><dd>${g[2]}</dd>`).join('')}</dl>
@@ -140,7 +146,7 @@ log(){const u=UI[lang];return`<h2 class="lead" tabindex="-1">${u.notes}</h2>${lo
 
 const at=()=>{const[a,b]=location.hash.slice(1).split('-');return[a,+b]};
 function draw(top){const[a,b]=at(),u=UI[lang];document.documentElement.lang=lang==='zh'?'zh-Hans':lang;document.querySelectorAll('.langs button').forEach(x=>x.setAttribute('aria-pressed',x.dataset.lang===lang));
-$('name').textContent=u.name;document.title=u.name==='易经'?'易经':'Yijing · 易经';const home=!['throw','r','book','h','log'].includes(a);
+$('name').textContent=u.name;document.title=u.name==='易经'?'易经':'Yijing · 易经';const home=!['throw','r','book','h','log','history'].includes(a);
 $('up').href=home?'../':'#'+(a==='h'?'book':'');$('up').className=home?'':'back';$('up').setAttribute('aria-label',home?u.hub:u.back);
 flip=false;$('v').innerHTML=home?V.home():a==='r'?V.read(b):a==='h'?V.h(b):V[a]();
 document.querySelectorAll('[data-go]').forEach(x=>x.onclick=()=>{location.hash=x.dataset.go});
