@@ -17,7 +17,7 @@ const ROOMS={
  hof:{q:['我和别人之间是什么样的？','Wie ist es zwischen mir und den anderen?'],n:['院子：关系','Der Hof: Beziehungen'],p:[['西方的测试大多只看一个人。中国学者张妙清的研究发现了一个大五里没有的方面：人际关系性，比如人情与和谐。','Westliche Tests schauen meist nur auf den Einzelnen. Die Forscherin Fanny Cheung fand mit ihrem Team in China eine Dimension, die in den Big Five fehlt: die zwischenmenschliche Bezogenheit, zum Beispiel rénqíng und Harmonie.'],['依恋理论问的也是关系：靠近一个人的时候，你觉得安全吗？','Auch die Bindungstheorie fragt nach der Beziehung: Fühlst du dich sicher, wenn dir jemand nahekommt?']]}
 };
 
-const STREAM={cn:['中国','China','#a3541a'],jung:['荣格这条线','Linie Jung','#2c2146'],neun:['九型这条线','Linie Enneagramm','#0e5a5c'],mess:['测量这条线','Linie Messung','#b02020']};
+const STREAM={cn:['中国','China','#b4490f'],jung:['荣格这条线','Linie Jung','#2f5d47'],neun:['九型这条线','Linie Enneagramm','#7b4b63'],mess:['测量这条线','Linie Messung','#4a6a8a']};
 const TIME=[
  [['汉代前后','um die Han-Zeit'],'cn',['《黄帝内经·灵枢》','Huángdì Nèijīng, Língshū'],['按照阴阳的多少，把人分成五种：太阴、少阴、太阳、少阳、阴阳和平之人。最好的不是某一种，而是平衡。','Teilt Menschen nach Yin und Yang in fünf Arten. Die beste ist keine Seite, sondern das Gleichgewicht.']],
  [['3世纪','3. Jh.'],'cn',['刘劭《人物志》','Liú Shào, „Rénwù zhì“'],['一本关于怎么看人、怎么用人的书。“中和之质，必平淡无味，故能调成五材，变化应节。”','Ein Buch darüber, wie man Menschen erkennt und richtig einsetzt. Am höchsten steht der ausgeglichene Mensch: Er wirkt schlicht, gerade deshalb kann er alle Talente verbinden und sich der Lage anpassen.']],
@@ -107,7 +107,7 @@ const ARCH={
  ruler:{n:['统治者','Die Herrscherin'],l:['交给我，我来安排。','Lass mich das regeln.'],g:['让别人安心的秩序','Ordnung, die Halt gibt'],s:['什么都要控制','alles kontrollieren müssen']}
 };
 const FUN={Te:['外倾思维：把世界安排好','Extravertiertes Denken: die Welt ordnen'],Ti:['内倾思维：在心里把道理想清楚','Introvertiertes Denken: innere Logik'],Fe:['外倾情感：照顾大家的气氛','Extravertiertes Fühlen: für Harmonie in der Gruppe sorgen'],Fi:['内倾情感：忠于自己的价值','Introvertiertes Fühlen: den eigenen Werten treu sein'],Ne:['外倾直觉：到处看见可能性','Extravertierte Intuition: überall Möglichkeiten sehen'],Ni:['内倾直觉：看见背后的方向','Introvertierte Intuition: die Richtung dahinter sehen'],Se:['外倾感觉：活在眼前','Extravertiertes Empfinden: ganz im Moment leben'],Si:['内倾感觉：记得过去的经验','Introvertiertes Empfinden: auf Erfahrung bauen']};
-const CTX={alltag:['平时','Im Alltag','#16130c'],arbeit:['工作、上课的时候','Bei der Arbeit, im Unterricht','#d92b2b'],familie:['跟家人在一起','Mit der Familie','#0e5a5c'],stress:['压力大的时候','Unter Stress','#6a3fc0']};
+const CTX={alltag:['平时','Im Alltag','#e8a317'],arbeit:['工作、上课的时候','Bei der Arbeit, im Unterricht','#b4490f'],familie:['跟家人在一起','Mit der Familie','#4f8d68'],stress:['压力大的时候','Unter Stress','#6f86b5']};
 const SCALE=[['完全不像我','Gar nicht wie ich'],['不太像我','Eher nicht wie ich'],['一半一半','Halb, halb'],['有点像我','Ein bisschen wie ich'],['很像我','Genau wie ich']];
 
 const SYS=[
