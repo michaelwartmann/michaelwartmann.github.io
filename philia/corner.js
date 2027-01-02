@@ -77,6 +77,18 @@ const APPS={
  thesis:['The scenic route','Michael’s PhD thesis as a journey, with four little worlds to play in.',SITE+'thesis/'],
  rayo:['El Rayo Negro','A black bike, a winter at BASF and a column you must not shake.',SITE+'rayo-negro/'],
  travel:['Travel by bike','Four long tours on a cheap bicycle. Next: China. Opens with a password.',SITE+'travel/',1],
+ yijing:['Yijing 易经','The I Ching: ask, throw three coins, look at the picture.',SITE+'yijing/'],
+ klar:['Klar sehen','Twenty-one small exercises with pictures you can touch.',SITE+'klar-sehen/'],
+ weeiter:['Weeiter','Mandalas that flow: play, listen, and learn to draw your own.',SITE+'weeiter/'],
+ shower:['The shower','Get clean without burning yourself, while a small program learns to help.',SITE+'co-driver/shower/'],
+ youshower:['You are a shower','Strangers come by. You give them water and feel theirs.',SITE+'co-driver/two/'],
+ cloth:['Eight carry the water','A cloth full of water, a dry seedling, and you hold one edge.',SITE+'co-driver/cloth/'],
+ magnets:['Eight magnets','Shape a glowing plasma in slow motion.',SITE+'co-driver/plasma/'],
+ saunagame:['The sauna','Stove, fresh air and a ladle for eight guests.',SITE+'co-driver/sauna/'],
+ column:['The column','Methanol goes up, water goes down, and every handle moves everything.',SITE+'co-driver/column/'],
+ gtl:['Gas to wax','A small reactor where every mistake comes back.',SITE+'co-driver/gtl/'],
+ earth:['One small Earth','Steer a simplified world climate like a plant.',SITE+'co-driver/climate/'],
+ villages:['Nobody at the wheel','The world as 100 villages, and nobody in charge.',SITE+'co-driver/villages/'],
  contact:['Write to me','Send Michael a message.',SITE+'contact/']
 };
 const PICS={portrait:'Philia, portrait',cycling:'Philia laughing on a bicycle',dancing:'Philia dancing'};
