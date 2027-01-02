@@ -1,27 +1,29 @@
 'use strict';
 {
 const $=s=>document.querySelector(s),KEY='renge-haus-v1',DK=['E','O','A','C','S'];
-let S={ls:['zh','de','en'],room:'mbti',ctx:'alltag',runs:{},enn:{},arch:[],shadow:'',step:'start',i:0};
+let S={l:'',room:'mbti',ctx:'alltag',runs:{},enn:{},arch:[],shadow:'',step:'start',i:0};
 try{Object.assign(S,JSON.parse(localStorage.getItem(KEY))||{})}catch(e){}
-LANGS=S.ls;let demo=null;
+{let l='';try{l=localStorage.getItem('lang')}catch(e){}l=l||(navigator.language||'en').slice(0,2);S.l=['zh','de','en'].includes(l)?l:'en';delete S.ls}
+LANGS=[S.l];let demo=null;
 const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}};
 const D=()=>demo||S;
 
 /* ---------- house ---------- */
-const lab=(x,y,z,d,e,s=[23,16])=>{const v=[...new Set([['zh',z],['de',d],['en',e]].filter(q=>LANGS.includes(q[0])).map(q=>q[1]))];return v.map((w,i)=>`<text x="${x}" y="${y+(i?i*s[1]*1.2+2:0)-(v.length-1)*s[1]*.42}" font-size="${s[i?1:0]}" text-anchor="middle">${w}</text>`).join('')};
+/* picture label in the shown language; | starts a smaller second line */
+const lab=(x,y,z,d,e,s=S.l==='zh'?[24,18]:[21,17])=>{const v=one([z,d,e]).split('|');return v.map((w,i)=>`<text x="${x}" y="${y+(i?s[1]*1.3:0)-(v.length-1)*s[1]*.5}" font-size="${s[i?1:0]}" text-anchor="middle">${w}</text>`).join('')};
 const house=()=>{
  const g=(id,x)=>`<g role="button" tabindex="0" data-room="${id}" aria-pressed="${S.room===id}" aria-label="${one(ROOMS[id].n)}">${x}</g>`;
  const K='stroke="#16130c" stroke-width="5" stroke-linejoin="round" stroke-linecap="round"';
  return `<svg viewBox="0 0 720 640" role="group" aria-label="人格的房子">
  <circle cx="636" cy="84" r="46" fill="#fff"/>
  <rect x="0" y="430" width="720" height="210" fill="#a3541a"/><path d="M0 430H720V446H0Z" fill="#3f7d3a"/>
- ${g('dach',`<path class="w" fill="#0e5a5c" ${K} d="M70 178Q112 190 150 160L345 34L540 160Q578 190 620 178Q600 208 560 206H130Q90 208 70 178Z"/><g fill="#fff">${lab(345,142,'屋顶 自性化','Individuation','Individuation')}</g><circle cx="345" cy="80" r="15" fill="#ffd02e" ${K}/>`)}
- ${g('mbti',`<rect class="w" x="130" y="206" width="215" height="112" fill="#fff" ${K}/><path d="M146 306v-30h60v30M150 276v-22h9v22M161 276v-28h9v28M172 276v-20h9v20" fill="#ffd02e" stroke="#16130c" stroke-width="3"/>${lab(266,250,'MBTI','wie ich denke','how I think')}`)}
- ${g('neun',`<rect class="w" x="345" y="206" width="215" height="112" fill="#fff" ${K}/><path d="M476 306v-26q0-8 8-8h50q10 0 10 10v24M476 296h68" fill="#ffd02e" stroke="#16130c" stroke-width="3"/>${lab(440,250,'九型人格','warum','why')}`)}
- ${g('fuenf',`<rect class="w" x="130" y="318" width="310" height="114" fill="#fff" ${K}/><path d="M150 422v-26q0-10 10-10h8v-14q0-8 8-8h54q8 0 8 8v14h8q10 0 10 10v26Z" fill="#ffd02e" stroke="#16130c" stroke-width="3"/>${lab(345,368,'大五人格','Big Five','Big Five')}`)}
- ${g('tuer',`<rect x="440" y="318" width="120" height="114" fill="#fff" ${K}/><path class="w" d="M456 430v-84q44-26 88 0v84Z" fill="#d9a441" ${K}/>${lab(500,386,'面具','Persona','Persona')}`)}
- ${g('keller',`<rect class="w" x="130" y="448" width="430" height="168" fill="#2c2146" ${K}/><g fill="#fff">${lab(300,520,'地下室 原型与阴影','Archetypen, Schatten','Archetypes, shadow')}</g><path d="M446 604q-6-44 22-52l6-26 14 12q20-2 28 14l18 4-4 14-20 4q2 22-2 30Z" fill="#0c0815"/><circle cx="502" cy="550" r="4" fill="#ffd02e"/><path d="M180 604v-34h12v34Z" fill="#fff"/><path d="M186 566q-9-10 0-22q9 12 0 22Z" fill="#ffd02e"/>`)}
- ${g('hof',`<rect class="w" x="584" y="262" width="126" height="92" rx="12" fill="#fff" ${K}/>${lab(647,306,'院子 关系','Beziehung','Relationship')}<g ${K} fill="#16130c"><circle cx="622" cy="384" r="8"/><path d="M622 396v30"/><circle cx="672" cy="384" r="8"/><path d="M672 396v30M622 406l25 8 25-8" fill="none"/></g>`)}
+ ${g('dach',`<path class="w" fill="#0e5a5c" ${K} d="M70 178Q112 190 150 160L345 34L540 160Q578 190 620 178Q600 208 560 206H130Q90 208 70 178Z"/><g fill="#fff">${lab(345,142,'屋顶|自性化','Dach|Individuation','Roof|individuation')}</g><circle cx="345" cy="80" r="15" fill="#ffd02e" ${K}/>`)}
+ ${g('mbti',`<rect class="w" x="130" y="206" width="215" height="112" fill="#fff" ${K}/><path d="M146 306v-30h60v30M150 276v-22h9v22M161 276v-28h9v28M172 276v-20h9v20" fill="#ffd02e" stroke="#16130c" stroke-width="3"/>${lab(268,258,'MBTI|我怎么想','MBTI|wie ich denke','MBTI|how I think')}`)}
+ ${g('neun',`<rect class="w" x="345" y="206" width="215" height="112" fill="#fff" ${K}/><path d="M476 306v-26q0-8 8-8h50q10 0 10 10v24M476 296h68" fill="#ffd02e" stroke="#16130c" stroke-width="3"/>${lab(430,252,'九型人格|为什么','Enneagramm|warum','Enneagram|why')}`)}
+ ${g('fuenf',`<rect class="w" x="130" y="318" width="310" height="114" fill="#fff" ${K}/><path d="M150 422v-26q0-10 10-10h8v-14q0-8 8-8h54q8 0 8 8v14h8q10 0 10 10v26Z" fill="#ffd02e" stroke="#16130c" stroke-width="3"/>${lab(342,374,'大五人格|我怎么做','Big Five|was ich tue','Big Five|what I do')}`)}
+ ${g('tuer',`<rect x="440" y="318" width="120" height="114" fill="#fff" ${K}/><path class="w" d="M456 430v-84q44-26 88 0v84Z" fill="#d9a441" ${K}/>${lab(500,390,'面具','Persona','Persona',S.l==='zh'?[24,0]:[18,0])}`)}
+ ${g('keller',`<rect class="w" x="130" y="448" width="430" height="168" fill="#2c2146" ${K}/><g fill="#fff">${lab(310,520,'地下室|原型与阴影','Keller|Archetypen, Schatten','Cellar|archetypes, shadow')}</g><path d="M446 604q-6-44 22-52l6-26 14 12q20-2 28 14l18 4-4 14-20 4q2 22-2 30Z" fill="#0c0815"/><circle cx="502" cy="550" r="4" fill="#ffd02e"/><path d="M180 604v-34h12v34Z" fill="#fff"/><path d="M186 566q-9-10 0-22q9 12 0 22Z" fill="#ffd02e"/>`)}
+ ${g('hof',`<rect class="w" x="584" y="262" width="126" height="92" rx="12" fill="#fff" ${K}/>${lab(647,312,'院子|关系','Hof|Beziehung','Yard|relations')}<g ${K} fill="#16130c"><circle cx="622" cy="384" r="8"/><path d="M622 396v30"/><circle cx="672" cy="384" r="8"/><path d="M672 396v30M622 406l25 8 25-8" fill="none"/></g>`)}
  <g stroke="#3f7d3a" stroke-width="7" fill="none"><path d="M66 430V300M66 380q-26-4-30-24M66 360q24-2 30-20"/></g>
  <g fill="#fff" stroke="#16130c" stroke-width="3">${[...Array(10)].map((_,i)=>`<ellipse cx="66" cy="264" rx="9" ry="18" transform="rotate(${i*36} 66 290)"/>`).join('')}<circle cx="66" cy="290" r="17" fill="#6b3a12"/></g></svg>`};
 const panel=()=>{const r=ROOMS[S.room];return `<p class="q">${T(r.q)}</p><h3>${T(r.n)}</h3>${r.p.map(p=>`<p>${T(p)}</p>`).join('')}${S.room==='dach'?`<p><a href="#reife">${t('很会变，就是成熟吗？','Ist Wandelbarkeit schon Reife?')}</a></p>`:''}`};
@@ -33,24 +35,24 @@ const vWoher=()=>`<section><div class="in"><h2>${t('不是都从荣格来的','N
 
 /* ---------- map ---------- */
 const map=()=>{
- const K='stroke="#16130c" stroke-width="4"',B=[26,19];
+ const K='stroke="#16130c" stroke-width="4"',B=S.l==='zh'?[28,22]:[25,20];
  const g=(id,x)=>`<g role="button" tabindex="0" data-room="${id}" aria-pressed="${S.room===id}" aria-label="${one(ROOMS[id].n)}">${x}</g>`;
  const el=(x,y,rx,ry,f='#fff')=>`<ellipse class="w" cx="${x}" cy="${y}" rx="${rx}" ry="${ry}" fill="${f}" ${K}/>`;
  const ax=(z,d,e)=>[...new Set([['zh',z],['de',d],['en',e]].filter(q=>LANGS.includes(q[0])).map(q=>q[1]))].join(' · ');
  return `<svg viewBox="0 0 600 800" role="group" aria-label="${one(['地图','Karte','Map'])}">
  <rect width="600" height="400" fill="#ffd02e"/><rect y="400" width="600" height="400" fill="#2c2146"/>
  <rect x="10" y="62" width="580" height="676" rx="110" fill="none" stroke="#fff" stroke-width="4" stroke-dasharray="2 12" stroke-linecap="round"/>
- <text x="300" y="38" text-anchor="middle" font-size="23">↑ ${ax('意识','bewusst','conscious')}</text><text x="300" y="776" text-anchor="middle" font-size="23" fill="#fff">↓ ${ax('无意识','unbewusst','unconscious')}</text>
+ <text x="300" y="38" text-anchor="middle" font-size="25">↑ ${ax('意识','bewusst','conscious')}</text><text x="300" y="776" text-anchor="middle" font-size="25" fill="#fff">↓ ${ax('无意识','unbewusst','unconscious')}</text>
  <path d="M16 400H584" stroke="#16130c" stroke-width="4"/>
- <text x="22" y="388" font-size="17.5">← ${ax('做','Tun','doing')}</text><text x="578" y="388" text-anchor="end" font-size="17.5">${ax('想','Denken','thinking')} →</text>
+ <text x="22" y="388" font-size="23">← ${ax('做','Tun','doing')}</text><text x="578" y="388" text-anchor="end" font-size="23">${ax('想','Denken','thinking')} →</text>
  <path d="M300 556V474M284 492L300 472L316 492" fill="none" stroke="#ffd02e" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
- ${g('tuer',el(190,142,142,62)+lab(190,142,'面具：给别人看','Persona: was ich zeige','Persona: what I show',B))}
- ${g('fuenf',el(160,286,138,62)+lab(160,286,'大五：怎么做','Big Five: was ich tue','Big Five: what I do',B))}
- ${g('mbti',el(446,228,134,66)+lab(446,230,'MBTI：怎么想','MBTI: wie ich denke','MBTI: how I think',B))}
- ${g('dach',`<circle class="w" cx="300" cy="400" r="62" fill="#ffd02e" ${K}/>`+lab(300,402,'自性','das Selbst','the Self',B))}
- ${g('hof',el(150,492,130,58)+lab(150,490,'关系：跟别人','Bindung: mit anderen','Bonds: with others',B))}
- ${g('neun',el(450,492,130,58)+lab(450,490,'九型：为什么','Enneagramm: warum','Enneagram: why',B))}
- ${g('keller',`<g class="inv">${el(300,640,250,78,'#0c0815').replace('#16130c','#fff')}${lab(300,642,'原型与阴影：心里有谁','Archetypen, Schatten: wer in mir wohnt','Archetypes, shadow: who lives in me',B)}</g>`)}
+ ${g('tuer',el(190,142,142,62)+lab(190,150,'面具|给别人看','Persona|was ich zeige','Persona|what I show',B))}
+ ${g('fuenf',el(160,286,138,62)+lab(160,294,'大五|怎么做','Big Five|was ich tue','Big Five|what I do',B))}
+ ${g('mbti',el(446,228,134,66)+lab(446,238,'MBTI|怎么想','MBTI|wie ich denke','MBTI|how I think',B))}
+ ${g('dach',`<circle class="w" cx="300" cy="400" r="62" fill="#ffd02e" ${K}/>`+lab(300,410,'自性','das|Selbst','the|Self',S.l==='zh'?B:[20,25]))}
+ ${g('hof',el(150,492,130,58)+lab(150,498,'关系|跟别人','Bindung|mit anderen','Bonds|with others',B))}
+ ${g('neun',el(450,492,130,58)+lab(450,498,'九型|为什么','Enneagramm|warum','Enneagram|why',B))}
+ ${g('keller',`<g class="inv">${el(300,640,250,78,'#0c0815').replace('#16130c','#fff')}${lab(300,650,'原型与阴影|心里有谁','Archetypen, Schatten|wer in mir wohnt','Archetypes, shadow|who lives in me',B)}</g>`)}
  </svg>`};
 /* ---------- connections ---------- */
 const arrow=(k,s)=>{const d=DIM[k].b;return [d[0]+(s>0?'高':'低'),d[1]+(s>0?' hoch':' niedrig'),en(d)+(s>0?' high':' low')]};
@@ -79,7 +81,7 @@ const vMehr=()=>`<section><div class="in"><h2>${t('哪一个最能说明你的�
 <h2 style="margin-top:44px">${t('房子外面还有什么？','Was gibt es sonst noch?')}</h2><div class="sys">${SYS.map(([n,q,x])=>`<div><h3>${T(n)}</h3><p class="q">${T(q)}</p><p>${T(x)}</p></div>`).join('')}</div>
 <h2 style="margin-top:44px">${t('有争议的地方','Was umstritten ist')}</h2><div class="two"><div><h3>${t('原型是天生的吗？','Sind Archetypen angeboren?')}</h3><p>${t('荣格觉得是。今天也有荣格派的学者说：基因里放不下“英雄”这么复杂的形象，它更可能是通过文化和故事传下来的。大家还在讨论。','Jung meinte ja. Heute sagen auch Forscher aus der jungianischen Schule: So komplexe Bilder wie „der Held“ passen nicht in die Gene, sie werden eher durch Kultur und Geschichten weitergegeben. Die Debatte läuft.')}</p></div><div><h3>${t('九型的箭头是真的吗？','Stimmen die Pfeile im Enneagramm?')}</h3><p>${t('“压力大的时候，你会变成另外一型”：两个小研究都没有找到证据。但是用来聊自己，它还是一个好问题。','„Unter Stress wirst du zu einem anderen Typ“: Zwei kleine Studien fanden dafür keinen Beleg. Als Frage an sich selbst ist es trotzdem gut.')}</p></div></div>
 <h2 style="margin-top:44px">${t('资料','Quellen')}</h2><ul class="src">${SRC.map(([n,u,z,d])=>`<li><a href="${u}" target="_blank" rel="noopener">${n}</a>${t(z,d)}</li>`).join('')}</ul></div></section>`;
-const vWort=()=>`<section><div class="in"><h2>${t('难的词，先看中文','Schwere Wörter, leicht erklärt')}</h2><div class="gl">${GLOSS.map(([z,p,d,ez,ed])=>`<div><b>${z}</b><span class="py">${p}</span><span class="de">${['de','en'].filter(l=>LANGS.includes(l)).map(l=>`<span lang="${l}">${l==='de'?d:EN[d]}</span>`).join(' · ')}</span>${t(ez,ed)}</div>`).join('')}</div></div></section>`;
+const vWort=()=>`<section><div class="in"><h2>${t('难的词，简单说','Schwere Wörter, leicht erklärt')}</h2><div class="gl">${GLOSS.map(([z,p,d,ez,ed])=>`<div><b>${z}</b><span class="py">${p}</span><span class="de">${['de','en'].filter(l=>LANGS.includes(l)).map(l=>`<span lang="${l}">${l==='de'?d:EN[d]}</span>`).join(' · ')}</span>${t(ez,ed)}</div>`).join('')}</div></div></section>`;
 
 /* ---------- scoring ---------- */
 const pct=(run,k)=>{const q=Q.map((x,i)=>[x,i]).filter(([x])=>x[0]===k);return Math.round(q.reduce((a,[x,i])=>a+(x[1]>0?run[i]:4-run[i]),0)/(q.length*4)*100)};
@@ -131,7 +133,7 @@ const DEMO=()=>({first:'alltag',runs:{alltag:Object.fromEntries([1,4,1,1,3,4,1,3
 /* ---------- shell ---------- */
 const V={haus:vHaus,woher:vWoher,verbunden:vVerb,test:vTest,reife:vReife,mehr:vMehr,woerter:vWort};
 const view=()=>V[location.hash.slice(1)]?location.hash.slice(1):'haus';
-const draw=(top)=>{const v=view();LANGS=S.ls;document.documentElement.lang=LANGS[0]==='zh'?'zh-CN':LANGS[0];$('#nav').innerHTML=NAV.map(([k,...n])=>`<a href="#${k}" ${k===v?'aria-current="page"':''}>${one(n)}</a>`).join('');document.querySelectorAll('#lang button').forEach(b=>b.setAttribute('aria-pressed',S.ls.includes(b.dataset.k)));
+const draw=(top)=>{const v=view();LANGS=[S.l];document.title=one(['人格的房子','Das Haus der Persönlichkeit']);document.documentElement.lang=LANGS[0]==='zh'?'zh-CN':LANGS[0];$('#nav').innerHTML=NAV.map(([k,...n])=>`<a href="#${k}" ${k===v?'aria-current="page"':''}>${one(n)}</a>`).join('');document.querySelectorAll('#lang button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.k===S.l));
  $('#main').innerHTML=V[v]();$('#foot').innerHTML=t('原型的“阴影”和“礼物”，还有地下室的想法，来自Aletheia。用Claude做的。','Schatten und Gaben der Archetypen und die Idee mit dem Keller stammen aus Aletheia. Gemacht mit Claude.');
  if(top)scrollTo(0,0);const c=$('#nav [aria-current]');if(c)$('#nav').scrollLeft=c.offsetLeft-80};
 const set=(o,top=true)=>{Object.assign(S,o);save();draw(top)};
@@ -149,7 +151,7 @@ const go=async(k,b)=>{
  else if(k==='reset'){if(!armed){armed=1;b.innerHTML=t('真的要删掉吗？','Wirklich alles löschen?');return}armed=0;set({runs:{},enn:{},arch:[],shadow:'',step:'start',i:0,first:''})}
  else set({step:k})};
 document.addEventListener('click',e=>{const b=e.target.closest('button,g[role=button]');if(!b)return;const d=b.dataset;
- if(d.room)room(d.room);else if(d.k){const n=['zh','de','en'].filter(l=>S.ls.includes(l)!==(l===d.k));if(n.length)set({ls:n},false)}else if(d.a)pick(b);else if(d.ctx)set({ctx:d.ctx},false);
+ if(d.room)room(d.room);else if(d.k){try{localStorage.setItem('lang',d.k)}catch(e){}set({l:d.k},false)}else if(d.a)pick(b);else if(d.ctx)set({ctx:d.ctx},false);
  else if(d.more){S.runs[d.more]={};set({ctx:d.more,step:'q',i:0})}
  else if(d.ar){if(S.step==='a'){const i=S.arch.indexOf(d.ar);if(i>=0)S.arch.splice(i,1);else if(S.arch.length<3)S.arch.push(d.ar);set({shadow:''},false)}else set({shadow:d.ar},false)}
  else if(d.go)go(d.go,b)});

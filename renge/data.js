@@ -1,6 +1,6 @@
 'use strict';
 /* All texts: [Chinese, German]. English is in en.js, looked up by the German text. */
-let LANGS=['zh','de','en'];
+let LANGS=['zh']; /* the one language shown, set by app.js */
 const en=a=>EN[a[1]]??a[2]??a[1];
 const t=(z,d,e=EN[d]??'')=>{const v=[['zh',z],['de',d],['en',e]].filter(x=>LANGS.includes(x[0])&&x[1]);return v.filter((x,i)=>v.findIndex(y=>y[1]===x[1])===i).map(([l,x],i)=>`<span class="${i?'d':'z'}${l==='zh'?'':' lat'}${i&&l==='en'?' e':''}" lang="${l==='zh'?'zh-CN':l}">${x}</span>`).join('')};
 const T=a=>t(a[0],a[1],en(a));
