@@ -58,6 +58,14 @@ dl{margin:12px 0 0}dt{font-weight:700;margin-top:14px}dd{margin:2px 0 0;color:va
 .story{background:var(--green);color:#fff;padding:44px 0 52px}.story p{color:#dfeade}.story .btn{background:#fff;color:var(--green);border-color:#fff;margin-top:6px}
 footer.in{padding-block:24px 36px;color:var(--soft);font-size:.92rem}
 @media(min-width:860px){.hero{grid-template-columns:1fr 1.15fr;max-width:1040px;margin:0 auto;align-items:center}.hero .live{order:2;border-radius:24px;height:440px}.live img{object-position:70% 50%}.hero .txt{padding:24px 40px 24px 20px}}
+.jump{display:flex;flex-wrap:wrap;gap:8px;margin-top:4px}.jump a{display:inline-flex;align-items:center;min-height:44px;padding:0 15px;border:2px solid var(--green);border-radius:12px;color:var(--green);font-weight:700;text-decoration:none}
+.occ{display:flex;flex-wrap:wrap;gap:8px}.occ button{min-height:46px;padding:6px 15px;border:2px solid transparent;border-radius:12px;background:var(--cloth);font-weight:700;text-align:start}.occ button[aria-pressed=true]{border-color:#8c3a28}
+.about{margin-top:14px;padding:18px 18px 8px;border-radius:14px;background:var(--clay);color:#f4efe6}.about h3{margin-bottom:8px}.about p{margin-bottom:10px}.about .why{color:#f3c4b5}
+.hist{background:var(--clay);color:#f4efe6;padding:48px 0 52px}.hist p{color:#ddd5ca}.h2b{margin-top:52px}
+.time{list-style:none;margin:26px 0 0;padding:0}.time li{display:grid;grid-template-columns:76px 1fr;gap:0 18px;padding-bottom:28px;position:relative}.time li:not(:last-child)::before{content:"";position:absolute;left:37px;top:80px;bottom:4px;width:2px;background:#6b625e}
+.time svg{width:76px;height:76px;border-radius:50%;background:#ecb9aa}.time small{display:block;color:#f3c4b5;font:700 .95rem "DM Sans",system-ui,sans-serif;margin-bottom:2px}.time p{margin:4px 0 0}
+.pur{display:grid;gap:0 44px;grid-template-columns:repeat(auto-fit,minmax(min(100%,400px),1fr));margin-top:10px}.pur div{padding:16px 0;border-top:1px solid #6b625e}.pur b{font:400 1.7rem/1.2 var(--title)}.pur i{font-style:normal;color:#f3c4b5;margin-inline-start:10px}.pur h3{margin-top:2px}.pur p{margin:4px 0 0}
+@media(min-width:860px){.time{display:grid;grid-template-columns:repeat(5,1fr);gap:22px}.time li{display:block}.time li::before{display:none}.time svg{margin-bottom:12px}}
 /* brewing */
 #brew{min-height:100svh;display:flex;flex-direction:column;max-width:620px;margin:0 auto;padding:0 20px max(18px,env(safe-area-inset-bottom))}
 #brew .bar{display:flex;align-items:center;justify-content:space-between;min-height:56px}.x{border:0;background:none;min-height:44px;padding:0 4px;font-weight:700;color:var(--green)}
@@ -87,10 +95,11 @@ footer.in{padding-block:24px 36px;color:var(--soft);font-size:.92rem}
 <header class="in"><a href="../"><img src="../icons/icon-192.png" alt=""><span data-t="site"></span></a><div class="langs" role="group" aria-label="Language"><button data-l="en" lang="en">EN</button><button data-l="de" lang="de">DE</button><button data-l="zh" lang="zh">中文</button></div></header>
 <main>
 <div class="hero"><figure class="live"><img src="table.jpg" width="1134" height="720" data-alt="photo"><canvas id="st"></canvas></figure>
-<div class="txt"><h1 data-t="h1"></h1><p data-t="lead"></p></div></div>
-<section class="start in"><p class="lab" data-t="which"></p><div class="teas" id="teas"></div><p class="lab" data-t="size"></p><div class="seg" id="seg"></div><p class="sum" id="sum"></p><button class="btn" id="go" data-t="begin"></button></section>
-<section class="need"><div class="in"><h2 data-t="needH"></h2><p data-t="needP"></p><ul class="list" id="list"></ul><button class="btn" id="copyL" data-t="copyL"></button></div></section>
-<section class="buy in"><h2 data-t="buyH"></h2><p data-t="buyP"></p><div class="cols"><div><h3 data-t="kindsH"></h3><dl id="kinds"></dl></div><div><h3 data-t="howH"></h3><dl id="how"></dl><p class="lab" data-t="searchH"></p><div id="qs"></div></div></div></section>
+<div class="txt"><h1 data-t="h1"></h1><p data-t="lead"></p><nav class="jump"><a href="#make" data-t="j1"></a><a href="#story" data-t="j2"></a><a href="#things" data-t="j3"></a><a href="#order" data-t="j4"></a></nav></div></div>
+<section class="start in" id="make"><p class="lab" data-t="occQ"></p><div class="occ" id="occ"></div><p class="lab" data-t="which"></p><div class="teas" id="teas"></div><div class="about" id="about" aria-live="polite"></div><p class="lab" data-t="size"></p><div class="seg" id="seg"></div><p class="sum" id="sum"></p><button class="btn" id="go" data-t="begin"></button></section>
+<section class="hist" id="story"><div class="in"><h2 data-t="hiH"></h2><p data-t="hiP"></p><ol class="time" id="time"></ol><h2 class="h2b" data-t="puH"></h2><p data-t="puP"></p><div class="pur" id="pur"></div></div></section>
+<section class="need" id="things"><div class="in"><h2 data-t="needH"></h2><p data-t="needP"></p><ul class="list" id="list"></ul><button class="btn" id="copyL" data-t="copyL"></button></div></section>
+<section class="buy in" id="order"><h2 data-t="buyH"></h2><p data-t="buyP"></p><div class="cols"><div><h3 data-t="kindsH"></h3><dl id="kinds"></dl></div><div><h3 data-t="howH"></h3><dl id="how"></dl><p class="lab" data-t="searchH"></p><div id="qs"></div></div></div></section>
 <section class="wrap in"><div class="cols"><figure><img src="wrapper.jpg" width="1000" height="960" loading="lazy" data-alt="wrapAlt"></figure><div><h2 data-t="wrapH"></h2><p data-t="wrapP"></p><div class="zh" id="zh"></div></div></div></section>
 <section class="story"><div class="in"><h2 data-t="stH"></h2><p data-t="stP"></p><a class="btn" href="../gifts/fuer-mich/teezeremonie/" data-t="stB"></a></div></section>
 </main>
