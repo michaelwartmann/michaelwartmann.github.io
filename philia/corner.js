@@ -62,6 +62,7 @@ const APPS={
  garden:['Gartenapp','A garden companion: 148 plants, bed plans, weather tips.','https://garten.xn--iqru82bwkw.xn--rhqv96g/'],
  tennis:['ass-istent','A tennis coach’s notebook: groups, drills, training plans.','https://tennis.xn--iqru82bwkw.xn--rhqv96g/'],
  music:['The Secret Pattern of Music','The chromatic scale wound into a six-pointed star.',SITE+'musik-muster/'],
+ tea:['Tea, slowly','A Chinese tea ceremony at home, with what to buy and a timer for every infusion.',SITE+'tea/'],
  fresh:['Frischeplatz','Tap a fruit or vegetable and see where it keeps best.',SITE+'frischeplatz/'],
  aufguss:['Aufguss Studio','Towel-waving techniques for sauna masters. Work in progress.',SITE+'aufguss/'],
  work:['Texts and research','Michael’s book Aletheia, essays and science papers.',SITE+'work/',1],

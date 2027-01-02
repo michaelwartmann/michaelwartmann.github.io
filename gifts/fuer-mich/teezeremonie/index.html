@@ -1,0 +1,60 @@
+<!doctype html>
+<html lang="de"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex,nofollow"><title>Teezeremonie</title><meta name="theme-color" content="#e9ede0"><link rel="icon" type="image/png" href="../../../tea/icons/favicon-64.png">
+<style>
+@font-face{font-family:"DM Sans";src:url(../../../fonts/dm-sans-regular.woff2) format("woff2");font-weight:400}@font-face{font-family:"DM Sans";src:url(../../../fonts/dm-sans-bold.woff2) format("woff2");font-weight:500 700}@font-face{font-family:Fraunces;src:url(../../../fonts/fraunces-regular.woff2) format("woff2")}
+:root{color-scheme:light;--bg:#e9ede0;--ink:#1d2a23;--soft:#4b5a50;--green:#1f5a45;--cloth:#ecb9aa;--line:#c3ccb9;--hi:#f7f9f1;--title:Fraunces,"Noto Serif SC","Noto Serif CJK SC","Songti SC",Georgia,serif}
+*{box-sizing:border-box;min-width:0}[hidden]{display:none!important}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.55 "DM Sans",system-ui,"PingFang SC","Noto Sans CJK SC",sans-serif;overflow-x:clip}
+button,input{font:inherit;color:inherit}button{cursor:pointer}:focus-visible{outline:3px solid var(--green);outline-offset:3px}
+h1,h2{font-family:var(--title);font-weight:400;line-height:1.12;margin:0 0 12px;text-wrap:balance}h1{font-size:clamp(2.3rem,9vw,3.8rem)}h2{font-size:clamp(1.9rem,6.5vw,2.6rem)}p{margin:0 0 14px;max-width:36em}
+#lock{min-height:100svh;display:grid;place-items:center}form{width:min(100%,390px);padding:24px}form img{display:block;border-radius:18px;margin-bottom:16px}form h1{font-size:2.1rem}form p{color:var(--soft)}
+input[type=password]{width:100%;min-height:50px;padding:0 14px;border:1px solid #7f8c80;border-radius:12px;background:#fff}label{display:flex;gap:10px;align-items:center;min-height:46px;color:var(--soft)}input[type=checkbox]{width:20px;height:20px;accent-color:var(--green)}
+#msg{min-height:1.6em;margin-top:12px;color:#9c2b1c}
+.btn,#go{display:inline-flex;align-items:center;justify-content:center;min-height:54px;padding:0 28px;border:2px solid var(--green);border-radius:14px;background:var(--green);color:#fff;font-weight:700;text-decoration:none}#go{width:100%}.btn.two{background:none;color:var(--green)}
+.top{display:flex;justify-content:space-between;align-items:center;min-height:56px;max-width:1040px;margin:auto;padding:0 20px}.top a{min-height:44px;display:inline-flex;align-items:center;font-weight:700;color:var(--green);text-decoration:none}.langs button{border:0;background:none;min-width:44px;min-height:44px;border-radius:10px;font-weight:700;color:var(--soft)}.langs button[aria-pressed=true]{background:var(--green);color:#fff}
+.live{position:relative;margin:0 auto;max-width:1000px;background:#b98a78}.live img{display:block;width:100%;height:auto;aspect-ratio:1659/900}.live canvas{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
+.in{max-width:1000px;margin:0 auto;padding:0 20px}.in>header{padding:28px 0 44px}.lead{font-size:1.12rem}.note{margin-top:16px;color:var(--soft);font-size:.92rem;overflow-wrap:anywhere}
+.cup{background:var(--cloth);margin:0 calc(50% - 50vw);padding:36px max(20px,calc(50vw - 480px)) 44px;display:grid;gap:10px 48px}#cup{display:block;width:min(100%,330px);height:auto;margin:auto;cursor:grab;touch-action:pan-y}.hint{text-align:center;margin:0 auto 20px;color:#5d3a30;font-size:.95rem}
+.zi{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin-top:22px;text-align:center}.zi b{display:block;font:400 2.5rem/1.15 var(--title)}.zi i{font-style:normal;color:#8c2a1f;display:block}.zi span{font-size:.95rem;line-height:1.3;display:block}
+.tea{padding:48px 0}.end{padding:36px 0 64px;border-top:1px solid var(--line)}
+@media(min-width:800px){.cup{grid-template-columns:1fr 1fr;align-items:center}.live{border-radius:24px;overflow:hidden}}
+dialog{border:0;padding:0;margin:0;width:100vw;height:100dvh;max-width:none;max-height:none;background:#f6f1e7}dialog[open]{display:flex;flex-direction:column}dialog .bar{padding:6px 16px;border-bottom:1px solid #ddd3c1}dialog .bar button{border:0;background:none;min-height:44px;font-weight:700;color:var(--green)}dialog iframe{flex:1;border:0;width:100%}
+</style></head><body>
+<div id="lock"><form id="f"><img src="../../../tea/icons/icon-192.png" alt="" width="64" height="64"><h1 data-x="A tea ceremony|Eine Teezeremonie|茶席"></h1><p data-x="A present from the family side. Please enter the family password.|Ein Geschenk aus dem Familienteil. Bitte das Familienpasswort eingeben.|家庭区的一份礼物，请输入家庭密码。"></p>
+<input id="pw" type="password" autocomplete="current-password" aria-label="Passwort" required><label><input id="keep" type="checkbox"> <span data-x="Remember on this device|Auf diesem Gerät merken|在这台设备上记住"></span></label>
+<button id="go" data-x="Open|Öffnen|打开"></button><div id="msg" role="status" aria-live="polite"></div></form></div>
+<main id="mem" hidden><div class="top"><a href="../../" data-x="← All gifts|← Alle Geschenke|← 所有礼物"></a><div class="langs"><button data-l="en">EN</button><button data-l="de">DE</button><button data-l="zh">中文</button></div></div><div id="read"></div></main>
+<script src="../../../tea/steam.js"></script>
+<script>
+const SALT="RtLlQYiHjaYjiIqLiz9z8w==",ALT=["5En9Fi7yXdM5gJjAwNDNI+//x7jHEjG5MDT1+Ar+OVjfkUoZVb/BoxUaCvUxjAWqv2JHNzWVGpvJ0/zaCmI/xsjoA5o31stXnqxxDg==","VOCRKWoYiYZiQJevr1Jpi0BDE7HO2GLYJegA+zUmxumdMQRiOiDBEw9Jcg9HDdiupzW0+kAD0G4Y1Rvx9kv4muzACluGvT8Aj6gtKg=="],V="?v=0bb200e0a2",$=i=>document.getElementById(i),C=crypto.subtle,b64=s=>Uint8Array.from(atob(s),c=>c.charCodeAt(0)),LS=["en","de","zh"];
+let l;try{l=localStorage.getItem("lang")}catch(e){}l=l||(navigator.language||"de").slice(0,2);if(!LS.includes(l))l="en";
+const tr=()=>{const i=LS.indexOf(l);document.documentElement.lang=["en","de","zh-CN"][i];document.querySelectorAll("[data-x]").forEach(n=>n.textContent=n.dataset.x.split("|")[i]);document.querySelectorAll("[data-alt]").forEach(n=>n.alt=n.dataset.alt.split("|")[i]);document.querySelectorAll("[data-l]").forEach(b=>b.setAttribute("aria-pressed",b.dataset.l===l))};tr();
+document.querySelectorAll("[data-l]").forEach(b=>b.onclick=()=>{l=b.dataset.l;try{localStorage.setItem("lang",l)}catch(e){}tr()});
+const M=()=>({en:["Opening …","That password is not right.","This could not be loaded. Please check your connection."],de:["Wird geöffnet …","Das Passwort stimmt nicht.","Das konnte nicht geladen werden. Bitte Internetverbindung prüfen."],zh:["正在打开…","密码不对。","加载失败，请检查网络连接。"]})[l];
+let K;const dec=(k,u)=>C.decrypt({name:"AES-GCM",iv:u.slice(0,12)},k,u.slice(12)),get=async f=>{const r=await fetch(f+".bin"+V);if(!r.ok)throw 0;return new Uint8Array(await r.arrayBuffer())};
+async function keys(pw){const n=await C.importKey("raw",new TextEncoder().encode(pw.trim().toLowerCase().replace(/\s+/g,"")),"PBKDF2",false,["deriveKey"]),der=s=>C.deriveKey({name:"PBKDF2",salt:s,iterations:250000,hash:"SHA-256"},n,{name:"AES-GCM",length:256},false,["decrypt"]);
+ for(const a of ALT)try{const w=b64(a);return await C.importKey("raw",await C.decrypt({name:"AES-GCM",iv:w.slice(16,28)},await der(w.slice(0,16)),w.slice(28)),"AES-GCM",false,["decrypt"])}catch(e){}return der(b64(SALT))}
+async function open_(pw,keep,quiet){$("msg").textContent=M()[0];let u,h;try{u=await get("page")}catch(e){$("msg").textContent=M()[2];return}
+ try{K=await keys(pw);h=new TextDecoder().decode(await dec(K,u))}catch(e){$("msg").textContent=quiet?"":M()[1];return}
+ if(keep)try{localStorage.setItem("gifts-pw",pw)}catch(e){}
+ $("read").innerHTML=h;tr();$("lock").hidden=true;$("mem").hidden=false;document.title="Michis Teezeremonie";
+ const pic=async n=>URL.createObjectURL(new Blob([await dec(K,await get(n))],{type:"image/webp"})),im=document.querySelector("[data-p]");
+ pic("photo").then(s=>{im.src=s;steam($("st"),[[.89,.48,.1],[.17,.21,.14]])}).catch(()=>{});pic("cup").then(turn).catch(()=>{});
+ const dg=$("gift");$("openGift").onclick=async()=>{dg.showModal();if(!$("fr").srcdoc)try{$("fr").srcdoc=new TextDecoder().decode(await dec(K,await get("gift")))}catch(e){dg.close();alert(M()[2])}};$("shut").onclick=()=>dg.close()}
+// The printed picture wrapped around a cup: each column of the drawing is a strip of the cylinder.
+function turn(src){const c=$("cup"),g=c.getContext("2d"),im=new Image(),W=640,R=236,X=W/2,T=92,H=520,E=34;let a=2.8,v=0,drag=null,vis=false,raf=0,last=0,idle=1;
+ const calm=matchMedia("(prefers-reduced-motion:reduce)").matches;
+ const paint=()=>{g.clearRect(0,0,W,720);g.fillStyle="#b9705c55";g.beginPath();g.ellipse(X,T+H+18,R*1.08,E*1.25,0,0,7);g.fill();
+  const body=()=>{g.beginPath();g.ellipse(X,T,R,E,0,Math.PI,0);g.lineTo(X+R,T+H);g.ellipse(X,T+H,R,E,0,0,Math.PI);g.closePath()};
+  g.save();body();g.clip();g.fillStyle="#fff";g.fillRect(0,0,W,720);g.globalCompositeOperation="multiply";
+  const iw=im.width,span=5.6,ih=iw/span*(H-60)/R,hh=Math.min(im.height/iw*span*R,H-50);
+  for(let x=-R;x<R;x+=2){const th=Math.asin(Math.max(-1,Math.min(1,(x+1)/R)));let u=((a+th)%6.2832+6.2832)%6.2832;if(u>span)continue;const u2=Math.min(span,u+Math.max(.009,2/Math.sqrt(Math.max(60,R*R-x*x)))),y=T+40+Math.sqrt(R*R-x*x)/R*E;g.drawImage(im,u/span*iw,0,Math.max(1,(u2-u)/span*iw),im.height,X+x,y,2.6,hh)}
+  const s=g.createLinearGradient(X-R,0,X+R,0);s.addColorStop(0,"#9a918c");s.addColorStop(.2,"#f3f0ec");s.addColorStop(.42,"#fff");s.addColorStop(.75,"#eae5e0");s.addColorStop(1,"#857c78");g.fillStyle=s;g.fillRect(0,0,W,720);g.restore();
+  g.fillStyle="#fdfcfa";g.beginPath();g.ellipse(X,T,R,E,0,0,7);g.fill();g.fillStyle="#d9d3cc";g.beginPath();g.ellipse(X,T+2,R-11,E-6,0,0,7);g.fill();g.fillStyle="#b9662b";g.beginPath();g.ellipse(X,T+9,R-24,E-14,0,0,7);g.fill()};
+ const loop=t=>{const d=Math.min(.05,(t-last)/1000);last=t;if(!drag){a+=v*d;v*=.94;if(idle&&!calm)a+=.16*d}paint();raf=vis?requestAnimationFrame(loop):0};
+ c.onpointerdown=e=>{drag={x:e.clientX,a};idle=0;c.setPointerCapture(e.pointerId)};c.onpointermove=e=>{if(!drag)return;const s=W/c.clientWidth/R,n=drag.a-(e.clientX-drag.x)*s;v=(n-a)*30;a=n};c.onpointerup=c.onpointercancel=()=>drag=null;
+ im.onload=()=>{paint();new IntersectionObserver(e=>{vis=e[0].isIntersecting;if(vis&&!raf){last=performance.now();raf=requestAnimationFrame(loop)}}).observe(c)};im.src=src}
+$("f").onsubmit=e=>{e.preventDefault();open_($("pw").value,$("keep").checked)};
+const L=new URLSearchParams(location.hash.slice(1)).get("pw");if(L){history.replaceState(null,"",location.pathname);open_(L,true)}else try{const s=localStorage.getItem("gifts-pw");if(s)open_(s,false,true)}catch(e){}
+</script></body></html>
