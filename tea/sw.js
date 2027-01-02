@@ -1,5 +1,5 @@
-const CACHE = "tea-v2";
-const FILES = ["./", "app.js", "steam.js", "table.jpg", "wrapper.jpg", "manifest.webmanifest", "icons/icon-192.png", "icons/favicon-64.png", "../icons/icon-192.png", "../fonts/dm-sans-regular.woff2", "../fonts/dm-sans-bold.woff2", "../fonts/fraunces-regular.woff2"];
+const CACHE = "tea-v3";
+const FILES = ["./", "app.js?v=6d25d9ed", "steam.js?v=6d25d9ed", "table.jpg", "wrapper.jpg", "manifest.webmanifest", "icons/icon-192.png", "icons/favicon-64.png", "../icons/icon-192.png", "../fonts/dm-sans-regular.woff2", "../fonts/dm-sans-bold.woff2", "../fonts/fraunces-regular.woff2"];
 self.addEventListener("install", e => e.waitUntil(caches.open(CACHE).then(c => c.addAll(FILES)).then(() => self.skipWaiting())));
 self.addEventListener("activate", e => e.waitUntil(caches.keys().then(ks => Promise.all(ks.filter(k => k.startsWith("tea-") && k !== CACHE).map(k => caches.delete(k)))).then(() => self.clients.claim())));
 self.addEventListener("fetch", e => {
